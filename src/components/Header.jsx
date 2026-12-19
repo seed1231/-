@@ -25,6 +25,8 @@ export function Header({
   onOpenChecklist,
   checklistDone = 0,
   checklistTotal = 12,
+  audioOn = false,
+  onToggleAudio,
 }) {
   const [scrolled, setScrolled] = useState(false);
   const progressRef = useRef(null);
@@ -97,6 +99,24 @@ export function Header({
           </nav>
 
           <div className="header-tools">
+            {onToggleAudio && (
+              <button
+                type="button"
+                className={`hdr-tool-btn is-audio ${audioOn ? 'is-on' : ''}`}
+                onClick={onToggleAudio}
+                aria-pressed={audioOn}
+                aria-label={audioOn ? '關閉阿爾卑斯互動聲景' : '開啟阿爾卑斯互動聲景'}
+                title={audioOn ? '關閉阿爾卑斯互動聲景' : '開啟 Web Audio 即時合成阿爾卑斯聲景'}
+              >
+                <span className="hdr-eq-bars" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="hdr-tool-label">{audioOn ? '聲景 ON' : '聲景'}</span>
+              </button>
+            )}
+
             <button
               type="button"
               className="hdr-tool-btn is-search"

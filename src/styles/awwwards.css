@@ -792,23 +792,1062 @@
   }
 }
 
+/* =====================================================================
+   8. Competition-Grade Opening Curtain (IntroPreloader)
+   ===================================================================== */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 40%, #153c34 0%, #091d19 72%);
+  color: #fffef8;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.intro-inner {
+  width: min(560px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.intro-coords {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: rgba(233, 214, 165, 0.82);
+}
+
+.intro-counter-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+}
+
+.intro-counter-row strong {
+  font-family: var(--font-serif);
+  font-size: clamp(3.4rem, 9vw, 5.6rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-bright);
+  letter-spacing: -0.02em;
+}
+
+.intro-counter-row span {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 254, 248, 0.84);
+}
+
+.intro-line-track {
+  width: 100%;
+  height: 1.5px;
+  background: rgba(233, 214, 165, 0.16);
+  overflow: hidden;
+}
+
+.intro-line-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #e9d6a5 0%, #c87b46 65%, #fffef8 100%);
+}
+
+/* =====================================================================
+   9. Context-Aware Dual-Layer Magnetic Cursor (Desktop Fine Pointer)
+   ===================================================================== */
+.lux-cursor-root {
+  display: none;
+}
+
+@media (pointer: fine) {
+  .lux-cursor-root {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .lux-cursor-root.is-visible {
+    opacity: 1;
+  }
+
+  .lux-cursor-dot {
+    position: fixed;
+    top: -4px;
+    left: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #c87b46;
+    box-shadow: 0 0 0 1.5px rgba(255, 254, 248, 0.72);
+    will-change: transform;
+    transition: opacity 0.16s ease;
+  }
+
+  .lux-cursor-dot.is-active {
+    opacity: 0.35;
+  }
+
+  .lux-cursor-ring {
+    position: fixed;
+    top: -18px;
+    left: -18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(200, 123, 70, 0.72);
+    background: rgba(16, 46, 40, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+    transition:
+      width 0.22s var(--ease-out),
+      height 0.22s var(--ease-out),
+      top 0.22s var(--ease-out),
+      left 0.22s var(--ease-out),
+      background-color 0.22s ease,
+      border-color 0.22s ease;
+  }
+
+  .lux-cursor-ring.is-active {
+    top: -24px;
+    left: -24px;
+    width: 48px;
+    height: 48px;
+    border-color: var(--accent-bright);
+    background: rgba(16, 46, 40, 0.18);
+    backdrop-filter: blur(4px);
+  }
+
+  .lux-cursor-ring.has-label {
+    top: -27px;
+    left: -27px;
+    width: 54px;
+    height: 54px;
+    border-color: var(--accent-bright);
+    background: rgba(16, 46, 40, 0.9);
+    color: var(--accent-bright);
+    box-shadow: 0 10px 26px rgba(8, 24, 20, 0.34);
+  }
+
+  .lux-cursor-ring span {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+}
+
+/* =====================================================================
+   10. Header Procedural Web Audio EQ Bars
+   ===================================================================== */
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.hdr-eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 13px;
+  height: 13px;
+}
+
+.hdr-eq-bars i {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom center;
+  transform: scaleY(0.38);
+  transition: transform 0.2s ease;
+}
+
+.hdr-eq-bars i:nth-child(2) {
+  transform: scaleY(0.68);
+}
+
+.hdr-eq-bars i:nth-child(3) {
+  transform: scaleY(0.45);
+}
+
+.hdr-tool-btn.is-audio.is-on {
+  border-color: var(--accent-bright) !important;
+  background: linear-gradient(135deg, #102e28 0%, #245743 100%) !important;
+  color: var(--accent-bright) !important;
+}
+
+.hdr-tool-btn.is-audio.is-on .hdr-eq-bars i:nth-child(1) {
+  animation: eqBounce 0.72s ease-in-out infinite;
+}
+
+.hdr-tool-btn.is-audio.is-on .hdr-eq-bars i:nth-child(2) {
+  animation: eqBounce 0.56s ease-in-out 0.14s infinite;
+}
+
+.hdr-tool-btn.is-audio.is-on .hdr-eq-bars i:nth-child(3) {
+  animation: eqBounce 0.68s ease-in-out 0.28s infinite;
+}
+
+/* =====================================================================
+   11. 3D Holographic Metallic-Foil Rail Pass + Live GLSL Contour Terrain
+   ===================================================================== */
+.passport-stage-section {
+  position: relative;
+  padding: clamp(3.4rem, 6vw, 5.2rem) 0;
+  background: linear-gradient(180deg, #0d2620 0%, #102e28 55%, #0c221d 100%);
+  color: #fffef8;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(233, 214, 165, 0.16);
+}
+
+.passport-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+  gap: clamp(1.6rem, 3.2vw, 2.8rem);
+  align-items: stretch;
+}
+
+.passport-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.passport-stage-section .sp-en-kicker {
+  color: var(--accent-bright);
+  opacity: 0.9;
+}
+
+.passport-stage-title {
+  margin: 0.35rem 0 0.55rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  line-height: 1.24;
+  color: #fffef8;
+}
+
+.passport-stage-sub {
+  margin: 0 0 1.4rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(255, 254, 248, 0.76);
+}
+
+.passport-holo-card {
+  position: relative;
+  padding: 1.45rem 1.5rem 1.3rem;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(233, 214, 165, 0.18), transparent 44%),
+    linear-gradient(142deg, #163e35 0%, #0d2721 54%, #1a3b2e 100%);
+  border: 1px solid rgba(233, 214, 165, 0.36);
+  box-shadow:
+    0 26px 60px -20px rgba(4, 14, 12, 0.78),
+    inset 0 1px 0 rgba(255, 254, 248, 0.18);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.24s var(--ease-out), box-shadow 0.24s ease;
+  will-change: transform;
+}
+
+.passport-foil-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background:
+    conic-gradient(
+      from var(--foil-angle, 120deg) at var(--hx, 50%) var(--hy, 50%),
+      rgba(245, 230, 191, 0.55),
+      rgba(200, 123, 70, 0.28),
+      rgba(130, 210, 185, 0.35),
+      rgba(255, 254, 248, 0.5),
+      rgba(245, 230, 191, 0.55)
+    );
+  mix-blend-mode: color-dodge;
+  transition: opacity 0.25s ease;
+}
+
+.passport-holo-card:hover .passport-foil-overlay {
+  opacity: 0.44;
+}
+
+.passport-holo-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px dashed rgba(233, 214, 165, 0.26);
+}
+
+.pass-micro {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: rgba(233, 214, 165, 0.78);
+  margin-bottom: 0.24rem;
+}
+
+.passport-holo-top strong {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: #fffef8;
+}
+
+.pass-badge {
+  flex-shrink: 0;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 214, 165, 0.5);
+  background: rgba(233, 214, 165, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-bright);
+}
+
+.passport-route-telemetry {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.passport-route-telemetry small {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(233, 214, 165, 0.7);
+  margin-bottom: 0.2rem;
+}
+
+.passport-route-telemetry strong {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  color: #fffef8;
+}
+
+.passport-cities-line {
+  position: relative;
+  z-index: 1;
+  margin: 0.65rem 0 0.28rem;
+  font-size: 0.86rem;
+  color: rgba(255, 254, 248, 0.88);
+}
+
+.passport-coords-line {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: rgba(233, 214, 165, 0.8);
+  letter-spacing: 0.06em;
+}
+
+@keyframes waxStampPunch {
+  0% {
+    transform: scale(1.22) rotate(-8deg);
+  }
+  55% {
+    transform: scale(0.9) rotate(3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.passport-stamps-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 1.15rem 0 1.1rem;
+}
+
+.passport-stamp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(233, 214, 165, 0.34);
+  background: rgba(9, 27, 23, 0.55);
+  color: rgba(255, 254, 248, 0.82);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.passport-stamp-btn:hover {
+  border-color: var(--accent-bright);
+  color: #fffef8;
+  transform: translateY(-1px);
+}
+
+.passport-stamp-btn.is-active {
+  border-style: solid;
+  border-color: var(--accent-bright);
+  background: linear-gradient(135deg, rgba(233, 214, 165, 0.28) 0%, rgba(200, 123, 70, 0.36) 100%);
+  color: #fffef8;
+  box-shadow: 0 0 0 1px rgba(233, 214, 165, 0.28);
+}
+
+.passport-stamp-btn.is-stamping {
+  animation: waxStampPunch 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.passport-holo-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(233, 214, 165, 0.18);
+}
+
+.pass-barcode {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  color: rgba(233, 214, 165, 0.46);
+  user-select: none;
+}
+
+.pass-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.46rem 0.92rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent-bright);
+  background: var(--accent-bright);
+  color: #0d2721;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.pass-jump-btn:hover {
+  background: #fffef8;
+  transform: translateY(-1px);
+}
+
+/* Right: Live Three.js GLSL Topographic Terrain */
+.terrain-preview-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 44%, #153c33 0%, #091d19 78%);
+  border: 1px solid rgba(233, 214, 165, 0.28);
+  box-shadow: 0 28px 64px -22px rgba(3, 12, 10, 0.82);
+  overflow: hidden;
+}
+
+.terrain-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.85rem 1.2rem;
+  border-bottom: 1px solid rgba(233, 214, 165, 0.14);
+  background: rgba(8, 24, 20, 0.5);
+}
+
+.terrain-preview-head > div {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.terrain-preview-head strong {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-bright);
+}
+
+.terrain-preview-head small {
+  font-size: 0.74rem;
+  color: rgba(255, 254, 248, 0.65);
+}
+
+@keyframes liveBeaconPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(233, 214, 165, 0.65);
+  }
+  65% {
+    opacity: 0.85;
+    box-shadow: 0 0 0 7px rgba(233, 214, 165, 0);
+  }
+}
+
+.terrain-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  animation: liveBeaconPulse 2.1s infinite;
+}
+
+.terrain-gl-canvas {
+  width: 100%;
+  height: 360px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.terrain-gl-canvas:active {
+  cursor: grabbing;
+}
+
+.terrain-preview-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.2rem;
+  border-top: 1px solid rgba(233, 214, 165, 0.14);
+  background: rgba(8, 24, 20, 0.55);
+}
+
+.terrain-preview-foot > span {
+  font-size: 0.8rem;
+  color: rgba(255, 254, 248, 0.76);
+}
+
+.terrain-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.46rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 214, 165, 0.48);
+  background: rgba(233, 214, 165, 0.12);
+  color: #fffef8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.terrain-launch-btn:hover {
+  background: var(--accent-bright);
+  color: #0d2721;
+  transform: translateY(-1px);
+}
+
+/* =====================================================================
+   12. Kinetic Velocity Ribbon + European Station Split-Flap Board
+   ===================================================================== */
+.splitflap-section {
+  background: #0d221d;
+  color: #fffef8;
+  padding-bottom: clamp(3rem, 5.5vw, 4.6rem);
+  overflow: hidden;
+}
+
+.kinetic-ribbon {
+  width: 100%;
+  overflow: hidden;
+  padding: 0.95rem 0;
+  border-top: 1px solid rgba(233, 214, 165, 0.18);
+  border-bottom: 1px solid rgba(233, 214, 165, 0.18);
+  background: #081814;
+}
+
+.kinetic-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.kinetic-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.65rem;
+  padding-right: 1.65rem;
+  white-space: nowrap;
+}
+
+.kinetic-group span {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.9vw, 1.32rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(255, 254, 248, 0.88);
+}
+
+.kinetic-group i {
+  font-style: normal;
+  color: var(--accent-bright);
+  font-size: 0.9rem;
+}
+
+.splitflap-shell {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.splitflap-board {
+  border-radius: 20px;
+  padding: clamp(1.2rem, 2.5vw, 1.85rem);
+  background: linear-gradient(180deg, #161d1b 0%, #101614 100%);
+  border: 1px solid rgba(233, 214, 165, 0.3);
+  box-shadow:
+    0 28px 65px -20px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.sflap-board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(233, 214, 165, 0.16);
+}
+
+.sflap-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--accent-bright);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.sflap-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 214, 165, 0.38);
+  background: rgba(233, 214, 165, 0.12);
+  color: #fffef8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.sflap-jump-btn:hover {
+  background: var(--accent-bright);
+  color: #0f1614;
+}
+
+.sflap-hero-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.05rem 1.35rem;
+  padding: 1.3rem 0;
+  align-items: flex-end;
+}
+
+.sflap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.sflap-col.is-wide {
+  flex: 1 1 260px;
+}
+
+.sflap-col small {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: rgba(233, 214, 165, 0.68);
+}
+
+.sflap-word {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.sflap-cell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 36px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #272f2c 0%, #1c2321 49%, #161c1a 51%, #1f2724 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+  color: #f7ebd0;
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Authentic Solari Horizontal Split Seam */
+.sflap-cell::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  background: rgba(0, 0, 0, 0.58);
+  pointer-events: none;
+}
+
+.sflap-cell.is-space {
+  min-width: 10px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.sflap-cell.is-space::after {
+  display: none;
+}
+
+.sflap-selector-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.48rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(233, 214, 165, 0.14);
+}
+
+.sflap-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid rgba(233, 214, 165, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 254, 248, 0.74);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+}
+
+.sflap-tab span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(233, 214, 165, 0.72);
+}
+
+.sflap-tab strong {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: #fffef8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.sflap-tab:hover {
+  border-color: rgba(233, 214, 165, 0.45);
+  background: rgba(233, 214, 165, 0.08);
+  transform: translateY(-1px);
+}
+
+.sflap-tab.is-active {
+  border-color: var(--accent-bright);
+  background: rgba(233, 214, 165, 0.18);
+  box-shadow: 0 0 0 1px rgba(233, 214, 165, 0.26);
+}
+
+/* =====================================================================
+   13. Kinetic SVG Radial Budget Sculptor (Dossier)
+   ===================================================================== */
+.budget-viz-card {
+  margin: 0 0 2rem;
+  padding: clamp(1.3rem, 2.6vw, 1.9rem);
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 18px 42px -24px rgba(16, 46, 40, 0.24);
+}
+
+.budget-viz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-bottom: 1.4rem;
+}
+
+.budget-viz-head h2 {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 2vw, 1.52rem);
+  color: var(--ink);
+}
+
+.budget-party-toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+}
+
+.budget-party-toggle button {
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.budget-party-toggle button.is-active {
+  background: var(--forest);
+  color: var(--accent-bright);
+}
+
+.budget-viz-grid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: clamp(1.4rem, 3vw, 2.4rem);
+  align-items: center;
+}
+
+.budget-ring-wrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 0 auto;
+}
+
+.budget-ring-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.budget-arc-seg {
+  cursor: pointer;
+  transition: transform 0.26s var(--ease-out), stroke-width 0.24s ease, opacity 0.2s ease;
+}
+
+.budget-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+  pointer-events: none;
+}
+
+.brc-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.16rem;
+}
+
+.budget-ring-center strong {
+  font-family: var(--font-mono);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-ring-center small {
+  margin-top: 0.12rem;
+  font-size: 0.74rem;
+  color: var(--copper);
+  font-weight: 700;
+}
+
+.budget-legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.9rem;
+}
+
+.budget-legend-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.budget-legend-list li.is-hot,
+.budget-legend-list li:hover {
+  border-color: var(--forest);
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+
+.bll-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.bll-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.bll-copy strong {
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.bll-copy small {
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bll-val {
+  flex-shrink: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 0.06rem;
+}
+
+.bll-val strong {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+
+.bll-val small {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .passport-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .terrain-gl-canvas {
+    height: 310px;
+  }
+
+  .sflap-selector-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .budget-viz-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .sflap-cell {
+    min-width: 20px;
+    height: 31px;
+    font-size: 0.84rem;
+  }
+
+  .sflap-selector-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .budget-legend-list {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-slide-img.is-active.is-kenburns,
   .sp-slide-progress,
   .sp-slide-caption,
   .cmd-modal,
   .checklist-drawer,
-  .lightbox-figure {
+  .lightbox-figure,
+  .hdr-tool-btn.is-audio.is-on .hdr-eq-bars i,
+  .passport-stamp-btn.is-stamping,
+  .terrain-live-dot {
     animation: none !important;
   }
 }
 
 @media print {
+  .intro-curtain,
+  .lux-cursor-root,
   .header-scroll-track,
   .header-tools,
   .cmd-backdrop,
   .drawer-backdrop,
-  .lightbox-backdrop {
+  .lightbox-backdrop,
+  .passport-stage-section,
+  .splitflap-section {
     display: none !important;
   }
 }

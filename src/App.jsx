@@ -14,6 +14,11 @@ import { Footer } from './components/Footer';
 import { CommandSearch } from './components/CommandSearch';
 import { ChecklistDrawer, TOTAL_CHECKLIST_ITEMS } from './components/ChecklistDrawer';
 import { ImageLightbox } from './components/ImageLightbox';
+import { IntroPreloader } from './components/IntroPreloader';
+import { LuxuryCursor } from './components/LuxuryCursor';
+import { InteractivePassportStage } from './components/InteractivePassportStage';
+import { StationSplitFlap } from './components/StationSplitFlap';
+import { alpineAudio } from './utils/alpineAudio';
 import { useTripState } from './hooks/useTripState';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
@@ -53,6 +58,12 @@ export default function App() {
   const [checklistOpen, setChecklistOpen] = useState(false);
   const [checkedMap, setCheckedMap] = useState(loadChecklist);
   const [lightboxState, setLightboxState] = useState(null);
+  const [audioOn, setAudioOn] = useState(false);
+
+  const handleToggleAudio = useCallback(() => {
+    const next = alpineAudio.toggle();
+    setAudioOn(next);
+  }, []);
 
   const checklistDone = Object.values(checkedMap).filter(Boolean).length;
 
@@ -112,6 +123,7 @@ export default function App() {
   }, []);
 
   const handleToggleChecklist = useCallback((id) => {
+    alpineAudio.playChime(740);
     setCheckedMap((prev) => {
       const next = { ...prev, [id]: !prev[id] };
       try {
@@ -175,6 +187,7 @@ export default function App() {
       if (target === 'dossier' && options.tab) {
         setDossierTab(options.tab);
       }
+      alpineAudio.playChime(587.33);
       setCurrentPage(target);
       const nextHash = target === 'home' ? '#/' : `#/${target}`;
       if (window.location.hash !== nextHash) {
@@ -237,6 +250,9 @@ export default function App() {
 
   return (
     <div className="page-shell">
+      <IntroPreloader reducedMotion={reducedMotion} />
+      <LuxuryCursor reducedMotion={reducedMotion} />
+
       <a className="skip-link" href="#main-content">
         跳至主要內容
       </a>
@@ -248,6 +264,8 @@ export default function App() {
         onOpenChecklist={() => setChecklistOpen(true)}
         checklistDone={checklistDone}
         checklistTotal={TOTAL_CHECKLIST_ITEMS}
+        audioOn={audioOn}
+        onToggleAudio={handleToggleAudio}
       />
 
       <main id="main-content" ref={mainRef} className="page-main">
@@ -260,6 +278,11 @@ export default function App() {
               onStartAtlasTour={handleStartAtlasTour}
               onOpenGoogleMap={handleOpenGoogleMap}
             />
+            <InteractivePassportStage
+              onJumpToDay={handleJumpToDay}
+              onStartAtlasTour={handleStartAtlasTour}
+              reducedMotion={reducedMotion}
+            />
             <JourneyPhilosophy
               onNavigate={navigateTo}
               reducedMotion={reducedMotion}
@@ -268,6 +291,10 @@ export default function App() {
               activeDayIndex={dayIndex}
               onSelectChapter={handleSelectChapter}
               onStartAtlasTour={handleStartAtlasTour}
+              reducedMotion={reducedMotion}
+            />
+            <StationSplitFlap
+              onJumpToDay={handleJumpToDay}
               reducedMotion={reducedMotion}
             />
             <MasterOverview

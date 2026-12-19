@@ -13,6 +13,7 @@ import {
 import { MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
 import { STAY_TO_PLACE_ID } from '../data/geoPlaces';
 import { buildWalkUrl } from './StayCard';
+import { BudgetVisualizer } from './BudgetVisualizer';
 
 gsap.registerPlugin(useGSAP);
 
@@ -132,6 +133,8 @@ export function DossierSection({
             </button>
           </div>
         </div>
+
+        <BudgetVisualizer reducedMotion={reducedMotion} />
 
         {activeTab === 'stays' ? (
           <div className="stays-ledger">
