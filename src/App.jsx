@@ -1,16 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { JourneyPhilosophy } from './components/JourneyPhilosophy';
 import { AtlasShowcase } from './components/AtlasShowcase';
 import { ChapterRail } from './components/ChapterRail';
 import { MasterOverview } from './components/MasterOverview';
 import { ItinerarySection } from './components/ItinerarySection';
+import { FullTourBrochure } from './components/FullTourBrochure';
 import { DossierSection } from './components/DossierSection';
 import { Footer } from './components/Footer';
 import { useTripState } from './hooks/useTripState';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
-const VALID_PAGES = new Set(['home', 'map', 'itinerary', 'dossier']);
+const VALID_PAGES = new Set(['home', 'map', 'itinerary', 'full', 'dossier']);
 
 function parsePageFromHash() {
   if (typeof window === 'undefined') return 'home';
@@ -137,19 +139,24 @@ export default function App() {
             <Hero
               reducedMotion={reducedMotion}
               onOpenItinerary={() => navigateTo('itinerary')}
+              onOpenFullBrochure={() => navigateTo('full')}
               onStartAtlasTour={handleStartAtlasTour}
               onOpenGoogleMap={handleOpenGoogleMap}
+            />
+            <JourneyPhilosophy
+              onNavigate={navigateTo}
+              reducedMotion={reducedMotion}
+            />
+            <ChapterRail
+              activeDayIndex={dayIndex}
+              onSelectChapter={handleSelectChapter}
+              reducedMotion={reducedMotion}
             />
             <MasterOverview
               getCurrentDay={getCurrentDay}
               tripState={tripState}
               onJumpToDay={handleJumpToDay}
               onOpenPlaceInGoogleMap={handleOpenPlaceInGoogleMap}
-            />
-            <ChapterRail
-              activeDayIndex={dayIndex}
-              onSelectChapter={handleSelectChapter}
-              reducedMotion={reducedMotion}
             />
           </>
         )}
@@ -198,6 +205,15 @@ export default function App() {
             onOpenPlaceInGoogleMap={handleOpenPlaceInGoogleMap}
             onAnnounce={announce}
             reducedMotion={reducedMotion}
+          />
+        )}
+
+        {currentPage === 'full' && (
+          <FullTourBrochure
+            tripState={tripState}
+            getCurrentDay={getCurrentDay}
+            onJumpToDay={handleJumpToDay}
+            onOpenPlaceInGoogleMap={handleOpenPlaceInGoogleMap}
           />
         )}
 

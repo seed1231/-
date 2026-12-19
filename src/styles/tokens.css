@@ -30,6 +30,20 @@
     'Microsoft JhengHei', sans-serif;
   --font-serif: 'Noto Serif TC', 'Cormorant Garamond', 'Songti TC', Georgia, serif;
   --font-display-latin: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Semantic aliases for schematic & brochure views */
+  --bg-bone: var(--paper);
+  --brand-deep: var(--forest);
+  --brand-sage: var(--pine);
+  --brand-gold: var(--accent);
+  --brand-copper: var(--copper);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --ink-muted: var(--muted);
+  --shadow-sm: var(--shadow-soft);
+  --shadow-md: var(--shadow-lift);
+  --header-height: var(--header-h);
 
   /* Consistent editorial shape scale */
   --radius-xs: 4px;

@@ -1,0 +1,862 @@
+/* =====================================================================
+   One-Page Full 22-Day Editorial Brochure View (#/full)
+   Inspired by luxury tour daily detail pages in our Brand Palette
+   ===================================================================== */
+
+.brochure-page {
+  background: var(--bg-bone);
+}
+
+/* 1. Editorial Hero Banner */
+.brochure-hero {
+  padding: 2.2rem 0 2.8rem;
+  background: linear-gradient(180deg, #102e28 0%, #163d34 100%);
+  color: #f5f5eb;
+}
+
+.brochure-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 2.2rem;
+  align-items: center;
+}
+
+.brochure-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.brochure-days-pill {
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  background: var(--brand-gold);
+  color: #102e28;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.brochure-meta-tag {
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 214, 165, 0.32);
+  color: var(--brand-gold);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.brochure-hero-copy h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: #fffef8;
+  margin-bottom: 0.85rem;
+}
+
+.brochure-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: rgba(245, 245, 235, 0.84);
+  margin-bottom: 1.4rem;
+}
+
+.brochure-date-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(233, 214, 165, 0.22);
+  margin-bottom: 1.35rem;
+}
+
+.brochure-date-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.brochure-date-item span {
+  font-size: 0.72rem;
+  color: rgba(233, 214, 165, 0.8);
+  letter-spacing: 0.06em;
+}
+
+.brochure-date-item strong {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #fffef8;
+}
+
+.brochure-date-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(233, 214, 165, 0.22);
+}
+
+.brochure-anchor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.brochure-anchor-btn,
+.brochure-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.brochure-anchor-btn {
+  border: 1px solid rgba(245, 245, 235, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f5eb;
+}
+
+.brochure-anchor-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--brand-gold);
+}
+
+.brochure-print-btn {
+  border: 1px solid var(--brand-gold);
+  background: var(--brand-gold);
+  color: #102e28;
+}
+
+.brochure-print-btn:hover {
+  background: #fffef8;
+  transform: translateY(-1px);
+}
+
+.brochure-hero-media {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(233, 214, 165, 0.26);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+  background: #0c241f;
+}
+
+.brochure-hero-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.brochure-hero-media figcaption {
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: rgba(245, 245, 235, 0.82);
+}
+
+.brochure-hero-media figcaption strong {
+  color: var(--brand-gold);
+}
+
+/* 2. Flight Information & Transit Passes */
+.brochure-section {
+  padding: 2.8rem 0 1.4rem;
+}
+
+.brochure-section-head {
+  margin-bottom: 1.35rem;
+}
+
+.brochure-en-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--brand-copper);
+  margin-bottom: 0.3rem;
+}
+
+.brochure-section-head h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  color: var(--ink);
+}
+
+.flight-table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.flight-row {
+  display: grid;
+  grid-template-columns: 82px 1.25fr 1fr 1.1fr 1.25fr 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.flight-row:last-child {
+  border-bottom: none;
+}
+
+.flight-row.is-header {
+  padding: 0.7rem 1.35rem;
+  background: #102e28;
+  color: var(--brand-gold);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.flight-leg-badge {
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(43, 94, 70, 0.14);
+  color: #1c4a35;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.flight-leg-badge.is-return {
+  background: rgba(168, 93, 45, 0.14);
+  color: #84451d;
+}
+
+.flight-port,
+.flight-clock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.flight-port strong,
+.flight-clock strong {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.flight-port small,
+.flight-clock span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.flight-arrow-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: var(--bg-bone);
+  border: 1px dashed var(--border-strong);
+  color: var(--brand-deep);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.brochure-pass-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.brochure-pass-chip {
+  padding: 0.78rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.brochure-pass-chip strong {
+  font-size: 0.82rem;
+  color: var(--brand-deep);
+}
+
+.brochure-pass-chip span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* 3. Sticky Day 1..22 Quick-Jump Rail */
+.brochure-sticky-rail {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 30;
+  background: rgba(245, 245, 235, 0.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem 0;
+  margin-top: 1.2rem;
+}
+
+.brochure-rail-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brochure-rail-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--brand-copper);
+  white-space: nowrap;
+}
+
+.brochure-rail-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.brochure-rail-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.brochure-day-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.brochure-day-pill strong {
+  font-size: 0.78rem;
+}
+
+.brochure-day-pill small {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.brochure-day-pill:hover {
+  border-color: var(--brand-sage);
+}
+
+.brochure-day-pill.is-active {
+  background: var(--brand-deep);
+  border-color: var(--brand-deep);
+  color: var(--brand-gold);
+}
+
+.brochure-day-pill.is-active small {
+  color: rgba(245, 245, 235, 0.82);
+}
+
+/* 4. Full 22-Day Articles */
+.brochure-days-wrap {
+  padding: 2rem 0 1.5rem;
+}
+
+.brochure-day-article {
+  scroll-margin-top: calc(var(--header-height) + 74px);
+  margin-bottom: 2rem;
+  padding: 1.65rem 1.8rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.brochure-day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.15rem;
+}
+
+.brochure-day-num {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--brand-deep);
+  color: var(--brand-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brochure-day-num span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  opacity: 0.82;
+}
+
+.brochure-day-num strong {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  line-height: 1.05;
+}
+
+.brochure-day-title-col {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.brochure-day-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.3rem;
+}
+
+.brochure-city-badge {
+  padding: 0.14rem 0.56rem;
+  border-radius: 999px;
+  background: rgba(43, 94, 70, 0.12);
+  color: #1c4a35;
+  font-weight: 700;
+  font-size: 0.74rem;
+}
+
+.brochure-transit-mini {
+  color: var(--brand-copper);
+  font-weight: 600;
+}
+
+.brochure-day-title-col h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.brochure-day-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.brochure-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-bone);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.brochure-mini-btn:hover {
+  border-color: var(--brand-deep);
+  background: #fff;
+}
+
+.brochure-mini-btn.is-gold {
+  background: var(--brand-deep);
+  border-color: var(--brand-deep);
+  color: var(--brand-gold);
+}
+
+.brochure-mini-btn.is-gold:hover {
+  background: var(--brand-sage);
+  border-color: var(--brand-sage);
+  color: #fff;
+}
+
+/* Inline Schematic Route Strip Inside Each Day */
+.brochure-route-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-bone);
+  border: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+
+.brochure-rnode-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.brochure-rnode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.26rem 0.62rem 0.26rem 0.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.brochure-rnode:hover {
+  border-color: var(--brand-deep);
+  transform: translateY(-1px);
+}
+
+.rnode-idx {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #fff;
+  background: #2b5e46;
+}
+
+.brochure-rnode.is-cat-transport .rnode-idx { background: #1d4d6b; }
+.brochure-rnode.is-cat-hotel .rnode-idx { background: #a85d2d; }
+.brochure-rnode.is-cat-attraction .rnode-idx { background: #2b5e46; }
+.brochure-rnode.is-cat-meal .rnode-idx { background: #8f4726; }
+
+.brochure-rleg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brochure-rleg.is-mode-train { background: rgba(29, 77, 107, 0.12); color: #163d56; }
+.brochure-rleg.is-mode-metro { background: rgba(43, 94, 70, 0.12); color: #1c4734; }
+.brochure-rleg.is-mode-bus { background: rgba(154, 82, 34, 0.12); color: #7c3f18; }
+.brochure-rleg.is-mode-boat { background: rgba(20, 108, 120, 0.12); color: #0f5660; }
+.brochure-rleg.is-mode-walk { background: rgba(122, 106, 88, 0.12); color: #5b4d3f; }
+
+/* Two-Column Visual + Hourly Body */
+.brochure-day-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 1.35rem;
+}
+
+.brochure-day-photo {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-bone);
+}
+
+.brochure-day-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.brochure-day-photo figcaption {
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.brochure-day-photo figcaption strong {
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.brochure-day-photo figcaption span {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.brochure-schedule-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.brochure-schedule-list li {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: baseline;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed rgba(16, 46, 40, 0.1);
+}
+
+.brochure-schedule-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.brochure-schedule-list time {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-copper);
+}
+
+.brochure-schedule-list strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin-bottom: 0.14rem;
+}
+
+.brochure-schedule-list p {
+  font-size: 0.81rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* SP Collection Style Footer: Dining + Stay */
+.brochure-day-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.brochure-info-box {
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-bone);
+  border: 1px solid var(--border);
+}
+
+.brochure-box-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--brand-deep);
+  margin-bottom: 0.65rem;
+}
+
+.brochure-box-title h4 {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.brochure-meal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.bmeal-head,
+.bstay-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.2rem;
+}
+
+.bmeal-head strong,
+.bstay-head strong {
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.bmeal-head span,
+.bstay-head span {
+  font-size: 0.75rem;
+  color: var(--brand-copper);
+  font-weight: 600;
+}
+
+.brochure-meal-list p,
+.bstay-meta,
+.brochure-empty-copy {
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  margin-bottom: 0.35rem;
+}
+
+.bstay-price {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--brand-sage);
+  margin-bottom: 0.25rem;
+}
+
+.bstay-links {
+  margin-top: 0.45rem;
+}
+
+/* 5. Bottom Notes Grid */
+.brochure-notes-section {
+  padding-bottom: 3.5rem;
+}
+
+.brochure-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.brochure-note-card {
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--brand-deep);
+}
+
+.brochure-note-card h3 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0.5rem 0 0.45rem;
+}
+
+.brochure-note-card p {
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .brochure-hero-grid,
+  .brochure-day-body,
+  .brochure-day-footer,
+  .brochure-notes-grid,
+  .brochure-pass-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flight-row.is-header {
+    display: none;
+  }
+
+  .flight-row {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .flight-arrow-cell {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 680px) {
+  .brochure-hero {
+    padding: 1.5rem 0 2rem;
+  }
+
+  .brochure-date-divider {
+    display: none;
+  }
+
+  .brochure-day-article {
+    padding: 1.15rem 1rem;
+  }
+
+  .brochure-day-num {
+    width: 52px;
+    height: 52px;
+  }
+
+  .brochure-day-num strong {
+    font-size: 1.3rem;
+  }
+
+  .brochure-rleg {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+/* Print / PDF Export Styles */
+@media print {
+  .site-header,
+  .mobile-tab-bar,
+  .brochure-sticky-rail,
+  .brochure-anchor-actions,
+  .brochure-day-head-actions,
+  .site-footer {
+    display: none !important;
+  }
+
+  .brochure-page {
+    padding-top: 0 !important;
+  }
+
+  .brochure-day-article {
+    break-inside: avoid;
+    box-shadow: none;
+    border-color: #ccc;
+  }
+}

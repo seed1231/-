@@ -1,0 +1,568 @@
+import { useEffect, useState } from 'react';
+import {
+  AirplaneTilt,
+  ArrowRight,
+  ArrowSquareOut,
+  Bed,
+  Boat,
+  Bus,
+  Compass,
+  Footprints,
+  ForkKnife,
+  MapPin,
+  NavigationArrow,
+  Printer,
+  Train,
+  Tram,
+} from '@phosphor-icons/react';
+import {
+  DAYS,
+  HOURLY,
+  HOURLY_ALTERNATE,
+  HOURLY_KARLOVY_VARY,
+  MEALS,
+  MEAL_CITIES,
+  STAYS,
+} from '../data/tripData';
+import {
+  ALTERNATE_SALZBURG_PLACE_IDS,
+  DAY_PLACE_IDS,
+  GEO_PLACES,
+  KARLOVY_VARY_PLACE_IDS,
+  buildFullDayGoogleMapsUrl,
+  classifyTransitLeg,
+  getLegTransitHint,
+} from '../data/geoPlaces';
+import { DAILY_LANDMARKS, LANDMARKS, PHOTOS } from '../data/media';
+
+function ModeIcon({ mode, size = 12 }) {
+  if (mode === 'train') return <Train size={size} weight="bold" aria-hidden="true" />;
+  if (mode === 'metro') return <Tram size={size} weight="bold" aria-hidden="true" />;
+  if (mode === 'bus') return <Bus size={size} weight="bold" aria-hidden="true" />;
+  if (mode === 'boat') return <Boat size={size} weight="bold" aria-hidden="true" />;
+  return <Footprints size={size} weight="bold" aria-hidden="true" />;
+}
+
+function cleanName(name = '') {
+  return name.replace(/\s*\([^)]*\)/g, '').trim();
+}
+
+function getDayPhoto(bodyIndex, city, isAltSalzburg, isKarlovyVary) {
+  const key = isAltSalzburg
+    ? '薩爾茲堡'
+    : isKarlovyVary
+      ? '卡羅維瓦利'
+      : DAILY_LANDMARKS[bodyIndex] || (LANDMARKS[city] ? city : '維也納');
+  const landmark = LANDMARKS[key] || LANDMARKS['維也納'];
+  return {
+    photo: PHOTOS[landmark.photoIndex] || PHOTOS[0],
+    label: key,
+  };
+}
+
+function googleMapSearch(query) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+const TRANSIT_PASS_CARDS = [
+  { city: '奧地利城際＆機場', pass: 'ÖBB App（Railjet 早鳥＋瓦豪河谷聯票）' },
+  { city: '維也納市區', pass: 'WienMobil App（48h / 72h 交通卡，上車前啟用）' },
+  { city: '布達佩斯市區', pass: 'BudapestGO App（72h 交通卡，含 M1/M2/2 號電車/16 號公車）' },
+  { city: '國王湖＆百年鹽礦', pass: 'RVO 840 跨境公車一日券（上車現金向司機購買最划算）' },
+  { city: '庫倫洛夫↔布拉格', pass: 'Bean Shuttle / FlixBus＋RegioJet 巴士（提前 3–4 週訂座）' },
+  { city: '布拉格市區', pass: 'PID Lítačka App（72h 交通卡，免費搭全新玻璃車頂佩特任山纜車）' },
+];
+
+export function FullTourBrochure({
+  tripState,
+  getCurrentDay,
+  onJumpToDay,
+  onOpenPlaceInGoogleMap,
+}) {
+  const [visibleDay, setVisibleDay] = useState(0);
+
+  useEffect(() => {
+    const sections = document.querySelectorAll('.brochure-day-article');
+    if (!sections.length) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const hit = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (hit) {
+          const idx = Number(hit.target.getAttribute('data-day-idx'));
+          if (!Number.isNaN(idx)) setVisibleDay(idx);
+        }
+      },
+      { rootMargin: '-22% 0px -60% 0px', threshold: [0.05, 0.25] }
+    );
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  return (
+    <div className="brochure-page page-view-padded">
+      {/* 1. Editorial Hero Header (SP Collection inspired) */}
+      <section className="brochure-hero">
+        <div className="shell brochure-hero-grid">
+          <div className="brochure-hero-copy">
+            <div className="brochure-hero-badges">
+              <span className="brochure-days-pill">22 DAYS</span>
+              <span className="brochure-meta-tag">純大眾運輸・奧匈德捷四國</span>
+              <span className="brochure-meta-tag">雙人自由行完整手冊</span>
+            </div>
+
+            <h1>中歐四國經典慢旅 22 日</h1>
+            <p className="brochure-subtitle">
+              維也納宮殿・布達佩斯平日溫泉＆多瑙河夜景・德國國王湖與百年鹽礦・哈修塔特・庫倫洛夫・布拉格全景纜車・瓦豪河谷遊船
+            </p>
+
+            <div className="brochure-date-bar">
+              <div className="brochure-date-item">
+                <span>出發日期</span>
+                <strong>2027 / 04 / 25（日）</strong>
+              </div>
+              <div className="brochure-date-divider" aria-hidden="true" />
+              <div className="brochure-date-item">
+                <span>返國日期</span>
+                <strong>2027 / 05 / 16（日）</strong>
+              </div>
+              <div className="brochure-date-divider" aria-hidden="true" />
+              <div className="brochure-date-item">
+                <span>雙人 19 晚住宿估計</span>
+                <strong>約 NT$65,900（均 NT$3,468／晚）</strong>
+              </div>
+            </div>
+
+            <div className="brochure-anchor-actions">
+              <button
+                type="button"
+                className="brochure-anchor-btn"
+                onClick={() => scrollToSection('brochure-flights')}
+              >
+                航班資訊
+              </button>
+              <button
+                type="button"
+                className="brochure-anchor-btn"
+                onClick={() => scrollToSection('brochure-daily')}
+              >
+                完整 22 日行程
+              </button>
+              <button
+                type="button"
+                className="brochure-anchor-btn"
+                onClick={() => scrollToSection('brochure-notes')}
+              >
+                行前須知與訂房核對
+              </button>
+              <button
+                type="button"
+                className="brochure-print-btn"
+                onClick={() => window.print()}
+              >
+                <Printer size={15} weight="regular" aria-hidden="true" />
+                <span>列印／存成 PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <figure className="brochure-hero-media">
+            <img
+              src="./images/hallstatt.webp"
+              alt="奧地利哈修塔特湖岸與群山全景"
+              width="800"
+              height="520"
+            />
+            <figcaption>
+              <span>奧地利・匈牙利・德國・捷克</span>
+              <strong>100% 大眾運輸・免訂位順路美食・86 處座標</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* 2. Flight Information & Transit Pass Matrix */}
+      <section id="brochure-flights" className="brochure-section">
+        <div className="shell">
+          <div className="brochure-section-head">
+            <span className="brochure-en-label">FLIGHT INFORMATION</span>
+            <h2>航班與核心交通票券資訊</h2>
+          </div>
+
+          <div className="flight-table-card">
+            <div className="flight-row is-header" aria-hidden="true">
+              <span>航段</span>
+              <span>出發機場</span>
+              <span>出發日期／時間</span>
+              <span>航程</span>
+              <span>抵達機場</span>
+              <span>抵達日期／時間</span>
+            </div>
+
+            <div className="flight-row">
+              <span className="flight-leg-badge">去程</span>
+              <div className="flight-port">
+                <strong>台北桃園 TPE（T2）</strong>
+                <small>建議 20:15–20:30 報到</small>
+              </div>
+              <div className="flight-clock">
+                <strong>2027/04/25（日）</strong>
+                <span>23:35 起飛</span>
+              </div>
+              <div className="flight-arrow-cell">
+                <AirplaneTilt size={16} weight="fill" aria-hidden="true" />
+                <span>直飛（+1 日抵）</span>
+              </div>
+              <div className="flight-port">
+                <strong>維也納 VIE（T3）</strong>
+                <small>搭 Railjet 15 分直達 Wien Hbf</small>
+              </div>
+              <div className="flight-clock">
+                <strong>2027/04/26（一）</strong>
+                <span>07:05 抵達</span>
+              </div>
+            </div>
+
+            <div className="flight-row">
+              <span className="flight-leg-badge is-return">回程</span>
+              <div className="flight-port">
+                <strong>維也納 VIE（T3）</strong>
+                <small>09:00 前抵航廈先辦歐盟退稅</small>
+              </div>
+              <div className="flight-clock">
+                <strong>2027/05/15（六）</strong>
+                <span>12:30 起飛</span>
+              </div>
+              <div className="flight-arrow-cell">
+                <AirplaneTilt size={16} weight="fill" aria-hidden="true" />
+                <span>直飛（+1 日抵）</span>
+              </div>
+              <div className="flight-port">
+                <strong>台北桃園 TPE（T2）</strong>
+                <small>預留 45–90 分鐘入境領行李</small>
+              </div>
+              <div className="flight-clock">
+                <strong>2027/05/16（日）</strong>
+                <span>06:30 抵達</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="brochure-pass-grid">
+            {TRANSIT_PASS_CARDS.map((item) => (
+              <div key={item.city} className="brochure-pass-chip">
+                <strong>{item.city}</strong>
+                <span>{item.pass}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Sticky Day 1..22 Quick-Jump Rail */}
+      <div id="brochure-daily" className="brochure-sticky-rail" role="navigation" aria-label="22 天快速跳轉列">
+        <div className="shell brochure-rail-inner">
+          <span className="brochure-rail-label">DAILY TOUR</span>
+          <div className="brochure-rail-pills">
+            {DAYS.map((_, idx) => {
+              const d = getCurrentDay(idx);
+              const active = visibleDay === idx;
+              return (
+                <button
+                  key={d.id}
+                  type="button"
+                  className={`brochure-day-pill ${active ? 'is-active' : ''}`}
+                  aria-current={active ? 'location' : undefined}
+                  onClick={() => scrollToSection(`brochure-day-${idx + 1}`)}
+                >
+                  <strong>Day {idx + 1}</strong>
+                  <small>{d.day}</small>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* 4. All 22 Days Rendered Sequentially on One Editorial Page */}
+      <section className="brochure-days-wrap" aria-label="完整 22 天每日行程">
+        <div className="shell">
+          {DAYS.map((_, idx) => {
+            const d = getCurrentDay(idx);
+            const bodyIndex = DAYS.findIndex((item) => item.title === d.title);
+            const isAltSalzburg = tripState.alternate && bodyIndex === 9;
+            const isKarlovyVary = Boolean(tripState.karlovyVary) && bodyIndex === 17;
+
+            const schedule = isAltSalzburg
+              ? HOURLY_ALTERNATE
+              : isKarlovyVary
+                ? HOURLY_KARLOVY_VARY
+                : HOURLY[DAYS[bodyIndex].id] || [];
+
+            const placeIds = isAltSalzburg
+              ? ALTERNATE_SALZBURG_PLACE_IDS
+              : isKarlovyVary
+                ? KARLOVY_VARY_PLACE_IDS
+                : DAY_PLACE_IDS[bodyIndex] || ['wien-hbf'];
+            const places = placeIds.map((id) => GEO_PLACES[id]).filter(Boolean);
+            const fullDayMapUrl = buildFullDayGoogleMapsUrl(places, 'transit');
+
+            const stay = d.stay ? STAYS[d.stay] : null;
+            const dayMeals = (d.meals || []).map((code) => ({
+              code,
+              city: MEAL_CITIES[code[0]] || d.city,
+              ...MEALS[code],
+            })).filter((m) => m.name);
+
+            const [time, routeTitle, routeNote] = isAltSalzburg
+              ? ['09:30', '飯店 → 薩爾茲堡老城', '國王湖遇雨備案']
+              : isKarlovyVary
+                ? ['08:30', '布拉格 Florenc ↔ 卡羅維瓦利溫泉小鎮', 'RegioJet 單程約 2h15m']
+                : d.summary;
+
+            const { photo, label: photoLabel } = getDayPhoto(
+              bodyIndex,
+              d.city,
+              isAltSalzburg,
+              isKarlovyVary
+            );
+
+            return (
+              <article
+                key={d.id}
+                id={`brochure-day-${idx + 1}`}
+                data-day-idx={idx}
+                className="brochure-day-article"
+              >
+                {/* Day Header */}
+                <header className="brochure-day-head">
+                  <div className="brochure-day-num">
+                    <span>DAY</span>
+                    <strong>{String(idx + 1).padStart(2, '0')}</strong>
+                  </div>
+
+                  <div className="brochure-day-title-col">
+                    <div className="brochure-day-meta">
+                      <span>{d.day}（週{d.weekday}）</span>
+                      <span className="brochure-city-badge">
+                        {isAltSalzburg ? '薩爾茲堡' : isKarlovyVary ? '卡羅維瓦利' : d.city}
+                      </span>
+                      <span className="brochure-transit-mini">
+                        {time} · {routeTitle}
+                      </span>
+                    </div>
+                    <h3>
+                      {isAltSalzburg
+                        ? '薩爾茲堡休閒日'
+                        : isKarlovyVary
+                          ? '卡羅維瓦利溫泉小鎮一日遊（選配方案）'
+                          : d.title}
+                    </h3>
+                  </div>
+
+                  <div className="brochure-day-head-actions">
+                    {places.length > 1 && (
+                      <a
+                        href={fullDayMapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="brochure-mini-btn is-gold"
+                      >
+                        <NavigationArrow size={13} weight="fill" aria-hidden="true" />
+                        <span>Google 全線</span>
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      className="brochure-mini-btn"
+                      onClick={() => onJumpToDay(idx)}
+                    >
+                      <span>互動詳情</span>
+                      <ArrowRight size={13} weight="regular" aria-hidden="true" />
+                    </button>
+                  </div>
+                </header>
+
+                {/* Inline Schematic Transit Route Strip for This Day */}
+                {places.length > 0 && (
+                  <div className="brochure-route-strip" aria-label={`Day ${idx + 1} 搭車與景點動線示意`}>
+                    {places.map((p, pIdx) => {
+                      const nextPlace = pIdx < places.length - 1 ? places[pIdx + 1] : null;
+                      const hint = nextPlace ? getLegTransitHint(p.id, nextPlace.id) : null;
+                      const transit = hint ? classifyTransitLeg(hint) : null;
+
+                      return (
+                        <div key={p.id} className="brochure-rnode-wrap">
+                          <button
+                            type="button"
+                            className={`brochure-rnode is-cat-${p.category}`}
+                            onClick={() => onOpenPlaceInGoogleMap(p.id)}
+                            title={`在 Google 地圖查看：${p.name}`}
+                          >
+                            <span className="rnode-idx">{String(pIdx + 1).padStart(2, '0')}</span>
+                            <span className="rnode-label">{cleanName(p.name)}</span>
+                          </button>
+
+                          {transit && (
+                            <span
+                              className={`brochure-rleg is-mode-${transit.mode}`}
+                              title={hint}
+                            >
+                              <ModeIcon mode={transit.mode} size={11} />
+                              <span>{hint}</span>
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Two-Column Visual + Hourly Highlights */}
+                <div className="brochure-day-body">
+                  <figure className="brochure-day-photo">
+                    <img
+                      src={photo.src}
+                      alt={photo.title}
+                      width="640"
+                      height="380"
+                      loading="lazy"
+                    />
+                    <figcaption>
+                      <strong>{photoLabel}</strong>
+                      <span>{routeNote || photo.title}</span>
+                    </figcaption>
+                  </figure>
+
+                  <ol className="brochure-schedule-list">
+                    {schedule.map((slot, sIdx) => (
+                      <li key={`${d.id}-${sIdx}`}>
+                        <time>{slot.time}</time>
+                        <div>
+                          <strong>{slot.title}</strong>
+                          <p>{slot.detail}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                {/* SP Collection Style Bottom Strip: Dining + Accommodation */}
+                <div className="brochure-day-footer">
+                  <div className="brochure-info-box">
+                    <div className="brochure-box-title">
+                      <ForkKnife size={15} weight="bold" aria-hidden="true" />
+                      <h4>今日精選餐食（免訂位・非咖啡・順路）</h4>
+                    </div>
+                    {dayMeals.length > 0 ? (
+                      <ul className="brochure-meal-list">
+                        {dayMeals.map((m) => (
+                          <li key={m.code}>
+                            <div className="bmeal-head">
+                              <strong>{m.name}</strong>
+                              <span>{m.when}</span>
+                            </div>
+                            <p>{m.info}</p>
+                            <a
+                              href={googleMapSearch(`${m.name} ${m.city}`)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-ext-link"
+                            >
+                              <MapPin size={12} weight="regular" aria-hidden="true" />
+                              <span>Google Maps 位置</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="brochure-empty-copy">
+                        {idx === 0 || idx === 20 || idx === 21
+                          ? '機場航廈簡餐與機上餐飲為主。'
+                          : '依當日行程順路彈性用餐。'}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="brochure-info-box">
+                    <div className="brochure-box-title">
+                      <Bed size={15} weight="bold" aria-hidden="true" />
+                      <h4>今晚住宿（雙人房・NT$2,000–4,000）</h4>
+                    </div>
+                    {stay ? (
+                      <div className="brochure-stay-summary">
+                        <div className="bstay-head">
+                          <strong>{stay.name}</strong>
+                          <span>{stay.dates}</span>
+                        </div>
+                        <p className="bstay-price">{stay.price}</p>
+                        <p className="bstay-meta">
+                          {stay.station} · {stay.walk}
+                        </p>
+                        <div className="bstay-links">
+                          <a
+                            href={stay.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-ext-link"
+                          >
+                            <span>Booking.com 查 2 人 1 房即時空房</span>
+                            <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
+                          </a>
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="brochure-empty-copy">
+                        {idx === 0 ? '夜宿飛往維也納直飛班機。' : '平安返抵台灣溫暖的家。'}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 5. Bottom Travel Essentials & Room Booking Verification */}
+      <section id="brochure-notes" className="brochure-section brochure-notes-section">
+        <div className="shell">
+          <div className="brochure-section-head">
+            <span className="brochure-en-label">TRAVEL ESSENTIALS</span>
+            <h2>自由行須知與雙人房即時查房清單</h2>
+          </div>
+
+          <div className="brochure-notes-grid">
+            <div className="brochure-note-card">
+              <Compass size={18} weight="regular" aria-hidden="true" />
+              <h3>5 間住宿即時查房提醒（2 人 1 房）</h3>
+              <p>
+                目前 5 間飯店 2027 年 4–5 月皆已開放預訂，但庫倫洛夫 <strong>Pension Kristian 全館僅 8 間雙人房</strong>、加上 <strong>5/1 布達佩斯勞動節</strong>與 <strong>5/6 薩爾茲堡升天節</strong>屬歐洲連假，建議即早點選各日卡片內的 Booking.com 雙人房連結鎖定「免費取消」房價！
+              </p>
+            </div>
+            <div className="brochure-note-card">
+              <Train size={18} weight="regular" aria-hidden="true" />
+              <h3>100% 純大眾運輸＆早鳥購票時程</h3>
+              <p>
+                跨國長程火車（維也納↔布達佩斯、布達佩斯→薩爾茲堡、布拉格→維也納）於出發前 <strong>60–90 天</strong>在 ÖBB／ČD 官網搶早鳥票最省；5/8 國定假日 CK→布拉格 RegioJet 巴士建議提前 <strong>3–4 週</strong>訂座。
+              </p>
+            </div>
+            <div className="brochure-note-card">
+              <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
+              <h3>防假日人潮＆離境退稅提醒</h3>
+              <p>
+                塞切尼溫泉已排 4/30 週五平日、哈修塔特排 5/5 週三平日；5/15 維也納離境為歐盟最後一站，已安排 07:55 退房走 3 分搭 08:15 Railjet，09:00 前抵 T3 從容辦理海關退稅蓋章再託運。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -251,7 +251,7 @@ export const GEO_PLACES = {
     lat: 47.4980,
     lng: 19.0584,
     zoom: 16,
-    note: '4/29 → 5/3（4 晚）｜Rumbach Sebestyén utca 14，評價 9.1★ 附免費早餐！',
+    note: '4/29 → 5/3（4 晚）｜Rumbach Sebestyén utca 14，評價 9.1★、近三線地鐵樞紐！',
     query: 'Roombach Hotel Budapest Center',
   },
   'st-stephen-bp': {
@@ -1191,7 +1191,7 @@ export const DAY_BEGINNER_TIPS = {
   4: '新手提醒：從 Motel One 走 3 分就到 Wien Hbf 月台！抵布達佩斯住 Roombach 飯店轉角 2 分鐘就是免訂位名店 Belvárosi Disznótoros。',
   5: '新手提醒：週五平日泡塞切尼溫泉！從飯店走 4 分到 Deák 站直接搭 M1 免轉車，回程沿安德拉什大街順路吃官方不收訂位的 Frici Papa！',
   6: '新手防人擠人：5/1 勞動節從 Deák 站直搭 16 號巴士 08:00 搶拍漁人堡空景；17:30 錯峰順吃免訂位 Kisharang 再去搭夜景遊船！',
-  7: '新手提醒：週日吃完 Roombach 免費早餐步行 7 分到聖史蒂芬聖殿！國會大廈導覽務必帶護照正本並提前 20–30 分報到。',
+  7: '新手提醒：週日從 Roombach 步行 7 分直達聖史蒂芬聖殿！國會大廈導覽務必帶護照正本並提前 20–30 分報到。',
   8: '新手提醒：08:40 舒適出發免早起！從 Roombach 搭 M2 地鐵僅 2 站直達東站；抵 Salzburg Hbf 走 4 分直達 Hotel Adlerhof，晚上去 2,400 席修道院啤酒廳免訂位！',
   9: '新手提醒：去德國國王湖＋百年鹽礦走 4 分到車站搭 840 號跨境公車（現金買 RVO 一日券最划算），鹽礦全室內不怕雨，門口直搭 840 回薩爾茲堡！',
   10: '新手提醒：5/5 平日比 5/6 假日人潮少很多！從 Hotel Adlerhof 走 4 分搭火車＋渡船或 150 號公車，中午順路於湖畔免訂位酒館用餐。',

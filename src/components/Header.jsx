@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   Bed,
+  BookOpenText,
   CalendarDots,
   Compass,
   House,
@@ -11,6 +12,7 @@ export const PAGES = [
   { id: 'home', hash: '#/', label: '旅程總覽', shortLabel: '總覽', Icon: House },
   { id: 'map', hash: '#/map', label: '地圖與座標', shortLabel: '地圖', Icon: MapTrifold },
   { id: 'itinerary', hash: '#/itinerary', label: '每日行程', shortLabel: '行程', Icon: CalendarDots },
+  { id: 'full', hash: '#/full', label: '一頁全覽', shortLabel: '全覽', Icon: BookOpenText },
   { id: 'dossier', hash: '#/dossier', label: '住宿與餐桌', shortLabel: '住・食', Icon: Bed },
 ];
 
