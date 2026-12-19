@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light;
+
+  /* Preserved brand palette — Alpine Forest, Warm Bone, Champagne Gold & Copper */
+  --forest-deep: #0b221d;
+  --forest: #102e28;
+  --forest-mid: #1a4035;
+  --pine: #2b5e46;
+  --sage: #517862;
+  --sage-soft: #e8eee0;
+
+  --paper: #f5f5eb;
+  --paper-alt: #edf1e5;
+  --surface: #fffef8;
+  --line: #d4dcd0;
+  --line-strong: #b2bfb0;
+
+  --ink: #182c24;
+  --text: #36473f;
+  --muted: #55655b;
+
+  --accent: #e9d6a5;
+  --accent-bright: #f5e6bf;
+  --copper: #a85d2d;
+  --copper-deep: #835328;
+  --amber-tint: #f6ead0;
+
+  /* Typography */
+  --font-sans: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang TC',
+    'Microsoft JhengHei', sans-serif;
+  --font-serif: 'Noto Serif TC', 'Cormorant Garamond', 'Songti TC', Georgia, serif;
+  --font-display-latin: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+
+  /* Consistent editorial shape scale */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Tinted shadows (never pure black) */
+  --shadow-soft: 0 10px 30px -12px rgba(16, 46, 40, 0.12);
+  --shadow-lift: 0 20px 44px -18px rgba(16, 46, 40, 0.22);
+  --shadow-dark: 0 24px 60px -16px rgba(6, 20, 17, 0.55);
+
+  /* Layout metrics */
+  --header-h: 68px;
+  --shell-max: 1320px;
+  --shell-pad: clamp(16px, 4vw, 48px);
+
+  /* Easing */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

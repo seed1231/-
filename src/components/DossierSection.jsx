@@ -1,0 +1,262 @@
+import { useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import {
+  ArrowRight,
+  ArrowSquareOut,
+  Bed,
+  ForkKnife,
+  Footprints,
+  MapPin,
+  MapPinLine,
+} from '@phosphor-icons/react';
+import { MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
+import { STAY_TO_PLACE_ID } from '../data/geoPlaces';
+import { buildWalkUrl } from './StayCard';
+
+gsap.registerPlugin(useGSAP);
+
+const STAY_CHECKIN_DAY = {
+  V1: 1,
+  B1: 4,
+  S1: 8,
+  C1: 12,
+  P1: 13,
+  V2: 18,
+};
+
+const MEAL_TO_PLACE_ID = {
+  'V-R1': 'meal-v1',
+  'V-R2': 'meal-v2',
+  'V-R3': 'meal-v3',
+  'V-R4': 'meal-v4',
+  'B-R1': 'meal-b1',
+  'B-R2': 'meal-b2',
+  'B-R3': 'meal-b3',
+  'S-R1': 'meal-s1',
+  'S-R2': 'meal-s2',
+  'K-R1': 'meal-k1',
+  'H-R1': 'meal-h1',
+  'C-R1': 'meal-c1',
+  'P-R1': 'meal-p1',
+  'P-R2': 'meal-p2',
+  'P-R3': 'meal-p3',
+  'P-R4': 'meal-p4',
+};
+
+const CITY_FILTERS = ['全部', '維也納', '布達佩斯', '薩爾茲堡', '國王湖', '哈修塔特', '庫倫洛夫', '布拉格'];
+
+function googleMapSearch(query) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+export function DossierSection({ onJumpToDay, onOpenPlaceInGoogleMap, reducedMotion }) {
+  const [activeTab, setActiveTab] = useState('stays');
+  const [cityFilter, setCityFilter] = useState('全部');
+  const sectionRef = useRef(null);
+
+  const stayEntries = useMemo(() => Object.entries(STAYS), []);
+  const mealEntries = useMemo(() => {
+    return Object.entries(MEALS)
+      .map(([code, meal]) => ({
+        code,
+        city: MEAL_CITIES[code[0]] || '',
+        ...meal,
+      }))
+      .filter((m) => cityFilter === '全部' || m.city === cityFilter);
+  }, [cityFilter]);
+
+  useGSAP(
+    () => {
+      if (reducedMotion) return;
+      gsap.fromTo(
+        '.dossier-item',
+        { opacity: 0.2, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.34,
+          stagger: 0.03,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        }
+      );
+    },
+    { scope: sectionRef, dependencies: [activeTab, cityFilter, reducedMotion] }
+  );
+
+  return (
+    <section id="dossier" ref={sectionRef} className="dossier-section page-view-padded" aria-labelledby="dossier-title">
+      <div className="shell">
+        <div className="dossier-header">
+          <div>
+            <h1 id="dossier-title" className="section-title">
+              住宿與餐桌檔案
+            </h1>
+            <p className="section-sub">
+              19 晚平價高分住宿估約 NT$65,900（平均約 NT$3,468／晚，全落於 NT$2,000–4,000 且全可免費取消），搭配 16 間「免提前訂位 × 平價不排長隊 × 嚴格順路」在地餐館（含布拉格 NT$500 平價米其林必比登午間菜單）。
+            </p>
+          </div>
+
+          <div className="dossier-tabs" role="tablist" aria-label="切換住宿或餐飲清單">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'stays'}
+              className={`dossier-tab ${activeTab === 'stays' ? 'is-active' : ''}`}
+              onClick={() => setActiveTab('stays')}
+            >
+              <Bed size={16} weight="regular" aria-hidden="true" />
+              <span>精選住宿（6 間 · 19 晚）</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'meals'}
+              className={`dossier-tab ${activeTab === 'meals' ? 'is-active' : ''}`}
+              onClick={() => setActiveTab('meals')}
+            >
+              <ForkKnife size={16} weight="regular" aria-hidden="true" />
+              <span>免訂位順路餐桌（16 間）</span>
+            </button>
+          </div>
+        </div>
+
+        {activeTab === 'stays' ? (
+          <div className="stays-ledger">
+            {stayEntries.map(([code, stay], idx) => {
+              const isNonRefundable = stay.info.includes('不可退款');
+              const placeId = STAY_TO_PLACE_ID[code];
+              return (
+                <article key={code} className="stay-ledger-card dossier-item">
+                  <div className="ledger-top">
+                    <span className="ledger-index">0{idx + 1} · {stay.city}</span>
+                    <span className={`cancel-pill ${isNonRefundable ? 'is-strict' : ''}`}>
+                      {isNonRefundable ? '不可退款方案' : '可免費取消'}
+                    </span>
+                  </div>
+
+                  <h3>{stay.name}</h3>
+                  <p className="ledger-dates">{stay.dates}</p>
+                  <p className="ledger-price">{stay.price}</p>
+
+                  <div className="ledger-station">
+                    <Footprints size={14} weight="regular" aria-hidden="true" />
+                    <span>
+                      {stay.station} · {stay.walk}
+                    </span>
+                  </div>
+
+                  <p className="ledger-info">{stay.info}</p>
+
+                  <div className="ledger-footer">
+                    <div className="ledger-links">
+                      {placeId && onOpenPlaceInGoogleMap && (
+                        <button
+                          type="button"
+                          className="copy-address-btn is-accent"
+                          onClick={() => onOpenPlaceInGoogleMap(placeId)}
+                        >
+                          <MapPinLine size={13} weight="regular" aria-hidden="true" />
+                          <span>飯店座標</span>
+                        </button>
+                      )}
+                      <a
+                        href={buildWalkUrl(stay)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-ext-link"
+                      >
+                        <span>步行路線</span>
+                        <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
+                      </a>
+                      <a
+                        href={stay.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-ext-link"
+                      >
+                        <span>Booking.com</span>
+                        <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
+                      </a>
+                    </div>
+                    <button
+                      type="button"
+                      className="ledger-jump-btn"
+                      onClick={() => onJumpToDay(STAY_CHECKIN_DAY[code] ?? 1)}
+                    >
+                      <span>入住日行程</span>
+                      <ArrowRight size={14} weight="regular" aria-hidden="true" />
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="meals-panel">
+            <div className="city-filter-bar" role="group" aria-label="依城市篩選餐廳">
+              {CITY_FILTERS.map((city) => (
+                <button
+                  key={city}
+                  type="button"
+                  className={`filter-chip ${cityFilter === city ? 'is-active' : ''}`}
+                  aria-pressed={cityFilter === city}
+                  onClick={() => setCityFilter(city)}
+                >
+                  {city}
+                </button>
+              ))}
+            </div>
+
+            <div className="meals-grid">
+              {mealEntries.map((meal) => {
+                const placeId = MEAL_TO_PLACE_ID[meal.code];
+                return (
+                  <article key={meal.code} className="meal-ledger-card dossier-item">
+                    <div className="meal-card-meta">
+                      <span className="meal-city-badge">{meal.city}</span>
+                      <span className="meal-when">{meal.when}</span>
+                    </div>
+                    <h3>{meal.name}</h3>
+                    <p>{meal.info}</p>
+                    <div className="meal-card-links">
+                      {placeId && onOpenPlaceInGoogleMap && (
+                        <button
+                          type="button"
+                          className="copy-address-btn is-accent"
+                          onClick={() => onOpenPlaceInGoogleMap(placeId)}
+                        >
+                          <MapPinLine size={13} weight="regular" aria-hidden="true" />
+                          <span>地圖座標</span>
+                        </button>
+                      )}
+                      <a
+                        href={meal.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-ext-link"
+                      >
+                        <span>官網</span>
+                        <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
+                      </a>
+                      <a
+                        href={googleMapSearch(`${meal.name} ${meal.city}`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-ext-link"
+                      >
+                        <MapPin size={13} weight="regular" aria-hidden="true" />
+                        <span>導航</span>
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,24 @@
+{
+  "name": "central-europe-2027",
+  "private": true,
+  "version": "1.0.0",
+  "description": "中歐旅行手冊｜2027 蜜月自由行 — React + Three.js + GSAP 互動式 22 天四國行程與立體路線地圖",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@phosphor-icons/react": "^2.1.10",
+    "gsap": "^3.13.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.4.1",
+    "vite": "^6.3.5"
+  }
+}

@@ -1,0 +1,426 @@
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import {
+  ArrowsLeftRight,
+  ArrowSquareOut,
+  CaretDown,
+  Compass,
+  ForkKnife,
+  MapPin,
+  Train,
+} from '@phosphor-icons/react';
+import {
+  ALTERNATE_SALZBURG_BLOCKS,
+  DAYS,
+  HOURLY,
+  HOURLY_ALTERNATE,
+  HOURLY_KARLOVY_VARY,
+  KARLOVY_VARY_BLOCKS,
+  MEALS,
+  MEAL_CITIES,
+  STAYS,
+} from '../data/tripData';
+import { DAILY_LANDMARKS, LANDMARKS, PHOTOS } from '../data/media';
+import { DateNavigator } from './DateNavigator';
+import { TransportPlanner } from './TransportPlanner';
+import { StayCard } from './StayCard';
+import { DayMiniGoogleMap } from './DayMiniGoogleMap';
+
+gsap.registerPlugin(useGSAP);
+
+function renderBoldText(text) {
+  const parts = String(text).split(/\*\*([^*]+)\*\*/g);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? <strong key={idx}>{part}</strong> : <span key={idx}>{part}</span>
+  );
+}
+
+function googleMapSearch(query) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+export function ItinerarySection({
+  dayIndex,
+  activeDay,
+  activeBodyIndex,
+  tripState,
+  getCurrentDay,
+  getLandmarkNote,
+  onSelectDay,
+  onToggleSwap,
+  onToggleAlternate,
+  onToggleKarlovyVary,
+  onTimeChange,
+  onFocusCityInAtlas,
+  onOpenPlaceInGoogleMap,
+  onAnnounce,
+  reducedMotion,
+}) {
+  const stageRef = useRef(null);
+
+  useGSAP(
+    () => {
+      if (reducedMotion) return;
+      gsap.fromTo(
+        '.day-animate',
+        { opacity: 0.2, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.32,
+          stagger: 0.03,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        }
+      );
+      gsap.fromTo(
+        '.hourly-item',
+        { opacity: 0.25, x: -6 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.28,
+          stagger: 0.02,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        }
+      );
+    },
+    {
+      scope: stageRef,
+      dependencies: [
+        dayIndex,
+        tripState.swapped,
+        tripState.alternate,
+        tripState.karlovyVary,
+        reducedMotion,
+      ],
+    }
+  );
+
+  const isAltSalzburg = tripState.alternate && activeBodyIndex === 9;
+  const isKarlovyVary = Boolean(tripState.karlovyVary) && activeBodyIndex === 17;
+  const home = activeDay.stay ? STAYS[activeDay.stay] : null;
+  const [time, routeTitle, routeNote, status] = isAltSalzburg
+    ? ['09:30', '飯店 → 薩爾茲堡老城', '國王湖遇雨天時的薩爾茲堡室內備案', '規劃時間']
+    : isKarlovyVary
+      ? [
+          '08:30',
+          '布拉格 Florenc ↔ 卡羅維瓦利溫泉小鎮',
+          'RegioJet 直達約 2h 15m｜逛磨坊溫泉迴廊、喝溫泉杯、吃溫泉餅',
+          '待查班次',
+        ]
+      : activeDay.summary;
+
+  const schedule = isAltSalzburg
+    ? HOURLY_ALTERNATE
+    : isKarlovyVary
+      ? HOURLY_KARLOVY_VARY
+      : HOURLY[DAYS[activeBodyIndex].id] || [];
+
+  let refBlocks = isAltSalzburg
+    ? ALTERNATE_SALZBURG_BLOCKS
+    : isKarlovyVary
+      ? KARLOVY_VARY_BLOCKS
+      : activeDay.blocks;
+  if (tripState.swapped && (dayIndex === 10 || dayIndex === 11)) {
+    refBlocks = refBlocks.map((b) => ({
+      ...b,
+      text: b.text.replace(
+        '5/5 較差、5/6 較晴時，按網頁「交換 5/5、5/6」。交換前核對 5/6 假日的火車、船班及營業時間，餐廳訂位另外調整。',
+        '已交換 5/5 與 5/6；請再確認餐廳訂位日期。'
+      ),
+    }));
+  }
+
+  const featuredCity =
+    isAltSalzburg
+      ? '薩爾茲堡'
+      : DAILY_LANDMARKS[activeBodyIndex] ||
+        (LANDMARKS[activeDay.city] ? activeDay.city : '維也納');
+  const featuredLandmark = LANDMARKS[featuredCity];
+  const featuredPhoto = featuredLandmark ? PHOTOS[featuredLandmark.photoIndex] : null;
+  const atlasCity =
+    isAltSalzburg
+      ? '薩爾茲堡'
+      : LANDMARKS[activeDay.city]
+        ? activeDay.city
+        : '維也納';
+
+  return (
+    <section
+      id="itinerary"
+      className="itinerary-section itinerary-page-view"
+      aria-labelledby="itinerary-title"
+    >
+      <DateNavigator
+        dayIndex={dayIndex}
+        getCurrentDay={getCurrentDay}
+        onSelectDay={(idx) => onSelectDay(idx)}
+      />
+
+      <div ref={stageRef} className="shell itinerary-grid">
+        {/* Main Editorial Journal Column */}
+        <article className="day-main">
+          <header className="day-masthead day-animate">
+            <div className="day-meta-line">
+              <span className="day-badge-num">DAY {String(dayIndex + 1).padStart(2, '0')}</span>
+              <span className="day-date-text">
+                {activeDay.day} · 週{activeDay.weekday} · {isAltSalzburg ? '薩爾茲堡' : activeDay.city}
+              </span>
+            </div>
+            <h1 id="day-title" className="day-title" tabIndex={-1}>
+              {isAltSalzburg
+                ? '薩爾茲堡休閒日'
+                : isKarlovyVary
+                  ? '卡羅維瓦利溫泉小鎮一日遊（選配方案）'
+                  : activeDay.title}
+            </h1>
+          </header>
+
+          {/* Hero Transport Card */}
+          <section className="transport-card day-animate" aria-label="今日交通摘要">
+            <div className="transport-card-top">
+              <span className="transport-label">
+                <Train size={16} weight="regular" aria-hidden="true" />
+                <span>今日交通</span>
+              </span>
+              <span className={`status-tag ${status === '待查班次' ? 'is-pending' : ''}`}>
+                {status}
+              </span>
+            </div>
+
+            <div className="transport-time">{time}</div>
+            <h2 className="transport-route">{routeTitle}</h2>
+            <p className="transport-note">
+              {routeNote}
+              {dayIndex === 0 || dayIndex === 20 ? ' · 隔日抵達（+1 日）' : ''}
+            </p>
+
+            {activeDay.source && !isAltSalzburg && (
+              <a
+                href={activeDay.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-ext-link transport-source-link"
+              >
+                <span>查官方班次</span>
+                <ArrowSquareOut size={14} weight="regular" aria-hidden="true" />
+              </a>
+            )}
+
+            <TransportPlanner
+              bodyIndex={activeBodyIndex}
+              times={tripState.times}
+              alternate={tripState.alternate}
+              onTimeChange={onTimeChange}
+              onToggleAlternate={onToggleAlternate}
+            />
+          </section>
+
+          {/* Weather Swap Callout on 5/5 & 5/6 */}
+          {(dayIndex === 10 || dayIndex === 11) && (
+            <div className="weather-notice day-animate" role="region" aria-label="哈修塔特天氣換日設定">
+              <div className="weather-notice-copy">
+                <strong>
+                  {tripState.swapped ? '湖區行程已換日' : '哈修塔特依天氣彈性換日'}
+                </strong>
+                <p>
+                  {tripState.swapped
+                    ? '已互換 5/5 與 5/6；新日期的船班、火車與餐廳訂位仍需核對。'
+                    : '若 5/5 天氣較差、5/6 較晴，可一鍵互換兩日行程（兩晚皆住薩爾茲堡）。'}
+                </p>
+              </div>
+              <button type="button" className="btn-secondary" onClick={onToggleSwap}>
+                <ArrowsLeftRight size={15} weight="regular" aria-hidden="true" />
+                <span>{tripState.swapped ? '復原換日' : '交換 5/5 與 5/6'}</span>
+              </button>
+            </div>
+          )}
+
+          {/* Optional 5/12 Karlovy Vary Spa Town Switcher */}
+          {activeBodyIndex === 17 && (
+            <div className="weather-notice day-animate" role="region" aria-label="5/12 行程方案切換">
+              <div className="weather-notice-copy">
+                <strong>
+                  {isKarlovyVary
+                    ? '目前選擇：卡羅維瓦利溫泉小鎮一日遊（雄獅精選）'
+                    : '5/12 可選加碼：捷克卡羅維瓦利溫泉小鎮一日遊'}
+                </strong>
+                <p>
+                  {isKarlovyVary
+                    ? '搭 RegioJet 單程約 2h15m，體驗買溫泉杯喝天然礦泉與彩色溫泉迴廊；想更輕鬆可隨時切回布拉格慢遊。'
+                    : '體力充裕想多蒐集一座世界級溫泉鄉，可一鍵切換成卡羅維瓦利（Karlovy Vary）完整時程與地圖座標。'}
+                </p>
+              </div>
+              <button type="button" className="btn-secondary" onClick={onToggleKarlovyVary}>
+                <ArrowsLeftRight size={15} weight="regular" aria-hidden="true" />
+                <span>{isKarlovyVary ? '切回布拉格慢活秘境' : '改走卡羅維瓦利溫泉小鎮'}</span>
+              </button>
+            </div>
+          )}
+
+          {/* Hourly Schedule Timeline */}
+          <div className="timeline-block day-animate">
+            <div className="timeline-head">
+              <h2>逐時行程</h2>
+              <p>各時段為建議安排，航班、火車與預約以票券或官方時刻為準。</p>
+            </div>
+
+            <ol className="hourly-list">
+              {schedule.map((item, idx) => (
+                <li key={`${activeDay.id}-${idx}-${item.time}`} className="hourly-item">
+                  <time dateTime={item.time} className="hourly-time">
+                    {item.time}
+                  </time>
+                  <div className="hourly-content">
+                    <h3>{item.title}</h3>
+                    <p>{item.detail}</p>
+
+                    {item.meals && item.meals.length > 0 && (
+                      <div className="hourly-meals">
+                        {item.meals.map((code) => {
+                          const meal = MEALS[code];
+                          if (!meal) return null;
+                          const city = MEAL_CITIES[code[0]] || '';
+                          return (
+                            <div key={code} className="meal-callout">
+                              <div className="meal-callout-top">
+                                <span className="meal-icon" aria-hidden="true">
+                                  <ForkKnife size={14} weight="regular" />
+                                </span>
+                                <a
+                                  href={meal.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="meal-name-link"
+                                >
+                                  {meal.name}
+                                  <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
+                                </a>
+                              </div>
+                              <p>{meal.info}</p>
+                              <a
+                                href={googleMapSearch(`${meal.name} ${city}`)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="meal-map-link"
+                              >
+                                <MapPin size={13} weight="regular" aria-hidden="true" />
+                                <span>Google Maps 位置</span>
+                              </a>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Collapsible Reference Details */}
+          <details className="ref-details day-animate">
+            <summary className="ref-summary">
+              <span>交通、票券與備案詳情</span>
+              <CaretDown size={17} weight="regular" className="ref-caret" aria-hidden="true" />
+            </summary>
+            <ul className="ref-list">
+              {refBlocks.map((block, i) => (
+                <li key={i}>
+                  <p>{renderBoldText(block.text)}</p>
+                  {block.sources && block.sources.length > 0 && (
+                    <div className="ref-sources">
+                      {block.sources.map((src) => (
+                        <a
+                          key={src.url}
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-ext-link"
+                        >
+                          <span>{src.name}</span>
+                          <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </details>
+        </article>
+
+        {/* Contextual Sidebar: Direct Google Maps Tour + Tonight's Stay + Landmark */}
+        <aside className="day-sidebar">
+          <div className="day-animate">
+            <DayMiniGoogleMap
+              activeDay={activeDay}
+              activeBodyIndex={activeBodyIndex}
+              isAltSalzburg={isAltSalzburg}
+              isKarlovyVary={isKarlovyVary}
+              onExpandFullMap={onOpenPlaceInGoogleMap}
+            />
+          </div>
+
+          {home ? (
+            <div className="day-animate">
+              <StayCard
+                stayCode={activeDay.stay}
+                stay={home}
+                onOpenPlaceInGoogleMap={onOpenPlaceInGoogleMap}
+                onAnnounce={onAnnounce}
+              />
+            </div>
+          ) : (
+            <div className="flight-stay-card day-animate">
+              <span className="stay-badge">機上過夜 / 返抵家園</span>
+              <h3>{dayIndex === 0 ? '長程夜班機飛往維也納' : '平安返抵台灣'}</h3>
+              <p>
+                {dayIndex === 0
+                  ? '23:35 自桃園機場 T2 起飛，隔日當地時間 07:05 抵達維也納國際機場 T3。'
+                  : '當地時間 06:30 抵達桃園機場 T2，預留 45–90 分鐘入境與提領行李。'}
+              </p>
+            </div>
+          )}
+
+          {featuredPhoto && (
+            <figure className="sidebar-photo-card day-animate">
+              <div className="sidebar-photo-wrap">
+                <img
+                  src={featuredPhoto.src}
+                  alt={featuredPhoto.title}
+                  width="640"
+                  height="380"
+                  loading="lazy"
+                />
+                <span className="sidebar-photo-city">{featuredCity}</span>
+              </div>
+              <figcaption>
+                <div className="sidebar-photo-info">
+                  <strong>{featuredPhoto.title}</strong>
+                  <p>{getLandmarkNote(featuredCity)}</p>
+                </div>
+                <div className="sidebar-photo-footer">
+                  <button
+                    type="button"
+                    className="atlas-fly-btn"
+                    onClick={() => onFocusCityInAtlas(atlasCity)}
+                  >
+                    <Compass size={15} weight="regular" aria-hidden="true" />
+                    <span>在 3D 地圖聚焦 {atlasCity}</span>
+                  </button>
+                  <a href="#credits" className="credit-mini-link">
+                    圖片來源
+                  </a>
+                </div>
+              </figcaption>
+            </figure>
+          )}
+        </aside>
+      </div>
+    </section>
+  );
+}
