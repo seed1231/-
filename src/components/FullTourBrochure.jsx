@@ -470,56 +470,53 @@ export function FullTourBrochure({
                     {dayMeals.length > 0 ? (
                       <ul className="brochure-meal-list">
                         {dayMeals.map((m) => (
-                          <li key={m.code}>
-                            {(m.dishPhoto || m.venuePhoto) && (
-                              <div className="meal-dual-media is-mini">
-                                {m.dishPhoto && (
-                                  <figure className="meal-photo-tile">
-                                    <img src={m.dishPhoto} alt={`${m.name} 招牌餐點`} loading="lazy" />
-                                    <span>餐點</span>
-                                  </figure>
-                                )}
-                                {m.venuePhoto && (
-                                  <figure className="meal-photo-tile">
-                                    <img src={m.venuePhoto} alt={`${m.name} 餐廳實景`} loading="lazy" />
-                                    <span>餐廳</span>
-                                  </figure>
-                                )}
+                          <li key={m.code} className="bmeal-compact-item">
+                            <div className="bmeal-row">
+                              {(m.dishPhoto || m.venuePhoto) && (
+                                <div className="bmeal-thumbs">
+                                  {m.dishPhoto && (
+                                    <figure className="bmeal-thumb">
+                                      <img src={m.dishPhoto} alt={`${m.name} 招牌餐點`} loading="lazy" />
+                                      <span>餐點</span>
+                                    </figure>
+                                  )}
+                                  {m.venuePhoto && (
+                                    <figure className="bmeal-thumb">
+                                      <img src={m.venuePhoto} alt={`${m.name} 餐廳實景`} loading="lazy" />
+                                      <span>餐廳</span>
+                                    </figure>
+                                  )}
+                                </div>
+                              )}
+                              <div className="bmeal-copy">
+                                <div className="bmeal-head">
+                                  <strong>{m.name}</strong>
+                                  <span>{m.when}</span>
+                                </div>
+                                <a
+                                  href={googleMapSearch(`${m.name} ${m.city}`)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-ext-link"
+                                >
+                                  <MapPin size={12} weight="regular" aria-hidden="true" />
+                                  <span>Google Maps 位置</span>
+                                </a>
                               </div>
-                            )}
-                            <div className="bmeal-head">
-                              <strong>{m.name}</strong>
-                              <span>{m.when}</span>
                             </div>
-                            <p>{m.info}</p>
+
                             {m.dishes && m.dishes.length > 0 && (
-                              <div className="meal-dishes-box is-compact">
-                                <span className="meal-dishes-title">必點推薦餐點</span>
-                                <ul className="meal-dishes-list">
+                              <div className="bmeal-dishes-inline">
+                                <span className="bmeal-dishes-badge">必點</span>
+                                <div className="bmeal-dish-pills">
                                   {m.dishes.map((dish) => (
-                                    <li key={dish.name}>
-                                      <strong>{dish.name}</strong>
-                                      <span>{dish.note}</span>
-                                    </li>
+                                    <span key={dish.name} className="bmeal-dish-pill" title={dish.note}>
+                                      {dish.name}
+                                    </span>
                                   ))}
-                                </ul>
-                                {m.orderTip && (
-                                  <p className="meal-order-tip">
-                                    <strong>點餐秘訣：</strong>
-                                    {m.orderTip}
-                                  </p>
-                                )}
+                                </div>
                               </div>
                             )}
-                            <a
-                              href={googleMapSearch(`${m.name} ${m.city}`)}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-ext-link"
-                            >
-                              <MapPin size={12} weight="regular" aria-hidden="true" />
-                              <span>Google Maps 位置</span>
-                            </a>
                           </li>
                         ))}
                       </ul>
@@ -538,46 +535,45 @@ export function FullTourBrochure({
                       <h4>今晚住宿（雙人房・NT$2,100–3,200）</h4>
                     </div>
                     {stay ? (
-                      <div className="brochure-stay-summary">
+                      <div className="brochure-stay-summary is-horizontal">
                         {stay.photo && (
-                          <figure className="brochure-stay-thumb">
+                          <figure className="brochure-stay-thumb is-compact">
                             <img src={stay.photo} alt={`${stay.name} 飯店實景`} loading="lazy" />
                           </figure>
                         )}
-                        <div className="bstay-head">
-                          <strong>{stay.name}</strong>
-                          <span>{stay.dates}</span>
-                        </div>
-                        <p className="bstay-price">{stay.price}</p>
-                        <p className="bstay-meta">
-                          {stay.station} · {stay.walk}
-                        </p>
-                        <div className="bstay-links">
-                          <a
-                            href={stay.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-ext-link"
-                          >
-                            <span>Booking.com 2人1房</span>
-                            <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
-                          </a>
-                          {stay.bookingLinks?.map((lnk) => (
+                        <div className="bstay-body">
+                          <div className="bstay-head">
+                            <strong>{stay.name}</strong>
+                            <span>{stay.dates}</span>
+                          </div>
+                          <p className="bstay-price">{stay.price}</p>
+                          <p className="bstay-meta">
+                            {stay.station} · {stay.walk}
+                          </p>
+                          <div className="bstay-links">
                             <a
-                              key={lnk.url}
-                              href={lnk.url}
+                              href={stay.url}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-ext-link"
                             >
-                              <span>{lnk.label}</span>
+                              <span>Booking 2人房</span>
                               <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
                             </a>
-                          ))}
+                            {stay.bookingLinks?.map((lnk) => (
+                              <a
+                                key={lnk.url}
+                                href={lnk.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-ext-link"
+                              >
+                                <span>{lnk.label}</span>
+                                <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
+                              </a>
+                            ))}
+                          </div>
                         </div>
-                        {stay.bookingTip && (
-                          <p className="bstay-tip">{stay.bookingTip}</p>
-                        )}
                       </div>
                     ) : (
                       <p className="brochure-empty-copy">
