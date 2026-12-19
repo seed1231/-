@@ -485,16 +485,21 @@ export function FullTourBrochure({
                                       )}
                                       <span>{slot.title}</span>
                                     </strong>
-                                    {matchedPlace && (
-                                      <button
-                                        type="button"
-                                        className="bslot-pin-btn"
-                                        onClick={() => onOpenPlaceInGoogleMap(matchedPlace.id)}
-                                      >
-                                        <MapPin size={11} weight="fill" aria-hidden="true" />
-                                        <span>地圖座標</span>
-                                      </button>
-                                    )}
+                                    <div className="bslot-meta-actions">
+                                      {slot.cost && (
+                                        <span className="bslot-cost-pill">{slot.cost}</span>
+                                      )}
+                                      {matchedPlace && (
+                                        <button
+                                          type="button"
+                                          className="bslot-pin-btn"
+                                          onClick={() => onOpenPlaceInGoogleMap(matchedPlace.id)}
+                                        >
+                                          <MapPin size={11} weight="fill" aria-hidden="true" />
+                                          <span>地圖座標</span>
+                                        </button>
+                                      )}
+                                    </div>
                                   </div>
                                   <p>{slot.detail}</p>
 

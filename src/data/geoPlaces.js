@@ -122,7 +122,7 @@ export const GEO_PLACES = {
   },
   'upper-belvedere': {
     id: 'upper-belvedere',
-    name: '上美景宮免費鏡面花園 (Oberes Belvedere)',
+    name: '上美景宮鏡面花園 (Oberes Belvedere)',
     en: 'Upper Belvedere Vienna',
     city: '維也納',
     category: 'attraction',
@@ -141,7 +141,7 @@ export const GEO_PLACES = {
     lat: 48.2033,
     lng: 16.3691,
     zoom: 16,
-    note: '4/28 午後搭 D 電車抵達，逛環城大道與可選晚場音樂會。',
+    note: '4/28 午後搭 D 電車抵達，逛環城大道、阿爾貝蒂娜露台與卡爾教堂。',
     query: 'Vienna State Opera',
   },
   karlskirche: {
@@ -998,14 +998,14 @@ export const GEO_PLACES = {
   },
   'petrin-tower': {
     id: 'petrin-tower',
-    name: '佩特任山玻璃纜車＆免費全景坡 (Petřín)',
+    name: '佩特任山玻璃纜車＆全景坡 (Petřín)',
     en: 'Petřín Hill Prague',
     city: '布拉格',
     category: 'attraction',
     lat: 50.0835,
     lng: 14.3951,
     zoom: 16,
-    note: '5/9 午後｜搭全新玻璃車頂纜車（72h 交通卡免費！）直上山坡公園＆玫瑰園免費俯瞰紅瓦全城（省登塔費）！',
+    note: '5/9 午後｜持 72h 交通卡搭全新玻璃車頂纜車直上山坡公園與玫瑰園俯瞰紅瓦全城！',
     query: 'Petřín Hill Prague',
   },
   'mucha-museum': {

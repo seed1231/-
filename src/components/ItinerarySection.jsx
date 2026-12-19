@@ -373,6 +373,9 @@ export function ItinerarySection({
                     </time>
                     <div className="hourly-content">
                       <h3>{item.title}</h3>
+                      {item.cost && (
+                        <span className="hourly-cost-pill">{item.cost}</span>
+                      )}
                       <p>{item.detail}</p>
 
                       {item.meals && item.meals.length > 0 && (

@@ -2143,6 +2143,19 @@
   }
 }
 
+.hourly-cost-pill {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.22rem 0 0.32rem;
+  padding: 0.14rem 0.58rem;
+  border-radius: 999px;
+  background: rgba(233, 214, 165, 0.34);
+  border: 1px solid rgba(168, 93, 45, 0.28);
+  color: #7c3f18;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
 /* Improved WCAG AA Focus Ring & Touch Comfort */
 button:focus-visible,
 a:focus-visible,
