@@ -5,6 +5,7 @@ import './styles/base.css';
 import './styles/layout.css';
 import './styles/atlas.css';
 import './styles/googlemap.css';
+import './styles/schematic.css';
 import './styles/itinerary.css';
 import App from './App';
 

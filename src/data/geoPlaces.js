@@ -1304,9 +1304,33 @@ export const LEG_TRANSIT_LABELS = {
   'wien-hbf->stay-v2': '出站步行 3 分回熟悉 Motel One！',
   'stay-v2->wien-hbf': '步行 3 分進站月台超輕鬆',
   'wien-hbf->vie-airport': '搭 Railjet 直達機場約 15 分',
+  'stay-c1->ck-square': '步行 2 分即抵庫倫洛夫老城廣場拍清晨空景',
+  'ck-square->ck-bus-station': '步行約 10 分前往 AN 客運總站搭 RegioJet',
+  'meal-p1->meal-p2': '或步行 7 分改吃 Kantýna 肉舖大食堂（晚餐二選一）',
+  'mirabell->getreidegasse': '過馬卡特橋步行約 10 分抵糧食街',
+  'getreidegasse->salzburg-dom': '沿老城步行約 5 分抵薩爾茲堡大教堂',
+  'salzburg-dom->meal-s1': '沿河岸步行約 15 分抵 2,400 席修道院啤酒廳',
+  'kv-vridlo->meal-p1': '搭 16:30 RegioJet 約 2h15m 返布拉格老城吃晚餐',
 };
 
 export function getLegTransitHint(fromId, toId) {
   return LEG_TRANSIT_LABELS[`${fromId}->${toId}`] || '依 Google Maps 即時步行／大眾運輸動線移動';
+}
+
+export function classifyTransitLeg(hint = '') {
+  const text = String(hint);
+  if (/遊船|渡船|站渡|搭船|DDSG/.test(text)) {
+    return { mode: 'boat', label: '渡船／遊船', color: '#146c78' };
+  }
+  if (/Railjet|火車|列車|ÖBB/.test(text)) {
+    return { mode: 'train', label: '火車／鐵路', color: '#1d4d6b' };
+  }
+  if (/公車|巴士|RegioJet|接駁|840|841|16 號|WL1/.test(text)) {
+    return { mode: 'bus', label: '公車／巴士', color: '#9a5222' };
+  }
+  if (/地鐵|U1|U4|M1|M2|B 線|C 線|電車|纜車|22 號/.test(text)) {
+    return { mode: 'metro', label: /纜車/.test(text) ? '纜車' : /電車/.test(text) && !/地鐵|M1|M2|U1|U4|B 線|C 線/.test(text) ? '電車' : '地鐵／電車', color: '#2b5e46' };
+  }
+  return { mode: 'walk', label: '步行', color: '#7a6a58' };
 }
 

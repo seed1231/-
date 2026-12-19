@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import {
@@ -26,6 +26,13 @@ import { DateNavigator } from './DateNavigator';
 import { TransportPlanner } from './TransportPlanner';
 import { StayCard } from './StayCard';
 import { DayMiniGoogleMap } from './DayMiniGoogleMap';
+import { DayRouteDiagram } from './DayRouteDiagram';
+import {
+  ALTERNATE_SALZBURG_PLACE_IDS,
+  DAY_PLACE_IDS,
+  GEO_PLACES,
+  KARLOVY_VARY_PLACE_IDS,
+} from '../data/geoPlaces';
 
 gsap.registerPlugin(useGSAP);
 
@@ -58,6 +65,14 @@ export function ItinerarySection({
   reducedMotion,
 }) {
   const stageRef = useRef(null);
+  const gmapSidebarRef = useRef(null);
+  const [mapStepIdx, setMapStepIdx] = useState(0);
+  const [mapViewMode, setMapViewMode] = useState('pin'); // 'pin' | 'route'
+
+  useEffect(() => {
+    setMapStepIdx(0);
+    setMapViewMode('pin');
+  }, [activeBodyIndex, tripState.alternate, tripState.karlovyVary]);
 
   useGSAP(
     () => {
@@ -101,6 +116,31 @@ export function ItinerarySection({
 
   const isAltSalzburg = tripState.alternate && activeBodyIndex === 9;
   const isKarlovyVary = Boolean(tripState.karlovyVary) && activeBodyIndex === 17;
+
+  const dayMapPlaces = useMemo(() => {
+    const ids = isAltSalzburg
+      ? ALTERNATE_SALZBURG_PLACE_IDS
+      : isKarlovyVary
+        ? KARLOVY_VARY_PLACE_IDS
+        : DAY_PLACE_IDS[activeBodyIndex] || ['wien-hbf'];
+    return ids.map((id) => GEO_PLACES[id]).filter(Boolean);
+  }, [activeBodyIndex, isAltSalzburg, isKarlovyVary]);
+
+  const handleDiagramSelectStop = (idx) => {
+    setMapStepIdx(idx);
+    setMapViewMode('pin');
+    if (window.innerWidth < 1024 && gmapSidebarRef.current) {
+      gmapSidebarRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  };
+
+  const handleDiagramSelectLeg = (targetStopIdx) => {
+    setMapStepIdx(targetStopIdx);
+    setMapViewMode('route');
+    if (window.innerWidth < 1024 && gmapSidebarRef.current) {
+      gmapSidebarRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  };
   const home = activeDay.stay ? STAYS[activeDay.stay] : null;
   const [time, routeTitle, routeNote, status] = isAltSalzburg
     ? ['09:30', '飯店 → 薩爾茲堡老城', '國王湖遇雨天時的薩爾茲堡室內備案', '規劃時間']
@@ -137,16 +177,23 @@ export function ItinerarySection({
   const featuredCity =
     isAltSalzburg
       ? '薩爾茲堡'
-      : DAILY_LANDMARKS[activeBodyIndex] ||
-        (LANDMARKS[activeDay.city] ? activeDay.city : '維也納');
+      : isKarlovyVary
+        ? '卡羅維瓦利'
+        : DAILY_LANDMARKS[activeBodyIndex] ||
+          (LANDMARKS[activeDay.city] ? activeDay.city : '維也納');
   const featuredLandmark = LANDMARKS[featuredCity];
   const featuredPhoto = featuredLandmark ? PHOTOS[featuredLandmark.photoIndex] : null;
+  const ATLAS_CITY_SET = new Set(['維也納', '布達佩斯', '薩爾茲堡', '庫倫洛夫', '布拉格', '國王湖', '哈修塔特']);
   const atlasCity =
     isAltSalzburg
       ? '薩爾茲堡'
-      : LANDMARKS[activeDay.city]
-        ? activeDay.city
-        : '維也納';
+      : isKarlovyVary
+        ? '布拉格'
+        : ATLAS_CITY_SET.has(activeDay.city)
+          ? activeDay.city
+          : activeDay.city === '瓦豪河谷'
+            ? '維也納'
+            : '維也納';
 
   return (
     <section
@@ -261,6 +308,24 @@ export function ItinerarySection({
             </div>
           )}
 
+          {/* Visual Daily Transit & Sightseeing Route Schematic Diagram */}
+          <DayRouteDiagram
+            dayLabel={activeDay.day}
+            dayTitle={
+              isAltSalzburg
+                ? '薩爾茲堡休閒日'
+                : isKarlovyVary
+                  ? '卡羅維瓦利溫泉小鎮一日遊'
+                  : activeDay.title
+            }
+            places={dayMapPlaces}
+            activeStepIdx={mapStepIdx}
+            activeViewMode={mapViewMode}
+            variant="detailed"
+            onSelectStop={handleDiagramSelectStop}
+            onSelectLeg={handleDiagramSelectLeg}
+          />
+
           {/* Hourly Schedule Timeline */}
           <div className="timeline-block day-animate">
             <div className="timeline-head">
@@ -355,12 +420,18 @@ export function ItinerarySection({
 
         {/* Contextual Sidebar: Direct Google Maps Tour + Tonight's Stay + Landmark */}
         <aside className="day-sidebar">
-          <div className="day-animate">
+          <div ref={gmapSidebarRef} className="day-animate">
             <DayMiniGoogleMap
               activeDay={activeDay}
               activeBodyIndex={activeBodyIndex}
               isAltSalzburg={isAltSalzburg}
               isKarlovyVary={isKarlovyVary}
+              stepIdx={mapStepIdx}
+              viewMode={mapViewMode}
+              onStepChange={(idx, nextMode = 'pin') => {
+                setMapStepIdx(idx);
+                setMapViewMode(nextMode);
+              }}
               onExpandFullMap={onOpenPlaceInGoogleMap}
             />
           </div>

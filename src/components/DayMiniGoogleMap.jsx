@@ -44,6 +44,9 @@ export function DayMiniGoogleMap({
   activeBodyIndex,
   isAltSalzburg,
   isKarlovyVary,
+  stepIdx: controlledStepIdx,
+  viewMode: controlledViewMode,
+  onStepChange,
   onExpandFullMap,
 }) {
   const places = useMemo(() => {
@@ -55,15 +58,32 @@ export function DayMiniGoogleMap({
     return ids.map((id) => GEO_PLACES[id]).filter(Boolean);
   }, [activeBodyIndex, isAltSalzburg, isKarlovyVary]);
 
-  const [stepIdx, setStepIdx] = useState(0);
-  const [viewMode, setViewMode] = useState('pin'); // 'pin' | 'route'
+  const [localStepIdx, setLocalStepIdx] = useState(0);
+  const [localViewMode, setLocalViewMode] = useState('pin'); // 'pin' | 'route'
   const [loading, setLoading] = useState(true);
 
+  const stepIdx = typeof controlledStepIdx === 'number' ? controlledStepIdx : localStepIdx;
+  const viewMode = controlledViewMode || localViewMode;
+
+  const updateMapFocus = (nextIdx, nextMode) => {
+    if (onStepChange) {
+      onStepChange(nextIdx, nextMode);
+    } else {
+      setLocalStepIdx(nextIdx);
+      setLocalViewMode(nextMode);
+    }
+    setLoading(true);
+  };
+
   useEffect(() => {
-    setStepIdx(0);
-    setViewMode('pin');
+    setLocalStepIdx(0);
+    setLocalViewMode('pin');
     setLoading(true);
   }, [activeBodyIndex, isAltSalzburg, isKarlovyVary]);
+
+  useEffect(() => {
+    setLoading(true);
+  }, [stepIdx, viewMode]);
 
   const currentPlace = places[stepIdx] || places[0];
   const prevPlace = stepIdx > 0 ? places[stepIdx - 1] : null;
@@ -121,11 +141,7 @@ export function DayMiniGoogleMap({
               role="tab"
               aria-selected={active}
               className={`day-stop-chip ${active ? 'is-active' : ''}`}
-              onClick={() => {
-                setStepIdx(idx);
-                setViewMode('pin');
-                setLoading(true);
-              }}
+              onClick={() => updateMapFocus(idx, 'pin')}
             >
               <span className="stop-num">{String(idx + 1).padStart(2, '0')}</span>
               <span className="stop-info">
@@ -159,20 +175,14 @@ export function DayMiniGoogleMap({
             <button
               type="button"
               className={`day-toggle-btn ${viewMode === 'pin' ? 'is-active' : ''}`}
-              onClick={() => {
-                setViewMode('pin');
-                setLoading(true);
-              }}
+              onClick={() => updateMapFocus(stepIdx, 'pin')}
             >
               看座標
             </button>
             <button
               type="button"
               className={`day-toggle-btn ${viewMode === 'route' ? 'is-active' : ''}`}
-              onClick={() => {
-                setViewMode('route');
-                setLoading(true);
-              }}
+              onClick={() => updateMapFocus(stepIdx, 'route')}
             >
               看路線
             </button>

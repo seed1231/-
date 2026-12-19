@@ -31,6 +31,7 @@ import {
   getLegTransitHint,
 } from '../data/geoPlaces';
 import { DAYS } from '../data/tripData';
+import { DayRouteDiagram } from './DayRouteDiagram';
 
 const CATEGORY_KEYS = ['all', 'attraction', 'hotel', 'transport', 'meal'];
 
@@ -292,6 +293,26 @@ export function GoogleMapExplorer({
           })}
         </div>
       </div>
+
+      {/* Horizontal Visual Transit Route Schematic Strip (when in Day Guided Tour mode) */}
+      {scope === 'day' && dayPlaces.length > 0 && (
+        <DayRouteDiagram
+          dayLabel={`Day ${dayIndex + 1} · ${activeDay.day}`}
+          dayTitle={isAltSalzburg ? '薩爾茲堡備案' : isKarlovyVary ? '卡羅維瓦利溫泉小鎮' : activeDay.title}
+          places={dayPlaces}
+          activeStepIdx={dayStepIdx >= 0 ? dayStepIdx : 0}
+          activeViewMode={viewMode}
+          variant="strip"
+          onSelectStop={(idx) => {
+            const p = dayPlaces[idx];
+            if (p) handleSelectPlace(p, 'pin');
+          }}
+          onSelectLeg={(targetIdx) => {
+            const p = dayPlaces[targetIdx];
+            if (p) handleSelectPlace(p, 'route');
+          }}
+        />
+      )}
 
       {/* Main Split: Live Google Maps iframe + Step-by-Step Tour Directory */}
       <div className="gmap-split">

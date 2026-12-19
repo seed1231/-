@@ -64,6 +64,42 @@ export const PHOTOS = [
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
   },
+  {
+    id: 'wachau',
+    title: '瓦豪河谷・杜倫施坦藍塔與多瑙河遊船',
+    src: './images/wachau.jpg',
+    author: 'AI 生成旅遊實景配圖',
+    file: '',
+    license: 'Generated Asset',
+    licenseUrl: '',
+  },
+  {
+    id: 'karlovy-vary',
+    title: '卡羅維瓦利・特普拉河彩色溫泉迴廊',
+    src: './images/karlovy-vary.jpg',
+    author: 'AI 生成旅遊實景配圖',
+    file: '',
+    license: 'Generated Asset',
+    licenseUrl: '',
+  },
+  {
+    id: 'szechenyi',
+    title: '布達佩斯・塞切尼百年戶外溫泉宮殿',
+    src: './images/szechenyi.jpg',
+    author: 'AI 生成旅遊實景配圖',
+    file: '',
+    license: 'Generated Asset',
+    licenseUrl: '',
+  },
+  {
+    id: 'belvedere',
+    title: '維也納・上美景宮巴洛克鏡面花園',
+    src: './images/belvedere.jpg',
+    author: 'AI 生成旅遊實景配圖',
+    file: '',
+    license: 'Generated Asset',
+    licenseUrl: '',
+  },
 ];
 
 export const LANDMARKS = {
@@ -123,17 +159,51 @@ export const LANDMARKS = {
     coords: '47.56° N, 13.65° E',
     note: '搭站渡進村後沿湖岸走到觀景點。晴天再上 Skywalk。',
   },
+  瓦豪河谷: {
+    photoIndex: 7,
+    at: 19,
+    country: '奧地利',
+    en: 'Wachau Valley',
+    coords: '48.3958° N, 15.5204° E',
+    note: '5/14 ÖBB 聯票暢遊梅爾克修道院、DDSG 多瑙河順流遊船與杜倫施坦藍塔小鎮。',
+  },
+  卡羅維瓦利: {
+    photoIndex: 8,
+    at: 17,
+    country: '捷克',
+    en: 'Karlovy Vary',
+    coords: '50.2249° N, 12.8819° E',
+    note: '5/12 選配一日遊：沿特普拉河彩色建築漫步磨坊溫泉迴廊，持溫泉杯試飲天然礦泉。',
+  },
+  塞切尼溫泉: {
+    photoIndex: 9,
+    at: 5,
+    country: '匈牙利',
+    en: 'Széchenyi Bath',
+    coords: '47.5186° N, 19.0824° E',
+    note: '4/30 週五平日清晨搭 M1 百年黃線免轉車直達，避開週末人潮與假日加價。',
+  },
+  上美景宮: {
+    photoIndex: 10,
+    at: 3,
+    country: '奧地利',
+    en: 'Upper Belvedere',
+    coords: '48.1915° N, 16.3809° E',
+    note: '4/28 從 Motel One 步行 10 分直達，欣賞克林姆《吻》與對稱巴洛克鏡面花園。',
+  },
 };
 
 export const DAILY_LANDMARKS = {
   2: '維也納',
-  5: '布達佩斯',
+  3: '上美景宮',
+  5: '塞切尼溫泉',
   6: '布達佩斯',
   9: '國王湖',
   10: '哈修塔特',
   11: '薩爾茲堡',
   12: '庫倫洛夫',
   14: '布拉格',
+  19: '瓦豪河谷',
 };
 
 // SVG coordinates (viewBox="8 10 576 300") + 3D elevation weights for Three.js atlas
@@ -229,7 +299,7 @@ export const CHAPTERS = [
     nights: '2 晚',
     startIndex: 18,
     endIndex: 21,
-    photo: './images/vienna.webp',
+    photo: './images/wachau.jpg',
     summary: '週四夜場藝術史博物館、週五瓦豪河谷多瑙河遊船與梅爾克修道院，滿載回憶返台。',
   },
 ];

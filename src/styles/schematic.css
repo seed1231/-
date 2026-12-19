@@ -1,0 +1,660 @@
+/* =====================================================================
+   Interactive Daily Transit Route Schematic Diagram
+   Swiss SBB / Vienna U-Bahn inspired visual route map in Brand Palette
+   ===================================================================== */
+
+.schematic-card {
+  margin-bottom: 2.2rem;
+  padding: 1.5rem 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.schematic-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.schematic-head-copy {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.schematic-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--brand-sage);
+  margin-bottom: 0.35rem;
+}
+
+.schematic-head h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 0.35rem;
+}
+
+.schematic-head p {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.schematic-fullday-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.56rem 0.95rem;
+  border-radius: 999px;
+  background: var(--brand-deep);
+  color: var(--brand-gold);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.schematic-fullday-btn:hover {
+  background: var(--brand-sage);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Color-Coded Transit Legend */
+.schematic-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 0 1.05rem;
+}
+
+.legend-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-right: 0.15rem;
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.legend-chip.is-train {
+  background: rgba(29, 77, 107, 0.1);
+  border-color: rgba(29, 77, 107, 0.24);
+  color: #163d56;
+}
+.legend-chip.is-metro {
+  background: rgba(43, 94, 70, 0.1);
+  border-color: rgba(43, 94, 70, 0.24);
+  color: #1c4734;
+}
+.legend-chip.is-bus {
+  background: rgba(154, 82, 34, 0.1);
+  border-color: rgba(154, 82, 34, 0.25);
+  color: #7c3f18;
+}
+.legend-chip.is-boat {
+  background: rgba(20, 108, 120, 0.1);
+  border-color: rgba(20, 108, 120, 0.25);
+  color: #0f5660;
+}
+.legend-chip.is-walk {
+  background: rgba(122, 106, 88, 0.11);
+  border-color: rgba(122, 106, 88, 0.25);
+  color: #5b4d3f;
+}
+
+.legend-line-sample {
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  border-top: 2.5px solid currentColor;
+}
+
+.legend-line-sample.is-bus {
+  border-top-style: dashed;
+}
+.legend-line-sample.is-boat,
+.legend-line-sample.is-walk {
+  border-top-style: dotted;
+}
+
+/* Metro-Line Vertical Schematic List */
+.metro-schematic-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.metro-step {
+  display: flex;
+  flex-direction: column;
+}
+
+.metro-station-row,
+.metro-leg-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.metro-rail-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.metro-rail-col.is-connector {
+  padding: 0;
+}
+
+/* Numbered Station Circle Node */
+.metro-node {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px rgba(16, 46, 40, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 2;
+}
+
+.metro-node.is-cat-transport { background: #1d4d6b; }
+.metro-node.is-cat-hotel { background: #a85d2d; }
+.metro-node.is-cat-attraction { background: #2b5e46; }
+.metro-node.is-cat-meal { background: #8f4726; }
+
+.metro-node.is-active {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--brand-gold);
+}
+
+/* Station Card */
+.metro-station-card {
+  width: 100%;
+  text-align: left;
+  padding: 0.82rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-bone);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.metro-station-card:hover {
+  border-color: var(--brand-sage);
+  background: #fff;
+  transform: translateX(2px);
+}
+
+.metro-station-card.is-active {
+  border-color: var(--brand-deep);
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(16, 46, 40, 0.08);
+}
+
+.metro-station-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.metro-station-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.metro-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 700;
+}
+
+.metro-cat-pill.is-cat-transport { background: rgba(29, 77, 107, 0.12); color: #163d56; }
+.metro-cat-pill.is-cat-hotel { background: rgba(168, 93, 45, 0.14); color: #84451d; }
+.metro-cat-pill.is-cat-attraction { background: rgba(43, 94, 70, 0.12); color: #1d4a35; }
+.metro-cat-pill.is-cat-meal { background: rgba(143, 71, 38, 0.13); color: #75371b; }
+
+.metro-city-tag {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.metro-pin-action {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--brand-sage);
+  white-space: nowrap;
+}
+
+.metro-station-card.is-active .metro-pin-action {
+  color: var(--brand-copper);
+}
+
+.metro-station-card h3 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-bottom: 0.2rem;
+}
+
+.metro-station-card p {
+  font-size: 0.81rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* Vertical SVG Transit Connector */
+.metro-vleg-svg {
+  width: 24px;
+  height: 100%;
+  min-height: 48px;
+  display: block;
+}
+
+.vleg-line {
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
+.vleg-line.is-train { stroke: #1d4d6b; }
+.vleg-line.is-metro { stroke: #2b5e46; }
+.vleg-line.is-bus { stroke: #9a5222; stroke-dasharray: 6 4; }
+.vleg-line.is-boat { stroke: #146c78; stroke-dasharray: 3 4; }
+.vleg-line.is-walk { stroke: #8a7965; stroke-dasharray: 2 5; stroke-width: 2.6; }
+
+.vleg-arrow.is-train { fill: #1d4d6b; }
+.vleg-arrow.is-metro { fill: #2b5e46; }
+.vleg-arrow.is-bus { fill: #9a5222; }
+.vleg-arrow.is-boat { fill: #146c78; }
+.vleg-arrow.is-walk { fill: #8a7965; }
+
+/* Interactive Leg Pill Bar */
+.metro-leg-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0;
+}
+
+.metro-leg-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.46rem 0.78rem;
+  border-radius: 12px;
+  border: 1px dashed var(--border-strong);
+  background: rgba(245, 245, 235, 0.65);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metro-leg-btn:hover {
+  background: #fff;
+  border-style: solid;
+  border-color: var(--brand-sage);
+}
+
+.metro-leg-btn.is-active {
+  background: #102e28;
+  border-style: solid;
+  border-color: #102e28;
+  color: #f5f5eb;
+  box-shadow: 0 5px 14px rgba(16, 46, 40, 0.18);
+}
+
+.metro-mode-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.metro-mode-tag.is-mode-train { background: #1d4d6b; }
+.metro-mode-tag.is-mode-metro { background: #2b5e46; }
+.metro-mode-tag.is-mode-bus { background: #9a5222; }
+.metro-mode-tag.is-mode-boat { background: #146c78; }
+.metro-mode-tag.is-mode-walk { background: #7a6a58; }
+
+.metro-leg-text {
+  flex: 1 1 160px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.metro-leg-btn.is-active .metro-leg-text {
+  color: #f5f5eb;
+}
+
+.metro-leg-preview {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--brand-sage);
+  white-space: nowrap;
+}
+
+.metro-leg-btn.is-active .metro-leg-preview {
+  color: var(--brand-gold);
+}
+
+.metro-leg-ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.45rem 0.68rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--brand-deep);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.metro-leg-ext:hover {
+  background: var(--brand-deep);
+  border-color: var(--brand-deep);
+  color: var(--brand-gold);
+}
+
+/* =====================================================================
+   Horizontal Schematic Strip Variant (Dark Theme inside #/map)
+   ===================================================================== */
+.schematic-strip {
+  margin-bottom: 1rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: rgba(10, 32, 27, 0.78);
+  border: 1px solid rgba(233, 214, 165, 0.2);
+}
+
+.schematic-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.schematic-strip-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--brand-gold);
+  font-size: 0.86rem;
+}
+
+.schematic-strip-sub {
+  font-size: 0.76rem;
+  color: rgba(245, 245, 235, 0.68);
+  font-weight: 400;
+}
+
+.schematic-legend.is-dark {
+  padding: 0;
+}
+
+.schematic-legend.is-dark .legend-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f5f5eb;
+  font-size: 0.7rem;
+  padding: 0.18rem 0.5rem;
+}
+
+.schematic-hscroll {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  padding: 0.35rem 0.1rem 0.55rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(233, 214, 165, 0.35) transparent;
+}
+
+.schematic-hnode-group {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.schematic-hnode {
+  width: 158px;
+  padding: 0.58rem 0.7rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f5f5eb;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.schematic-hnode:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(233, 214, 165, 0.55);
+  transform: translateY(-2px);
+}
+
+.schematic-hnode.is-active {
+  background: rgba(233, 214, 165, 0.16);
+  border-color: var(--brand-gold);
+  box-shadow: 0 0 0 1px var(--brand-gold);
+}
+
+.hnode-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-bottom: 0.32rem;
+}
+
+.hnode-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.hnode-dot.is-cat-transport { background: #266b94; }
+.hnode-dot.is-cat-hotel { background: #c26d35; }
+.hnode-dot.is-cat-attraction { background: #367a5a; }
+.hnode-dot.is-cat-meal { background: #a8552f; }
+
+.hnode-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.68rem;
+  color: rgba(245, 245, 235, 0.78);
+}
+
+.hnode-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fffef8;
+}
+
+/* Horizontal Connector Between Nodes */
+.schematic-hleg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 146px;
+  padding: 0 0.25rem;
+  position: relative;
+}
+
+.hleg-svg {
+  width: 100%;
+  height: 16px;
+  display: block;
+}
+
+.hleg-line {
+  stroke-width: 2.8;
+  stroke-linecap: round;
+}
+
+.hleg-line.is-train { stroke: #6bb2dc; }
+.hleg-line.is-metro { stroke: #6ed3a1; }
+.hleg-line.is-bus { stroke: #f2a96b; stroke-dasharray: 6 4; }
+.hleg-line.is-boat { stroke: #5cd6e6; stroke-dasharray: 3 4; }
+.hleg-line.is-walk { stroke: #d6c5ad; stroke-dasharray: 2 5; }
+
+.hleg-arrow.is-train { fill: #6bb2dc; }
+.hleg-arrow.is-metro { fill: #6ed3a1; }
+.hleg-arrow.is-bus { fill: #f2a96b; }
+.hleg-arrow.is-boat { fill: #5cd6e6; }
+.hleg-arrow.is-walk { fill: #d6c5ad; }
+
+.hleg-pill {
+  margin-top: 0.25rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.14rem;
+  padding: 0.32rem 0.44rem;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f5eb;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.hleg-pill:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--brand-gold);
+}
+
+.hleg-pill.is-active {
+  background: var(--brand-gold);
+  border-color: var(--brand-gold);
+  color: #102e28;
+}
+
+.hleg-pill-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.hleg-pill-hint {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.67rem;
+  line-height: 1.3;
+  opacity: 0.88;
+}
+
+/* Mobile RWD */
+@media (max-width: 680px) {
+  .schematic-card {
+    padding: 1.15rem 1rem;
+  }
+
+  .metro-station-row,
+  .metro-leg-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+
+  .metro-node {
+    width: 30px;
+    height: 30px;
+    font-size: 0.72rem;
+  }
+
+  .metro-leg-bar {
+    flex-wrap: wrap;
+  }
+
+  .metro-leg-ext {
+    padding: 0.38rem 0.58rem;
+  }
+
+  .schematic-hnode {
+    width: 142px;
+  }
+
+  .schematic-hleg {
+    width: 128px;
+  }
+}
