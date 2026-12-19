@@ -1908,3 +1908,40 @@
     font-size: 0.77rem;
   }
 }
+
+
+/* Cheapest Booking Comparison Notes inside Stay Cards & Dossier */
+.stay-booking-note {
+  margin: 0.75rem 0 0.85rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 0.79rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.stay-booking-note strong {
+  color: var(--forest);
+}
+
+.stay-booking-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.9rem;
+  margin-top: 0.45rem;
+}
+
+.bstay-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.85rem;
+}
+
+.bstay-tip {
+  margin-top: 0.45rem;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--muted);
+}

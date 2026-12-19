@@ -160,6 +160,29 @@ export function DossierSection({ onJumpToDay, onOpenPlaceInGoogleMap, reducedMot
 
                   <p className="ledger-info">{stay.info}</p>
 
+                  {stay.bookingTip && (
+                    <div className="stay-booking-note">
+                      <strong>比價備註：</strong>
+                      <span>{stay.bookingTip}</span>
+                      {stay.bookingLinks && (
+                        <div className="stay-booking-links">
+                          {stay.bookingLinks.map((lnk) => (
+                            <a
+                              key={lnk.url}
+                              href={lnk.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-ext-link"
+                            >
+                              <span>{lnk.label}</span>
+                              <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   <div className="ledger-footer">
                     <div className="ledger-links">
                       {placeId && onOpenPlaceInGoogleMap && (

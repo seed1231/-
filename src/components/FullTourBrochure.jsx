@@ -551,10 +551,25 @@ export function FullTourBrochure({
                             rel="noopener noreferrer"
                             className="inline-ext-link"
                           >
-                            <span>Booking.com 查 2 人 1 房即時空房</span>
+                            <span>Booking.com 2人1房</span>
                             <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
                           </a>
+                          {stay.bookingLinks?.map((lnk) => (
+                            <a
+                              key={lnk.url}
+                              href={lnk.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-ext-link"
+                            >
+                              <span>{lnk.label}</span>
+                              <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
+                            </a>
+                          ))}
                         </div>
+                        {stay.bookingTip && (
+                          <p className="bstay-tip">{stay.bookingTip}</p>
+                        )}
                       </div>
                     ) : (
                       <p className="brochure-empty-copy">

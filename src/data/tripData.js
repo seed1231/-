@@ -816,7 +816,13 @@ export const STAYS = {
     "station": "Wien Hbf · 中央車站",
     "walk": "步行約 3 分鐘（250 公尺）",
     "origin": "Wien Hauptbahnhof",
-    "destination": "Motel One Wien-Hauptbahnhof, Vienna"
+    "destination": "Motel One Wien-Hauptbahnhof, Vienna",
+    "bookingTip": "最便宜秘訣：免費註冊 Motel One 官網 beOne 會員直訂永久享 9 折（比 Booking/Agoda 便宜且附免費礦泉水與彈性取消）。",
+    "bookingLinks": [
+      { "label": "官網 beOne 9折（最省首選）", "url": "https://www.motel-one.com/en/hotels/vienna/hotel-vienna-hauptbahnhof/" },
+      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=Motel+One+Wien-Hauptbahnhof&checkin=2027-04-26&checkout=2027-04-29&adults=2&hl=zh-TW&gl=TW" },
+      { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=Motel+One+Wien-Hauptbahnhof&checkIn=2027-04-26&los=3&rooms=1&adults=2&currency=TWD" }
+    ]
   },
   "B1": {
     "name": "Roombach Hotel Budapest Center",
@@ -830,7 +836,13 @@ export const STAYS = {
     "station": "Deák Ferenc tér · M1/M2/M3",
     "walk": "步行約 4 分鐘（320 公尺）",
     "origin": "Deák Ferenc tér, Budapest",
-    "destination": "Roombach Hotel Budapest Center"
+    "destination": "Roombach Hotel Budapest Center",
+    "bookingTip": "最便宜秘訣：先用 Google Hotels 比對 Agoda 手機隱藏價與官網直訂（選不含早餐純住宿最省），5/1 連假建議即早鎖免費取消。",
+    "bookingLinks": [
+      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=Roombach+Hotel+Budapest+Center&checkin=2027-04-29&checkout=2027-05-03&adults=2&hl=zh-TW&gl=TW" },
+      { "label": "Agoda 隱藏低價", "url": "https://www.agoda.com/search?text=Roombach+Hotel+Budapest+Center&checkIn=2027-04-29&los=4&rooms=1&adults=2&currency=TWD" },
+      { "label": "飯店官網直訂", "url": "https://roombach.com/" }
+    ]
   },
   "S1": {
     "name": "Hotel Adlerhof",
@@ -845,6 +857,12 @@ export const STAYS = {
     "walk": "步行約 4 分鐘（350 公尺）",
     "origin": "Salzburg Hauptbahnhof",
     "destination": "Hotel Adlerhof, Elisabethstraße 25, Salzburg",
+    "bookingTip": "最便宜秘訣：Booking.com Genius 與 Agoda 折扣價常勝出，同步核對官網直訂是否含稅更低；5/6 升天節連假請早訂。",
+    "bookingLinks": [
+      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=Hotel+Adlerhof+Salzburg&checkin=2027-05-03&checkout=2027-05-07&adults=2&hl=zh-TW&gl=TW" },
+      { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=Hotel+Adlerhof+Salzburg&checkIn=2027-05-03&los=4&rooms=1&adults=2&currency=TWD" },
+      { "label": "飯店官網直訂", "url": "https://www.adlerhof.at/" }
+    ],
     "backup": {
       "name": "B&B Hotel Salzburg-Nord",
       "price": "約 NT$2,600–3,600／晚 · 4 晚約 NT$12,400（評價 8.6★）",
@@ -864,7 +882,13 @@ export const STAYS = {
     "station": "Český Krumlov, AN · 客運站",
     "walk": "老城廣場步行 2 分｜往客運站步行約 10 分",
     "origin": "Český Krumlov autobusové nádraží",
-    "destination": "Pension Kristian, Masná 134, Český Krumlov"
+    "destination": "Pension Kristian, Masná 134, Český Krumlov",
+    "bookingTip": "最便宜秘訣：全館僅 8 間雙人房！官網直訂免 15–20% 平台抽成常最便宜，同步對照 Agoda 與 Booking.com 即早鎖房。",
+    "bookingLinks": [
+      { "label": "民宿官網直訂（免抽成首選）", "url": "https://pensionkristian.cz/" },
+      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=Pension+Kristian+Cesky+Krumlov&checkin=2027-05-07&checkout=2027-05-08&adults=2&hl=zh-TW&gl=TW" },
+      { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=Pension+Kristian+Cesky+Krumlov&checkIn=2027-05-07&los=1&rooms=1&adults=2&currency=TWD" }
+    ]
   },
   "P1": {
     "name": "Motel One Prague-Florentinum",
@@ -878,7 +902,13 @@ export const STAYS = {
     "station": "Florenc（B/C 線）· Náměstí Republiky（B 線）",
     "walk": "步行約 3 分鐘（260 公尺）",
     "origin": "Florenc Metro Station, Prague",
-    "destination": "Motel One Prague-Florentinum"
+    "destination": "Motel One Prague-Florentinum",
+    "bookingTip": "最便宜秘訣：與維也納同品牌！免費加入官網 beOne 會員直訂永久 9 折幾乎全網最低（5 晚現省近 NT$2,000）。",
+    "bookingLinks": [
+      { "label": "官網 beOne 9折（最省首選）", "url": "https://www.motel-one.com/en/hotels/prague/hotel-prague-florentinum/" },
+      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=Motel+One+Prague-Florentinum&checkin=2027-05-08&checkout=2027-05-13&adults=2&hl=zh-TW&gl=TW" },
+      { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=Motel+One+Prague-Florentinum&checkIn=2027-05-08&los=5&rooms=1&adults=2&currency=TWD" }
+    ]
   },
   "V2": {
     "name": "Motel One Wien-Hauptbahnhof",
@@ -892,7 +922,13 @@ export const STAYS = {
     "station": "Wien Hbf · 中央車站",
     "walk": "步行約 3 分鐘（250 公尺）",
     "origin": "Wien Hauptbahnhof",
-    "destination": "Motel One Wien-Hauptbahnhof, Vienna"
+    "destination": "Motel One Wien-Hauptbahnhof, Vienna",
+    "bookingTip": "最便宜秘訣：直接使用同一組 Motel One beOne 免費會員帳號直訂享永久 9 折，回程 2 晚同享最優價。",
+    "bookingLinks": [
+      { "label": "官網 beOne 9折（最省首選）", "url": "https://www.motel-one.com/en/hotels/vienna/hotel-vienna-hauptbahnhof/" },
+      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=Motel+One+Wien-Hauptbahnhof&checkin=2027-05-13&checkout=2027-05-15&adults=2&hl=zh-TW&gl=TW" },
+      { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=Motel+One+Wien-Hauptbahnhof&checkIn=2027-05-13&los=2&rooms=1&adults=2&currency=TWD" }
+    ]
   }
 };
 
