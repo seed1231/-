@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { ArrowUp } from '@phosphor-icons/react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { JourneyPhilosophy } from './components/JourneyPhilosophy';
@@ -31,6 +32,14 @@ export default function App() {
   const [mapMode, setMapMode] = useState('google');
   const [focusedPlaceId, setFocusedPlaceId] = useState(null);
   const [tourTrigger, setTourTrigger] = useState(0);
+  const [showBackTop, setShowBackTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowBackTop(window.scrollY > 420);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const {
     dayIndex,
@@ -227,6 +236,18 @@ export default function App() {
       </main>
 
       <Footer />
+
+      {showBackTop && (
+        <button
+          type="button"
+          className="m3-back-top-fab"
+          aria-label="回到頁面頂部"
+          onClick={() => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}
+        >
+          <ArrowUp size={18} weight="bold" aria-hidden="true" />
+          <span>頂部</span>
+        </button>
+      )}
 
       <div className="sr-only" role="status" aria-live="polite">
         {announcement}

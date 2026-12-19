@@ -282,6 +282,25 @@ export function DossierSection({ onJumpToDay, onOpenPlaceInGoogleMap, reducedMot
                     </div>
                     <h3>{meal.name}</h3>
                     <p>{meal.info}</p>
+                    {meal.dishes && meal.dishes.length > 0 && (
+                      <div className="meal-dishes-box">
+                        <span className="meal-dishes-title">必點推薦餐點</span>
+                        <ul className="meal-dishes-list">
+                          {meal.dishes.map((dish) => (
+                            <li key={dish.name}>
+                              <strong>{dish.name}</strong>
+                              <span>{dish.note}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        {meal.orderTip && (
+                          <p className="meal-order-tip">
+                            <strong>點餐秘訣：</strong>
+                            {meal.orderTip}
+                          </p>
+                        )}
+                      </div>
+                    )}
                     <div className="meal-card-links">
                       {placeId && onOpenPlaceInGoogleMap && (
                         <button

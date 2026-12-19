@@ -5,6 +5,8 @@ import {
   ArrowsLeftRight,
   ArrowSquareOut,
   CaretDown,
+  CaretLeft,
+  CaretRight,
   Compass,
   ForkKnife,
   MapPin,
@@ -212,11 +214,34 @@ export function ItinerarySection({
         {/* Main Editorial Journal Column */}
         <article className="day-main">
           <header className="day-masthead day-animate">
-            <div className="day-meta-line">
-              <span className="day-badge-num">DAY {String(dayIndex + 1).padStart(2, '0')}</span>
-              <span className="day-date-text">
-                {activeDay.day} · 週{activeDay.weekday} · {isAltSalzburg ? '薩爾茲堡' : activeDay.city}
-              </span>
+            <div className="day-masthead-top">
+              <div className="day-meta-line">
+                <span className="day-badge-num">DAY {String(dayIndex + 1).padStart(2, '0')}</span>
+                <span className="day-date-text">
+                  {activeDay.day} · 週{activeDay.weekday} · {isAltSalzburg ? '薩爾茲堡' : activeDay.city}
+                </span>
+              </div>
+
+              <div className="day-prev-next" role="group" aria-label="切換前後一天">
+                <button
+                  type="button"
+                  className="day-nav-pill"
+                  disabled={dayIndex <= 0}
+                  onClick={() => onSelectDay(Math.max(0, dayIndex - 1))}
+                >
+                  <CaretLeft size={15} weight="bold" aria-hidden="true" />
+                  <span>前一日</span>
+                </button>
+                <button
+                  type="button"
+                  className="day-nav-pill"
+                  disabled={dayIndex >= DAYS.length - 1}
+                  onClick={() => onSelectDay(Math.min(DAYS.length - 1, dayIndex + 1))}
+                >
+                  <span>次一日</span>
+                  <CaretRight size={15} weight="bold" aria-hidden="true" />
+                </button>
+              </div>
             </div>
             <h1 id="day-title" className="day-title" tabIndex={-1}>
               {isAltSalzburg
@@ -389,6 +414,25 @@ export function ItinerarySection({
                                   </a>
                                 </div>
                                 <p>{meal.info}</p>
+                                {meal.dishes && meal.dishes.length > 0 && (
+                                  <div className="meal-dishes-box is-compact">
+                                    <span className="meal-dishes-title">必點推薦餐點</span>
+                                    <ul className="meal-dishes-list">
+                                      {meal.dishes.map((dish) => (
+                                        <li key={dish.name}>
+                                          <strong>{dish.name}</strong>
+                                          <span>{dish.note}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                    {meal.orderTip && (
+                                      <p className="meal-order-tip">
+                                        <strong>點餐秘訣：</strong>
+                                        {meal.orderTip}
+                                      </p>
+                                    )}
+                                  </div>
+                                )}
                                 <a
                                   href={googleMapSearch(`${meal.name} ${city}`)}
                                   target="_blank"

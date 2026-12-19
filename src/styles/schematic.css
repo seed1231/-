@@ -994,32 +994,36 @@
   border: 0;
 }
 
-/* Clickable Numbered Stop & Transit Strip */
+/* Clean 1-Row-Per-Stop Numbered Route List (Zero Jagged Wrapping) */
 .rmap-stop-index {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.32rem 0.28rem;
-  margin: 0.65rem 0;
+  flex-direction: column;
+  gap: 0.34rem;
+  margin: 0.72rem 0;
 }
 
 .rmap-stop-row-wrap {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.26rem;
+  justify-content: space-between;
+  gap: 0.45rem;
 }
 
 .rmap-stop-chip {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
-  gap: 0.32rem;
-  padding: 0.24rem 0.52rem 0.24rem 0.28rem;
-  border-radius: 999px;
+  gap: 0.48rem;
+  padding: 0.32rem 0.68rem 0.32rem 0.36rem;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  text-align: left;
   cursor: pointer;
   transition: border-color 0.16s ease, background-color 0.16s ease;
 }
@@ -1035,12 +1039,13 @@
 }
 
 .rmap-stop-num {
-  width: 20px;
-  height: 20px;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
   border-radius: 999px;
   color: #ffffff;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -1048,19 +1053,20 @@
 }
 
 .rmap-stop-name {
-  max-width: 112px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .rmap-leg-chip {
-  padding: 0.18rem 0.44rem;
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 0.24rem 0.56rem;
   border-radius: 999px;
   border: 1px dashed var(--leg-color, #2b5e46);
-  background: transparent;
+  background: var(--paper);
   color: var(--leg-color, #2b5e46);
-  font-size: 0.69rem;
+  font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -1073,24 +1079,24 @@
 }
 
 .amap-detail-box {
-  padding: 0.72rem 0.85rem;
+  padding: 0.82rem 0.95rem;
   border-radius: var(--radius-sm);
   background: var(--paper);
   border: 1px solid var(--line);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.78rem;
 }
 
 .amap-detail-box strong {
   display: block;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   color: var(--ink);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
 }
 
 .amap-detail-box p {
-  font-size: 0.79rem;
-  color: var(--muted);
-  line-height: 1.5;
+  font-size: 0.84rem;
+  color: var(--ink-soft, #34473e);
+  line-height: 1.62;
 }
 
 .amap-page-btn {

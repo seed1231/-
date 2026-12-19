@@ -508,6 +508,25 @@ export function FullTourBrochure({
                               <span>{m.when}</span>
                             </div>
                             <p>{m.info}</p>
+                            {m.dishes && m.dishes.length > 0 && (
+                              <div className="meal-dishes-box is-compact">
+                                <span className="meal-dishes-title">必點推薦餐點</span>
+                                <ul className="meal-dishes-list">
+                                  {m.dishes.map((dish) => (
+                                    <li key={dish.name}>
+                                      <strong>{dish.name}</strong>
+                                      <span>{dish.note}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                                {m.orderTip && (
+                                  <p className="meal-order-tip">
+                                    <strong>點餐秘訣：</strong>
+                                    {m.orderTip}
+                                  </p>
+                                )}
+                              </div>
+                            )}
                             <a
                               href={googleMapSearch(`${m.name} ${m.city}`)}
                               target="_blank"

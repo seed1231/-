@@ -934,7 +934,13 @@ export const MEALS = {
     "venuePhoto": "./images/venues/trzesniewski.jpg",
     "url": "https://www.trzesniewski.at/",
     "when": "4/26 午間 · 約 NT$250–400",
-    "info": "【4.6★ · 100% 純現場免訂位 · 老城正順路】聖史蒂芬大教堂往霍夫堡轉角 1 分鐘！20 多種手工鹹點開放三明治每片只要 €1.8，當地人配氣泡蘋果汁或迷你生啤 Pfiff，完全不喝咖啡也能秒懂維也納！"
+    "info": "【4.6★ · 100% 純現場免訂位 · 老城正順路】聖史蒂芬大教堂往霍夫堡轉角 1 分鐘！20 多種手工鹹點開放三明治每片只要 €1.8，當地人配氣泡蘋果汁或迷你生啤 Pfiff，完全不喝咖啡也能秒懂維也納！",
+    "dishes": [
+      { "name": "Speck mit Ei（培根蛋沙拉）", "note": "鎮店人氣 No.1 鹹香滑順｜約 €1.8／片" },
+      { "name": "Matjes（醃鯡魚洋蔥抹醬）", "note": "在地老饕最愛微酸開胃｜約 €1.8／片" },
+      { "name": "Pfefferoni / 嫩雞肝抹醬", "note": "微辣甜椒起司或綿密雞肝｜約 €1.8／片" }
+    ],
+    "orderTip": "雙人挑 6–8 片分食最剛好，搭無酒精氣泡蘋果汁 Apfelsaft gespritzt 或 125ml 迷你生啤 Pfiff。"
   },
   "V-R2": {
     "name": "Schnitzelwirt（純現場巨無霸炸豬排）",
@@ -942,7 +948,13 @@ export const MEALS = {
     "venuePhoto": "./images/venues/schnitzelwirt.jpg",
     "url": "https://www.schnitzelwirt.co.at/",
     "when": "4/27 週二晚餐 · 約 NT$450–600",
-    "info": "【4.3★ · 官方不收訂位 · 順路】美泉宮搭 U4 回市區順路必吃！翻桌極快、一片炸肉排比臉大又只要名店半價（週日一公休，週二來剛剛好！）。"
+    "info": "【4.3★ · 官方不收訂位 · 順路】美泉宮搭 U4 回市區順路必吃！翻桌極快、一片炸肉排比臉大又只要名店半價（週日一公休，週二來剛剛好！）。",
+    "dishes": [
+      { "name": "Wiener Schnitzel（維也納比臉大炸豬排）", "note": "現點現炸外酥內嫩、份量驚人｜約 €12" },
+      { "name": "Cordon Bleu（起司火腿爆漿藍帶豬排）", "note": "切開會牽絲、雙人分食必點｜約 €14" },
+      { "name": "Erdäpfelsalat（奧地利微酸洋芋沙拉）", "note": "經典配菜清爽解膩｜約 €4.5" }
+    ],
+    "orderTip": "主餐超大份！建議兩人合點 1 份原味炸豬排＋1 份藍帶或沙拉就很飽，記得擠滿新鮮檸檬汁。"
   },
   "V-R3": {
     "name": "Salm Bräu（上美景宮旁修道院啤酒館）",
@@ -950,7 +962,13 @@ export const MEALS = {
     "venuePhoto": "./images/venues/salm_braeu.jpg",
     "url": "https://www.salmbraeu.com/en/",
     "when": "4/28 午餐或 5/13 晚餐 · 約 NT$550–750",
-    "info": "【4.3★ · 超大廳免訂位 · 零折返】就在上美景宮出口步行 3 分鐘！超大木造啤酒大廳留大量現場位，必點烤豬肋排配現釀修道院啤酒，走回 B&B Wien-Hbf 也只要 12 分鐘。"
+    "info": "【4.3★ · 超大廳免訂位 · 零折返】就在上美景宮出口步行 3 分鐘！超大木造啤酒大廳留大量現場位，必點烤豬肋排配現釀修道院啤酒，走回 B&B Wien-Hbf 也只要 12 分鐘。",
+    "dishes": [
+      { "name": "Spareribs（招牌炭烤豬肋排）", "note": "附烤馬鈴薯與蒜味白醬、香嫩多汁｜約 €22" },
+      { "name": "Stelze（奧地利脆皮烤豬腳）", "note": "外皮酥脆份量十足、適合雙人分食｜約 €24" },
+      { "name": "Tafelspitz（皇帝清燉牛肉）", "note": "維也納宮廷名菜附蘋果辣根醬｜約 €23" }
+    ],
+    "orderTip": "必搭自家釀造修道院生啤 Salm Bräu Helles，不喝酒推薦奧地利國民草本汽水 Almdudler！"
   },
   "V-R4": {
     "name": "Leberkas-Pepi（維也納車站熱肉餅堡）",
@@ -958,7 +976,13 @@ export const MEALS = {
     "venuePhoto": "./images/venues/leberkas_pepi.jpg",
     "url": "https://www.leberkaspepi.at/",
     "when": "5/14 瓦豪回程 · 約 NT$150–300",
-    "info": "【4.6★ · 純櫃檯免訂位零等待 · 車站內回宿順路】就在 Wien Hbf 站內（走 4 分即回 B&B Wien-Hbf 飯店）！奧地利國民美食現切厚片熱肉餅夾酥脆圓麵包，必點起司辣味與原味，快速暖胃超滿足。"
+    "info": "【4.6★ · 純櫃檯免訂位零等待 · 車站內回宿順路】就在 Wien Hbf 站內（走 4 分即回 B&B Wien-Hbf 飯店）！奧地利國民美食現切厚片熱肉餅夾酥脆圓麵包，必點起司辣味與原味，快速暖胃超滿足。",
+    "dishes": [
+      { "name": "Käse-Chili Leberkäse（起司辣味熱肉餅堡）", "note": "融化起司配微辣香氣、人氣必點｜約 €4.5" },
+      { "name": "Klassik Leberkäse（經典原味厚切肉餅堡）", "note": "外脆圓麵包夾厚切多汁熱肉餅｜約 €3.8" },
+      { "name": "Pikant / 洋蔥起司肉餅堡", "note": "香料胡椒風味更濃郁｜約 €4.2" }
+    ],
+    "orderTip": "跟店員說加甜芥末醬（süßer Senf）或微辣芥末（scharfer Senf）最道地，熱騰騰拿著吃最香！"
   },
   "B-R1": {
     "name": "Belvárosi Disznótoros（Király 肉舖食堂）",
@@ -966,7 +990,13 @@ export const MEALS = {
     "venuePhoto": "./images/venues/belvarosi.jpg",
     "url": "https://belvarosidisznotoros.hu/",
     "when": "4/29 晚餐 · 約 NT$300–450",
-    "info": "【4.6★ · 純現場免訂位零等待 · 佩斯老城順路】安東尼波登大推！自助櫃檯現挑匈牙利烤香腸、脆皮豬腳與油封鴨腿，從多瑙河鏈橋逛回佩斯老城正順路，吃完搭電車回飯店超輕鬆！"
+    "info": "【4.6★ · 純現場免訂位零等待 · 佩斯老城順路】安東尼波登大推！自助櫃檯現挑匈牙利烤香腸、脆皮豬腳與油封鴨腿，從多瑙河鏈橋逛回佩斯老城正順路，吃完搭電車回飯店超輕鬆！",
+    "dishes": [
+      { "name": "Sült kolbász（匈牙利紅椒烤香腸）", "note": "外脆噴汁、紅椒香氣迷人｜約 NT$150" },
+      { "name": "Ropogós csülök（脆皮烤豬腳）", "note": "秤重現切外酥內嫩超划算｜約 NT$220" },
+      { "name": "Kacsacomb（油封金黃烤鴨腿）", "note": "搭紫甘藍菜經典不油膩｜約 NT$240" }
+    ],
+    "orderTip": "直接指著熱食櫥窗挑肉，必夾一份匈牙利酸黃瓜（Savanyúság）配免費芥末醬超級解膩！"
   },
   "B-R2": {
     "name": "Frici Papa Kifőzdéje（百年平價家常食堂）",
@@ -974,7 +1004,13 @@ export const MEALS = {
     "venuePhoto": "./images/venues/frici_papa.jpg",
     "url": "https://fricipapa.hu/",
     "when": "4/30 晚餐 · 約 NT$300–450",
-    "info": "【4.5★ · 官方不收訂位 · 溫泉回程順路】泡完塞切尼溫泉搭 M1 至 Oktogon 走回飯店正順路！在地人從小吃到大的大食堂，牛肉湯 Gulyás 與紅椒雞翻桌超快又超便宜。"
+    "info": "【4.5★ · 官方不收訂位 · 溫泉回程順路】泡完塞切尼溫泉搭 M1 至 Oktogon 走回飯店正順路！在地人從小吃到大的大食堂，牛肉湯 Gulyás 與紅椒雞翻桌超快又超便宜。",
+    "dishes": [
+      { "name": "Gulyásleves（匈牙利紅椒牛肉湯）", "note": "滿滿牛肉塊與蔬菜、泡完溫泉最暖胃｜約 NT$140" },
+      { "name": "Paprikás csirke（紅椒奶油燉雞配麵疙瘩）", "note": "國民家常菜醬汁濃郁下飯｜約 NT$210" },
+      { "name": "Töltött káposzta（匈牙利酸菜肉捲）", "note": "道地酸香解膩、在地人最愛｜約 NT$220" }
+    ],
+    "orderTip": "提供英文菜單！份量實在價格親民，兩人點兩湯兩主菜含飲料約 NT$700 內搞定。"
   },
   "B-R3": {
     "name": "Kisharang Étkezde（聖殿旁阿嬤小廚房）",
@@ -982,7 +1018,13 @@ export const MEALS = {
     "venuePhoto": "./images/venues/frici_papa.jpg",
     "url": "https://kisharang.hu/",
     "when": "5/1 傍晚或 5/2 午餐 · 約 NT$300–450",
-    "info": "【4.5★ · 官網明文不接受訂位 · 動線正中】聖史蒂芬聖殿步行 3 分鐘，往國會大廈與遊船碼頭必經路上！家庭式匈牙利燉肉與湯品口碑爆棚，11:30 或 17:30 錯峰幾乎免等。"
+    "info": "【4.5★ · 官網明文不接受訂位 · 動線正中】聖史蒂芬聖殿步行 3 分鐘，往國會大廈與遊船碼頭必經路上！家庭式匈牙利燉肉與湯品口碑爆棚，11:30 或 17:30 錯峰幾乎免等。",
+    "dishes": [
+      { "name": "Marhapörkölt galuskával（紅椒慢燉牛肉配麵疙瘩）", "note": "牛肉燉到入口即化、口碑招牌｜約 NT$240" },
+      { "name": "Rántott sajt（酥炸起司排配塔塔醬）", "note": "外脆內牽絲、不吃肉也超愛｜約 NT$200" },
+      { "name": "Hideg meggyleves（冰鎮酸櫻桃果湯）", "note": "匈牙利特色清爽開胃甜湯｜約 NT$120" }
+    ],
+    "orderTip": "11:30 或 17:30 錯峰入座免排隊，配現調新鮮檸檬蘇打（Limonádé）清爽超搭！"
   },
   "S-R1": {
     "name": "Augustiner Bräustübl Mülln（修道院啤酒大廳）",
@@ -990,7 +1032,13 @@ export const MEALS = {
     "venuePhoto": "./images/venues/augustiner.jpg",
     "url": "https://www.augustinerbier.at/en/",
     "when": "5/3 晚餐 · 約 NT$350–550",
-    "info": "【4.6★ · 2,400 席絕對免訂位 · 河岸順路】從米拉貝爾花園過河漫步 10 分鐘即達！室內 900＋戶外 1,500 席永遠有位，自己挑美食街烤豬腳、烤雞、蝴蝶餅配木桶現拉啤酒，高 CP 值又好玩！"
+    "info": "【4.6★ · 2,400 席絕對免訂位 · 河岸順路】從米拉貝爾花園過河漫步 10 分鐘即達！室內 900＋戶外 1,500 席永遠有位，自己挑美食街烤豬腳、烤雞、蝴蝶餅配木桶現拉啤酒，高 CP 值又好玩！",
+    "dishes": [
+      { "name": "Schweinshaxe（脆皮烤豬腳／烤豬肉）", "note": "美食走廊現切外酥內嫩｜約 €12–15" },
+      { "name": "Grillhendl（半隻香料現烤嫩雞）", "note": "皮香多汁配酸菜超涮嘴｜約 €9.5" },
+      { "name": "Brezel & Obatzda（蝴蝶餅配起司抹醬）", "note": "巴伐利亞經典下酒輕食｜約 €5" }
+    ],
+    "orderTip": "入口先自己拿陶杯沖冷水再去木桶櫃檯買 0.5L 修道院生啤（不喝酒可買蘋果氣泡飲），再逛美食街買熟食端去花園！"
   },
   "S-R2": {
     "name": "Balkan Grill Walter（4.9★ 百年 Bosna 烤腸）",
@@ -998,7 +1046,13 @@ export const MEALS = {
     "venuePhoto": "./images/salzburg.webp",
     "url": "https://www.salzburg.info/en/dining-shopping/restaurants/balkan-grill-walter_az_16468",
     "when": "5/6 午餐小吃 · 約 NT$150–250",
-    "info": "【4.9★ · 純現場免訂位 · 老城必經】糧食街 33 號拱廊小巷內，從大教堂往僧侶山步道正順路！外酥內嫩咖哩香料烤腸堡只賣 €4–5，排隊前進極快，想坐下用餐可順逛旁邊 Sternbräu 自助花園。"
+    "info": "【4.9★ · 純現場免訂位 · 老城必經】糧食街 33 號拱廊小巷內，從大教堂往僧侶山步道正順路！外酥內嫩咖哩香料烤腸堡只賣 €4–5，排隊前進極快，想坐下用餐可順逛旁邊 Sternbräu 自助花園。",
+    "dishes": [
+      { "name": "Original Bosna Nr. 1（招牌 1 號咖哩烤腸堡）", "note": "雙細香腸＋洋蔥＋荷蘭芹＋秘製咖哩粉｜約 €4.8" },
+      { "name": "Bosna Nr. 2（2 號芥末洋蔥版）", "note": "香氣更濃郁微嗆開胃｜約 €4.8" },
+      { "name": "Bosna Nr. 3（3 號番茄香料溫和版）", "note": "不愛辛辣洋蔥者的首選｜約 €4.8" }
+    ],
+    "orderTip": "直接點「Original Nummer Eins（1 號）」最經典！現烤脆白麵包趁熱吃超級香。"
   },
   "K-R1": {
     "name": "Fischerei St. Bartholomä（國王湖煙燻湖魚）",
@@ -1006,7 +1060,13 @@ export const MEALS = {
     "venuePhoto": "./images/venues/koenigssee_hut.jpg",
     "url": "https://www.fischerei-koenigssee.com/",
     "when": "5/4 午餐 · 約 NT$400–550",
-    "info": "【4.5★ · 純現場櫃檯買 · 教堂旁 2 分】聖巴多羅買紅蔥頭教堂旁百年漁屋，免訂位直接取餐坐湖邊木桌，現燻國王湖紅點鮭配黑麥麵包超鮮美。"
+    "info": "【4.5★ · 純現場櫃檯買 · 教堂旁 2 分】聖巴多羅買紅蔥頭教堂旁百年漁屋，免訂位直接取餐坐湖邊木桌，現燻國王湖紅點鮭配黑麥麵包超鮮美。",
+    "dishes": [
+      { "name": "Geräucherter Saibling（現燻國王湖紅點鮭）", "note": "國王湖特產、肉質細嫩完全無土味｜約 €14" },
+      { "name": "Geräucherte Forelle（現燻阿爾卑斯鱒魚）", "note": "附黑麥麵包與奶油、鮮甜彈牙｜約 €12.5" },
+      { "name": "Fischsemmel（煙燻魚片圓麵包堡）", "note": "輕食快吃首選、配湖景剛剛好｜約 €6.5" }
+    ],
+    "orderTip": "櫃檯點完直接端到湖邊木桌配紅蔥頭教堂美景！推薦搭無酒精德國小麥啤或蘋果氣泡汁。"
   },
   "H-R1": {
     "name": "Bräugasthof Hallstatt（湖畔現場酒館）",
@@ -1014,7 +1074,13 @@ export const MEALS = {
     "venuePhoto": "./images/venues/hallstatt_tavern.jpg",
     "url": "https://www.brauhaus-lobisser.com/",
     "when": "5/5 午餐 · 約 NT$450–650",
-    "info": "【4.1★ · 現場入座免訂位 · 碼頭往觀景點正路上】位在 Hallstatt Markt 碼頭北走 3 分鐘的必經湖岸路上，專賣奧地利鱒魚與炸豬排；若想更省時順路吃湖畔小吃攤 Maik's Heiße Hütte 只要 10 分鐘搞定！"
+    "info": "【4.1★ · 現場入座免訂位 · 碼頭往觀景點正路上】位在 Hallstatt Markt 碼頭北走 3 分鐘的必經湖岸路上，專賣奧地利鱒魚與炸豬排；若想更省時順路吃湖畔小吃攤 Maik's Heiße Hütte 只要 10 分鐘搞定！",
+    "dishes": [
+      { "name": "Hallstättersee Forelle（香煎當地湖鱒魚）", "note": "配奶油馬鈴薯、魚皮香酥鮮甜｜約 €22" },
+      { "name": "Wiener Schnitzel（奧地利炸豬排）", "note": "附越橘果醬與金黃薯條｜約 €18" },
+      { "name": "Kaspressknödelsuppe（起司煎丸子清湯）", "note": "阿爾卑斯山區經典暖胃湯｜約 €7.5" }
+    ],
+    "orderTip": "想吃更平價快速可改走 2 分去湖畔高分外帶攤 Maik's Heiße Hütte 點現烤咖哩腸堡（約 €9）！"
   },
   "C-R1": {
     "name": "Restaurace Depo（舊釀酒廠寬敞餐館）",
@@ -1022,7 +1088,13 @@ export const MEALS = {
     "venuePhoto": "./images/venues/krumlov_depo.jpg",
     "url": "https://www.depokrumlov.cz/en/",
     "when": "5/7 晚餐 · 約 NT$350–550",
-    "info": "【4.3★ · 大空間免訂位 · 下城堡順路】從城堡與斗篷橋下山走回 Pension Kristian 的必經路上！前身是釀酒廠倉庫、空間寬敞少排隊，新鮮槽裝皮爾森生啤配燉牛頰超讚，飯後走 5 分鐘回民宿。"
+    "info": "【4.3★ · 大空間免訂位 · 下城堡順路】從城堡與斗篷橋下山走回 Pension Kristian 的必經路上！前身是釀酒廠倉庫、空間寬敞少排隊，新鮮槽裝皮爾森生啤配燉牛頰超讚，飯後走 5 分鐘回民宿。",
+    "dishes": [
+      { "name": "Hovězí líčka（紅酒慢燉嫩牛頰）", "note": "配綿密馬鈴薯泥、招牌口碑菜｜約 NT$360" },
+      { "name": "Pečené vepřové koleno（波希米亞脆皮烤豬腳）", "note": "附芥末與辣根醬、雙人分食超飽｜約 NT$420" },
+      { "name": "Česnečka（捷克傳統大蒜起司熱湯）", "note": "加酥脆麵包丁、夜晚最暖胃｜約 NT$100" }
+    ],
+    "orderTip": "必搭新鮮槽裝皮爾森生啤（Tanková Plzeň）或不喝酒試捷克國民草本可樂 Kofola！"
   },
   "P-R1": {
     "name": "Havelská Koruna（老城百年捷克自助食堂）",
@@ -1030,7 +1102,13 @@ export const MEALS = {
     "venuePhoto": "./images/venues/havelska.jpg",
     "url": "https://www.havelska-koruna.com/en/",
     "when": "5/8、5/11 或 5/12 · 約 NT$220–350",
-    "info": "【4.5★ · 100% 純現場免訂位 · 老城回飯店順路】老城廣場走 3 分鐘！端餐盤指圖點餐超適合自由行新手，奶油燉牛肉 Svíčková 與燉肉配麵團只要台幣兩三百，翻桌超快，吃完搭地鐵或散步回 B&B Prague-City！"
+    "info": "【4.5★ · 100% 純現場免訂位 · 老城回飯店順路】老城廣場走 3 分鐘！端餐盤指圖點餐超適合自由行新手，奶油燉牛肉 Svíčková 與燉肉配麵團只要台幣兩三百，翻桌超快，吃完搭地鐵或散步回 B&B Prague-City！",
+    "dishes": [
+      { "name": "Svíčková na smetaně（捷克國菜奶油燉牛肉）", "note": "附鬆軟麵包片與酸甜蔓越莓醬｜約 NT$240" },
+      { "name": "Pečená kachna（波希米亞烤鴨腿配酸菜）", "note": "皮香肉嫩搭雙色捷克麵團超划算｜約 NT$280" },
+      { "name": "Hovězí guláš（捷克濃郁洋蔥燉牛肉）", "note": "重口味下飯、百元銅板價｜約 NT$230" }
+    ],
+    "orderTip": "進門先領白色紙卡，端餐盤看著圖片指菜點餐，吃完持卡去出口結帳對新手 100% 友善！"
   },
   "P-R2": {
     "name": "Kantýna（布拉格傳奇肉舖大食堂）",
@@ -1038,7 +1116,13 @@ export const MEALS = {
     "venuePhoto": "./images/venues/kantyna.jpg",
     "url": "https://www.kantyna.ambi.cz/en/",
     "when": "5/9 午後或 5/11・5/12 · 約 NT$400–650",
-    "info": "【4.6★ · 官方純 Walk-in 不收訂位 · 飯店走 7 分】百年銀行改建的捷克肉舖大食堂！拿紙卡現點現切烤豬肉、嫩牛排與湯品，14:00–16:30 錯峰幾乎免排隊，不喝咖啡也能大口吃肉超爽快！"
+    "info": "【4.6★ · 官方純 Walk-in 不收訂位 · 飯店走 7 分】百年銀行改建的捷克肉舖大食堂！拿紙卡現點現切烤豬肉、嫩牛排與湯品，14:00–16:30 錯峰幾乎免排隊，不喝咖啡也能大口吃肉超爽快！",
+    "dishes": [
+      { "name": "Pečený bůček / Krkovice（炭烤嫩豬五花／梅花排）", "note": "肉舖現烤現切多汁焦香｜約 NT$320" },
+      { "name": "Grilovaný hovězí steak（熟成捷克現煎牛排）", "note": "玻璃櫃挑部位秤重現煎、肉香四溢｜約 NT$450" },
+      { "name": "Hovězí tatarák（招牌生牛肉塔塔配大蒜吐司）", "note": "布拉格名菜（不敢吃生肉可改點牛肉清湯 Vývar）｜約 NT$340" }
+    ],
+    "orderTip": "進門領點餐紙卡！先找座位再直接去肉舖櫃檯選肉，最後統一結帳，17:30 前到免排隊。"
   },
   "P-R3": {
     "name": "U Černého vola（城堡旁黑牛百年啤酒屋）",
@@ -1046,15 +1130,27 @@ export const MEALS = {
     "venuePhoto": "./images/venues/cerny_vol.jpg",
     "url": "https://mapy.cz/s/kudepuzovo",
     "when": "5/10 城堡午餐 · 約 NT$250–400",
-    "info": "【4.5★ · 官方純 Walk-in 不收訂位 · 城堡出門 5 分】就在布拉格城堡西側廣場，逛完教堂與黃金巷順路吃在地超平價 Kozel 黑啤配捷克起司／豬腳／燉菜，吃完直接從小城區一路散步下山！"
+    "info": "【4.5★ · 官方純 Walk-in 不收訂位 · 城堡出門 5 分】就在布拉格城堡西側廣場，逛完教堂與黃金巷順路吃在地超平價 Kozel 黑啤配捷克起司／豬腳／燉菜，吃完直接從小城區一路散步下山！",
+    "dishes": [
+      { "name": "Smažený sýr（金黃酥炸起司排配塔塔醬）", "note": "捷克經典國民美食、熱熱牽絲｜約 NT$220" },
+      { "name": "Nakládaný hermelín（香料油醃卡門貝爾起司）", "note": "軟綿鹹香、啤酒屋必點小菜｜約 NT$170" },
+      { "name": "Hovězí guláš（黑啤濃燉牛肉）", "note": "逛完城堡補體力超平價｜約 NT$260" }
+    ],
+    "orderTip": "以口感綿密的超平價現拉 Kozel Černý 黑啤聞名，備妥捷克克朗現金結帳最順暢！"
   },
   "P-R4": {
     "name": "Alma Prague（米其林必比登平價午間菜單）",
     "dishPhoto": "./images/food/alma_bib.jpg",
     "venuePhoto": "./images/venues/alma_prague.jpg",
     "url": "https://www.almaprague.cz/en/",
-    "when": "5/12 週三午餐 · 約 NT$440–580",
-    "info": "【米其林必比登 · 吧台免訂位 · 老城順路】週一～週六 11:30–15:00 午間菜單主餐僅 315–415 CZK（約 NT$440–580），吧台區歡迎現場 Walk-in 免訂位！5/11 逛完高堡回市中心順吃，無痛解鎖歐洲必比登。"
+    "when": "5/11 週二午餐 · 約 NT$440–580",
+    "info": "【米其林必比登 · 吧台免訂位 · 老城順路】週一～週六 11:30–15:00 午間菜單主餐僅 315–415 CZK（約 NT$440–580），吧台區歡迎現場 Walk-in 免訂位！5/11 逛完高堡回市中心順吃，無痛解鎖歐洲必比登。",
+    "dishes": [
+      { "name": "Polední menu 主餐（每日主廚當季捷克主菜）", "note": "必比登午間限定、高質感平價｜315–415 CZK" },
+      { "name": "Polévka dne（主廚每日手熬季節濃湯）", "note": "搭午間主餐加購最划算｜約 NT$140" },
+      { "name": "Domácí limonáda（自製季節鮮果氣泡飲）", "note": "天然發酵果香清爽無咖啡因｜約 NT$110" }
+    ],
+    "orderTip": "11:45 進場直接說「Lunch menu at the bar, walk-in」免訂位，輕鬆用 NT$500 解鎖米其林必比登！"
   }
 };
 
