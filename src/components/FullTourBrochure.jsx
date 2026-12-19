@@ -191,7 +191,7 @@ export function FullTourBrochure({
             />
             <figcaption>
               <span>奧地利・匈牙利・德國・捷克</span>
-              <strong>100% 大眾運輸・免訂位順路美食・86 處座標</strong>
+              <strong>100% 大眾運輸・精選順路美食・91 處座標</strong>
             </figcaption>
           </figure>
         </div>

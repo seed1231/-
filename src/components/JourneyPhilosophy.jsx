@@ -20,9 +20,9 @@ const PILLARS = [
   {
     num: '02',
     en: 'GASTRONOMY',
-    title: '免訂位・非咖啡・順路餐桌',
+    title: '在地精選・順路餐桌',
     metric: '16 間在地名店 · 含 NT$500 必比登',
-    desc: '嚴選純現場不排長隊的在地啤酒館、百年肉舖食堂與熱肉餅堡（保留 Leberkas-Pepi、Kantýna，並納入布拉格 Alma 平日必比登午間菜單）。',
+    desc: '嚴選翻桌快、高評價的在地啤酒館、百年肉舖食堂與熱肉餅堡（包含 Leberkas-Pepi、Kantýna，以及布拉格 Alma 平日必比登午間菜單）。',
     Icon: ForkKnife,
     actionLabel: '看 16 間順路美食',
     target: 'dossier',
