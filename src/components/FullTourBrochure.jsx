@@ -4,16 +4,12 @@ import {
   ArrowRight,
   ArrowSquareOut,
   Bed,
-  Boat,
-  Bus,
   Compass,
-  Footprints,
   ForkKnife,
   MapPin,
   NavigationArrow,
   Printer,
   Train,
-  Tram,
 } from '@phosphor-icons/react';
 import {
   DAYS,
@@ -30,22 +26,8 @@ import {
   GEO_PLACES,
   KARLOVY_VARY_PLACE_IDS,
   buildFullDayGoogleMapsUrl,
-  classifyTransitLeg,
-  getLegTransitHint,
 } from '../data/geoPlaces';
 import { DAILY_LANDMARKS, LANDMARKS, PHOTOS } from '../data/media';
-
-function ModeIcon({ mode, size = 12 }) {
-  if (mode === 'train') return <Train size={size} weight="bold" aria-hidden="true" />;
-  if (mode === 'metro') return <Tram size={size} weight="bold" aria-hidden="true" />;
-  if (mode === 'bus') return <Bus size={size} weight="bold" aria-hidden="true" />;
-  if (mode === 'boat') return <Boat size={size} weight="bold" aria-hidden="true" />;
-  return <Footprints size={size} weight="bold" aria-hidden="true" />;
-}
-
-function cleanName(name = '') {
-  return name.replace(/\s*\([^)]*\)/g, '').trim();
-}
 
 function getDayPhoto(bodyIndex, city, isAltSalzburg, isKarlovyVary) {
   const key = isAltSalzburg
@@ -393,41 +375,6 @@ export function FullTourBrochure({
                     </button>
                   </div>
                 </header>
-
-                {/* Inline Schematic Transit Route Strip for This Day */}
-                {places.length > 0 && (
-                  <div className="brochure-route-strip" aria-label={`Day ${idx + 1} 搭車與景點動線示意`}>
-                    {places.map((p, pIdx) => {
-                      const nextPlace = pIdx < places.length - 1 ? places[pIdx + 1] : null;
-                      const hint = nextPlace ? getLegTransitHint(p.id, nextPlace.id) : null;
-                      const transit = hint ? classifyTransitLeg(hint) : null;
-
-                      return (
-                        <div key={p.id} className="brochure-rnode-wrap">
-                          <button
-                            type="button"
-                            className={`brochure-rnode is-cat-${p.category}`}
-                            onClick={() => onOpenPlaceInGoogleMap(p.id)}
-                            title={`在 Google 地圖查看：${p.name}`}
-                          >
-                            <span className="rnode-idx">{String(pIdx + 1).padStart(2, '0')}</span>
-                            <span className="rnode-label">{cleanName(p.name)}</span>
-                          </button>
-
-                          {transit && (
-                            <span
-                              className={`brochure-rleg is-mode-${transit.mode}`}
-                              title={hint}
-                            >
-                              <ModeIcon mode={transit.mode} size={11} />
-                              <span>{hint}</span>
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
 
                 {/* Two-Column Visual + Hourly Highlights */}
                 <div className="brochure-day-body">
