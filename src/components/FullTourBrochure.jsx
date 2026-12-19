@@ -447,7 +447,7 @@ export function FullTourBrochure({
 
                   <div className="brochure-schedule-wrap">
                     <ol className="brochure-schedule-list">
-                      {schedule.slice(0, 4).map((slot, sIdx) => (
+                      {schedule.map((slot, sIdx) => (
                         <li key={`${d.id}-${sIdx}`}>
                           <time>{slot.time}</time>
                           <div>
@@ -457,22 +457,6 @@ export function FullTourBrochure({
                         </li>
                       ))}
                     </ol>
-                    {schedule.length > 4 && (
-                      <details className="brochure-more-slots">
-                        <summary>展開其餘 {schedule.length - 4} 個時段</summary>
-                        <ol className="brochure-schedule-list is-more">
-                          {schedule.slice(4).map((slot, sIdx) => (
-                            <li key={`${d.id}-more-${sIdx}`}>
-                              <time>{slot.time}</time>
-                              <div>
-                                <strong>{slot.title}</strong>
-                                <p>{slot.detail}</p>
-                              </div>
-                            </li>
-                          ))}
-                        </ol>
-                      </details>
-                    )}
                   </div>
                 </div>
 
