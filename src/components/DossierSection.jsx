@@ -50,8 +50,19 @@ function googleMapSearch(query) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-export function DossierSection({ onJumpToDay, onOpenPlaceInGoogleMap, reducedMotion }) {
-  const [activeTab, setActiveTab] = useState('stays');
+export function DossierSection({
+  activeTab: controlledTab,
+  onTabChange,
+  onJumpToDay,
+  onOpenPlaceInGoogleMap,
+  reducedMotion,
+}) {
+  const [internalTab, setInternalTab] = useState('stays');
+  const activeTab = controlledTab || internalTab;
+  const setActiveTab = (next) => {
+    setInternalTab(next);
+    onTabChange?.(next);
+  };
   const [cityFilter, setCityFilter] = useState('全部');
   const sectionRef = useRef(null);
 

@@ -30,6 +30,7 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState(parsePageFromHash);
   // Default Map view directly to Google Maps Guided Tour Planner for first-time travelers
   const [mapMode, setMapMode] = useState('google');
+  const [dossierTab, setDossierTab] = useState('stays');
   const [focusedPlaceId, setFocusedPlaceId] = useState(null);
   const [tourTrigger, setTourTrigger] = useState(0);
   const [showBackTop, setShowBackTop] = useState(false);
@@ -72,8 +73,11 @@ export default function App() {
   }, []);
 
   const navigateTo = useCallback(
-    (pageId) => {
+    (pageId, options = {}) => {
       const target = VALID_PAGES.has(pageId) ? pageId : 'home';
+      if (target === 'dossier' && options.tab) {
+        setDossierTab(options.tab);
+      }
       setCurrentPage(target);
       const nextHash = target === 'home' ? '#/' : `#/${target}`;
       if (window.location.hash !== nextHash) {
@@ -228,6 +232,8 @@ export default function App() {
 
         {currentPage === 'dossier' && (
           <DossierSection
+            activeTab={dossierTab}
+            onTabChange={setDossierTab}
             onJumpToDay={handleJumpToDay}
             onOpenPlaceInGoogleMap={handleOpenPlaceInGoogleMap}
             reducedMotion={reducedMotion}

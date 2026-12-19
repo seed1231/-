@@ -16,6 +16,7 @@ const PILLARS = [
     Icon: Bed,
     actionLabel: '查雙人房與訂房連結',
     target: 'dossier',
+    targetOptions: { tab: 'stays' },
   },
   {
     num: '02',
@@ -26,6 +27,7 @@ const PILLARS = [
     Icon: ForkKnife,
     actionLabel: '看 16 間順路美食',
     target: 'dossier',
+    targetOptions: { tab: 'meals' },
   },
   {
     num: '03',
@@ -34,7 +36,7 @@ const PILLARS = [
     metric: '火車・地鐵・跨境公車・遊船・纜車',
     desc: '全程免開車、免叫車。從機場 Railjet、百年黃線 M1、德國 840 跨境公車、DDSG 瓦豪遊船到布拉格全新玻璃車頂佩特任山纜車，每段皆附示意圖。',
     Icon: Train,
-    actionLabel: '看 86 處座標與示意圖',
+    actionLabel: '看 91 處座標與 Google 地圖',
     target: 'map',
   },
   {
@@ -94,7 +96,7 @@ export function JourneyPhilosophy({ onNavigate, reducedMotion }) {
 
           <div className="sp-manifesto-right">
             <p>
-              借鏡高端精品慢旅的節奏與留白美學，將奧地利、匈牙利、德國與捷克四國 22 天精華濃縮成一份真正好讀、好走的純大眾運輸行程。不趕打卡、不排長隊、不綁餐廳訂位，把時間留給清晨無人的查理大橋、多瑙河晚風與阿爾卑斯湖光。
+              借鏡高端精品慢旅的節奏與留白美學，將奧地利、匈牙利、德國與捷克四國 22 天精華濃縮成一份真正好讀、好走的純大眾運輸行程。不趕打卡、不排長隊，把時間留給清晨無人的查理大橋、多瑙河晚風與阿爾卑斯湖光。
             </p>
             <div className="sp-manifesto-actions">
               <button
@@ -112,7 +114,7 @@ export function JourneyPhilosophy({ onNavigate, reducedMotion }) {
 
         {/* Four Editorial Pillars */}
         <div className="sp-pillars-grid">
-          {PILLARS.map(({ num, en, title, metric, desc, Icon, actionLabel, target }) => (
+          {PILLARS.map(({ num, en, title, metric, desc, Icon, actionLabel, target, targetOptions }) => (
             <article key={num} className="sp-pillar-card">
               <div className="sp-pillar-top">
                 <span className="sp-pillar-num">{num}</span>
@@ -129,7 +131,7 @@ export function JourneyPhilosophy({ onNavigate, reducedMotion }) {
               <button
                 type="button"
                 className="sp-pillar-link"
-                onClick={() => onNavigate(target)}
+                onClick={() => onNavigate(target, targetOptions)}
               >
                 <span>{actionLabel}</span>
                 <ArrowRight size={14} weight="regular" aria-hidden="true" />
