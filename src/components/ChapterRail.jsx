@@ -2,17 +2,22 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { ArrowUpRight } from '@phosphor-icons/react';
+import { ArrowUpRight, Cube, Play } from '@phosphor-icons/react';
 import { CHAPTERS } from '../data/media';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
  * Narrative 6-chapter destination rail:
- * - Desktop: rhythmic asymmetric editorial 3x2 grid with staggered GSAP ScrollTrigger reveal
- * - Mobile: smooth native horizontal scroll-snap gallery cards
+ * - GSAP Clip-Path Editorial Curtain reveal + subtle 3D specular tilt on hover
+ * - Direct 3D Central Europe Flyover showcase banner
  */
-export function ChapterRail({ activeDayIndex, onSelectChapter, reducedMotion }) {
+export function ChapterRail({
+  activeDayIndex,
+  onSelectChapter,
+  onStartAtlasTour,
+  reducedMotion,
+}) {
   const sectionRef = useRef(null);
 
   useGSAP(
@@ -24,7 +29,22 @@ export function ChapterRail({ activeDayIndex, onSelectChapter, reducedMotion }) 
         {
           opacity: 1,
           y: 0,
-          duration: 0.7,
+          duration: 0.72,
+          stagger: 0.08,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 80%',
+            once: true,
+          },
+        }
+      );
+      gsap.fromTo(
+        '.chapter-media',
+        { clipPath: 'inset(12% 0% 0% 0% round 8px)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 8px)',
+          duration: 0.85,
           stagger: 0.08,
           ease: 'power3.out',
           scrollTrigger: {
@@ -38,14 +58,42 @@ export function ChapterRail({ activeDayIndex, onSelectChapter, reducedMotion }) 
     { scope: sectionRef, dependencies: [reducedMotion] }
   );
 
+  // Subtle GPU 3D tilt + warm specular glare on desktop hover
+  const handleCardMove = (e) => {
+    if (reducedMotion) return;
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const rotY = (px - 0.5) * 6.5;
+    const rotX = (0.5 - py) * 5.5;
+    card.style.setProperty('--mx', `${Math.round(px * 100)}%`);
+    card.style.setProperty('--my', `${Math.round(py * 100)}%`);
+    card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+  };
+
+  const handleCardLeave = (e) => {
+    const card = e.currentTarget;
+    card.style.transform = '';
+  };
+
   return (
     <section id="chapters" ref={sectionRef} className="chapters-section" aria-labelledby="chapters-title">
       <div className="shell">
         <div className="chapters-head">
-          <h2 id="chapters-title" className="section-title">
-            六段旅程章節
-          </h2>
-          <p className="section-sub">點選任一章節，立即跳至該城市首日行程與立體地圖焦點。</p>
+          <div>
+            <h2 id="chapters-title" className="section-title">
+              六段旅程章節
+            </h2>
+            <p className="section-sub">點選任一章節，立即跳至該城市首日行程與立體地圖焦點。</p>
+          </div>
+          {onStartAtlasTour && (
+            <button type="button" className="atlas-flyover-pill" onClick={onStartAtlasTour}>
+              <Cube size={16} weight="bold" aria-hidden="true" />
+              <span>體驗 Three.js 3D 立體航線巡禮</span>
+              <Play size={13} weight="fill" aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         <div className="chapters-track" role="list">
@@ -57,9 +105,12 @@ export function ChapterRail({ activeDayIndex, onSelectChapter, reducedMotion }) 
                 key={chapter.code}
                 type="button"
                 role="listitem"
-                className={`chapter-card ${isCurrent ? 'is-current' : ''}`}
+                className={`chapter-card is-tilt-card ${isCurrent ? 'is-current' : ''}`}
+                onMouseMove={handleCardMove}
+                onMouseLeave={handleCardLeave}
                 onClick={() => onSelectChapter(chapter.startIndex, chapter.city)}
               >
+                <span className="card-glare" aria-hidden="true" />
                 <div className="chapter-media">
                   <img
                     src={chapter.photo}

@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Bed,
   BookOpenText,
   CalendarDots,
+  Checks,
   Compass,
   House,
+  MagnifyingGlass,
   MapTrifold,
 } from '@phosphor-icons/react';
 
@@ -16,15 +18,41 @@ export const PAGES = [
   { id: 'dossier', hash: '#/dossier', label: '住宿與餐桌', shortLabel: '住・食', Icon: Bed },
 ];
 
-export function Header({ currentPage, onNavigate }) {
+export function Header({
+  currentPage,
+  onNavigate,
+  onOpenSearch,
+  onOpenChecklist,
+  checklistDone = 0,
+  checklistTotal = 12,
+}) {
   const [scrolled, setScrolled] = useState(false);
+  const progressRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled(y > 36);
+      if (progressRef.current) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docH > 80 ? Math.min(1, Math.max(0, y / docH)) : 0;
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [currentPage]);
 
   const isSolid = currentPage !== 'home' || scrolled;
 
@@ -68,9 +96,35 @@ export function Header({ currentPage, onNavigate }) {
             })}
           </nav>
 
-          <div className="header-meta">
-            <span className="season-pill">2027.04.25 — 05.16</span>
+          <div className="header-tools">
+            <button
+              type="button"
+              className="hdr-tool-btn is-search"
+              onClick={onOpenSearch}
+              aria-label="全站快速搜尋（快捷鍵 Command+K）"
+            >
+              <MagnifyingGlass size={15} weight="bold" aria-hidden="true" />
+              <span className="hdr-tool-label">搜尋</span>
+              <kbd className="hdr-kbd">⌘K</kbd>
+            </button>
+
+            <button
+              type="button"
+              className={`hdr-tool-btn is-checklist ${checklistDone === checklistTotal ? 'is-complete' : ''}`}
+              onClick={onOpenChecklist}
+              aria-label={`開啟行前預訂清單，已完成 ${checklistDone} / ${checklistTotal} 項`}
+            >
+              <Checks size={15} weight="bold" aria-hidden="true" />
+              <span>
+                行前 {checklistDone}/{checklistTotal}
+              </span>
+            </button>
           </div>
+        </div>
+
+        {/* 60fps Champagne Gold Scroll Progress Line */}
+        <div className="header-scroll-track" aria-hidden="true">
+          <div ref={progressRef} className="header-scroll-fill" />
         </div>
       </header>
 

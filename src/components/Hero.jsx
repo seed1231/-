@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { ArrowRight, BookOpenText, MapPinLine, Play } from '@phosphor-icons/react';
+import { ArrowRight, BookOpenText, Cube, MapPinLine, Play } from '@phosphor-icons/react';
 import { HeroScene } from './HeroScene';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -24,10 +24,10 @@ const HERO_SLIDES = [
   },
   {
     code: '03',
-    place: '查理大橋 · 捷克布拉格',
-    caption: '清晨六點半的金色河岸與百塔天際線',
-    src: './images/prague.webp',
-    pos: '50% 46%',
+    place: '布拉格城堡 · 捷克',
+    caption: '伏爾塔瓦河金色陽光與查理大橋百塔天際線',
+    src: './images/days/day16_prague_castle.jpg',
+    pos: '50% 44%',
   },
   {
     code: '04',
@@ -37,6 +37,14 @@ const HERO_SLIDES = [
     pos: '50% 44%',
   },
 ];
+
+const SLIDE_MS = 7000;
+
+function getCountdownDays() {
+  const depart = new Date('2027-04-25T23:35:00+08:00').getTime();
+  const diff = Math.ceil((depart - Date.now()) / (1000 * 60 * 60 * 24));
+  return diff > 0 ? diff : null;
+}
 
 export function Hero({
   reducedMotion,
@@ -49,14 +57,46 @@ export function Hero({
   const bgRef = useRef(null);
   const contentRef = useRef(null);
   const [slideIdx, setSlideIdx] = useState(0);
+  const daysLeft = useMemo(() => getCountdownDays(), []);
 
   // Serene luxury editorial backdrop cross-fade (every 7s, pauses when reducedMotion)
   useEffect(() => {
     if (reducedMotion) return undefined;
     const timer = window.setInterval(() => {
       setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 7000);
+    }, SLIDE_MS);
     return () => window.clearInterval(timer);
+  }, [reducedMotion]);
+
+  // GSAP Magnetic Hover on Hero CTA buttons (desktop fine pointer only)
+  useEffect(() => {
+    if (reducedMotion || !heroRef.current) return undefined;
+    if (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches) {
+      return undefined;
+    }
+    const btns = Array.from(heroRef.current.querySelectorAll('.is-magnetic'));
+    const cleanups = btns.map((btn) => {
+      const qx = gsap.quickTo(btn, 'x', { duration: 0.42, ease: 'power3.out' });
+      const qy = gsap.quickTo(btn, 'y', { duration: 0.42, ease: 'power3.out' });
+      const onMove = (e) => {
+        const rect = btn.getBoundingClientRect();
+        const rx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+        const ry = (e.clientY - (rect.top + rect.height / 2)) * 0.28;
+        qx(rx);
+        qy(ry);
+      };
+      const onLeave = () => {
+        qx(0);
+        qy(0);
+      };
+      btn.addEventListener('pointermove', onMove);
+      btn.addEventListener('pointerleave', onLeave);
+      return () => {
+        btn.removeEventListener('pointermove', onMove);
+        btn.removeEventListener('pointerleave', onLeave);
+      };
+    });
+    return () => cleanups.forEach((fn) => fn());
   }, [reducedMotion]);
 
   useGSAP(
@@ -68,21 +108,15 @@ export function Hero({
         .fromTo(
           '.hero-line-inner',
           { yPercent: 60, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.58, stagger: 0.08 },
+          { yPercent: 0, opacity: 1, duration: 0.62, stagger: 0.09 },
           '-=0.28'
         )
-        .fromTo('.hero-lead', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.44 }, '-=0.34')
+        .fromTo('.hero-lead', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.46 }, '-=0.34')
         .fromTo(
           '.hero-actions > *',
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.38, stagger: 0.06 },
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.4, stagger: 0.06 },
           '-=0.3'
-        )
-        .fromTo(
-          '.hero-telemetry-item',
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.36, stagger: 0.05 },
-          '-=0.34'
         );
 
       if (bgRef.current) {
@@ -128,7 +162,7 @@ export function Hero({
               src={slide.src}
               alt=""
               fetchPriority={i === 0 ? 'high' : 'auto'}
-              className={`hero-photo hero-slide-img ${i === slideIdx ? 'is-active' : ''}`}
+              className={`hero-photo hero-slide-img ${i === slideIdx ? 'is-active is-kenburns' : ''}`}
               style={{ objectPosition: slide.pos }}
             />
           ))}
@@ -139,10 +173,15 @@ export function Hero({
 
       <div ref={contentRef} className="shell hero-grid sp-hero-grid">
         <div className="hero-copy">
-          <p className="hero-eyebrow eyebrow">
+          <div className="hero-eyebrow eyebrow">
             <span className="eyebrow-rule" aria-hidden="true" />
-            CENTRAL EUROPE · 2027.04.25 — 05.16
-          </p>
+            <span>CENTRAL EUROPE · 2027.04.25 — 05.16</span>
+            {daysLeft && (
+              <span className="hero-countdown-pill">
+                距離出發 <strong>{daysLeft}</strong> 天
+              </span>
+            )}
+          </div>
 
           <h1 id="hero-title" className="hero-title sp-hero-title">
             <span className="hero-line">
@@ -154,29 +193,34 @@ export function Hero({
           </h1>
 
           <p className="hero-lead">
-            維也納、布達佩斯、國王湖、哈修塔特、庫倫洛夫、布拉格與瓦豪河谷——為首次自由行整理的極簡清晰路線手冊。
+            維也納、布達佩斯、國王湖、哈修塔特、庫倫洛夫、布拉格與瓦豪河谷——結合真實 Google 路線地圖、3D 立體地形航線與 22 天實景手冊。
           </p>
 
           <div className="hero-actions">
-            <button type="button" className="btn-primary" onClick={onOpenFullBrochure}>
+            <button type="button" className="btn-primary is-magnetic" onClick={onOpenFullBrochure}>
               <BookOpenText size={17} weight="regular" aria-hidden="true" />
               <span>一頁預覽 22 日全行程</span>
               <ArrowRight size={16} weight="regular" aria-hidden="true" />
             </button>
-            <button type="button" className="btn-ghost" onClick={onOpenItinerary}>
-              <span>每日互動與路線示意圖</span>
+            <button type="button" className="btn-ghost is-magnetic" onClick={onStartAtlasTour}>
+              <Cube size={16} weight="bold" aria-hidden="true" />
+              <span>啟動 3D 飛行巡禮</span>
+              <Play size={13} weight="fill" aria-hidden="true" />
+            </button>
+            <button type="button" className="btn-text-subtle" onClick={onOpenItinerary}>
+              <span>每日互動行程</span>
             </button>
             <button type="button" className="btn-text-subtle" onClick={onOpenGoogleMap}>
               <MapPinLine size={15} weight="regular" aria-hidden="true" />
-              <span>地圖與座標</span>
+              <span>91 處座標</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* SP Collection Style Bottom Showcase Bar & Scene Switcher */}
+      {/* SP Collection Style Bottom Showcase Bar & Animated Progress Switcher */}
       <div className="shell hero-footer-bar sp-hero-footer">
-        <div className="sp-slide-caption">
+        <div className="sp-slide-caption" key={activeSlide.code}>
           <span className="sp-slide-code">{activeSlide.code}</span>
           <strong>{activeSlide.place}</strong>
           <span className="sp-slide-sep" aria-hidden="true">·</span>
@@ -194,6 +238,9 @@ export function Hero({
               onClick={() => setSlideIdx(idx)}
             >
               <span>{s.code}</span>
+              {idx === slideIdx && !reducedMotion && (
+                <i className="sp-slide-progress" aria-hidden="true" />
+              )}
             </button>
           ))}
         </div>

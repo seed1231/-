@@ -1,0 +1,224 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Bed,
+  CalendarDots,
+  ForkKnife,
+  MagnifyingGlass,
+  MapPin,
+  X,
+} from '@phosphor-icons/react';
+import { DAYS, HOURLY, MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
+import { ALL_GEO_PLACES } from '../data/geoPlaces';
+
+const QUICK_TAGS = ['鹽礦', '炸豬排', '塞切尼溫泉', '退稅', 'B&B', '必比登', '哈修塔特', '瓦豪'];
+
+export function CommandSearch({
+  isOpen,
+  onClose,
+  onJumpToDay,
+  onOpenDossierTab,
+  onOpenPlaceInGoogleMap,
+}) {
+  const [query, setQuery] = useState('');
+  const [activeIdx, setActiveIdx] = useState(0);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setQuery('');
+      setActiveIdx(0);
+      window.setTimeout(() => inputRef.current?.focus(), 40);
+    }
+  }, [isOpen]);
+
+  // Build unified search index across 22 days, 16 restaurants + 48 dishes, 6 stays, and 91 GPS places
+  const index = useMemo(() => {
+    const items = [];
+
+    DAYS.forEach((d, idx) => {
+      const slots = HOURLY[d.id] || [];
+      const slotText = slots.map((s) => `${s.title} ${s.detail} ${s.cost || ''}`).join(' ');
+      items.push({
+        id: `day-${idx}`,
+        type: 'day',
+        badge: `Day ${String(idx + 1).padStart(2, '0')} · ${d.day}`,
+        title: `${d.city}｜${d.title}`,
+        sub: d.summary?.[2] || d.summary?.[1] || '',
+        haystack: `day ${idx + 1} ${d.day} ${d.city} ${d.title} ${slotText}`.toLowerCase(),
+        action: () => onJumpToDay(idx),
+      });
+    });
+
+    Object.entries(MEALS).forEach(([code, m]) => {
+      const city = MEAL_CITIES[code[0]] || '';
+      const dishNames = (m.dishes || []).map((x) => `${x.name} ${x.note}`).join(' ');
+      items.push({
+        id: `meal-${code}`,
+        type: 'meal',
+        badge: `美食 · ${city}`,
+        title: m.name,
+        sub: m.dishes?.[0]?.name ? `必點：${m.dishes.map((d) => d.name.split('（')[0]).join(' / ')}` : m.when,
+        haystack: `${code} ${city} ${m.name} ${m.when} ${m.info} ${dishNames} ${m.orderTip || ''}`.toLowerCase(),
+        action: () => onOpenDossierTab('meals'),
+      });
+    });
+
+    Object.entries(STAYS).forEach(([code, s]) => {
+      items.push({
+        id: `stay-${code}`,
+        type: 'stay',
+        badge: `住宿 · ${s.city}`,
+        title: s.name,
+        sub: `${s.dates} · ${s.price}`,
+        haystack: `${code} ${s.city} ${s.name} ${s.dates} ${s.station} ${s.price} ${s.info}`.toLowerCase(),
+        action: () => onOpenDossierTab('stays'),
+      });
+    });
+
+    ALL_GEO_PLACES.forEach((p) => {
+      if (p.category === 'hotel' || p.category === 'meal') return;
+      items.push({
+        id: `geo-${p.id}`,
+        type: 'place',
+        badge: `座標 · ${p.city}`,
+        title: p.name,
+        sub: p.note || p.en,
+        haystack: `${p.city} ${p.name} ${p.en || ''} ${p.note || ''}`.toLowerCase(),
+        action: () => onOpenPlaceInGoogleMap(p.id),
+      });
+    });
+
+    return items;
+  }, [onJumpToDay, onOpenDossierTab, onOpenPlaceInGoogleMap]);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      // Curated starter highlights when empty
+      return [
+        index[1], // Day 2 Vienna
+        index[5], // Day 6 Széchenyi
+        index[9], // Day 10 Königssee + Salt Mine
+        index[10], // Day 11 Hallstatt
+        index[14], // Day 15 Prague Charles Bridge
+        index[19], // Day 20 Wachau
+      ].filter(Boolean);
+    }
+    const tokens = q.split(/\s+/).filter(Boolean);
+    return index
+      .filter((item) => tokens.every((t) => item.haystack.includes(t)))
+      .slice(0, 12);
+  }, [query, index]);
+
+  useEffect(() => {
+    setActiveIdx(0);
+  }, [query]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setActiveIdx((i) => (results.length ? (i + 1) % results.length : 0));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setActiveIdx((i) => (results.length ? (i - 1 + results.length) % results.length : 0));
+      } else if (e.key === 'Enter' && results[activeIdx]) {
+        e.preventDefault();
+        results[activeIdx].action();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, results, activeIdx, onClose]);
+
+  if (!isOpen) return null;
+
+  const renderIcon = (type) => {
+    if (type === 'meal') return <ForkKnife size={16} weight="bold" aria-hidden="true" />;
+    if (type === 'stay') return <Bed size={16} weight="bold" aria-hidden="true" />;
+    if (type === 'place') return <MapPin size={16} weight="bold" aria-hidden="true" />;
+    return <CalendarDots size={16} weight="bold" aria-hidden="true" />;
+  };
+
+  return (
+    <div
+      className="cmd-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="全站快速搜尋"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="cmd-modal">
+        <div className="cmd-input-row">
+          <MagnifyingGlass size={19} weight="bold" className="cmd-search-icon" aria-hidden="true" />
+          <input
+            ref={inputRef}
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="搜景點、餐廳、必點菜、飯店、車票或日期（例如：鹽礦、炸豬排、退稅）..."
+            className="cmd-input"
+            aria-label="輸入搜尋關鍵字"
+          />
+          <button type="button" className="cmd-close-btn" onClick={onClose} aria-label="關閉搜尋">
+            <X size={17} weight="bold" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="cmd-quick-tags" role="group" aria-label="熱門搜尋建議">
+          {QUICK_TAGS.map((tag) => (
+            <button
+              key={tag}
+              type="button"
+              className="cmd-tag-btn"
+              onClick={() => setQuery(tag)}
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
+
+        <div className="cmd-results" role="listbox">
+          {results.length > 0 ? (
+            results.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                role="option"
+                aria-selected={idx === activeIdx}
+                className={`cmd-result-item ${idx === activeIdx ? 'is-active' : ''}`}
+                onMouseEnter={() => setActiveIdx(idx)}
+                onClick={() => {
+                  item.action();
+                  onClose();
+                }}
+              >
+                <span className={`cmd-item-ico is-${item.type}`}>{renderIcon(item.type)}</span>
+                <span className="cmd-item-copy">
+                  <strong>{item.title}</strong>
+                  <small>{item.sub}</small>
+                </span>
+                <span className="cmd-item-badge">{item.badge}</span>
+              </button>
+            ))
+          ) : (
+            <p className="cmd-empty">找不到「{query}」相關行程，試試搜尋城市、景點或菜名。</p>
+          )}
+        </div>
+
+        <div className="cmd-footer">
+          <span>↑↓ 切換結果</span>
+          <span>Enter 立即跳轉</span>
+          <span>ESC 關閉</span>
+        </div>
+      </div>
+    </div>
+  );
+}
