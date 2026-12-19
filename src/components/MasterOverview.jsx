@@ -105,7 +105,7 @@ const INTERCITY_LEGS = [
     mode: 'train',
     route: 'Wien Hbf ↔ 瓦豪河谷遊船・梅爾克修道院',
     time: '08:30 火車 1h｜13:50 DDSG 順流遊船',
-    detail: '【省法 A：單買火車＋DDSG 遊船】免費拍梅爾克修道院外觀與花園（省 €18）→ 順流遊船 → 杜倫施坦藍塔小鎮',
+    detail: '單買 ÖBB 區域火車＋DDSG 順流遊船：梅爾克修道院外觀花園 → 瓦豪多瑙河遊船 → 杜倫施坦藍塔小鎮',
     status: '規劃時間',
     source: 'https://www.ddsg-blue-danube.at/en/wachau/',
     placeId: 'melk-abbey',

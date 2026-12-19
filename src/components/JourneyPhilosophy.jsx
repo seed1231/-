@@ -10,9 +10,9 @@ const PILLARS = [
   {
     num: '01',
     en: 'ACCOMMODATION',
-    title: '超省高分・連鎖精選旅宿',
+    title: '高分精選・連鎖旅宿',
     metric: '19 晚約 NT$50,450 · 8.4–9.6★',
-    desc: '全面升級高 CP 值 B&B Hotels 連鎖（官網 B&me 會員再省 8–10%）與庫倫洛夫 9.6★ 民宿，雙人每晚僅 NT$2,100–3,200、全可免費取消，含機票總旅費約 NT$10.3 萬／人。',
+    desc: '精選 B&B Hotels 連鎖飯店與庫倫洛夫 9.6★ 民宿，雙人房每晚約 NT$2,100–3,200、全可免費取消，鄰近車站與電車樞紐，含機票總旅費約 NT$10.3 萬／人。',
     Icon: Bed,
     actionLabel: '查雙人房與訂房連結',
     target: 'dossier',

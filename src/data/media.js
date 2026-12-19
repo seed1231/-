@@ -157,7 +157,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Hallstatt',
     coords: '47.56° N, 13.65° E',
-    note: '週三平日搭站渡進村，沿免費平路湖岸拍最經典明信片湖景（省 €24 纜車）。',
+    note: '週三平日搭站渡進村，沿平路湖岸拍最經典明信片湖景與木屋老街。',
   },
   瓦豪河谷: {
     photoIndex: 7,
@@ -165,7 +165,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Wachau Valley',
     coords: '48.3958° N, 15.5204° E',
-    note: '5/14 瓦豪省法 A：單買火車＋DDSG 順流遊船，免費拍梅爾克修道院外觀與杜倫施坦藍塔。',
+    note: '5/14 搭 ÖBB 區域火車與 DDSG 順流遊船，欣賞梅爾克修道院花園與杜倫施坦藍塔小鎮。',
   },
   卡羅維瓦利: {
     photoIndex: 8,
