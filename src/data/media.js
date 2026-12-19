@@ -117,7 +117,7 @@ export const LANDMARKS = {
     country: '匈牙利',
     en: 'Budapest',
     coords: '47.50° N, 19.04° E',
-    note: '5/1 夜遊多瑙河看國會亮燈，5/2 週日午後參觀國會大廈內部導覽。',
+    note: '5/1 搭平價夜船或免費 2 號電車賞國會亮燈，5/2 免費拍科蘇特廣場與對岸 Batthyány tér 全景。',
   },
   薩爾茲堡: {
     photoIndex: 5,
@@ -157,7 +157,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Hallstatt',
     coords: '47.56° N, 13.65° E',
-    note: '搭站渡進村後沿湖岸走到觀景點。晴天再上 Skywalk。',
+    note: '週三平日搭站渡進村，沿免費平路湖岸拍最經典明信片湖景（省 €24 纜車）。',
   },
   瓦豪河谷: {
     photoIndex: 7,
@@ -165,7 +165,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Wachau Valley',
     coords: '48.3958° N, 15.5204° E',
-    note: '5/14 ÖBB 聯票暢遊梅爾克修道院、DDSG 多瑙河順流遊船與杜倫施坦藍塔小鎮。',
+    note: '5/14 瓦豪省法 A：單買火車＋DDSG 順流遊船，免費拍梅爾克修道院外觀與杜倫施坦藍塔。',
   },
   卡羅維瓦利: {
     photoIndex: 8,
@@ -189,7 +189,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Upper Belvedere',
     coords: '48.1915° N, 16.3809° E',
-    note: '4/28 從 Motel One 步行 10 分直達，欣賞克林姆《吻》與對稱巴洛克鏡面花園。',
+    note: '4/28 從 B&B Wien-Hbf 步行 10 分直達，免費拍對稱巴洛克鏡面水池與宮殿倒影。',
   },
 };
 
@@ -245,7 +245,7 @@ export const CHAPTERS = [
     startIndex: 0,
     endIndex: 3,
     photo: './images/vienna.webp',
-    summary: '桃園啟程直飛維也納，走訪美泉宮凱旋門、克林姆《吻》與環城大道。',
+    summary: '桃園啟程直飛維也納，走訪霍夫堡國家圖書館大廳、美泉宮免費大花園與美景宮鏡面水池。',
   },
   {
     code: '02',
@@ -256,7 +256,7 @@ export const CHAPTERS = [
     startIndex: 4,
     endIndex: 7,
     photo: './images/budapest.webp',
-    summary: '國會大廈導覽、漁人堡清晨、多瑙河遊船夜景與塞切尼百年溫泉。',
+    summary: '週五平日塞切尼溫泉、漁人堡清晨空景、多瑙河亮燈夜景與對岸國會全景巡禮。',
   },
   {
     code: '03',
@@ -289,7 +289,7 @@ export const CHAPTERS = [
     startIndex: 13,
     endIndex: 17,
     photo: './images/prague.webp',
-    summary: '萊特納公園夕陽、清晨空景查理大橋、布拉格城堡、高堡與斯特拉霍夫圖書館。',
+    summary: '萊特納公園夕陽、清晨空景查理大橋、免費玻璃纜車佩特任山、布拉格城堡、高堡與新世界秘境巷。',
   },
   {
     code: '06',
@@ -300,6 +300,6 @@ export const CHAPTERS = [
     startIndex: 18,
     endIndex: 21,
     photo: './images/wachau.jpg',
-    summary: '週四夜場藝術史博物館、週五瓦豪河谷多瑙河遊船與梅爾克修道院，滿載回憶返台。',
+    summary: '週四夜場藝術史博物館、週五瓦豪河谷多瑙河順流遊船與杜倫施坦藍塔小鎮，滿載回憶返台。',
   },
 ];

@@ -65,7 +65,7 @@ function googleMapSearch(query) {
 }
 
 const TRANSIT_PASS_CARDS = [
-  { city: '奧地利城際＆機場', pass: 'ÖBB App（Railjet 早鳥＋瓦豪河谷聯票）' },
+  { city: '奧地利城際＆機場', pass: 'ÖBB App（Railjet 早鳥＋瓦豪單買火車與 DDSG 遊船，省 €18 修道院門票）' },
   { city: '維也納市區', pass: 'WienMobil App（48h / 72h 交通卡，上車前啟用）' },
   { city: '布達佩斯市區', pass: 'BudapestGO App（72h 交通卡，含 M1/M2/2 號電車/16 號公車）' },
   { city: '國王湖＆百年鹽礦', pass: 'RVO 840 跨境公車一日券（上車現金向司機購買最划算）' },
@@ -135,7 +135,12 @@ export function FullTourBrochure({
               <div className="brochure-date-divider" aria-hidden="true" />
               <div className="brochure-date-item">
                 <span>雙人 19 晚住宿估計</span>
-                <strong>約 NT$65,900（均 NT$3,468／晚）</strong>
+                <strong>約 NT$50,450（均 NT$2,655／晚）</strong>
+              </div>
+              <div className="brochure-date-divider" aria-hidden="true" />
+              <div className="brochure-date-item">
+                <span>含機票 22 日總旅費估計</span>
+                <strong>約 NT$10.3 萬／人（雙人 $20.6 萬）</strong>
               </div>
             </div>
 
@@ -527,7 +532,7 @@ export function FullTourBrochure({
                   <div className="brochure-info-box">
                     <div className="brochure-box-title">
                       <Bed size={15} weight="bold" aria-hidden="true" />
-                      <h4>今晚住宿（雙人房・NT$2,000–4,000）</h4>
+                      <h4>今晚住宿（雙人房・NT$2,100–3,200）</h4>
                     </div>
                     {stay ? (
                       <div className="brochure-stay-summary">
@@ -595,9 +600,16 @@ export function FullTourBrochure({
           <div className="brochure-notes-grid">
             <div className="brochure-note-card">
               <Compass size={18} weight="regular" aria-hidden="true" />
-              <h3>5 間住宿即時查房提醒（2 人 1 房）</h3>
+              <h3>超省高分住宿＆即時比價提醒（2 人 1 房）</h3>
               <p>
-                目前 5 間飯店 2027 年 4–5 月皆已開放預訂，但庫倫洛夫 <strong>Pension Kristian 全館僅 8 間雙人房</strong>、加上 <strong>5/1 布達佩斯勞動節</strong>與 <strong>5/6 薩爾茲堡升天節</strong>屬歐洲連假，建議即早點選各日卡片內的 Booking.com 雙人房連結鎖定「免費取消」房價！
+                已全面優化為 <strong>B&amp;B Hotels 連鎖（8.4–8.8★）＋ 庫倫洛夫 Pension Kristian（9.6★）</strong>，19 晚雙人合計約 <strong>NT$50,450（均 NT$2,655／晚）</strong>！免費註冊 B&amp;B <strong>B&amp;me 會員</strong>官網訂房常比 OTA 省 8–10%；庫倫洛夫民宿全館僅 8 間房，建議提早鎖定免費取消價！
+              </p>
+            </div>
+            <div className="brochure-note-card">
+              <ForkKnife size={18} weight="regular" aria-hidden="true" />
+              <h3>22 天總旅費精算（含已購機票 NT$33,153）</h3>
+              <p>
+                單人總估約 <strong>NT$103,300（雙人約 NT$206,600）</strong>：機票 $33,153 ＋ 住宿分攤 $25,225 ＋ 城市稅 $2,000 ＋ 跨國＆市區交通含瓦豪船 $11,800 ＋ 精選門票（溫泉 1 Cabin+1 Locker、國王湖船、鹽礦、要塞、布拉格城堡、平價夜船）$5,600 ＋ 20 天午晚餐免咖啡 $21,000 ＋ 保險網卡 $4,500。已砍除雷點＆重複門票再省近 NT$2.8 萬！
               </p>
             </div>
             <div className="brochure-note-card">
@@ -611,7 +623,7 @@ export function FullTourBrochure({
               <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
               <h3>防假日人潮＆離境退稅提醒</h3>
               <p>
-                塞切尼溫泉已排 4/30 週五平日、哈修塔特排 5/5 週三平日；5/15 維也納離境為歐盟最後一站，已安排 07:55 退房走 3 分搭 08:15 Railjet，09:00 前抵 T3 從容辦理海關退稅蓋章再託運。
+                塞切尼溫泉已排 4/30 週五平日（兩人合買 1 Cabin＋1 Locker）、哈修塔特排 5/5 週三平日；5/15 維也納離境為歐盟最後一站，已安排 07:55 退房走 4 分搭 08:15 Railjet，09:00 前抵 T3 從容辦理海關退稅蓋章再託運。
               </p>
             </div>
             <div className="brochure-note-card">

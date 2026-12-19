@@ -10,9 +10,9 @@ const PILLARS = [
   {
     num: '01',
     en: 'ACCOMMODATION',
-    title: '高分平價・車站三分鐘旅宿',
-    metric: '19 晚約 NT$65,900 · 8.6–9.6★',
-    desc: '全線雙人房控制在 NT$2,000–4,000／晚且皆可免費取消。Motel One、Roombach、Hotel Adlerhof 與 Pension Kristian 全鄰近核心樞紐，拉行李零奔波。',
+    title: '超省高分・連鎖精選旅宿',
+    metric: '19 晚約 NT$50,450 · 8.4–9.6★',
+    desc: '全面升級高 CP 值 B&B Hotels 連鎖（官網 B&me 會員再省 8–10%）與庫倫洛夫 9.6★ 民宿，雙人每晚僅 NT$2,100–3,200、全可免費取消，含機票總旅費約 NT$10.3 萬／人。',
     Icon: Bed,
     actionLabel: '查雙人房與訂房連結',
     target: 'dossier',

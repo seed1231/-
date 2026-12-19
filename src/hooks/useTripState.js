@@ -163,7 +163,7 @@ export function useTripState() {
       announce(
         nextKv
           ? '5/12 已切換為「卡羅維瓦利溫泉小鎮一日遊」方案。'
-          : '5/12 已切回「布拉格斯特拉霍夫圖書館慢活」方案。'
+          : '5/12 已切回「布拉格新世界秘境巷與老城採買」方案。'
       );
       return next;
     });

@@ -35,7 +35,7 @@ export const DAYS = [
     "stay": "V1",
     "blocks": [
       {
-        "text": "**07:05** 抵達維也納 T3［航班截圖］。入境、提領行李預留約 **60–105 分鐘**。**08:30–09:15** 用 ÖBB App 買票搭 **Railjet 直達 Wien Hbf**（約 15 分鐘），出站**步行 3 分鐘即抵 Motel One Wien-Hauptbahnhof** 免費寄放行李（完全免再轉地鐵！）。",
+        "text": "**07:05** 抵達維也納 T3［航班截圖］。入境、提領行李預留約 **60–105 分鐘**。**08:30–09:15** 用 ÖBB App 買票搭 **Railjet 直達 Wien Hbf**（約 15 分鐘），出站**步行 4 分鐘即抵 B&B Hotel Wien-Hbf** 寄放行李（完全免轉地鐵！）。",
         "sources": [
           {
             "name": "維也納機場交通施工資訊",
@@ -55,7 +55,7 @@ export const DAYS = [
     "summary": [
       "07:05",
       "抵達維也納機場 T3",
-      "搭 Railjet 直達 Wien Hbf 走 3 分到飯店｜15:00 補眠調時差",
+      "搭 Railjet 直達 Wien Hbf 走 4 分到飯店｜15:00 補眠調時差",
       "航班截圖"
     ],
     "source": "https://www.wien.info/de/reiseinfos/anreise/flughafen-zentrum/wichtige-infos-fuer-flughafenreisende-2026-2027-1108794",
@@ -68,16 +68,16 @@ export const DAYS = [
     "id": "2027-04-27",
     "day": "4/27",
     "weekday": "二",
-    "title": "美泉宮",
+    "title": "美泉宮免費花園＆凱旋門",
     "city": "維也納",
     "stay": "V1",
     "blocks": [
       {
-        "text": "**08:45** 從飯店旁 **Wien Hbf 搭 U1 至 Karlsplatz，轉 U4 至 Schönbrunn**（約 **25–35 分鐘**，交通超順！）。**09:30–11:30** 參觀美泉宮，宮殿場次可訂 10:00 左右。**12:00** 園區周邊簡餐。",
+        "text": "【省錢不審美疲勞方案】美泉宮最精華的**巴洛克大花園、海神噴泉與凱旋門（Gloriette）大草坡全景完全免費**！不花 €34 進室內看 40 間房（雙人現省 NT$2,380）。**09:00** 從飯店旁 **Wien Hbf 搭 U1 至 Karlsplatz，轉 U4 至 Schönbrunn**（約 25–35 分鐘）。",
         "sources": []
       },
       {
-        "text": "**13:00–16:00** 花園主軸、海神噴泉、凱旋門觀景，往返坡道分配約 30–45 分鐘。午後搭 U4 回城順路於 **17:45** 吃純現場免訂位的巨無霸炸豬排 **Schnitzelwirt（V-R2）**（翻桌快、高 CP 值）。",
+        "text": "**10:00–15:30** 悠閒漫步皇宮正門廣場、免費巴洛克花園主軸、海神噴泉與凱旋門草坡俯瞰全城（午餐於周邊解決）。午後搭 U4 回市區順路於 **17:45** 吃純現場免訂位的巨無霸炸豬排 **Schnitzelwirt（V-R2）**！",
         "sources": [
           {
             "name": "美泉宮交通",
@@ -91,9 +91,9 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "08:45",
-      "維也納市中心 → 美泉宮",
-      "Wien Hbf 搭 U1，於 Karlsplatz 轉 U4（回程順路吃 Schnitzelwirt）",
+      "09:00",
+      "Wien Hbf → 美泉宮免費大花園＆凱旋門",
+      "省 €34 室內票！免費拍最美花園主軸＋凱旋門全景（回程吃 Schnitzelwirt）",
       "規劃時間"
     ],
     "source": null,
@@ -105,12 +105,12 @@ export const DAYS = [
     "id": "2027-04-28",
     "day": "4/28",
     "weekday": "三",
-    "title": "上美景宮、維也納音樂夜",
+    "title": "美景宮鏡面花園、歌劇院＆卡爾教堂",
     "city": "維也納",
     "stay": "V1",
     "blocks": [
       {
-        "text": "**09:30** 從 Motel One **步行 10 分鐘直達上美景宮**（完全免搭車！）。**10:00–12:00** 預約 Upper Belvedere 場次看克林姆《吻》；**12:00–13:30** 逛巴洛克花園後，直接走 3 分鐘到旁邊超大啤酒大廳 **Salm Bräu（V-R3，免訂位）**吃豬肋排午餐！",
+        "text": "【省 €19.5 門票・免費最美庭園】**09:30** 從 B&B Hotel Wien-Hbf **步行 10 分鐘直達美景宮**（免搭車！）。不買票入內看畫，專攻**完全免費的上美景宮巴洛克對稱鏡面水池倒影與階梯大花園**，雙人現省 NT$1,365！**12:00** 走 3 分鐘到旁邊超大啤酒大廳 **Salm Bräu（V-R3，免訂位）**吃豬肋排午餐！",
         "sources": []
       },
       {
@@ -129,8 +129,8 @@ export const DAYS = [
     ],
     "summary": [
       "09:30",
-      "Motel One 步行 10 分 → 上美景宮",
-      "免搭車直達！中午順吃旁邊 Salm Bräu（免訂位），傍晚逛歌劇院",
+      "B&B Wien-Hbf 步行 10 分 → 美景宮免費花園",
+      "免買 €19.5 門票！免費拍鏡面花園＋旁吃 Salm Bräu＋午後歌劇院與卡爾教堂",
       "規劃時間"
     ],
     "source": null,
@@ -147,11 +147,11 @@ export const DAYS = [
     "stay": "B1",
     "blocks": [
       {
-        "text": "**09:00** 從容退房，**步行 3 分鐘即抵 Wien Hbf 月台**（住車站旁多睡半小時！）。**09:40 → 12:29** Budapest-Keleti，**2 小時 49 分**［期間班表參考］。",
+        "text": "**09:00** 從容退房，**步行 4 分鐘即抵 Wien Hbf 月台**。**09:40 → 12:29** Budapest-Keleti，**2 小時 49 分**［期間班表參考］。",
         "sources": []
       },
       {
-        "text": "**12:45–13:20** Keleti 搭 **M2 兩站至 Astoria（或 Deák Ferenc tér）**步行 4 分鐘抵高分口碑飯店 **Roombach Hotel Budapest Center** 放行李（用 **BudapestGO App** 買 72h 交通卡）。**14:45–16:15** 逛**布達佩斯中央市場**（週四平日開到 18:00，吃 lángos 並避開 5/1 休市與 5/2 公休！）。**16:30–18:00** 搭多瑙河 **2 號電車**看鏈橋夕陽。**18:30** 走回飯店轉角 2 分鐘即達波登大推免訂位肉舖食堂 **Belvárosi Disznótoros（B-R1）**吃烤香腸與脆皮豬腳！",
+        "text": "**12:45–13:20** Keleti 搭 **M4／公車轉 4/6 號電車**約 20 分抵高評價平價飯店 **B&B Hotel Budapest City** 放行李（用 **BudapestGO App** 買 72h 交通卡，門口走 3 分即搭多瑙河 2 號電車！）。**14:45–16:15** 搭 2 號電車 3 站直達**布達佩斯中央市場**（週四平日開到 18:00，吃 lángos 並避開 5/1 假日與 5/2 公休！）。**16:30–18:00** 續搭多瑙河 **2 號電車**看鏈橋夕陽。**18:30** 吃免訂位肉舖食堂 **Belvárosi Disznótoros（B-R1）**！",
         "sources": [
           {
             "name": "2027 有效期班表",
@@ -188,11 +188,11 @@ export const DAYS = [
     "stay": "B1",
     "blocks": [
       {
-        "text": "【改排週五平日！】避開週末湧入的遊客與較貴假日票價。**08:30** 從 Roombach 飯店步行 4 分到 **Deák Ferenc tér**，直接搭百年黃線 **M1 免轉車直達 Széchenyi fürdő**！**09:00–11:30** 平日清晨泡塞切尼溫泉（建議買**含獨立更衣室 Cabin** 票種，自備泳衣、拖鞋、毛巾）。",
+        "text": "【改排週五平日＋省錢購票秘訣！】**08:30** 從 B&B Budapest City 搭 4/6 號電車轉百年黃線 **M1 至 Széchenyi fürdő**（約 25 分）。**09:00–11:30** 平日清晨泡塞切尼溫泉：**兩人只需買 1 張含獨立更衣室 Cabin（共用更衣放包）＋ 1 張置物櫃 Locker 票**最省錢！自備泳衣、拖鞋、毛巾。",
         "sources": []
       },
       {
-        "text": "**12:00** 城市公園周邊午餐。**13:30–15:45** 漫步城市公園、沃伊達奇城堡外圍與**英雄廣場**。**16:00–17:45** 搭 M1 沿世界遺產**安德拉什大街**順訪**匈牙利國家歌劇院外觀＆煙草街猶太會堂（歐洲最大猶太會堂，距飯店走 3 分）**。**18:00** 沿 Király 街順路吃官方不收訂位名店 **Frici Papa Kifőzdéje（B-R2）**！",
+        "text": "**12:00** 城市公園周邊午餐。**13:30–15:45** 漫步城市公園、沃伊達奇城堡外圍與**英雄廣場**。**16:00–17:45** 搭 M1 沿世界遺產**安德拉什大街**順訪**匈牙利國家歌劇院外觀＆煙草街猶太會堂**。**18:00** 沿 Király 街順路吃官方不收訂位名店 **Frici Papa Kifőzdéje（B-R2）**！",
         "sources": [
           {
             "name": "塞切尼溫泉平日票價與開放",
@@ -204,7 +204,7 @@ export const DAYS = [
     "summary": [
       "08:30",
       "市中心 → 塞切尼溫泉（平日）",
-      "Deák 站搭 M1 免轉車直達約 18 分｜週五平日人少＋順路吃 Frici Papa",
+      "搭 4/6 電車轉 M1 約 25 分｜週五平日兩人合買 1 Cabin＋1 Locker 最省！",
       "規劃時間"
     ],
     "source": null,
@@ -221,15 +221,15 @@ export const DAYS = [
     "stay": "B1",
     "blocks": [
       {
-        "text": "【勞動節防人擠人策略】**5/1 為週六＋勞動節國定假日**，漁人堡 10:00 後湧入大量團客！改為 **07:35** 從飯店走 4 分至 Deák 站直搭 **16 號巴士**，**08:00** 搶先登頂拍幾乎無人的漁人堡晨景與馬加什教堂。**11:30** 人潮變多前轉往靜謐的布達城堡後街或回佩斯側歇息。",
+        "text": "【勞動節防人擠人策略】**5/1 為週六＋勞動節國定假日**，漁人堡 10:00 後湧入大量團客！改為 **07:30** 從飯店搭 2 號電車至鏈橋轉 **16 號巴士**，**08:00** 搶先登頂拍幾乎無人的漁人堡晨景與馬加什教堂。**11:30** 人潮變多前轉往靜謐的布達城堡後街或回佩斯側歇息。",
         "sources": []
       },
       {
-        "text": "**14:30–16:30** 午後可前往多瑙河中央綠洲**瑪格麗特島**散步避開市區人潮，或回飯店悠閒休息。**17:30** 避開正餐尖峰，順路吃免訂位家庭小館 **Kisharang Étkezde（B-R3，離碼頭步行 7 分鐘）**，**20:00–20:30** 搭乘**多瑙河夜景遊船**（Legenda／Silverline，提前 25 分鐘抵碼頭）。",
+        "text": "**14:30–16:30** 午後可搭 4/6 號電車赴多瑙河中央綠洲**瑪格麗特島**散步避開人潮。**17:30** 錯峰順路吃免訂位家庭小館 **Kisharang Étkezde（B-R3）**。**20:00** 【省錢夜景方案】改搭**平價 1 小時無餐食多瑙河觀光船（約 €12–15／人）**，或直接搭**免費 2 號多瑙河岸電車（已含在 72h 交通卡 NT$0！）**來回看整排亮燈國會＆鏈橋！",
         "sources": [
           {
-            "name": "Legenda 船公司",
-            "url": "https://legenda.hu/en"
+            "name": "多瑙河平價夜船（€12–15）",
+            "url": "https://www.getyourguide.com/budapest-l29/danube-sightseeing-cruise-tc370/"
           },
           {
             "name": "BKK 路線",
@@ -240,8 +240,8 @@ export const DAYS = [
     ],
     "summary": [
       "07:30",
-      "Deák Ferenc tér → 漁人堡早場空景",
-      "勞動節避人潮：08:00 搶先拍漁人堡｜20:00 預約制夜景遊船",
+      "飯店 → 漁人堡早場空景",
+      "勞動節避人潮：08:00 拍漁人堡｜夜晚改平價船（€12–15）或免費 2 號電車賞夜景",
       "規劃時間"
     ],
     "source": null,
@@ -253,16 +253,16 @@ export const DAYS = [
     "id": "2027-05-02",
     "day": "5/2",
     "weekday": "日",
-    "title": "聖史蒂芬聖殿、匈牙利國會大廈",
+    "title": "聖史蒂芬聖殿、國會大廈免費全景巡禮",
     "city": "布達佩斯",
     "stay": "B1",
     "blocks": [
       {
-        "text": "**09:30** 從容出門，從 Roombach **步行 7 分鐘直接抵達聖史蒂芬聖殿**參觀教堂與廣場。**11:30** 錯峰順路吃聖殿旁 3 分鐘的免訂位在地小館 **Kisharang Étkezde（B-R3）**午餐（若昨天吃過可改周邊平價正餐），再搭 **2 號電車**赴國會區。",
+        "text": "**09:30** 從容出門，搭 2 號電車或 M3 地鐵抵**聖史蒂芬聖殿**參觀教堂與廣場。**11:30** 錯峰順路吃聖殿旁 3 分鐘的免訂位在地小館 **Kisharang Étkezde（B-R3）**午餐，再搭 **2 號電車**赴國會區。",
         "sources": []
       },
       {
-        "text": "**13:30** 抵國會大廈遊客中心報到（週日正常開放 08:00–18:00，**必帶護照正本安檢**），**14:00** 國會大廈內部導覽。**16:00** 沿河岸步行 10 分鐘訪**多瑙河畔鞋子紀念碑**。**18:00** 搭 2 號電車回飯店周邊輕鬆吃晚餐（如轉角 Belvárosi Disznótoros 或附近平價餐酒館），早點收行李迎明日 08:40 火車！",
+        "text": "【移除 €33 內部導覽・雙人省 NT$2,300！】非歐盟票價翻倍且僅逛 45 分鐘，改為免費深度巡禮：**13:30–16:30** 繞行 **Kossuth 廣場**近拍宏偉新哥德式國會正面 → 沿河岸訪**鞋子紀念碑** → 搭 M2 過河至對岸 **Batthyány tér** 拍正面全景倒影！**18:00** 搭 2 號電車直回飯店周邊晚餐收行李。",
         "sources": [
           {
             "name": "匈牙利國會大廈官方售票",
@@ -273,8 +273,8 @@ export const DAYS = [
     ],
     "summary": [
       "09:30",
-      "聖史蒂芬聖殿 → 國會大廈導覽",
-      "週日國會正常開放（必帶護照）｜步調輕鬆好整理行李",
+      "聖史蒂芬聖殿 → 國會大廈外觀與對岸全景",
+      "移除 €33 內部導覽省 NT$2,300！對岸 Batthyány tér 拍國會正面最壯觀",
       "規劃時間"
     ],
     "source": null,
@@ -291,11 +291,11 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "【導遊優化班次・純大眾運輸】避開 05:30 疲勞早起，改為 **07:45** 從容退房，從 Roombach 走 4 分至 Astoria／Deák 站**搭 M2 地鐵僅 2 站（約 5 分鐘）直達 Budapest-Keleti**（目標 **08:05** 到站）。搭 **08:40 → 14:03** 往 Salzburg Hbf（直達或於 Wien Hbf 同站轉乘，約 **5 小時 23 分**［期間班表參考］）。",
+        "text": "【導遊優化班次・純大眾運輸】避開 05:30 疲勞早起，改為 **07:35** 從 B&B Budapest City 退房，搭 4/6 號電車轉 M2／M4 地鐵約 20 分抵 **Budapest-Keleti**（目標 **08:05** 到站）。搭 **08:40 → 14:03** 往 Salzburg Hbf（直達或於 Wien Hbf 同站轉乘，約 **5 小時 23 分**［期間班表參考］）。",
         "sources": []
       },
       {
-        "text": "**14:10** 從 Salzburg Hbf **步行 4 分鐘（約 350 公尺）直達高評價有櫃檯飯店 Hotel Adlerhof** 直接辦理入住放行李！**15:30–17:30** 漫步米拉貝爾花園與薩爾察赫河岸，**18:00** 沿河步行 10 分鐘抵 2,400 席完全免訂位的百年修道院啤酒大廳 **Augustiner Bräustübl（S-R1）**，自由挑美食攤位烤豬腳配木桶生啤！",
+        "text": "**14:15** 從 Salzburg Hbf 搭 **21 號公車約 12 分**直達超值高分飯店 **B&B Hotel Salzburg-Nord** 辦理入住放行李！**15:30–17:30** 搭車回市區漫步米拉貝爾花園與薩爾察赫河岸，**18:00** 沿河步行 10 分抵 2,400 席完全免訂位的百年修道院啤酒大廳 **Augustiner Bräustübl（S-R1）**吃烤豬腳配木桶生啤！",
         "sources": [
           {
             "name": "布達佩斯往薩爾茲堡班表",
@@ -373,7 +373,7 @@ export const DAYS = [
         "sources": []
       },
       {
-        "text": "**11:00–12:30** 經典明信片湖岸觀景點、村內木屋巷弄。**12:30** 湖邊午餐 H-R1。**13:45–15:45** 晴天搭纜車上 Skywalk，若降雨改訪**哈修塔特人骨教堂（Beinhaus）與世界遺產博物館**。",
+        "text": "**11:00–15:45** 【省 €24 纜車票・雙人現省 NT$1,680！】專攻**完全免費的經典明信片湖岸觀景點、木屋老街與湖畔秘境步道**；**12:30** 湖畔免訂位午餐 H-R1。不花 €24 搭 Skywalk 纜車（若體力充沛想登高，亦可免費沿山林步道徒步 45 分上山，或陰雨時改訪人骨教堂）。",
         "sources": []
       },
       {
@@ -414,7 +414,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "【國定假日避人潮＆德語區休市提醒】**5/6 為奧地利基督升天節（比照週日）**，依德語區法規，糧食街百貨、藥妝與一般超市**全面休市**！伴手禮務必趁 5/4–5/5 平日買齊；若當天需買水或日用品，請到飯店旁 4 分鐘的 **Salzburg Hbf 站內 SPAR 超市（國定假日照常開 06:00–23:00）**。**08:45** 搶搭 **09:00 首班要塞纜車**避開團客！",
+        "text": "【國定假日避人潮＆德語區休市提醒】**5/6 為奧地利基督升天節（比照週日）**，依德語區法規，糧食街百貨、藥妝與一般超市**全面休市**！伴手禮務必趁 5/4–5/5 平日買齊；若當天需買水或日用品，可於 **Salzburg Hbf 站內 SPAR 超市（國定假日照常開 06:00–23:00）**補貨。**08:30** 出門搶搭 **09:00 首班要塞纜車**避開團客！",
         "sources": []
       },
       {
@@ -447,7 +447,7 @@ export const DAYS = [
     "stay": "C1",
     "blocks": [
       {
-        "text": "**08:30** 退房，車到前 15–20 分鐘在飯店門口等候。**09:00** 搭共乘接駁巴士 **Bean Shuttle／CK Shuttle**（免開車直達約 **2.5–3 小時**，於 **Hotel Adlerhof** 接人送至 **Pension Kristian** 旁；亦可選 **FlixBus** 或 ÖBB 火車經 Linz 轉乘之純大眾運輸）。",
+        "text": "**08:30** 退房，車到前 15–20 分鐘在約定點等候。**09:00** 搭共乘接駁巴士 **Bean Shuttle／CK Shuttle**（免開車直達約 **2.5–3 小時**，於 **B&B Hotel Salzburg-Nord** 或 Salzburg Hbf 接人送至 **Pension Kristian** 旁；亦可選 **FlixBus** 或 ÖBB 火車經 Linz 轉乘）。",
         "sources": []
       },
       {
@@ -492,7 +492,7 @@ export const DAYS = [
         "sources": []
       },
       {
-        "text": "【假日反人潮＋超順路地鐵】抵 Na Knížecí 以 **PID Lítačka App** 買 72h 交通票，從 Anděl 搭 **地鐵 B 線免轉車（12 分鐘）至 Náměstí Republiky／Florenc**，步行 3 分鐘抵 **Motel One Prague-Florentinum** 放行李！週六下午避開老城廣場人海，搭電車赴開闊的**萊特納公園（Letná Park）**俯瞰五橋夕陽。**18:45** 進老城吃純現場免訂位、超平價高分捷克食堂 **Havelská Koruna（P-R1，營業至 20:00）**，飯後走路 10 分鐘回飯店！",
+        "text": "【假日反人潮＋超順路地鐵】抵 Na Knížecí 以 **PID Lítačka App** 買 72h 交通票，從 Anděl 搭 **地鐵 B 線免轉車（12 分鐘）至 Florenc 站**，步行 3 分鐘抵超省高分飯店 **B&B Hotel Prague-City** 放行李！週六下午避開老城廣場人海，搭電車赴開闊的**萊特納公園（Letná Park）**免費俯瞰五橋夕陽。**18:45** 進老城吃純現場免訂位、超平價捷克食堂 **Havelská Koruna（P-R1，營業至 20:00）**！",
         "sources": [
           {
             "name": "RegioJet 訂票",
@@ -529,18 +529,18 @@ export const DAYS = [
     "stay": "P1",
     "blocks": [
       {
-        "text": "【週日防人擠人黃金早場】**06:45–08:45** 從 Motel One 散步或搭電車抵查理大橋，搶在團客出現前獨享無人晨景與橋塔倒影，接著順逛坎帕島靜謐河岸、約翰藍儂牆與小城古街！",
+        "text": "【週日防人擠人黃金早場・移除無聊藍儂牆】**06:45–09:15** 從 B&B Prague-City 搭車抵查理大橋，獨享無人晨景與橋塔倒影，過橋漫步靜謐的**坎帕島河岸與小城巴洛克古街**！",
         "sources": []
       },
       {
-        "text": "**10:30–16:30** 逛完免費清幽的**華倫斯坦花園（看白孔雀與鐘乳石牆）**與小城午餐後，午後搭**全新全景玻璃車頂佩特任山纜車（72h 交通卡免費搭！）**登**佩特任山觀景塔（Petřín Lookout Tower，布拉格小艾菲爾鐵塔）**俯瞰全城紅瓦全景！**17:30** 下山錯峰直奔免訂位傳奇肉舖食堂 **Kantýna（P-R2）**大口吃肉，飯後走 7 分回飯店。",
+        "text": "**10:30–16:30** 逛完免費清幽的**華倫斯坦花園（看白孔雀與鐘乳石牆）**與小城午餐後，午後搭**全新全景玻璃車頂佩特任山纜車（72h 交通卡免費搭！）**直上**佩特任山山坡公園＆玫瑰園免費俯瞰全城紅瓦全景**（免花 220 CZK 登觀景塔！）。**17:30** 下山錯峰直奔免訂位傳奇肉舖食堂 **Kantýna（P-R2）**大口吃肉！",
         "sources": []
       }
     ],
     "summary": [
       "06:45",
-      "Motel One → 查理大橋無人晨景",
-      "週日早場避人潮｜華倫斯坦花園＋佩特任山全景纜車觀景塔＋Kantýna 晚餐",
+      "B&B Prague-City → 查理大橋無人晨景",
+      "週日早場避人潮｜免費華倫斯坦花園＋免費玻璃纜車上佩特任山＋Kantýna 晚餐",
       "規劃時間"
     ],
     "source": null,
@@ -598,7 +598,7 @@ export const DAYS = [
         "sources": []
       },
       {
-        "text": "**13:30–17:15** 搭 C 線回市中心先逛**捷克國家博物館主館＆瓦茨拉夫廣場**，午後趁週二平日少人潮悠閒走訪**老城廣場、整點看天文鐘、登老市政廳塔樓俯瞰全景**並順逛猶太區外觀。**17:45** 順路吃 **Havelská Koruna（P-R1）**或 **Kantýna（P-R2）**免訂位晚餐！",
+        "text": "**13:00–17:15** 搭 C 線回市中心，順路吃老城平價米其林必比登 **Alma Prague（P-R4，週二午間主餐約 NT$440–580、吧台免訂位）**！午後免費拍**國家博物館外觀＆瓦茨拉夫廣場**（不花錢進標本展館！），再趁週二平日少人潮悠閒逛**老城廣場、整點看天文鐘**（免花錢重複登塔）與猶太區街景。**18:00** 順路吃 **Havelská Koruna（P-R1）**或 **Kantýna（P-R2）**！",
         "sources": [
           {
             "name": "PID",
@@ -619,6 +619,7 @@ export const DAYS = [
     ],
     "source": null,
     "meals": [
+      "P-R4",
       "P-R2",
       "P-R1"
     ]
@@ -627,33 +628,27 @@ export const DAYS = [
     "id": "2027-05-12",
     "day": "5/12",
     "weekday": "三",
-    "title": "斯特拉霍夫圖書館、新世界秘境巷、慢活收尾",
+    "title": "新世界秘境巷、火藥塔＆老城採買（或切卡羅維瓦利）",
     "city": "布拉格",
     "stay": "P1",
     "blocks": [
       {
-        "text": "【已取消音樂會・零正裝壓力】不用帶厚重禮服，改成最愜意的週三平日慢遊！**09:30** 搭 22 號電車上山，訪世界最美巴洛克圖書館**斯特拉霍夫修道院（Strahov Library）**，再拐進幾乎沒有觀光客的童話靜巷**新世界（Nový Svět）**散步拍建築。",
-        "sources": [
-          {
-            "name": "斯特拉霍夫修道院圖書館",
-            "url": "https://www.strahovskyklaster.cz/en/"
-          }
-        ]
+        "text": "【已移除斯特拉霍夫紅絨繩雷點＆慕夏小館雷點！】週三平日無雷慢遊：**09:30** 搭 22 號電車上山，免費漫步幾乎零團客的彩色童話秘境巷**新世界（Nový Svět）**與城堡北側鹿護城河步道，接著下山順吃老城午餐（或直接點上方按鈕切換成**卡羅維瓦利溫泉小鎮一日遊**，從 B&B 走 3 分即到 Florenc 巴士站超方便！）。",
+        "sources": []
       },
       {
-        "text": "**13:00** 下山老城順路吃捷克米其林必比登 **Alma Prague（P-R4，平日午間菜單主餐約 NT$440–580、吧台免訂位）**！**14:15–17:30** 登**火藥塔**與賞市民會館外觀，接著步行 6 分參觀捷克國寶新藝術大師真跡 **布拉格慕夏美術館（Mucha Museum）**，並順手補齊伴手禮（菠丹妮、曼菲蘿、水晶與溫泉餅，離 Motel One 走 6 分鐘！）。**18:00** 吃 **Kantýna（P-R2）或 Havelská Koruna（P-R1）**告別晚餐，回房收行李迎明早火車！",
+        "text": "**14:00–17:30** 免費欣賞**火藥塔與市民會館**新藝術外觀，悠閒補齊伴手禮（菠丹妮、曼菲蘿、溫泉餅與水晶，完全不踩高價雷館）。**18:00** 吃 **Kantýna（P-R2）或 Havelská Koruna（P-R1）**告別晚餐，早點回飯店收行李迎明早 08:36 火車！",
         "sources": []
       }
     ],
     "summary": [
       "09:30",
-      "Motel One → 斯特拉霍夫修道院＆新世界靜巷",
-      "平日清幽秘境慢遊｜斯特拉霍夫圖書館＋火藥塔＋慕夏美術館深度收尾",
+      "B&B Prague-City → 新世界秘境巷（或一鍵切卡羅維瓦利）",
+      "已移除高價雷點館藏｜免費秘境散步＋老城採買（去卡羅維瓦利走 3 分搭巴士）",
       "規劃時間"
     ],
     "source": null,
     "meals": [
-      "P-R4",
       "P-R2",
       "P-R1"
     ]
@@ -667,7 +662,7 @@ export const DAYS = [
     "stay": "V2",
     "blocks": [
       {
-        "text": "**07:45** 從 Motel One 退房，至 Florenc 搭 **地鐵 C 線 1 站（3 分鐘）或步行 12 分鐘即達 Praha hlavní nádraží**（連計程車都省了！目標 **08:05** 到站）。**08:36 → 12:49** Wien Hbf（約 **4 小時 13 分**［期間班表參考］，提前 60–90 天訂 ČD／ÖBB 早鳥票）。抵站**步行 3 分鐘回到熟悉的 Motel One Wien-Hauptbahnhof** 放行李並午餐。",
+        "text": "**07:45** 從 B&B Prague-City 退房，走 3 分至 Florenc 搭 **地鐵 C 線 1 站（3 分鐘）直達 Praha hlavní nádraží**（免叫車！目標 **08:05** 到站）。**08:36 → 12:49** Wien Hbf（約 **4 小時 13 分**［期間班表參考］，提前 60–90 天訂 ČD／ÖBB 早鳥票）。抵站**步行 4 分鐘回到熟悉的 B&B Hotel Wien-Hbf** 放行李並午餐。",
         "sources": []
       },
       {
@@ -708,15 +703,15 @@ export const DAYS = [
     "stay": "V2",
     "blocks": [
       {
-        "text": "【雄獅世界遺產精華・週五平日】直接購買 **ÖBB Wachau Kombiticket（瓦豪河谷聯票，一次含維也納來回火車＋梅爾克修道院門票＋DDSG 順流遊船）**！**08:30** 從 Motel One **步行 3 分鐘到 Wien Hbf** 搭火車約 1 小時抵 **Melk（梅爾克）**。",
+        "text": "【瓦豪河谷省法 A・雙人省 NT$1,260！】不買 €74 全包聯票，改**單買 ÖBB 區域火車來回＋DDSG 順流遊船（省掉 €18／人的修道院室內票）**！**08:30** 從 B&B Hotel Wien-Hbf **步行 4 分鐘到 Wien Hbf** 搭火車約 1 小時抵 **Melk（梅爾克）**。",
         "sources": []
       },
       {
-        "text": "**10:00–12:00** 參觀矗立懸崖的金黃巴洛克**梅爾克修道院（Stift Melk）**與大理石圖書館。**12:15** 小鎮午餐。**13:50** 搭 **DDSG Blue Danube 順流遊船**沿世界遺產多瑙河葡萄園與古堡緩行（順流約 1.5 小時，上層甲板視野無敵！）。",
+        "text": "**10:00–12:15** **免費漫步梅爾克老街、仰拍懸崖金黃巴洛克修道院壯觀外觀與免費修道院公園**，並於彩色老街輕鬆午餐。**13:50** 搭 **DDSG Blue Danube 順流遊船**沿世界遺產多瑙河葡萄園與古堡緩行（順流約 1.5 小時，上層甲板視野無敵！）。",
         "sources": []
       },
       {
-        "text": "**15:10–16:25** 下船漫步夢幻藍白尖塔**杜倫施坦（Dürnstein）**小鎮，品嚐當地杏子果醬與白酒。**16:40** 搭公車轉火車（或搭船至 Krems 轉直達火車，約 1 小時）返抵維也納。**18:00** 抵達 Wien Hbf 直接順吃站內超人氣國民美食 **Leberkas-Pepi（V-R4，現切熱肉餅堡免訂位）**；提醒德語區商店傍晚 19:00–20:00 打烊且週日休市，務必趁今晚（週五）於老城或 **Wien Hbf 地下商場（INTERSPAR pronto 開至 23:00）**買齊伴手禮並回 Motel One 整理退稅單！",
+        "text": "**15:10–16:25** 下船漫步夢幻藍白尖塔**杜倫施坦（Dürnstein）**小鎮，品嚐當地杏子果醬與白酒。**16:40** 搭公車轉火車（或搭船至 Krems 轉直達火車，約 1 小時）返抵維也納。**18:00** 抵達 Wien Hbf 直接順吃站內超人氣國民美食 **Leberkas-Pepi（V-R4，現切熱肉餅堡免訂位）**；提醒德語區商店傍晚 19:00–20:00 打烊且週日休市，務必趁今晚（週五）於老城或 **Wien Hbf 地下商場（INTERSPAR pronto 開至 23:00）**買齊伴手禮並回 B&B Wien-Hbf 整理退稅單！",
         "sources": [
           {
             "name": "DDSG Blue Danube 瓦豪遊船時刻",
@@ -736,7 +731,7 @@ export const DAYS = [
     "summary": [
       "08:30",
       "Wien Hbf ↔ 梅爾克修道院・瓦豪遊船・杜倫施坦",
-      "ÖBB 聯票一票搞定（火車 1h＋順流遊船 1.5h）｜週五平日賞葡萄園河谷",
+      "省法 A：單買火車＋DDSG 順流遊船（免費拍梅爾克外觀省 €18／人）",
       "規劃時間"
     ],
     "source": "https://www.ddsg-blue-danube.at/en/wachau/",
@@ -753,7 +748,7 @@ export const DAYS = [
     "stay": "",
     "blocks": [
       {
-        "text": "【導遊退稅安全時間】歐盟離境最後一站須在維也納 T3 辦理海關蓋章與退稅，週六上午常排隊 30–50 分鐘。建議 **07:55** 從 **Motel One Wien-Hauptbahnhof** 退房，**步行 3 分鐘直達 Wien Hbf** 搭 **08:15–08:30** 直達 Railjet 往 **Flughafen Wien**（在車 15 分鐘）。",
+        "text": "【導遊退稅安全時間】歐盟離境最後一站須在維也納 T3 辦理海關蓋章與退稅，週六上午常排隊 30–50 分鐘。建議 **07:50** 從 **B&B Hotel Wien-Hbf** 退房，**步行 4 分鐘直達 Wien Hbf** 搭 **08:15–08:30** 直達 Railjet 往 **Flughafen Wien**（在車 15 分鐘）。",
         "sources": []
       },
       {
@@ -805,69 +800,69 @@ export const DAYS = [
 
 export const STAYS = {
   "V1": {
-    "name": "Motel One Wien-Hauptbahnhof",
-    "photo": "./images/hotels/motel_one_vienna.jpg",
-    "url": "https://www.booking.com/hotel/at/motel-one-wien-hauptbahnhof.html?checkin=2027-04-26&checkout=2027-04-29&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
+    "name": "B&B Hotel Wien-Hbf",
+    "photo": "./images/hotels/bb_vienna.jpg",
+    "url": "https://www.booking.com/hotel/at/b-amp-b-wien-hbf.html?checkin=2027-04-26&checkout=2027-04-29&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
     "dates": "4/26 → 4/29，3 晚",
-    "address": "Gerhard-Bronner-Straße 11, 1100 Wien",
-    "price": "約 NT$3,200–3,900／晚 · 3 晚約 NT$10,650（評價 8.8★）",
-    "info": "可免費取消。維也納中央車站步行 3 分鐘！機場 Railjet 直達免轉車，步行 10 分可達上美景宮，4/29 搭車去布達佩斯就在樓下，與回程 V2 住同間最省心。",
+    "address": "Bloch-Bauer-Promenade 5, 1100 Wien",
+    "price": "約 NT$2,600–3,200／晚 · 3 晚約 NT$8,700（評價 8.8★）",
+    "info": "可免費取消！超值高分 8.8★，維也納中央車站步行 4 分鐘直達，隔音窗＋冷氣＋獨立衛浴，步行 10 分可達美景宮花園，與回程 V2 住同間最省心省錢。",
     "city": "維也納",
     "station": "Wien Hbf · 中央車站",
-    "walk": "步行約 3 分鐘（250 公尺）",
+    "walk": "步行約 4 分鐘（320 公尺）",
     "origin": "Wien Hauptbahnhof",
-    "destination": "Motel One Wien-Hauptbahnhof, Vienna",
-    "bookingTip": "最便宜秘訣：免費註冊 Motel One 官網 beOne 會員直訂永久享 9 折（比 Booking/Agoda 便宜且附免費礦泉水與彈性取消）。",
+    "destination": "B&B Hotel Wien-Hbf",
+    "bookingTip": "最便宜秘訣：先免費加入 B&B Hotels 官網 B&me 會員直訂，並同步比對 Google Hotels 與 Agoda 不含早餐純住宿價。",
     "bookingLinks": [
-      { "label": "官網 beOne 9折（最省首選）", "url": "https://www.motel-one.com/en/hotels/vienna/hotel-vienna-hauptbahnhof/" },
-      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=Motel+One+Wien-Hauptbahnhof&checkin=2027-04-26&checkout=2027-04-29&adults=2&hl=zh-TW&gl=TW" },
-      { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=Motel+One+Wien-Hauptbahnhof&checkIn=2027-04-26&los=3&rooms=1&adults=2&currency=TWD" }
+      { "label": "B&B 官網 B&me 直訂", "url": "https://www.hotel-bb.com/en/hotel/wien-hbf" },
+      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Wien-Hbf&checkin=2027-04-26&checkout=2027-04-29&adults=2&hl=zh-TW&gl=TW" },
+      { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=B%26B+Hotel+Wien-Hbf&checkIn=2027-04-26&los=3&rooms=1&adults=2&currency=TWD" }
     ]
   },
   "B1": {
-    "name": "Roombach Hotel Budapest Center",
-    "photo": "./images/hotels/roombach_budapest.jpg",
-    "url": "https://www.booking.com/hotel/hu/roombach-budapest-center.html?checkin=2027-04-29&checkout=2027-05-03&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
+    "name": "B&B Hotel Budapest City",
+    "photo": "./images/hotels/bb_budapest.jpg",
+    "url": "https://www.booking.com/hotel/hu/b-amp-b-budapest-city.html?checkin=2027-04-29&checkout=2027-05-03&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
     "dates": "4/29 → 5/3，4 晚",
-    "address": "Rumbach Sebestyén utca 14, 1075 Budapest",
-    "price": "約 NT$2,800–3,900／晚 · 4 晚約 NT$13,400（評價 9.1★）",
-    "info": "可免費取消（訂房可選不含早餐最省錢純住宿方案！）。步行 4 分鐘到三線地鐵交會站 Deák Ferenc tér：搭 M1 免轉車去塞切尼溫泉、直搭 16 號巴士上漁人堡、走 7 分鐘到聖史蒂芬聖殿，轉角就有免訂位人氣名店！",
+    "address": "Angyal utca 1-3, 1094 Budapest",
+    "price": "約 NT$2,100–2,700／晚 · 4 晚約 NT$9,600（評價 8.5★）",
+    "info": "可免費取消（選不含早餐純住宿最省！）。緊鄰多瑙河畔，步行 3 分鐘即達 2 號多瑙河景觀電車與 4/6 號電車站，去中央市場僅 3 站、晚間免費搭 2 號電車賞國會夜景超方便！",
     "city": "布達佩斯",
-    "station": "Deák Ferenc tér · M1/M2/M3",
-    "walk": "步行約 4 分鐘（320 公尺）",
-    "origin": "Deák Ferenc tér, Budapest",
-    "destination": "Roombach Hotel Budapest Center",
-    "bookingTip": "最便宜秘訣：先用 Google Hotels 比對 Agoda 手機隱藏價與官網直訂（選不含早餐純住宿最省），5/1 連假建議即早鎖免費取消。",
+    "station": "Haller utca / Boráros tér · 2 號＆4/6 號電車",
+    "walk": "步行約 3 分鐘（250 公尺）",
+    "origin": "Boráros tér Budapest",
+    "destination": "B&B Hotel Budapest City",
+    "bookingTip": "最便宜秘訣：比對官網 B&me 會員價與 Agoda 手機限定價（5/1 勞動節連假請早鎖免費取消）。",
     "bookingLinks": [
-      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=Roombach+Hotel+Budapest+Center&checkin=2027-04-29&checkout=2027-05-03&adults=2&hl=zh-TW&gl=TW" },
-      { "label": "Agoda 隱藏低價", "url": "https://www.agoda.com/search?text=Roombach+Hotel+Budapest+Center&checkIn=2027-04-29&los=4&rooms=1&adults=2&currency=TWD" },
-      { "label": "飯店官網直訂", "url": "https://roombach.com/" }
+      { "label": "B&B 官網 B&me 直訂", "url": "https://www.hotel-bb.com/en/hotel/budapest-city" },
+      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Budapest+City&checkin=2027-04-29&checkout=2027-05-03&adults=2&hl=zh-TW&gl=TW" },
+      { "label": "Agoda 隱藏低價", "url": "https://www.agoda.com/search?text=B%26B+Hotel+Budapest+City&checkIn=2027-04-29&los=4&rooms=1&adults=2&currency=TWD" }
     ]
   },
   "S1": {
-    "name": "Hotel Adlerhof",
-    "photo": "./images/hotels/adlerhof_salzburg.jpg",
-    "url": "https://www.booking.com/hotel/at/adlerhof-salzburg.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
+    "name": "B&B Hotel Salzburg-Nord",
+    "photo": "./images/hotels/bb_salzburg.jpg",
+    "url": "https://www.booking.com/hotel/at/ibis-salzburg-nord.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
     "dates": "5/3 → 5/7，4 晚",
-    "address": "Elisabethstraße 25, 5020 Salzburg",
-    "price": "約 NT$3,200–4,000／晚 · 4 晚約 NT$14,400（評價 8.6★）",
-    "info": "可免費取消，傳統有櫃檯家族經營飯店（可依需求選純住宿方案，告別半地下室與自助入住煩惱！）。步行 4 分鐘即抵薩爾茲堡中央車站，5/4 搭 840 公車去國王湖＋鹽礦、5/5 去哈修塔特都超輕鬆。",
+    "address": "Carl-Zuckmayer-Straße 1, 5020 Salzburg",
+    "price": "約 NT$2,500–3,100／晚 · 4 晚約 NT$11,200（評價 8.5★）",
+    "info": "可免費取消！薩爾茲堡高分平價王（比市中心省約 NT$3,200），隔音佳、冷氣獨立衛浴，搭 21 號公車約 12 分鐘直達 Salzburg Hbf（5/4 國王湖、5/5 哈修塔特早班請多留 15 分公車時間）。",
     "city": "薩爾茲堡",
-    "station": "Salzburg Hbf · 中央車站",
-    "walk": "步行約 4 分鐘（350 公尺）",
+    "station": "Salzburg Hbf · 搭 21 號公車直達",
+    "walk": "公車約 12 分鐘（下車步行 2 分）",
     "origin": "Salzburg Hauptbahnhof",
-    "destination": "Hotel Adlerhof, Elisabethstraße 25, Salzburg",
-    "bookingTip": "最便宜秘訣：Booking.com Genius 與 Agoda 折扣價常勝出，同步核對官網直訂是否含稅更低；5/6 升天節連假請早訂。",
+    "destination": "B&B Hotel Salzburg-Nord",
+    "bookingTip": "最便宜秘訣：B&B 官網 B&me 會員價同步比對 Booking/Agoda（5/6 基督升天節連假請提早鎖房）。",
     "bookingLinks": [
-      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=Hotel+Adlerhof+Salzburg&checkin=2027-05-03&checkout=2027-05-07&adults=2&hl=zh-TW&gl=TW" },
-      { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=Hotel+Adlerhof+Salzburg&checkIn=2027-05-03&los=4&rooms=1&adults=2&currency=TWD" },
-      { "label": "飯店官網直訂", "url": "https://www.adlerhof.at/" }
+      { "label": "B&B 官網 B&me 直訂", "url": "https://www.hotel-bb.com/en/hotel/salzburg-nord" },
+      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Salzburg-Nord&checkin=2027-05-03&checkout=2027-05-07&adults=2&hl=zh-TW&gl=TW" },
+      { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=B%26B+Hotel+Salzburg-Nord&checkIn=2027-05-03&los=4&rooms=1&adults=2&currency=TWD" }
     ],
     "backup": {
-      "name": "B&B Hotel Salzburg-Nord",
-      "price": "約 NT$2,600–3,600／晚 · 4 晚約 NT$12,400（評價 8.6★）",
-      "info": "平價備案，可免費取消。中央車站搭 21 號公車約 12 分至 Grüner Wald。",
-      "url": "https://www.booking.com/hotel/at/ibis-salzburg-nord.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD"
+      "name": "Hotel Adlerhof（車站步行 4 分免公車備案）",
+      "price": "約 NT$3,200–4,000／晚 · 4 晚約 NT$14,400（評價 8.6★）",
+      "info": "若想省去 12 分鐘公車、直接走 4 分鐘到車站搭 840 公車，可選這間近車站高分家族飯店。",
+      "url": "https://www.booking.com/hotel/at/adlerhof-salzburg.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD"
     }
   },
   "C1": {
@@ -876,7 +871,7 @@ export const STAYS = {
     "url": "https://www.booking.com/hotel/cz/pension-kristian.html?checkin=2027-05-07&checkout=2027-05-08&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
     "dates": "5/7 → 5/8，1 晚",
     "address": "Masná 134, 381 01 Český Krumlov",
-    "price": "約 NT$2,600–3,500／晚 · 1 晚約 NT$3,100（Google 4.9★ / 9.6★）",
+    "price": "約 NT$2,600–3,100／晚 · 1 晚約 NT$2,900（Google 4.9★ / 9.6★）",
     "info": "超高評價平價民宿，可免費取消！老城廣場步行 2 分鐘，房間乾淨溫馨且屋主親切。確認接駁車最近合法下車點，隔日步行往 Český Krumlov, AN 客運站搭 RegioJet 往布拉格。",
     "city": "庫倫洛夫",
     "station": "Český Krumlov, AN · 客運站",
@@ -891,43 +886,43 @@ export const STAYS = {
     ]
   },
   "P1": {
-    "name": "Motel One Prague-Florentinum",
-    "photo": "./images/hotels/motel_one_prague.jpg",
-    "url": "https://www.booking.com/hotel/cz/motel-one-prague-florentinum.html?checkin=2027-05-08&checkout=2027-05-13&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
+    "name": "B&B Hotel Prague-City",
+    "photo": "./images/hotels/bb_prague.jpg",
+    "url": "https://www.booking.com/hotel/cz/b-amp-b-prague-city.html?checkin=2027-05-08&checkout=2027-05-13&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
     "dates": "5/8 → 5/13，5 晚",
-    "address": "Na Poříčí 1048/30, 110 00 Praha 1",
-    "price": "約 NT$3,000–3,900／晚 · 5 晚約 NT$17,250（評價 9.0★）",
-    "info": "可免費取消，設計感強且地點無敵！步行 3 分鐘到 Florenc 地鐵 B/C 交會站與巴士總站（去卡羅維瓦利免轉車！）、步行 8–10 分鐘到火藥塔與老城廣場；5/13 搭 C 線 1 站即抵中央車站連計程車都省！",
+    "address": "Prvního pluku 29, 186 00 Praha 8",
+    "price": "約 NT$2,100–2,800／晚 · 5 晚約 NT$12,250（評價 8.4★）",
+    "info": "可免費取消！地點跟貴 30% 的鄰居飯店一樣無敵：步行 3 分鐘到 Florenc 地鐵 B/C 交會站與巴士總站（CK 搭 B 線免轉車直達、去高堡搭 C 線免轉車、5/12 去卡羅維瓦利走 3 分上車、5/13 搭 C 線 1 站抵主站！）。",
     "city": "布拉格",
-    "station": "Florenc（B/C 線）· Náměstí Republiky（B 線）",
+    "station": "Florenc（B/C 線地鐵＆巴士總站）",
     "walk": "步行約 3 分鐘（260 公尺）",
     "origin": "Florenc Metro Station, Prague",
-    "destination": "Motel One Prague-Florentinum",
-    "bookingTip": "最便宜秘訣：與維也納同品牌！免費加入官網 beOne 會員直訂永久 9 折幾乎全網最低（5 晚現省近 NT$2,000）。",
+    "destination": "B&B Hotel Prague-City",
+    "bookingTip": "最便宜秘訣：免費加入 B&B 官網 B&me 會員直訂，同步比對 Agoda 隱藏低價，5 晚省約 NT$5,000！",
     "bookingLinks": [
-      { "label": "官網 beOne 9折（最省首選）", "url": "https://www.motel-one.com/en/hotels/prague/hotel-prague-florentinum/" },
-      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=Motel+One+Prague-Florentinum&checkin=2027-05-08&checkout=2027-05-13&adults=2&hl=zh-TW&gl=TW" },
-      { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=Motel+One+Prague-Florentinum&checkIn=2027-05-08&los=5&rooms=1&adults=2&currency=TWD" }
+      { "label": "B&B 官網 B&me 直訂", "url": "https://www.hotel-bb.com/en/hotel/prague-city" },
+      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Prague-City&checkin=2027-05-08&checkout=2027-05-13&adults=2&hl=zh-TW&gl=TW" },
+      { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=B%26B+Hotel+Prague-City&checkIn=2027-05-08&los=5&rooms=1&adults=2&currency=TWD" }
     ]
   },
   "V2": {
-    "name": "Motel One Wien-Hauptbahnhof",
-    "photo": "./images/hotels/motel_one_vienna.jpg",
-    "url": "https://www.booking.com/hotel/at/motel-one-wien-hauptbahnhof.html?checkin=2027-05-13&checkout=2027-05-15&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
+    "name": "B&B Hotel Wien-Hbf",
+    "photo": "./images/hotels/bb_vienna.jpg",
+    "url": "https://www.booking.com/hotel/at/b-amp-b-wien-hbf.html?checkin=2027-05-13&checkout=2027-05-15&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
     "dates": "5/13 → 5/15，2 晚",
-    "address": "Gerhard-Bronner-Straße 11, 1100 Wien",
-    "price": "約 NT$3,200–3,900／晚 · 2 晚約 NT$7,100（評價 8.8★）",
-    "info": "可免費取消，與首段 V1 同間零適應成本！5/13 布拉格火車抵站走 3 分直達、5/14 瓦豪河谷一日遊搭車就在樓下、5/15 拖大行李去機場搭 Railjet 最安心！",
+    "address": "Bloch-Bauer-Promenade 5, 1100 Wien",
+    "price": "約 NT$2,600–3,200／晚 · 2 晚約 NT$5,800（評價 8.8★）",
+    "info": "可免費取消，與首段 V1 同間零適應成本！5/13 布拉格火車抵站走 4 分直達、5/14 瓦豪河谷一日遊搭車就在樓下、5/15 拖大行李去機場搭 Railjet 最安心！",
     "city": "維也納",
     "station": "Wien Hbf · 中央車站",
-    "walk": "步行約 3 分鐘（250 公尺）",
+    "walk": "步行約 4 分鐘（320 公尺）",
     "origin": "Wien Hauptbahnhof",
-    "destination": "Motel One Wien-Hauptbahnhof, Vienna",
-    "bookingTip": "最便宜秘訣：直接使用同一組 Motel One beOne 免費會員帳號直訂享永久 9 折，回程 2 晚同享最優價。",
+    "destination": "B&B Hotel Wien-Hbf",
+    "bookingTip": "最便宜秘訣：直接沿用 B&B 官網 B&me 會員帳號直訂，同步比對 Google Hotels 與 Agoda！",
     "bookingLinks": [
-      { "label": "官網 beOne 9折（最省首選）", "url": "https://www.motel-one.com/en/hotels/vienna/hotel-vienna-hauptbahnhof/" },
-      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=Motel+One+Wien-Hauptbahnhof&checkin=2027-05-13&checkout=2027-05-15&adults=2&hl=zh-TW&gl=TW" },
-      { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=Motel+One+Wien-Hauptbahnhof&checkIn=2027-05-13&los=2&rooms=1&adults=2&currency=TWD" }
+      { "label": "B&B 官網 B&me 直訂", "url": "https://www.hotel-bb.com/en/hotel/wien-hbf" },
+      { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Wien-Hbf&checkin=2027-05-13&checkout=2027-05-15&adults=2&hl=zh-TW&gl=TW" },
+      { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=B%26B+Hotel+Wien-Hbf&checkIn=2027-05-13&los=2&rooms=1&adults=2&currency=TWD" }
     ]
   }
 };
@@ -955,7 +950,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/salm_braeu.jpg",
     "url": "https://www.salmbraeu.com/en/",
     "when": "4/28 午餐或 5/13 晚餐 · 約 NT$550–750",
-    "info": "【4.3★ · 超大廳免訂位 · 零折返】就在上美景宮出口步行 3 分鐘！超大木造啤酒大廳留大量現場位，必點烤豬肋排配現釀修道院啤酒，走回 Motel One 也只要 12 分鐘。"
+    "info": "【4.3★ · 超大廳免訂位 · 零折返】就在上美景宮出口步行 3 分鐘！超大木造啤酒大廳留大量現場位，必點烤豬肋排配現釀修道院啤酒，走回 B&B Wien-Hbf 也只要 12 分鐘。"
   },
   "V-R4": {
     "name": "Leberkas-Pepi（維也納車站熱肉餅堡）",
@@ -963,7 +958,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/leberkas_pepi.jpg",
     "url": "https://www.leberkaspepi.at/",
     "when": "5/14 瓦豪回程 · 約 NT$150–300",
-    "info": "【4.6★ · 純櫃檯免訂位零等待 · 車站內回宿順路】就在 Wien Hbf 站內（走 3 分即回 Motel One 飯店）！奧地利國民美食現切厚片熱肉餅夾酥脆圓麵包，必點起司辣味與原味，快速暖胃超滿足。"
+    "info": "【4.6★ · 純櫃檯免訂位零等待 · 車站內回宿順路】就在 Wien Hbf 站內（走 4 分即回 B&B Wien-Hbf 飯店）！奧地利國民美食現切厚片熱肉餅夾酥脆圓麵包，必點起司辣味與原味，快速暖胃超滿足。"
   },
   "B-R1": {
     "name": "Belvárosi Disznótoros（Király 肉舖食堂）",
@@ -971,7 +966,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/belvarosi.jpg",
     "url": "https://belvarosidisznotoros.hu/",
     "when": "4/29 晚餐 · 約 NT$300–450",
-    "info": "【4.6★ · 純現場免訂位零等待 · 飯店轉角 2 分】安東尼波登大推！自助櫃檯現挑匈牙利烤香腸、脆皮豬腳與油封鴨腿，就在 Roombach 飯店轉角 2 分鐘，從多瑙河走回住宿正順路！"
+    "info": "【4.6★ · 純現場免訂位零等待 · 佩斯老城順路】安東尼波登大推！自助櫃檯現挑匈牙利烤香腸、脆皮豬腳與油封鴨腿，從多瑙河鏈橋逛回佩斯老城正順路，吃完搭電車回飯店超輕鬆！"
   },
   "B-R2": {
     "name": "Frici Papa Kifőzdéje（百年平價家常食堂）",
@@ -1035,7 +1030,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/havelska.jpg",
     "url": "https://www.havelska-koruna.com/en/",
     "when": "5/8、5/11 或 5/12 · 約 NT$220–350",
-    "info": "【4.5★ · 100% 純現場免訂位 · 老城回飯店順路】老城廣場走 3 分鐘！端餐盤指圖點餐超適合自由行新手，奶油燉牛肉 Svíčková 與燉肉配麵團只要台幣兩三百，翻桌超快，吃完走 10 分回 Motel One！"
+    "info": "【4.5★ · 100% 純現場免訂位 · 老城回飯店順路】老城廣場走 3 分鐘！端餐盤指圖點餐超適合自由行新手，奶油燉牛肉 Svíčková 與燉肉配麵團只要台幣兩三百，翻桌超快，吃完搭地鐵或散步回 B&B Prague-City！"
   },
   "P-R2": {
     "name": "Kantýna（布拉格傳奇肉舖大食堂）",
@@ -1059,7 +1054,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/alma_prague.jpg",
     "url": "https://www.almaprague.cz/en/",
     "when": "5/12 週三午餐 · 約 NT$440–580",
-    "info": "【米其林必比登 · 吧台免訂位 · 老城順路】週一～週六 11:30–15:00 午間菜單主餐僅 315–415 CZK（約 NT$440–580），吧台區歡迎現場 Walk-in 免訂位！5/12 逛完斯特拉霍夫修道院下山順吃，無痛解鎖歐洲必比登。"
+    "info": "【米其林必比登 · 吧台免訂位 · 老城順路】週一～週六 11:30–15:00 午間菜單主餐僅 315–415 CZK（約 NT$440–580），吧台區歡迎現場 Walk-in 免訂位！5/11 逛完高堡回市中心順吃，無痛解鎖歐洲必比登。"
   }
 };
 
@@ -1112,7 +1107,7 @@ export const HOURLY = {
     {
       "time": "09:15",
       "title": "抵達飯店寄放行李、輕裝出門",
-      "detail": "出站步行 3 分鐘即抵 Motel One Wien-Hauptbahnhof 寄放行李並稍作整理，直接搭 U1 進老城。",
+      "detail": "出站步行 4 分鐘即抵 B&B Hotel Wien-Hbf 寄放行李並稍作整理，直接搭 U1 進老城。",
       "meals": []
     },
     {
@@ -1169,14 +1164,14 @@ export const HOURLY = {
     },
     {
       "time": "10:00",
-      "title": "美泉宮室內參觀",
-      "detail": "以手上門票的時段為準，參觀約 1–1.5 小時。",
+      "title": "美泉宮正門廣場與免費巴洛克花園",
+      "detail": "省下 €34 室內門票（雙人省 NT$2,380）！免費漫步最壯觀的對稱巴洛克庭園與森林步道。",
       "meals": []
     },
     {
       "time": "11:30",
-      "title": "宮殿後方花園",
-      "detail": "往花園主軸走，拍宮殿背面並稍作休息。",
+      "title": "海神噴泉與凱旋門免費大草坡全景",
+      "detail": "沿花園主軸緩步上坡至凱旋門（Gloriette），免費俯瞰整座皇宮與維也納天際線！",
       "meals": []
     },
     {
@@ -1222,19 +1217,19 @@ export const HOURLY = {
     {
       "time": "09:30",
       "title": "步行直達上美景宮",
-      "detail": "從 Motel One 步行 10 分鐘直接到宮殿入口，免搭車超輕鬆！",
+      "detail": "從 B&B Wien-Hbf 步行 10 分鐘直接到宮殿花園入口，免搭車超輕鬆！",
       "meals": []
     },
     {
       "time": "10:00",
-      "title": "看克林姆《吻》",
-      "detail": "建議預訂上美景宮時段票。以克林姆展廳為主，再按體力看其他展區。",
+      "title": "上美景宮免費鏡面水池＆巴洛克階梯花園",
+      "detail": "省下 €19.5 畫廊門票（雙人省 NT$1,365）！從水池倒影拍下維也納最經典巴洛克宮殿建築。",
       "meals": []
     },
     {
       "time": "11:00",
-      "title": "上美景宮其他展間",
-      "detail": "留一小時選看常設展，別把下午行程排得太緊。",
+      "title": "下美景宮庭園漫步",
+      "detail": "順坡穿過對稱噴泉、人面獅身像雕像與綠籬步道，免費享受皇室庭園。",
       "meals": []
     },
     {
@@ -1310,7 +1305,7 @@ export const HOURLY = {
     {
       "time": "13:15",
       "title": "寄放行李、午餐",
-      "detail": "步行 4 分鐘至高分飯店 Roombach Hotel Budapest Center，放好行李即出門。",
+      "detail": "搭地鐵／4-6 號電車抵高 CP 值飯店 B&B Hotel Budapest City，放好行李走 3 分搭 2 號電車即出門。",
       "meals": []
     },
     {
@@ -1349,8 +1344,8 @@ export const HOURLY = {
     },
     {
       "time": "09:00",
-      "title": "塞切尼溫泉入場（平日少人潮＋平日票價）",
-      "detail": "選購含獨立更衣室 Cabin 票種，自備泳衣、拖鞋、毛巾，暢泡絕美新巴洛克戶外溫泉池。",
+      "title": "塞切尼溫泉入場（平日省錢票：1 Cabin＋1 Locker）",
+      "detail": "兩人只需合買 1 張含獨立更衣室 Cabin（共用更衣放包）＋ 1 張置物櫃 Locker 票，自備泳衣、拖鞋、毛巾！",
       "meals": []
     },
     {
@@ -1396,7 +1391,7 @@ export const HOURLY = {
     {
       "time": "07:35",
       "title": "搶早場上布達城堡山（避開勞動節人潮）",
-      "detail": "從 Roombach 走 4 分至 Deák Ferenc tér 直搭 16 號巴士，趕在 09:30 團客大軍前抵漁人堡！",
+      "detail": "從 B&B Budapest City 搭 2 號電車至鏈橋轉 16 號巴士，趕在 09:30 團客大軍前抵漁人堡！",
       "meals": []
     },
     {
@@ -1439,8 +1434,8 @@ export const HOURLY = {
     },
     {
       "time": "20:00",
-      "title": "多瑙河夜景遊船（有座不人擠人）",
-      "detail": "20:00 入夜後整排國會與鏈橋全面亮燈，坐著靜賞布達佩斯最美夜色。",
+      "title": "多瑙河平價夜景觀光船或免費 2 號電車",
+      "detail": "省下 €26 貴船！改搭平價 1h 無餐食觀光船（約 €12–15）或免費搭 2 號多瑙河岸電車賞整排亮燈國會＆鏈橋！",
       "meals": []
     }
   ],
@@ -1448,7 +1443,7 @@ export const HOURLY = {
     {
       "time": "09:30",
       "title": "步行訪聖史蒂芬聖殿與廣場",
-      "detail": "週日從容出門，從 Roombach 步行 7 分鐘直抵聖史蒂芬聖殿參觀宏偉穹頂與登頂景觀台！",
+      "detail": "週日從容出門，搭多瑙河 2 號電車約 12 分直抵聖史蒂芬聖殿欣賞宏偉穹頂外觀與廣場！",
       "meals": []
     },
     {
@@ -1461,32 +1456,26 @@ export const HOURLY = {
     },
     {
       "time": "13:30",
-      "title": "抵國會遊客中心報到安檢",
-      "detail": "依票面時間提早 20–30 分抵達，務必攜帶護照正本。",
+      "title": "國會大廈 Kossuth 廣場免費全景巡禮",
+      "detail": "移除 €33 翻倍價內部導覽（雙人省 NT$2,300）！細看新哥德尖塔外觀與廣場建築群。",
       "meals": []
     },
     {
-      "time": "14:00",
-      "title": "匈牙利國會大廈導覽",
-      "detail": "週日正常開放（08:00–18:00），欣賞金碧輝煌大廳與聖史蒂芬皇冠。",
-      "meals": []
-    },
-    {
-      "time": "15:15",
-      "title": "Kossuth 廣場與河岸散步",
-      "detail": "拍國會壯觀新哥德外觀與多瑙河對岸漁人堡。",
+      "time": "14:45",
+      "title": "多瑙河畔鞋子紀念碑＆自由廣場",
+      "detail": "沿多瑙河岸散步 10 分鐘靜心停留，順逛自由廣場。",
       "meals": []
     },
     {
       "time": "16:00",
-      "title": "多瑙河畔鞋子紀念碑",
-      "detail": "從國會沿河岸步行約 10 分鐘抵達，靜心停留。",
+      "title": "搭 M2 過河赴對岸 Batthyány tér 拍國會正面",
+      "detail": "布達佩斯最震撼的免費攝影點！整座國會大廈正面倒映多瑙河盡收眼底。",
       "meals": []
     },
     {
       "time": "18:00",
       "title": "飯店周邊輕鬆晚餐＆收行李",
-      "detail": "搭 2 號電車回市中心，在飯店附近免訂位小館輕鬆用餐，早點回 Roombach 整理行李迎明日火車！",
+      "detail": "搭 2 號電車回市中心或飯店周邊免訂位小館輕鬆用餐，早點回 B&B Budapest City 整理行李迎明日火車！",
       "meals": []
     }
   ],
@@ -1494,7 +1483,7 @@ export const HOURLY = {
     {
       "time": "07:45",
       "title": "從容退房、搭 M2 地鐵 2 站直達東站",
-      "detail": "純大眾運輸最順！從 Roombach 走 4 分至 Astoria 搭 M2 地鐵僅 2 站（5 分鐘）抵 Budapest-Keleti，目標 08:05 到站。",
+      "detail": "純大眾運輸最順！從 B&B Budapest City 搭 4/6 電車轉 M2（約 18 分）抵 Budapest-Keleti，目標 08:05 到站。",
       "meals": []
     },
     {
@@ -1506,13 +1495,13 @@ export const HOURLY = {
     {
       "time": "10:30",
       "title": "列車上休息、賞奧匈風光",
-      "detail": "欣賞奧匈沿途風景，Hotel Adlerhof 設有親切櫃檯免擔心自助密碼問題。",
+      "detail": "欣賞奧匈沿途風景，B&B Hotel Salzburg-Nord 新穎乾淨、每晚省近千元。",
       "meals": []
     },
     {
       "time": "14:03",
       "title": "抵達 Salzburg Hbf",
-      "detail": "出站步行 4 分鐘（約 350 公尺）直達 Hotel Adlerhof；若選 B&B 備案搭 21 號公車至 Grüner Wald。",
+      "detail": "出站搭 21／22 號公車約 10 分直達 B&B Hotel Salzburg-Nord（或步行 4 分入住備案 Hotel Adlerhof）。",
       "meals": []
     },
     {
@@ -1546,7 +1535,7 @@ export const HOURLY = {
     {
       "time": "08:00",
       "title": "步行 4 分赴 Salzburg Hbf 巴士總站",
-      "detail": "從 Hotel Adlerhof 走 4 分鐘即抵 840 號月台，備現金向司機買 RVO 區域一日券（帶護照過邊境）。",
+      "detail": "從飯店搭公車約 10 分抵車站 840 號月台，備現金向司機買 RVO 區域一日券（帶護照過邊境）。",
       "meals": []
     },
     {
@@ -1604,7 +1593,7 @@ export const HOURLY = {
     {
       "time": "07:30",
       "title": "步行 4 分到 Salzburg Hbf",
-      "detail": "從 Hotel Adlerhof 步行約 4 分鐘即達車站！查 07:30–08:30 出發班次（火車＋渡船或 150 號公車）。",
+      "detail": "從飯店搭公車約 10 分抵 Salzburg Hbf！查 07:30–08:30 出發班次（火車＋渡船或 150 號公車）。",
       "meals": []
     },
     {
@@ -1635,8 +1624,8 @@ export const HOURLY = {
     },
     {
       "time": "13:45",
-      "title": "可選 Skywalk",
-      "detail": "視天氣與纜車營運安排。若降雨，改訪哈修塔特人骨教堂（Beinhaus）與世界遺產博物館。",
+      "title": "免費湖岸秘境散步（省 €24 纜車）",
+      "detail": "不買 Skywalk 纜車（雙人省 NT$1,680）！沿湖岸木屋巷弄漫步拍照，體力好亦可免費徒步 45 分上山看景。",
       "meals": []
     },
     {
@@ -1720,7 +1709,7 @@ export const HOURLY = {
     {
       "time": "09:00",
       "title": "跨境接駁往庫倫洛夫",
-      "detail": "一般班表時段參考。約定 Hotel Adlerhof 接人及 Pension Kristian（Masná 134）最近合法下車點。",
+      "detail": "一般班表時段參考。約定 B&B Hotel Salzburg-Nord 門口接人及 Pension Kristian（Masná 134）最近合法下車點。",
       "meals": []
     },
     {
@@ -1807,8 +1796,8 @@ export const HOURLY = {
     },
     {
       "time": "15:30",
-      "title": "抵達 Motel One、放行李",
-      "detail": "出站步行 3 分鐘抵 Motel One Prague-Florentinum，放好行李輕鬆出發。",
+      "title": "抵達 B&B Prague-City、放行李",
+      "detail": "出站步行 3 分鐘抵 B&B Hotel Prague-City，放好行李輕鬆出發。",
       "meals": []
     },
     {
@@ -1830,7 +1819,7 @@ export const HOURLY = {
     {
       "time": "06:45",
       "title": "查理大橋無人晨景（週日早場）",
-      "detail": "從 Motel One 散步或搭電車提早抵達，趁 08:30 團客出現前獨享空靈橋面與晨光。",
+      "detail": "從 B&B Prague-City 搭地鐵／電車提早抵達，趁 08:30 團客出現前獨享空靈橋面與晨光。",
       "meals": []
     },
     {
@@ -1841,8 +1830,8 @@ export const HOURLY = {
     },
     {
       "time": "09:00",
-      "title": "約翰藍儂牆＆小城巴洛克古街漫步",
-      "detail": "沿著靜謐的坎帕島水車逛到色彩繽紛的列儂牆與小城區老建築，完全避開人潮。",
+      "title": "小城巴洛克古街＆水車河岸漫步",
+      "detail": "已移除無聊藍儂牆！沿著靜謐的坎帕島水車與小城區老街散步，完全避開人潮。",
       "meals": []
     },
     {
@@ -1865,14 +1854,14 @@ export const HOURLY = {
     },
     {
       "time": "14:15",
-      "title": "佩特任山觀景塔（布拉格小艾菲爾鐵塔）＆玫瑰園",
-      "detail": "開闊山丘完全不擠！登塔 360° 俯瞰布拉格城堡、查理大橋與百塔紅瓦天際線。",
+      "title": "佩特任山山坡公園＆玫瑰園免費俯瞰全城",
+      "detail": "省下觀景塔門票！在開闊山丘公園與玫瑰園免費 360° 欣賞布拉格城堡、查理大橋與百塔紅瓦。",
       "meals": []
     },
     {
       "time": "17:30",
       "title": "錯峰吃傳奇肉舖大食堂 Kantýna（官方免訂位）",
-      "detail": "下山提早開吃避開 19:00 尖峰！拿紙卡現切捷克烤肉與牛排，餐後步行 7 分鐘回 Motel One 飯店！",
+      "detail": "下山提早開吃避開 19:00 尖峰！拿紙卡現切捷克烤肉與牛排，餐後步行或搭電車 10 分回 B&B Prague-City！",
       "meals": [
         "P-R2"
       ]
@@ -1940,7 +1929,7 @@ export const HOURLY = {
     {
       "time": "09:30",
       "title": "搭 C 線直達高堡（免轉車！）",
-      "detail": "從 Motel One 步行 3 分至 Florenc 站直接搭 C 線至 Vyšehrad，免換線全程約 20–25 分鐘！",
+      "detail": "從 B&B Prague-City 步行 3 分至 Florenc 站直接搭 C 線至 Vyšehrad，免換線全程約 20–25 分鐘！",
       "meals": []
     },
     {
@@ -1962,21 +1951,23 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "13:30",
-      "title": "捷克國家博物館主館＆瓦茨拉夫廣場",
-      "detail": "搭 C 線兩站即抵 Muzeum 站！參觀宏偉新文藝復興穹頂大廳並漫步瓦茨拉夫林蔭大道。",
+      "time": "12:45",
+      "title": "米其林必比登午間菜單 Alma Prague（吧台免訂位）",
+      "detail": "週二平日老城順吃布拉格必比登午間主餐（約 NT$440–580），吧台區歡迎 Walk-in，平價解鎖米其林！",
+      "meals": [
+        "P-R4"
+      ]
+    },
+    {
+      "time": "14:30",
+      "title": "瓦茨拉夫廣場＆國家博物館外觀（免買標本展館票）",
+      "detail": "拍宏偉新文藝復興建築外觀即可，不花錢進自然史標本展館！",
       "meals": []
     },
     {
-      "time": "15:15",
-      "title": "老城廣場、整點天文鐘＆老市政廳塔樓",
-      "detail": "週二平日人潮少很多！準點看天文鐘報時，並登塔 360° 俯瞰老城廣場與泰恩教堂雙塔。",
-      "meals": []
-    },
-    {
-      "time": "16:45",
-      "title": "布拉格猶太區（Josefov）歷史街區漫步",
-      "detail": "從老城廣場步行 5 分逛猶太區外觀、巴黎大道與伏爾塔瓦河岸。",
+      "time": "15:30",
+      "title": "老城廣場、整點天文鐘＆猶太區街景",
+      "detail": "週二平日人潮少很多！準點看天文鐘報時（高堡與佩特任山已有免費全景，免花錢重複登塔！）。",
       "meals": []
     },
     {
@@ -1992,40 +1983,26 @@ export const HOURLY = {
   "2027-05-12": [
     {
       "time": "09:30",
-      "title": "搭 22 號電車赴斯特拉霍夫修道院",
-      "detail": "【週三平日慢活日・已取消音樂會】趁上午安靜參觀世界最美神學與哲學拱頂圖書館。",
+      "title": "新世界童話秘境小巷（Nový Svět）＆鹿護城河步道",
+      "detail": "【已移除斯特拉霍夫紅絨繩雷點！】搭 22 號電車直奔免費又幾乎零團客的彩色木屋秘境巷散步！",
       "meals": []
     },
     {
-      "time": "11:00",
-      "title": "新世界秘境小巷（Nový Svět）",
-      "detail": "從修道院步行 10 分即達幾乎無團客的彩色木屋秘密巷弄，布拉格最靜謐角落！",
+      "time": "12:30",
+      "title": "下山老城輕鬆午餐",
+      "detail": "慢慢下山享受悠閒午餐（或按上方按鈕一鍵改走卡羅維瓦利溫泉小鎮一日遊）。",
       "meals": []
-    },
-    {
-      "time": "12:45",
-      "title": "米其林必比登午間菜單 Alma Prague（吧台免訂位）",
-      "detail": "下山進老城順吃布拉格必比登週三午間主餐（約 NT$440–580），吧台區歡迎 Walk-in，平價解鎖米其林！",
-      "meals": [
-        "P-R4"
-      ]
     },
     {
       "time": "14:15",
-      "title": "登火藥塔＆欣賞市民會館新藝術建築",
-      "detail": "登塔俯瞰布拉格老城紅瓦，細看市民會館外觀的馬賽克壁畫與雕飾。",
-      "meals": []
-    },
-    {
-      "time": "15:30",
-      "title": "布拉格慕夏美術館（Mucha Museum）＆伴手禮採買",
-      "detail": "步行 6 分即達捷克國寶級新藝術大師慕夏美術館（約 1 小時），隨後順逛菠丹妮、曼菲蘿與水晶選物。",
+      "title": "火藥塔＆市民會館外觀與伴手禮採買",
+      "detail": "【已移除小又貴的慕夏舊館！】免費欣賞市民會館新藝術壁畫外觀，悠閒補齊菠丹妮、曼菲蘿、水晶與溫泉餅！",
       "meals": []
     },
     {
       "time": "18:00",
       "title": "布拉格告別晚餐（免訂位）",
-      "detail": "順路吃 Kantýna 肉舖大食堂或 Havelská Koruna 慶祝收尾，餐後走 7 分回飯店收行李迎明日火車！",
+      "detail": "順路吃 Kantýna 肉舖大食堂或 Havelská Koruna 慶祝收尾，餐後回 B&B 飯店收行李迎明日火車！",
       "meals": [
         "P-R2",
         "P-R1"
@@ -2036,7 +2013,7 @@ export const HOURLY = {
     {
       "time": "07:45",
       "title": "退房、搭地鐵 1 站直達布拉格主站",
-      "detail": "從 Motel One 走 3 分到 Florenc 搭 C 線 1 站（3 分鐘）即抵 Praha hlavní nádraží，免叫車超省錢！",
+      "detail": "從 B&B Prague-City 走 3 分到 Florenc 搭 C 線 1 站（3 分鐘）即抵 Praha hlavní nádraží，免叫車超省錢！",
       "meals": []
     },
     {
@@ -2066,7 +2043,7 @@ export const HOURLY = {
     {
       "time": "12:49",
       "title": "抵達 Wien Hbf",
-      "detail": "班表參考。出站步行 3 分鐘回到熟悉的 Motel One Wien-Hauptbahnhof！",
+      "detail": "班表參考。出站步行 4 分鐘回到熟悉的 B&B Hotel Wien-Hbf！",
       "meals": []
     },
     {
@@ -2093,14 +2070,14 @@ export const HOURLY = {
   "2027-05-14": [
     {
       "time": "08:30",
-      "title": "Wien Hbf 搭火車赴梅爾克",
-      "detail": "【瓦豪河谷一日遊】使用 ÖBB 瓦豪聯票（火車＋梅爾克修道院＋遊船一票全包），車程約 1 小時。",
+      "title": "Wien Hbf 搭區域火車赴梅爾克（省法 A）",
+      "detail": "【瓦豪省錢攻略】不買 €74 全包聯票，改單買火車票＋DDSG 單程順流船票，省下修道院 €18 門票！",
       "meals": []
     },
     {
       "time": "10:00",
-      "title": "梅爾克修道院（Stift Melk）",
-      "detail": "參觀世界遺產金黃巴洛克修道院、壯麗圖書館與俯瞰多瑙河的露台。",
+      "title": "梅爾克修道院外觀＆免費修道院公園",
+      "detail": "仰拍矗立懸崖的金黃巴洛克修道院壯觀全景、漫步免費花園與彩色老街（不進付費展廳）。",
       "meals": []
     },
     {
@@ -2146,7 +2123,7 @@ export const HOURLY = {
     {
       "time": "07:55",
       "title": "退房、步行 3 分前往 Wien Hbf",
-      "detail": "【退稅充裕版】從 Motel One 走 3 分鐘進站找往機場月台，拖大行李超輕鬆！",
+      "detail": "【退稅充裕版】從 B&B Wien-Hbf 走 4 分鐘進站找往機場月台，拖大行李超輕鬆！",
       "meals": []
     },
     {
@@ -2273,7 +2250,7 @@ export const HOURLY_KARLOVY_VARY = [
   {
     time: '08:10',
     title: '步行 3 分直達 Florenc 客運總站',
-    detail: '住 Motel One 最大優勢！步行 3 分鐘即抵 Florenc 巴士站，免轉車多睡 20 分鐘！',
+    detail: '住 B&B Prague-City 最大優勢！步行 3 分鐘即抵 Florenc 巴士站，免轉車多睡 20 分鐘！',
     meals: [],
   },
   {
@@ -2323,7 +2300,7 @@ export const KARLOVY_VARY_BLOCKS = [
     ],
   },
   {
-    text: '**16:30** 搭 RegioJet 返布拉格（約 **18:45** 抵達），若當天體力想更輕鬆，點上方按鈕即可切回「布拉格斯特拉霍夫圖書館＋新世界小巷慢活方案」。',
+    text: '**16:30** 搭 RegioJet 返布拉格（約 **18:45** 抵達），若當天體力想更輕鬆，點上方按鈕即可切回「布拉格新世界童話秘境巷＋老城採買慢活方案」。',
     sources: [],
   },
 ];
