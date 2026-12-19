@@ -215,6 +215,8 @@ export function useTripState() {
       { segment: 2, dayIndex: 12, back: false },
       { segment: 3, dayIndex: 13, back: false },
       { segment: 4, dayIndex: 18, back: false },
+      { segment: 7, dayIndex: 19, back: false },
+      { segment: 7, dayIndex: 19, back: true },
     ];
   }, [tripState.alternate, getLandmarkDay]);
 

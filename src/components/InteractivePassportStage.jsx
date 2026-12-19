@@ -1,7 +1,145 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { ArrowRight, Cube, Play, Stamp } from '@phosphor-icons/react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Compass,
+  Cube,
+  Pause,
+  Play,
+  Stamp,
+  Train,
+} from '@phosphor-icons/react';
 import { alpineAudio } from '../utils/alpineAudio';
+import { createCentralEuropeMapTexture, geoToWorld } from '../utils/centralEuropeMapTexture';
+
+// Exact 5:4 aspect ratio matching our Web Mercator Central Europe tile window
+const STAGE_MAP_W = 15.0;
+const STAGE_MAP_H = 12.0;
+
+// 8 chronological stops along the 22-day Central Europe loop with real GPS & upgraded photography
+const STOPS = [
+  {
+    num: '01',
+    code: 'AT',
+    name: '維也納',
+    en: 'Vienna',
+    lat: 48.2085,
+    lng: 16.3731,
+    dates: '4/26–4/28 · 3 晚',
+    dayIndex: 1,
+    leg: 'EC 143 跨國火車 2h 49m → 布達佩斯',
+    highlight: '聖史蒂芬大教堂・美泉宮花園・普拉特夜景',
+    photo: './images/vienna_spring.jpg',
+    labelOffset: [16, -20],
+    tone: 523.25,
+  },
+  {
+    num: '02',
+    code: 'HU',
+    name: '布達佩斯',
+    en: 'Budapest',
+    lat: 47.4979,
+    lng: 19.0402,
+    dates: '4/29–5/2 · 4 晚',
+    dayIndex: 4,
+    leg: 'RJX 62 直達高鐵 5h 23m → 薩爾茲堡',
+    highlight: '平日塞切尼溫泉・漁人堡・多瑙河黃金夜景',
+    photo: './images/budapest_danube.jpg',
+    labelOffset: [0, -24],
+    tone: 587.33,
+  },
+  {
+    num: '03',
+    code: 'AT',
+    name: '薩爾茲堡',
+    en: 'Salzburg',
+    lat: 47.8,
+    lng: 13.0458,
+    dates: '5/3–5/6 · 4 晚基地',
+    dayIndex: 8,
+    leg: '840 景觀公車 50m → 德國國王湖',
+    highlight: '霍亨薩爾茲堡要塞・莫札特老城・米拉貝爾花園',
+    photo: './images/salzburg.webp',
+    labelOffset: [-14, -28],
+    tone: 622.25,
+  },
+  {
+    num: '04',
+    code: 'DE',
+    name: '國王湖',
+    en: 'Königssee',
+    lat: 47.5892,
+    lng: 12.989,
+    dates: '5/4 · 跨境一日遊',
+    dayIndex: 9,
+    leg: '電動遊船＋貝希特斯加登百年鹽礦滑梯',
+    highlight: '紅蔥頭教堂・回音壁・德奧阿爾卑斯峽灣',
+    photo: './images/koenigssee.jpg',
+    labelOffset: [-44, 18],
+    tone: 659.25,
+  },
+  {
+    num: '05',
+    code: 'AT',
+    name: '哈修塔特',
+    en: 'Hallstatt',
+    lat: 47.5622,
+    lng: 13.6494,
+    dates: '5/5 · 湖區一日遊',
+    dayIndex: 10,
+    leg: '5/7 CK Shuttle 跨國直達 → 庫倫洛夫',
+    highlight: '湖岸渡輪登島・明信片觀景點・鹽礦小鎮',
+    photo: './images/hallstatt.webp',
+    labelOffset: [38, 18],
+    tone: 698.46,
+  },
+  {
+    num: '06',
+    code: 'CZ',
+    name: '庫倫洛夫',
+    en: 'Český Krumlov',
+    lat: 48.8111,
+    lng: 14.3159,
+    dates: '5/7 · 童話夜宿 1 晚',
+    dayIndex: 12,
+    leg: 'RegioJet 巴士 2h 45m → 布拉格',
+    highlight: '伏爾塔瓦河 S 彎・彩繪塔・無團客藍調夜景',
+    photo: './images/krumlov.webp',
+    labelOffset: [-14, -20],
+    tone: 739.99,
+  },
+  {
+    num: '07',
+    code: 'CZ',
+    name: '布拉格',
+    en: 'Prague',
+    lat: 50.0875,
+    lng: 14.4213,
+    dates: '5/8–5/12 · 5 晚深遊',
+    dayIndex: 13,
+    leg: 'RJ 73 直達快車 4h 13m → 維也納',
+    highlight: '查理大橋日出・布拉格城堡・佩特任纜車',
+    photo: './images/prague_charles_bridge.jpg',
+    labelOffset: [0, -24],
+    tone: 783.99,
+  },
+  {
+    num: '08',
+    code: 'AT',
+    name: '瓦豪河谷',
+    en: 'Wachau Valley',
+    lat: 48.3958,
+    lng: 15.5204,
+    dates: '5/14 · 經典多瑙河遊船',
+    dayIndex: 19,
+    leg: 'DDSG 多瑙河遊船 → 杜倫施坦 → 返回維也納賦歸',
+    highlight: '梅爾克金色修道院・河谷葡萄梯田・藍塔小鎮',
+    photo: './images/wachau.jpg',
+    labelOffset: [-12, 20],
+    tone: 880.0,
+  },
+];
 
 const STAMPS = [
   {
@@ -10,8 +148,7 @@ const STAMPS = [
     cities: '維也納 · 薩爾茲堡 · 哈修塔特 · 瓦豪河谷',
     nights: '9 晚',
     coords: '48.2082° N, 16.3738° E',
-    camAz: -0.22,
-    camTarget: [0.3, 0.35],
+    stopIdx: 0,
     dayIndex: 1,
     tone: 523.25,
   },
@@ -21,8 +158,7 @@ const STAMPS = [
     cities: '布達佩斯 · 塞切尼溫泉 · 多瑙河夜景',
     nights: '4 晚',
     coords: '47.4979° N, 19.0402° E',
-    camAz: 0.42,
-    camTarget: [2.4, 0.85],
+    stopIdx: 1,
     dayIndex: 4,
     tone: 587.33,
   },
@@ -32,8 +168,7 @@ const STAMPS = [
     cities: '巴伐利亞國王湖 · 貝希特斯加登百年鹽礦',
     nights: '跨境一日',
     coords: '47.5892° N, 12.9890° E',
-    camAz: -0.68,
-    camTarget: [-2.3, 1.35],
+    stopIdx: 3,
     dayIndex: 9,
     tone: 659.25,
   },
@@ -43,57 +178,63 @@ const STAMPS = [
     cities: '庫倫洛夫 · 布拉格百塔 · 佩特任玻璃纜車',
     nights: '6 晚',
     coords: '50.0875° N, 14.4213° E',
-    camAz: -0.1,
-    camTarget: [-0.8, -1.65],
+    stopIdx: 6,
     dayIndex: 13,
     tone: 783.99,
   },
 ];
 
-// Sculpted elevation function matching Central Europe geography
-function terrainY(x, z) {
-  const alps = 1.65 * Math.exp(-((x + 2.2) ** 2 / 7.5 + (z - 1.5) ** 2 / 3.8));
-  const salzburg = 1.15 * Math.exp(-((x + 0.6) ** 2 / 5.2 + (z - 1.2) ** 2 / 3.2));
-  const bohemia = 0.65 * Math.exp(-((x + 1.0) ** 2 / 5.5 + (z + 1.3) ** 2 / 4.2));
-  const carpathian = 0.72 * Math.exp(-((x - 2.6) ** 2 / 6.2 + (z - 0.1) ** 2 / 5.0));
-  const ripples = 0.08 * Math.sin(x * 1.4 + z * 0.9) * Math.cos(z * 1.2);
-  return Math.max(0.05, alps + salzburg + bohemia + carpathian + ripples);
-}
-
 /**
  * Interactive Competition Centerpiece on Home:
- * Left: 3D Spring-Tilt Holographic Foil Rail Pass with interactive country wax-stamp selector
- * Right: Live Three.js GLSL Topographic Contour Elevation Terrain + Animated Golden Express Light-Comet
+ * Left: 3D Spring-Tilt Holographic Metallic-Foil Rail Pass with 4 country wax stamps
+ * Right: True Geographic 3D Central Europe Interactive Map (real Web Mercator CartoDB map tiles,
+ *        sub-pixel GPS beacons, elevated 3D parabolic rail arcs, 8 clickable 3D-projected labels,
+ *        chronological auto-cruise, and live real-photo telemetry HUD)
  */
 export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reducedMotion }) {
-  const [activeIdx, setActiveIdx] = useState(0);
+  const [activeStopIdx, setActiveStopIdx] = useState(0);
+  const [autoCruise, setAutoCruise] = useState(!reducedMotion);
   const [stampedCode, setStampedCode] = useState(null);
+
   const passRef = useRef(null);
   const glWrapRef = useRef(null);
-  const camGoalRef = useRef({ az: STAMPS[0].camAz, tx: STAMPS[0].camTarget[0], tz: STAMPS[0].camTarget[1] });
+  const pinElsRef = useRef([]);
+  const activeStopRef = useRef(0);
+  const userYawRef = useRef(0);
 
-  const activeStamp = STAMPS[activeIdx];
+  activeStopRef.current = activeStopIdx;
+  const activeStop = STOPS[activeStopIdx];
+  const activeStamp = STAMPS.find((s) => s.code === activeStop.code) || STAMPS[0];
 
-  const handleSelectStamp = (idx) => {
-    setActiveIdx(idx);
-    setStampedCode(STAMPS[idx].code);
-    camGoalRef.current = {
-      az: STAMPS[idx].camAz,
-      tx: STAMPS[idx].camTarget[0],
-      tz: STAMPS[idx].camTarget[1],
-    };
-    alpineAudio.playChime(STAMPS[idx].tone);
+  useEffect(() => {
+    if (!autoCruise || reducedMotion) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveStopIdx((prev) => (prev + 1) % STOPS.length);
+    }, 4600);
+    return () => window.clearInterval(timer);
+  }, [autoCruise, reducedMotion]);
+
+  const handleSelectStop = (idx, pauseCruise = true) => {
+    setActiveStopIdx(idx);
+    if (pauseCruise) setAutoCruise(false);
+    alpineAudio.playChime(STOPS[idx].tone);
+  };
+
+  const handleSelectStamp = (stamp) => {
+    setActiveStopIdx(stamp.stopIdx);
+    setAutoCruise(false);
+    setStampedCode(stamp.code);
+    alpineAudio.playChime(stamp.tone);
     window.setTimeout(() => setStampedCode(null), 460);
   };
 
-  // True 3D holographic metallic foil tilt on the Digital Rail Pass
   const handlePassMove = (e) => {
     if (reducedMotion || !passRef.current) return;
     const rect = passRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    const rx = (0.5 - py) * 14;
-    const ry = (px - 0.5) * 16;
+    const rx = (0.5 - py) * 13;
+    const ry = (px - 0.5) * 15;
     passRef.current.style.setProperty('--hx', `${Math.round(px * 100)}%`);
     passRef.current.style.setProperty('--hy', `${Math.round(py * 100)}%`);
     passRef.current.style.setProperty('--foil-angle', `${Math.round(px * 260 + 40)}deg`);
@@ -105,7 +246,6 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
     passRef.current.style.transform = '';
   };
 
-  // Live Embedded Three.js GLSL Topographic Contour Terrain + Glowing Golden Express Comet
   useEffect(() => {
     const container = glWrapRef.current;
     if (!container) return undefined;
@@ -117,134 +257,119 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
       return undefined;
     }
 
-    const w = container.clientWidth || 540;
-    const h = container.clientHeight || 380;
+    let w = container.clientWidth || 620;
+    let h = container.clientHeight || 420;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(w, h);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 80);
+    const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
+    const disposables = [];
 
-    // 1. Custom GLSL Topographic Elevation Contour Mesh
-    const planeGeo = new THREE.PlaneGeometry(11, 7.2, 88, 60);
+    // 1. Real Draped Central Europe Web Mercator Map Table
+    const mapTexHandle = createCentralEuropeMapTexture(renderer);
+    const planeGeo = new THREE.PlaneGeometry(STAGE_MAP_W, STAGE_MAP_H);
     planeGeo.rotateX(-Math.PI / 2);
-    const posAttr = planeGeo.attributes.position;
-    for (let i = 0; i < posAttr.count; i += 1) {
-      const vx = posAttr.getX(i);
-      const vz = posAttr.getZ(i);
-      posAttr.setY(i, terrainY(vx, vz));
-    }
-    planeGeo.computeVertexNormals();
+    const planeMat = new THREE.MeshBasicMaterial({ map: mapTexHandle.texture });
+    const mapPlane = new THREE.Mesh(planeGeo, planeMat);
+    mapPlane.position.y = 0.04;
+    scene.add(mapPlane);
+    disposables.push(planeGeo, planeMat);
 
-    const terrainUniforms = {
-      uTime: { value: 0 },
-    };
-    const terrainMat = new THREE.ShaderMaterial({
-      transparent: true,
-      side: THREE.DoubleSide,
-      uniforms: terrainUniforms,
-      vertexShader: `
-        varying float vElev;
-        varying vec2 vUv;
-        varying vec3 vNormal;
-        void main() {
-          vElev = position.y;
-          vUv = uv;
-          vNormal = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        precision highp float;
-        varying float vElev;
-        varying vec2 vUv;
-        varying vec3 vNormal;
-        uniform float uTime;
+    // Subtle Architectural Plinth + Champagne Rim Frame
+    const plinthGeo = new THREE.BoxGeometry(STAGE_MAP_W + 0.24, 0.16, STAGE_MAP_H + 0.24);
+    const plinthMat = new THREE.MeshBasicMaterial({ color: 0x0c221d });
+    const plinth = new THREE.Mesh(plinthGeo, plinthMat);
+    plinth.position.y = -0.05;
+    scene.add(plinth);
+    disposables.push(plinthGeo, plinthMat);
 
-        void main() {
-          // Animated glowing elevation iso-contour rings
-          float contourFreq = 11.5;
-          float wave = abs(fract(vElev * contourFreq - uTime * 0.08) - 0.5);
-          float contourLine = 1.0 - smoothstep(0.025, 0.075, wave);
-
-          vec3 baseDark = vec3(0.055, 0.165, 0.145);
-          vec3 midPine = vec3(0.14, 0.34, 0.26);
-          vec3 peakGold = vec3(0.914, 0.839, 0.647);
-
-          float hNorm = clamp(vElev / 2.2, 0.0, 1.0);
-          vec3 col = mix(baseDark, midPine, hNorm);
-          col = mix(col, peakGold, contourLine * (0.28 + hNorm * 0.58));
-
-          // Soft circular edge vignette so terrain floats cleanly in dark space
-          float edge = smoothstep(0.52, 0.22, length(vUv - 0.5));
-          gl_FragColor = vec4(col, edge * 0.95);
-        }
-      `,
-    });
-    const terrainMesh = new THREE.Mesh(planeGeo, terrainMat);
-    scene.add(terrainMesh);
-
-    // 2. Real 3D Route Curve (Vienna -> Budapest -> Salzburg -> Hallstatt -> CK -> Prague -> Vienna)
-    const routeCoords = [
-      [0.6, 0.35],   // Vienna
-      [2.6, 0.95],   // Budapest
-      [-1.7, 1.15],  // Salzburg / Alps
-      [-2.35, 1.45], // Königssee
-      [-1.1, 1.38],  // Hallstatt
-      [-0.75, -0.3], // CK
-      [-0.85, -1.85],// Prague
-      [0.6, 0.35],   // Back to Vienna
+    const rimPts = [
+      new THREE.Vector3(-STAGE_MAP_W / 2, 0.06, -STAGE_MAP_H / 2),
+      new THREE.Vector3(STAGE_MAP_W / 2, 0.06, -STAGE_MAP_H / 2),
+      new THREE.Vector3(STAGE_MAP_W / 2, 0.06, STAGE_MAP_H / 2),
+      new THREE.Vector3(-STAGE_MAP_W / 2, 0.06, STAGE_MAP_H / 2),
+      new THREE.Vector3(-STAGE_MAP_W / 2, 0.06, -STAGE_MAP_H / 2),
     ];
+    const rimGeo = new THREE.BufferGeometry().setFromPoints(rimPts);
+    const rimMat = new THREE.LineBasicMaterial({ color: 0xe9d6a5, transparent: true, opacity: 0.42 });
+    scene.add(new THREE.Line(rimGeo, rimMat));
+    disposables.push(rimGeo, rimMat);
 
-    const curvePts = routeCoords.map(([x, z]) => new THREE.Vector3(x, terrainY(x, z) + 0.38, z));
-    const routeCurve = new THREE.CatmullRomCurve3(curvePts, false, 'catmullrom', 0.45);
-    const tubeGeo = new THREE.TubeGeometry(routeCurve, 140, 0.032, 8, false);
-    const tubeMat = new THREE.MeshBasicMaterial({
-      color: 0xe9d6a5,
-      transparent: true,
-      opacity: 0.78,
-    });
-    const routeTube = new THREE.Mesh(tubeGeo, tubeMat);
-    scene.add(routeTube);
-
-    // 3. Glowing Node Beacons at Each Key City
-    const nodeGeo = new THREE.SphereGeometry(0.11, 16, 16);
-    const nodeMat = new THREE.MeshBasicMaterial({ color: 0xf5e6bf });
-    const beacons = routeCoords.slice(0, -1).map(([x, z]) => {
-      const m = new THREE.Mesh(nodeGeo, nodeMat);
-      m.position.set(x, terrainY(x, z) + 0.38, z);
-      scene.add(m);
-      return m;
+    // 2. Exact GPS World Positions for All 8 Real Stops
+    const stopWorlds = STOPS.map((st) => {
+      const { wx, wz } = geoToWorld(st.lat, st.lng, STAGE_MAP_W, STAGE_MAP_H);
+      return new THREE.Vector3(wx, 0.11, wz);
     });
 
-    // 4. Animated Golden Express Train Light-Comet Gliding Along the 3D Loop
-    const cometGeo = new THREE.SphereGeometry(0.16, 16, 16);
-    const cometMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const comet = new THREE.Mesh(cometGeo, cometMat);
-    scene.add(comet);
+    // 3. Elevated 3D Parabolic Rail & Ferry Arcs
+    const legCurves = [];
+    const legMats = [];
+    for (let i = 0; i < stopWorlds.length; i += 1) {
+      const a = stopWorlds[i];
+      const b = stopWorlds[(i + 1) % stopWorlds.length];
+      const dist = a.distanceTo(b);
+      const mid = a.clone().lerp(b, 0.5);
+      mid.y += Math.min(1.25, 0.28 + dist * 0.16);
+      const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+      legCurves.push(curve);
 
-    const haloGeo = new THREE.RingGeometry(0.2, 0.32, 24);
-    haloGeo.rotateX(-Math.PI / 2);
-    const haloMat = new THREE.MeshBasicMaterial({
-      color: 0xe9d6a5,
+      const arcGeo = new THREE.TubeGeometry(curve, 44, 0.032, 8, false);
+      const arcMat = new THREE.MeshBasicMaterial({
+        color: 0xe9d6a5,
+        transparent: true,
+        opacity: 0.45,
+      });
+      legMats.push(arcMat);
+      scene.add(new THREE.Mesh(arcGeo, arcMat));
+      disposables.push(arcGeo, arcMat);
+    }
+
+    // 4. Glowing City Beacons + Pulsing Active Ring
+    const beaconGeo = new THREE.SphereGeometry(0.11, 16, 16);
+    const beaconMats = [];
+    const beacons = stopWorlds.map((pos) => {
+      const mat = new THREE.MeshBasicMaterial({ color: 0x102e28 });
+      const mesh = new THREE.Mesh(beaconGeo, mat);
+      mesh.position.copy(pos);
+      scene.add(mesh);
+      beaconMats.push(mat);
+      disposables.push(mat);
+      return mesh;
+    });
+    disposables.push(beaconGeo);
+
+    const pulseRingGeo = new THREE.RingGeometry(0.16, 0.25, 32);
+    pulseRingGeo.rotateX(-Math.PI / 2);
+    const pulseRingMat = new THREE.MeshBasicMaterial({
+      color: 0xf5e6bf,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.9,
       side: THREE.DoubleSide,
     });
-    const halo = new THREE.Mesh(haloGeo, haloMat);
-    scene.add(halo);
+    const pulseRing = new THREE.Mesh(pulseRingGeo, pulseRingMat);
+    scene.add(pulseRing);
+    disposables.push(pulseRingGeo, pulseRingMat);
+
+    // 5. Express Train Light-Comet Gliding Along the Active Outbound Arc
+    const trainGeo = new THREE.SphereGeometry(0.1, 14, 14);
+    const trainMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const trainMesh = new THREE.Mesh(trainGeo, trainMat);
+    scene.add(trainMesh);
+    disposables.push(trainGeo, trainMat);
 
     // Drag-to-orbit support
     let dragX = null;
-    let userAzOffset = 0;
     const onDown = (e) => {
+      if (e.target.closest('button')) return;
       dragX = e.clientX;
     };
     const onMove = (e) => {
       if (dragX === null) return;
-      userAzOffset += (e.clientX - dragX) * 0.008;
+      userYawRef.current += (e.clientX - dragX) * 0.0065;
+      userYawRef.current = Math.max(-0.85, Math.min(0.85, userYawRef.current));
       dragX = e.clientX;
     };
     const onUp = () => {
@@ -255,44 +380,81 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
     window.addEventListener('pointerup', onUp);
 
     const onResize = () => {
-      const nw = container.clientWidth || 540;
-      const nh = container.clientHeight || 380;
-      camera.aspect = nw / nh;
+      w = container.clientWidth || 620;
+      h = container.clientHeight || 420;
+      camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(nw, nh);
+      renderer.setSize(w, h);
     };
     window.addEventListener('resize', onResize);
 
-    const curCam = { az: -0.22, tx: 0.3, tz: 0.35 };
+    const curLook = new THREE.Vector3(0.2, 0.1, 0.6);
+    const curCamPos = new THREE.Vector3(0.2, 8.8, 9.2);
+    const projVec = new THREE.Vector3();
     const clock = new THREE.Clock();
     let rafId = 0;
 
     const tick = () => {
       const t = clock.getElapsedTime();
-      terrainUniforms.uTime.value = t;
+      const idx = activeStopRef.current;
+      const focusPos = stopWorlds[idx];
 
-      const goal = camGoalRef.current;
-      curCam.az += (goal.az + userAzOffset + Math.sin(t * 0.25) * 0.14 - curCam.az) * 0.04;
-      curCam.tx += (goal.tx * 0.35 - curCam.tx) * 0.045;
-      curCam.tz += (goal.tz * 0.35 - curCam.tz) * 0.045;
+      // Keep the real European map cleanly framed while smoothly favoring the focused stop
+      const goalLookX = focusPos.x * 0.36;
+      const goalLookZ = focusPos.z * 0.36 + 0.55;
+      curLook.x += (goalLookX - curLook.x) * 0.055;
+      curLook.z += (goalLookZ - curLook.z) * 0.055;
 
+      const yaw = userYawRef.current + Math.sin(t * 0.2) * 0.06;
       const radius = 8.4;
-      camera.position.set(
-        curCam.tx + Math.sin(curCam.az) * radius,
-        5.3,
-        curCam.tz + Math.cos(curCam.az) * radius
-      );
-      camera.lookAt(curCam.tx, 0.55, curCam.tz);
+      curCamPos.x += (curLook.x + Math.sin(yaw) * radius - curCamPos.x) * 0.06;
+      curCamPos.y += (7.8 - curCamPos.y) * 0.06;
+      curCamPos.z += (curLook.z + Math.cos(yaw) * radius - curCamPos.z) * 0.06;
 
-      // Move golden express comet along route
-      const u = (t * 0.065) % 1;
-      const pt = routeCurve.getPointAt(u);
-      comet.position.copy(pt);
-      halo.position.set(pt.x, pt.y - 0.05, pt.z);
-      const pulse = 1 + Math.sin(t * 5) * 0.22;
-      halo.scale.set(pulse, pulse, pulse);
+      camera.position.copy(curCamPos);
+      camera.lookAt(curLook.x, 0.1, curLook.z);
+
+      for (let i = 0; i < legMats.length; i += 1) {
+        if (i === idx) {
+          legMats[i].color.setHex(0xc85d28);
+          legMats[i].opacity = 0.98;
+        } else {
+          legMats[i].color.setHex(0x102e28);
+          legMats[i].opacity = 0.42;
+        }
+      }
+
+      beacons.forEach((b, i) => {
+        const isCur = i === idx;
+        const s = isCur ? 1.45 : 0.95;
+        b.scale.set(s, s, s);
+        beaconMats[i].color.setHex(isCur ? 0xc85d28 : 0x102e28);
+      });
+
+      pulseRing.position.set(focusPos.x, focusPos.y + 0.02, focusPos.z);
+      const pulse = 1 + ((t * 1.05) % 1) * 1.5;
+      pulseRing.scale.set(pulse, pulse, pulse);
+      pulseRingMat.color.setHex(0xc85d28);
+      pulseRingMat.opacity = Math.max(0, 0.9 * (1 - ((t * 1.05) % 1)));
+
+      const trainU = (t * 0.32) % 1;
+      trainMesh.position.copy(legCurves[idx].getPointAt(trainU));
 
       renderer.render(scene, camera);
+
+      for (let i = 0; i < stopWorlds.length; i += 1) {
+        const el = pinElsRef.current[i];
+        if (!el) continue;
+        projVec.copy(stopWorlds[i]);
+        projVec.y += 0.16;
+        projVec.project(camera);
+        const sx = (projVec.x * 0.5 + 0.5) * w + STOPS[i].labelOffset[0];
+        const sy = (-projVec.y * 0.5 + 0.5) * h + STOPS[i].labelOffset[1];
+        const visible = projVec.z < 1 && sx > 12 && sx < w - 12 && sy > 12 && sy < h - 12;
+        el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        el.style.opacity = visible ? '1' : '0';
+      }
+
       if (!reducedMotion) {
         rafId = window.requestAnimationFrame(tick);
       }
@@ -306,17 +468,8 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('resize', onResize);
-      planeGeo.dispose();
-      terrainMat.dispose();
-      tubeGeo.dispose();
-      tubeMat.dispose();
-      nodeGeo.dispose();
-      nodeMat.dispose();
-      cometGeo.dispose();
-      cometMat.dispose();
-      haloGeo.dispose();
-      haloMat.dispose();
-      beacons.forEach((b) => scene.remove(b));
+      mapTexHandle.dispose();
+      disposables.forEach((d) => d.dispose?.());
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
@@ -332,10 +485,10 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
           <div className="passport-col">
             <span className="sp-en-kicker">INTERACTIVE DIGITAL RAIL PASS · 2027</span>
             <h2 id="passport-stage-title" className="passport-stage-title">
-              中歐四國互動護照與 3D 地形航線
+              中歐四國互動護照與 3D 實景航線
             </h2>
             <p className="passport-stage-sub">
-              滑鼠移動感受雷射燙金鐵道票卡光澤，點選四國郵戳即時切換右側 Three.js GLSL 立體山脈鏡頭。
+              點擊四國郵戳或右側真實歐洲地圖上任一座城市座標，鏡頭即時飛越奧匈德捷真實疆界與河谷，預覽每一站的交通銜接與實景。
             </p>
 
             <div
@@ -367,16 +520,15 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
               <p className="passport-cities-line">{activeStamp.cities}</p>
               <code className="passport-coords-line">{activeStamp.coords}</code>
 
-              {/* 4 Interactive Passport Wax Stamps */}
               <div className="passport-stamps-row" role="tablist" aria-label="切換四國焦點">
-                {STAMPS.map((st, idx) => (
+                {STAMPS.map((st) => (
                   <button
                     key={st.code}
                     type="button"
                     role="tab"
-                    aria-selected={idx === activeIdx}
-                    className={`passport-stamp-btn ${idx === activeIdx ? 'is-active' : ''} ${stampedCode === st.code ? 'is-stamping' : ''}`}
-                    onClick={() => handleSelectStamp(idx)}
+                    aria-selected={st.code === activeStamp.code}
+                    className={`passport-stamp-btn ${st.code === activeStamp.code ? 'is-active' : ''} ${stampedCode === st.code ? 'is-stamping' : ''}`}
+                    onClick={() => handleSelectStamp(st)}
                   >
                     <Stamp size={14} weight="bold" aria-hidden="true" />
                     <span>{st.code}</span>
@@ -391,29 +543,119 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
                 <button
                   type="button"
                   className="pass-jump-btn"
-                  onClick={() => onJumpToDay(activeStamp.dayIndex)}
+                  onClick={() => onJumpToDay(activeStop.dayIndex)}
                 >
-                  <span>前往該國首日</span>
+                  <span>前往{activeStop.name}行程</span>
                   <ArrowRight size={14} weight="bold" aria-hidden="true" />
                 </button>
               </div>
             </div>
           </div>
 
-          {/* RIGHT: Live Interactive GLSL 3D Topographic Contour Terrain */}
+          {/* RIGHT: True Geographic 3D Central Europe Interactive Map */}
           <div className="terrain-preview-card">
             <div className="terrain-preview-head">
               <div>
                 <span className="terrain-live-dot" aria-hidden="true" />
-                <strong>LIVE THREE.JS · GLSL 等高線立體航線</strong>
+                <strong>奧匈德捷 3D 真實地理鐵道圖 · 8 站 1,420 km</strong>
               </div>
-              <small>可拖曳旋轉視角</small>
+              <div className="terrain-head-controls">
+                <button
+                  type="button"
+                  className={`terrain-mini-btn ${autoCruise ? 'is-on' : ''}`}
+                  onClick={() => setAutoCruise((v) => !v)}
+                  aria-label={autoCruise ? '暫停自動巡航' : '開啟自動巡航'}
+                >
+                  {autoCruise ? <Pause size={12} weight="fill" /> : <Play size={12} weight="fill" />}
+                  <span>{autoCruise ? '巡航中' : '自動巡航'}</span>
+                </button>
+                <span className="terrain-drag-hint">
+                  <Compass size={13} weight="bold" aria-hidden="true" />
+                  拖曳旋轉
+                </span>
+              </div>
             </div>
 
-            <div ref={glWrapRef} className="terrain-gl-canvas" />
+            <div className="terrain-stage-wrap">
+              <div ref={glWrapRef} className="terrain-gl-canvas" />
+
+              {/* 8 Clickable 3D-Projected City Pins */}
+              <div className="terrain-pins-layer" role="group" aria-label="中歐 8 站 3D 互動座標">
+                {STOPS.map((st, i) => {
+                  const isCur = i === activeStopIdx;
+                  return (
+                    <button
+                      key={st.num}
+                      ref={(el) => {
+                        pinElsRef.current[i] = el;
+                      }}
+                      type="button"
+                      className={`terrain-city-pin ${isCur ? 'is-active' : ''}`}
+                      onClick={() => handleSelectStop(i)}
+                    >
+                      <em>{st.num}</em>
+                      <span>{st.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Live Focused Stop Real-Photo Telemetry HUD */}
+              <div className="terrain-stop-hud">
+                <img
+                  src={activeStop.photo}
+                  alt={`${activeStop.name} 旅遊實景`}
+                  className="tsh-photo"
+                  width="96"
+                  height="72"
+                />
+                <div className="tsh-body">
+                  <div className="tsh-top">
+                    <span className="tsh-num">STOP {activeStop.num} / 08</span>
+                    <span className="tsh-dates">{activeStop.dates}</span>
+                  </div>
+                  <h4>
+                    {activeStop.name} <small>{activeStop.en}</small>
+                  </h4>
+                  <p className="tsh-hi">{activeStop.highlight}</p>
+                  <div className="tsh-leg">
+                    <Train size={13} weight="fill" aria-hidden="true" />
+                    <span>{activeStop.leg}</span>
+                  </div>
+                </div>
+                <div className="tsh-actions">
+                  <div className="tsh-step-pair">
+                    <button
+                      type="button"
+                      className="tsh-step-btn"
+                      aria-label="上一站"
+                      onClick={() => handleSelectStop((activeStopIdx - 1 + STOPS.length) % STOPS.length)}
+                    >
+                      <ArrowLeft size={14} weight="bold" />
+                    </button>
+                    <button
+                      type="button"
+                      className="tsh-step-btn"
+                      aria-label="下一站"
+                      onClick={() => handleSelectStop((activeStopIdx + 1) % STOPS.length)}
+                    >
+                      <ArrowRight size={14} weight="bold" />
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    className="tsh-go-btn"
+                    onClick={() => onJumpToDay(activeStop.dayIndex)}
+                  >
+                    <span>看行程</span>
+                    <ArrowRight size={12} weight="bold" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>
 
             <div className="terrain-preview-foot">
-              <span>黃金光點即時沿奧匈德捷 22 日真實環線移動</span>
+              <span>真實 Web Mercator 歐洲底圖 × GPS 精準座標，點擊任一城市即飛往該站</span>
               <button type="button" className="terrain-launch-btn" onClick={onStartAtlasTour}>
                 <Cube size={15} weight="bold" aria-hidden="true" />
                 <span>全螢幕 3D 飛行巡禮</span>

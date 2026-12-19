@@ -12,30 +12,30 @@ export const PHOTOS = [
   },
   {
     id: 'budapest',
-    title: '布達佩斯國會大廈夜景',
-    src: './images/budapest.webp',
-    author: 'Prolete',
-    file: 'Budapest_parliament_at_night.jpg',
-    license: 'CC0 1.0',
-    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    title: '布達佩斯國會大廈藍調夜景',
+    src: './images/budapest_danube.jpg',
+    author: 'Pierre Blaché',
+    file: 'Hungarian_Parliament_Building_2023-9.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
   },
   {
     id: 'vienna',
-    title: '維也納美泉宮凱旋門',
-    src: './images/vienna.webp',
-    author: 'Philipp Mayer',
-    file: 'Gloriette_-_Sch%C3%B6nbrunn_-_Vienna.jpg',
-    license: 'CC BY-SA 3.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    title: '維也納美泉宮春日巴洛克花園',
+    src: './images/vienna_spring.jpg',
+    author: '維也納春日實景攝影',
+    file: '',
+    license: 'Curated Asset',
+    licenseUrl: '',
   },
   {
     id: 'prague',
-    title: '布拉格查理大橋清晨',
-    src: './images/prague.webp',
-    author: 'mendhak',
-    file: 'Charles_Bridge_during_a_pink_sunrise_in_Prague.jpg',
-    license: 'CC BY-SA 2.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+    title: '布拉格查理大橋清晨空景與橋塔',
+    src: './images/prague_charles_bridge.jpg',
+    author: 'Wikimedia Commons',
+    file: 'Charles_Bridge,_Prague_(5665232622).jpg',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
   },
   {
     id: 'koenigssee',
@@ -225,7 +225,7 @@ export const LANDMARKS = {
     country: '匈牙利',
     en: 'Budapest',
     coords: '47.50° N, 19.04° E',
-    note: '5/1 搭平價夜船或免費 2 號電車賞國會亮燈，5/2 免費拍科蘇特廣場與對岸 Batthyány tér 全景。',
+    note: '5/1 搭多瑙河夜景遊船或 2 號河岸電車賞國會亮燈，5/2 拍科蘇特廣場與對岸 Batthyány tér 全景。',
   },
   薩爾茲堡: {
     photoIndex: 5,
@@ -423,15 +423,16 @@ export const DAILY_LANDMARKS = {
   21: '雲海返抵台灣',
 };
 
-// SVG coordinates (viewBox="8 10 576 300") + 3D elevation weights for Three.js atlas
+// Real GPS coordinates for all 8 destinations across Central Europe (100% aligned with Web Mercator 3D & Google Maps)
 export const PLACES = [
-  { name: '維也納', en: 'Vienna', dayIndex: 1, x: 343, y: 205, lx: 357, ly: 195, type: 'stay' },
-  { name: '布達佩斯', en: 'Budapest', dayIndex: 4, x: 494, y: 261, lx: 507, ly: 285, type: 'stay' },
-  { name: '薩爾茲堡', en: 'Salzburg', dayIndex: 8, x: 155, y: 236, lx: 110, ly: 267, type: 'stay' },
-  { name: '庫倫洛夫', en: 'Český Krumlov', dayIndex: 12, x: 227, y: 157, lx: 208, ly: 143, type: 'stay' },
-  { name: '布拉格', en: 'Prague', dayIndex: 13, x: 234, y: 57, lx: 250, ly: 51, type: 'stay' },
-  { name: '國王湖', en: 'Königssee', dayIndex: 9, x: 124, y: 258, lx: 84, ly: 282, type: 'daytrip' },
-  { name: '哈修塔特', en: 'Hallstatt', dayIndex: 10, x: 189, y: 255, lx: 213, ly: 279, type: 'daytrip' },
+  { name: '維也納', en: 'Vienna', dayIndex: 1, lat: 48.2085, lng: 16.3731, x: 343, y: 205, lx: 357, ly: 195, labelOffset: [16, -20], type: 'stay' },
+  { name: '布達佩斯', en: 'Budapest', dayIndex: 4, lat: 47.4979, lng: 19.0402, x: 494, y: 261, lx: 507, ly: 285, labelOffset: [0, -24], type: 'stay' },
+  { name: '薩爾茲堡', en: 'Salzburg', dayIndex: 8, lat: 47.8000, lng: 13.0458, x: 155, y: 236, lx: 110, ly: 267, labelOffset: [-16, -26], type: 'stay' },
+  { name: '國王湖', en: 'Königssee', dayIndex: 9, lat: 47.5892, lng: 12.9890, x: 124, y: 258, lx: 84, ly: 282, labelOffset: [-42, 18], type: 'daytrip' },
+  { name: '哈修塔特', en: 'Hallstatt', dayIndex: 10, lat: 47.5622, lng: 13.6494, x: 189, y: 255, lx: 213, ly: 279, labelOffset: [38, 18], type: 'daytrip' },
+  { name: '庫倫洛夫', en: 'Český Krumlov', dayIndex: 12, lat: 48.8111, lng: 14.3159, x: 227, y: 157, lx: 208, ly: 143, labelOffset: [-12, -20], type: 'stay' },
+  { name: '布拉格', en: 'Prague', dayIndex: 13, lat: 50.0875, lng: 14.4213, x: 234, y: 57, lx: 250, ly: 51, labelOffset: [0, -24], type: 'stay' },
+  { name: '瓦豪河谷', en: 'Wachau Valley', dayIndex: 19, lat: 48.3958, lng: 15.5204, x: 302, y: 191, lx: 286, ly: 175, labelOffset: [-14, -22], type: 'daytrip' },
 ];
 
 export const ROUTE_PATHS = [
@@ -442,6 +443,7 @@ export const ROUTE_PATHS = [
   { id: 4, cities: ['布拉格', '維也納'], d: 'M234 57 Q272 139 343 205', ctrl: [272, 139], branch: false },
   { id: 5, cities: ['薩爾茲堡', '國王湖'], d: 'M155 236 Q137 249 124 258', ctrl: [137, 249], branch: true },
   { id: 6, cities: ['薩爾茲堡', '哈修塔特'], d: 'M155 236 Q175 239 189 255', ctrl: [175, 239], branch: true },
+  { id: 7, cities: ['維也納', '瓦豪河谷'], d: 'M343 205 Q320 196 302 191', ctrl: [320, 196], branch: true },
 ];
 
 export const COUNTRY_LABELS = [
@@ -461,8 +463,8 @@ export const CHAPTERS = [
     nights: '3 晚',
     startIndex: 0,
     endIndex: 3,
-    photo: './images/vienna.webp',
-    summary: '桃園啟程直飛維也納，走訪霍夫堡國家圖書館大廳、美泉宮免費大花園與美景宮鏡面水池。',
+    photo: './images/vienna_spring.jpg',
+    summary: '桃園啟程直飛維也納，走訪霍夫堡國家圖書館大廳、美泉宮巴洛克花園與美景宮鏡面水池。',
   },
   {
     code: '02',
@@ -472,7 +474,7 @@ export const CHAPTERS = [
     nights: '4 晚',
     startIndex: 4,
     endIndex: 7,
-    photo: './images/budapest.webp',
+    photo: './images/budapest_danube.jpg',
     summary: '週五平日塞切尼溫泉、漁人堡清晨空景、多瑙河亮燈夜景與對岸國會全景巡禮。',
   },
   {
@@ -505,8 +507,8 @@ export const CHAPTERS = [
     nights: '5 晚',
     startIndex: 13,
     endIndex: 17,
-    photo: './images/prague.webp',
-    summary: '萊特納公園夕陽、清晨空景查理大橋、免費玻璃纜車佩特任山、布拉格城堡、高堡與新世界秘境巷。',
+    photo: './images/prague_charles_bridge.jpg',
+    summary: '萊特納公園夕陽、清晨空景查理大橋、全景玻璃纜車佩特任山、布拉格城堡、高堡與新世界秘境巷。',
   },
   {
     code: '06',

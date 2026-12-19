@@ -38,6 +38,7 @@ export function AtlasShowcase({
   tourTrigger,
 }) {
   const [resetSignal, setResetSignal] = useState(0);
+  const [cityPickSignal, setCityPickSignal] = useState(0);
   const [tourState, setTourState] = useState({
     playing: false,
     step: 0,
@@ -147,6 +148,7 @@ export function AtlasShowcase({
     (city) => {
       if (tourRef.current.playing) stopTour();
       onSelectCity(city);
+      setCityPickSignal((n) => n + 1);
     },
     [stopTour, onSelectCity]
   );
@@ -221,7 +223,7 @@ export function AtlasShowcase({
               aria-pressed={mapMode === '3d'}
             >
               <Cube size={15} weight="regular" aria-hidden="true" />
-              <span>3D 地形</span>
+              <span>3D 實景航線</span>
             </button>
             <button
               type="button"
@@ -339,6 +341,7 @@ export function AtlasShowcase({
                 isAltSalzburg={isAltSalzburg}
                 isKarlovyVary={isKarlovyVary}
                 focusedPlaceId={focusedPlaceId}
+                cityPickSignal={cityPickSignal}
                 getCurrentDay={getCurrentDay}
                 onSelectDay={onSelectDay}
                 onSelectCity={handleManualCity}
