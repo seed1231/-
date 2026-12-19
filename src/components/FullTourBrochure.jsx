@@ -599,6 +599,13 @@ export function FullTourBrochure({
                 塞切尼溫泉已排 4/30 週五平日、哈修塔特排 5/5 週三平日；5/15 維也納離境為歐盟最後一站，已安排 07:55 退房走 3 分搭 08:15 Railjet，09:00 前抵 T3 從容辦理海關退稅蓋章再託運。
               </p>
             </div>
+            <div className="brochure-note-card">
+              <MapPin size={18} weight="regular" aria-hidden="true" />
+              <h3>德語區週日／國定假日商店公休＆車站例外補貨</h3>
+              <p>
+                依奧地利、德國法規，<strong>星期日與國定假日（如 5/6 基督升天節）多數一般商店、百貨與超市皆不營業</strong>（5/8 捷克解放日 200㎡ 以上賣場亦休市）。伴手禮請提前於平日（5/4–5/5 薩爾茲堡、5/11–5/12 布拉格、5/14 維也納）買齊；假日緊急採買可善用我們飯店旁 3–4 分鐘的例外營業站內超市：<strong>Salzburg Hbf SPAR（06:00–23:00）</strong>、<strong>Wien Hbf INTERSPAR pronto（06:00–23:00）</strong>與機場 T3 免稅店。
+              </p>
+            </div>
           </div>
         </div>
       </section>
