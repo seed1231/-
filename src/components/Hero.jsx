@@ -141,7 +141,7 @@ export function Hero({
         <div className="hero-copy">
           <p className="hero-eyebrow eyebrow">
             <span className="eyebrow-rule" aria-hidden="true" />
-            CENTRAL EUROPE COLLECTION · 2027.04.25 — 05.16
+            CENTRAL EUROPE · 2027.04.25 — 05.16
           </p>
 
           <h1 id="hero-title" className="hero-title sp-hero-title">
@@ -154,7 +154,7 @@ export function Hero({
           </h1>
 
           <p className="hero-lead">
-            自維也納啟程，沿多瑙河與阿爾卑斯湖區串連布達佩斯、德國國王湖與百年鹽礦、哈修塔特、庫倫洛夫、布拉格與瓦豪河谷遊船——為首次自由行打造的精品級路線手冊。
+            維也納、布達佩斯、國王湖、哈修塔特、庫倫洛夫、布拉格與瓦豪河谷——為首次自由行整理的極簡清晰路線手冊。
           </p>
 
           <div className="hero-actions">
@@ -164,38 +164,14 @@ export function Hero({
               <ArrowRight size={16} weight="regular" aria-hidden="true" />
             </button>
             <button type="button" className="btn-ghost" onClick={onOpenItinerary}>
-              <span>逐日互動與路線示意圖</span>
+              <span>每日互動與路線示意圖</span>
             </button>
-            <button type="button" className="btn-ghost" onClick={onOpenGoogleMap}>
-              <MapPinLine size={16} weight="regular" aria-hidden="true" />
-              <span>Google 地圖導覽</span>
-            </button>
-            <button type="button" className="btn-ghost" onClick={onStartAtlasTour}>
-              <Play size={14} weight="fill" aria-hidden="true" />
-              <span>3D 地形</span>
+            <button type="button" className="btn-text-subtle" onClick={onOpenGoogleMap}>
+              <MapPinLine size={15} weight="regular" aria-hidden="true" />
+              <span>地圖與座標</span>
             </button>
           </div>
         </div>
-
-        {/* Luxury Editorial Telemetry Card */}
-        <aside className="hero-telemetry sp-hero-telemetry" aria-label="旅程核心數據">
-          <div className="hero-telemetry-item">
-            <span className="telemetry-num">22</span>
-            <span className="telemetry-label">天完整純大眾運輸</span>
-          </div>
-          <div className="hero-telemetry-item">
-            <span className="telemetry-num">19</span>
-            <span className="telemetry-label">晚平價高分雙人房</span>
-          </div>
-          <div className="hero-telemetry-item">
-            <span className="telemetry-num">86</span>
-            <span className="telemetry-label">處精準地圖座標</span>
-          </div>
-          <div className="hero-telemetry-item">
-            <span className="telemetry-num">16</span>
-            <span className="telemetry-label">間免訂位順路美食</span>
-          </div>
-        </aside>
       </div>
 
       {/* SP Collection Style Bottom Showcase Bar & Scene Switcher */}

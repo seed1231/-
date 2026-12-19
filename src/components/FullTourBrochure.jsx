@@ -440,17 +440,35 @@ export function FullTourBrochure({
                     </figcaption>
                   </figure>
 
-                  <ol className="brochure-schedule-list">
-                    {schedule.map((slot, sIdx) => (
-                      <li key={`${d.id}-${sIdx}`}>
-                        <time>{slot.time}</time>
-                        <div>
-                          <strong>{slot.title}</strong>
-                          <p>{slot.detail}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
+                  <div className="brochure-schedule-wrap">
+                    <ol className="brochure-schedule-list">
+                      {schedule.slice(0, 4).map((slot, sIdx) => (
+                        <li key={`${d.id}-${sIdx}`}>
+                          <time>{slot.time}</time>
+                          <div>
+                            <strong>{slot.title}</strong>
+                            <p>{slot.detail}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                    {schedule.length > 4 && (
+                      <details className="brochure-more-slots">
+                        <summary>展開其餘 {schedule.length - 4} 個時段</summary>
+                        <ol className="brochure-schedule-list is-more">
+                          {schedule.slice(4).map((slot, sIdx) => (
+                            <li key={`${d.id}-more-${sIdx}`}>
+                              <time>{slot.time}</time>
+                              <div>
+                                <strong>{slot.title}</strong>
+                                <p>{slot.detail}</p>
+                              </div>
+                            </li>
+                          ))}
+                        </ol>
+                      </details>
+                    )}
+                  </div>
                 </div>
 
                 {/* SP Collection Style Bottom Strip: Dining + Accommodation */}
@@ -464,6 +482,22 @@ export function FullTourBrochure({
                       <ul className="brochure-meal-list">
                         {dayMeals.map((m) => (
                           <li key={m.code}>
+                            {(m.dishPhoto || m.venuePhoto) && (
+                              <div className="meal-dual-media is-mini">
+                                {m.dishPhoto && (
+                                  <figure className="meal-photo-tile">
+                                    <img src={m.dishPhoto} alt={`${m.name} 招牌餐點`} loading="lazy" />
+                                    <span>餐點</span>
+                                  </figure>
+                                )}
+                                {m.venuePhoto && (
+                                  <figure className="meal-photo-tile">
+                                    <img src={m.venuePhoto} alt={`${m.name} 餐廳實景`} loading="lazy" />
+                                    <span>餐廳</span>
+                                  </figure>
+                                )}
+                              </div>
+                            )}
                             <div className="bmeal-head">
                               <strong>{m.name}</strong>
                               <span>{m.when}</span>
@@ -497,6 +531,11 @@ export function FullTourBrochure({
                     </div>
                     {stay ? (
                       <div className="brochure-stay-summary">
+                        {stay.photo && (
+                          <figure className="brochure-stay-thumb">
+                            <img src={stay.photo} alt={`${stay.name} 飯店實景`} loading="lazy" />
+                          </figure>
+                        )}
                         <div className="bstay-head">
                           <strong>{stay.name}</strong>
                           <span>{stay.dates}</span>

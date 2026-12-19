@@ -40,6 +40,19 @@ export function StayCard({ stayCode, stay, onOpenPlaceInGoogleMap, onAnnounce })
 
   return (
     <section className="stay-card" aria-label="今晚住宿">
+      {stay.photo && (
+        <figure className="stay-photo-frame">
+          <img
+            src={stay.photo}
+            alt={`${stay.name} 飯店實景`}
+            width="640"
+            height="360"
+            loading="lazy"
+          />
+          <span className="stay-photo-city">{stay.city}</span>
+        </figure>
+      )}
+
       <div className="stay-card-head">
         <span className="stay-badge">
           <Bed size={15} weight="regular" aria-hidden="true" />

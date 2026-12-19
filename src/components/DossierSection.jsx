@@ -129,6 +129,17 @@ export function DossierSection({ onJumpToDay, onOpenPlaceInGoogleMap, reducedMot
               const placeId = STAY_TO_PLACE_ID[code];
               return (
                 <article key={code} className="stay-ledger-card dossier-item">
+                  {stay.photo && (
+                    <figure className="dossier-card-media">
+                      <img
+                        src={stay.photo}
+                        alt={`${stay.name} 飯店實景`}
+                        width="640"
+                        height="380"
+                        loading="lazy"
+                      />
+                    </figure>
+                  )}
                   <div className="ledger-top">
                     <span className="ledger-index">0{idx + 1} · {stay.city}</span>
                     <span className={`cancel-pill ${isNonRefundable ? 'is-strict' : ''}`}>
@@ -214,6 +225,34 @@ export function DossierSection({ onJumpToDay, onOpenPlaceInGoogleMap, reducedMot
                 const placeId = MEAL_TO_PLACE_ID[meal.code];
                 return (
                   <article key={meal.code} className="meal-ledger-card dossier-item">
+                    {(meal.dishPhoto || meal.venuePhoto) && (
+                      <div className="meal-dual-media">
+                        {meal.dishPhoto && (
+                          <figure className="meal-photo-tile">
+                            <img
+                              src={meal.dishPhoto}
+                              alt={`${meal.name} 招牌餐點`}
+                              width="480"
+                              height="320"
+                              loading="lazy"
+                            />
+                            <span>招牌餐點</span>
+                          </figure>
+                        )}
+                        {meal.venuePhoto && (
+                          <figure className="meal-photo-tile">
+                            <img
+                              src={meal.venuePhoto}
+                              alt={`${meal.name} 餐廳實景`}
+                              width="480"
+                              height="320"
+                              loading="lazy"
+                            />
+                            <span>餐廳環境</span>
+                          </figure>
+                        )}
+                      </div>
+                    )}
                     <div className="meal-card-meta">
                       <span className="meal-city-badge">{meal.city}</span>
                       <span className="meal-when">{meal.when}</span>

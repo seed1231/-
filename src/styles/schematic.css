@@ -658,3 +658,62 @@
     width: 128px;
   }
 }
+
+
+/* =====================================================================
+   Annotated Real-GPS Day Route Map Card (Replaces cluttered iframe in Itinerary)
+   ===================================================================== */
+.annotated-map-canvas {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #f2f4ef;
+  margin-top: 0.75rem;
+}
+
+.annotated-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.amap-node-group,
+.amap-leg-group {
+  cursor: pointer;
+}
+
+.amap-node-group:hover circle {
+  filter: brightness(1.08);
+}
+
+.amap-leg-group:hover .amap-leg-pill rect {
+  stroke-width: 1.8;
+}
+
+.amap-detail-box {
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin-bottom: 0.75rem;
+}
+
+.amap-detail-box strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+.amap-detail-box p {
+  font-size: 0.79rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.amap-page-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}

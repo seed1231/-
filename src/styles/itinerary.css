@@ -1682,3 +1682,229 @@
     justify-content: center;
   }
 }
+
+
+/* ==========================================================================
+   Google Material 3 Declutter & Media Card Polish
+   ========================================================================== */
+.transport-card.is-compact {
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.15rem;
+}
+
+.transport-card.is-compact .transport-note {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+}
+
+/* M3 Segmented Tab Bar (Progressive Disclosure inside #/itinerary) */
+.m3-segmented-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 1.4rem;
+  border-radius: 999px;
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+}
+
+.m3-seg-btn {
+  padding: 0.58rem 0.75rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.m3-seg-btn:hover {
+  color: var(--ink);
+}
+
+.m3-seg-btn.is-active {
+  background: var(--forest);
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(16, 46, 40, 0.16);
+}
+
+/* Clean Single-Line Step Stepper in Sidebar Google Map (Zero Duplicate Chips) */
+.day-stepper-bar {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  gap: 0.45rem;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+
+.day-stepper-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--forest);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.day-stepper-btn:hover:not(:disabled) {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--accent);
+}
+
+.day-stepper-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.day-stepper-select {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Hotel Real Photography Framing */
+.stay-photo-frame,
+.dossier-card-media,
+.brochure-stay-thumb {
+  position: relative;
+  margin: 0 0 0.95rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper-alt);
+}
+
+.stay-photo-frame img,
+.dossier-card-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.brochure-stay-thumb img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.stay-photo-city {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(16, 46, 40, 0.82);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+/* Dual Restaurant Photography: Dish Photo + Restaurant Venue Photo */
+.meal-dual-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.meal-dual-media.is-mini {
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.meal-photo-tile {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper-alt);
+}
+
+.meal-photo-tile img {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.meal-photo-tile:hover img {
+  transform: scale(1.04);
+}
+
+.meal-photo-tile span {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(16, 46, 40, 0.82);
+  color: #fffef8;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(4px);
+}
+
+/* Notes Panel (Tab 3 in Itinerary) */
+.notes-panel {
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.ref-list.is-open-panel {
+  margin-top: 1rem;
+  padding-left: 1.1rem;
+}
+
+.brochure-more-slots {
+  margin-top: 0.75rem;
+}
+
+.brochure-more-slots summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--forest);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.brochure-schedule-list.is-more {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 680px) {
+  .m3-seg-btn {
+    padding: 0.52rem 0.4rem;
+    font-size: 0.77rem;
+  }
+}

@@ -68,6 +68,7 @@ export function ItinerarySection({
   const gmapSidebarRef = useRef(null);
   const [mapStepIdx, setMapStepIdx] = useState(0);
   const [mapViewMode, setMapViewMode] = useState('pin'); // 'pin' | 'route'
+  const [activePanel, setActivePanel] = useState('route'); // 'route' | 'hourly' | 'notes'
 
   useEffect(() => {
     setMapStepIdx(0);
@@ -226,44 +227,21 @@ export function ItinerarySection({
             </h1>
           </header>
 
-          {/* Hero Transport Card */}
-          <section className="transport-card day-animate" aria-label="今日交通摘要">
+          {/* Compact Google Material 3 Transport Summary Bar */}
+          <section className="transport-card is-compact day-animate" aria-label="今日交通摘要">
             <div className="transport-card-top">
               <span className="transport-label">
-                <Train size={16} weight="regular" aria-hidden="true" />
-                <span>今日交通</span>
+                <Train size={15} weight="regular" aria-hidden="true" />
+                <span>{time} · {routeTitle}</span>
               </span>
               <span className={`status-tag ${status === '待查班次' ? 'is-pending' : ''}`}>
                 {status}
               </span>
             </div>
-
-            <div className="transport-time">{time}</div>
-            <h2 className="transport-route">{routeTitle}</h2>
             <p className="transport-note">
               {routeNote}
               {dayIndex === 0 || dayIndex === 20 ? ' · 隔日抵達（+1 日）' : ''}
             </p>
-
-            {activeDay.source && !isAltSalzburg && (
-              <a
-                href={activeDay.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-ext-link transport-source-link"
-              >
-                <span>查官方班次</span>
-                <ArrowSquareOut size={14} weight="regular" aria-hidden="true" />
-              </a>
-            )}
-
-            <TransportPlanner
-              bodyIndex={activeBodyIndex}
-              times={tripState.times}
-              alternate={tripState.alternate}
-              onTimeChange={onTimeChange}
-              onToggleAlternate={onToggleAlternate}
-            />
           </section>
 
           {/* Weather Swap Callout on 5/5 & 5/6 */}
@@ -275,8 +253,8 @@ export function ItinerarySection({
                 </strong>
                 <p>
                   {tripState.swapped
-                    ? '已互換 5/5 與 5/6；新日期的船班、火車與餐廳訂位仍需核對。'
-                    : '若 5/5 天氣較差、5/6 較晴，可一鍵互換兩日行程（兩晚皆住薩爾茲堡）。'}
+                    ? '已互換 5/5 與 5/6；新日期的船班與火車仍需核對。'
+                    : '若 5/5 天氣較差、5/6 較晴，可一鍵互換兩日行程。'}
                 </p>
               </div>
               <button type="button" className="btn-secondary" onClick={onToggleSwap}>
@@ -292,130 +270,195 @@ export function ItinerarySection({
               <div className="weather-notice-copy">
                 <strong>
                   {isKarlovyVary
-                    ? '目前選擇：卡羅維瓦利溫泉小鎮一日遊（雄獅精選）'
-                    : '5/12 可選加碼：捷克卡羅維瓦利溫泉小鎮一日遊'}
+                    ? '目前選擇：卡羅維瓦利溫泉小鎮一日遊'
+                    : '5/12 可選加碼：卡羅維瓦利溫泉小鎮一日遊'}
                 </strong>
                 <p>
                   {isKarlovyVary
-                    ? '搭 RegioJet 單程約 2h15m，體驗買溫泉杯喝天然礦泉與彩色溫泉迴廊；想更輕鬆可隨時切回布拉格慢遊。'
-                    : '體力充裕想多蒐集一座世界級溫泉鄉，可一鍵切換成卡羅維瓦利（Karlovy Vary）完整時程與地圖座標。'}
+                    ? '搭 RegioJet 單程約 2h15m，漫步彩色溫泉迴廊；隨時可切回布拉格。'
+                    : '體力充裕想多訪溫泉鄉，可一鍵切換完整時程與地圖座標。'}
                 </p>
               </div>
               <button type="button" className="btn-secondary" onClick={onToggleKarlovyVary}>
                 <ArrowsLeftRight size={15} weight="regular" aria-hidden="true" />
-                <span>{isKarlovyVary ? '切回布拉格慢活秘境' : '改走卡羅維瓦利溫泉小鎮'}</span>
+                <span>{isKarlovyVary ? '切回布拉格市區' : '改走卡羅維瓦利'}</span>
               </button>
             </div>
           )}
 
-          {/* Visual Daily Transit & Sightseeing Route Schematic Diagram */}
-          <DayRouteDiagram
-            dayLabel={activeDay.day}
-            dayTitle={
-              isAltSalzburg
-                ? '薩爾茲堡休閒日'
-                : isKarlovyVary
-                  ? '卡羅維瓦利溫泉小鎮一日遊'
-                  : activeDay.title
-            }
-            places={dayMapPlaces}
-            activeStepIdx={mapStepIdx}
-            activeViewMode={mapViewMode}
-            variant="detailed"
-            onSelectStop={handleDiagramSelectStop}
-            onSelectLeg={handleDiagramSelectLeg}
-          />
-
-          {/* Hourly Schedule Timeline */}
-          <div className="timeline-block day-animate">
-            <div className="timeline-head">
-              <h2>逐時行程</h2>
-              <p>各時段為建議安排，航班、火車與預約以票券或官方時刻為準。</p>
-            </div>
-
-            <ol className="hourly-list">
-              {schedule.map((item, idx) => (
-                <li key={`${activeDay.id}-${idx}-${item.time}`} className="hourly-item">
-                  <time dateTime={item.time} className="hourly-time">
-                    {item.time}
-                  </time>
-                  <div className="hourly-content">
-                    <h3>{item.title}</h3>
-                    <p>{item.detail}</p>
-
-                    {item.meals && item.meals.length > 0 && (
-                      <div className="hourly-meals">
-                        {item.meals.map((code) => {
-                          const meal = MEALS[code];
-                          if (!meal) return null;
-                          const city = MEAL_CITIES[code[0]] || '';
-                          return (
-                            <div key={code} className="meal-callout">
-                              <div className="meal-callout-top">
-                                <span className="meal-icon" aria-hidden="true">
-                                  <ForkKnife size={14} weight="regular" />
-                                </span>
-                                <a
-                                  href={meal.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="meal-name-link"
-                                >
-                                  {meal.name}
-                                  <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
-                                </a>
-                              </div>
-                              <p>{meal.info}</p>
-                              <a
-                                href={googleMapSearch(`${meal.name} ${city}`)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="meal-map-link"
-                              >
-                                <MapPin size={13} weight="regular" aria-hidden="true" />
-                                <span>Google Maps 位置</span>
-                              </a>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
+          {/* Google Material 3 Segmented Control — Progressive Disclosure (Zero Clutter) */}
+          <div className="m3-segmented-bar" role="tablist" aria-label="切換今日檢視方式">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activePanel === 'route'}
+              className={`m3-seg-btn ${activePanel === 'route' ? 'is-active' : ''}`}
+              onClick={() => setActivePanel('route')}
+            >
+              <span>路線示意圖（{dayMapPlaces.length} 站）</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activePanel === 'hourly'}
+              className={`m3-seg-btn ${activePanel === 'hourly' ? 'is-active' : ''}`}
+              onClick={() => setActivePanel('hourly')}
+            >
+              <span>逐時行程（{schedule.length} 段）</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activePanel === 'notes'}
+              className={`m3-seg-btn ${activePanel === 'notes' ? 'is-active' : ''}`}
+              onClick={() => setActivePanel('notes')}
+            >
+              <span>交通與票券詳情</span>
+            </button>
           </div>
 
-          {/* Collapsible Reference Details */}
-          <details className="ref-details day-animate">
-            <summary className="ref-summary">
-              <span>交通、票券與備案詳情</span>
-              <CaretDown size={17} weight="regular" className="ref-caret" aria-hidden="true" />
-            </summary>
-            <ul className="ref-list">
-              {refBlocks.map((block, i) => (
-                <li key={i}>
-                  <p>{renderBoldText(block.text)}</p>
-                  {block.sources && block.sources.length > 0 && (
-                    <div className="ref-sources">
-                      {block.sources.map((src) => (
-                        <a
-                          key={src.url}
-                          href={src.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-ext-link"
-                        >
-                          <span>{src.name}</span>
-                          <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
-                        </a>
-                      ))}
+          {/* Panel 1: Visual Daily Transit & Sightseeing Route Schematic Diagram */}
+          {activePanel === 'route' && (
+            <DayRouteDiagram
+              dayLabel={activeDay.day}
+              dayTitle={
+                isAltSalzburg
+                  ? '薩爾茲堡休閒日'
+                  : isKarlovyVary
+                    ? '卡羅維瓦利溫泉小鎮一日遊'
+                    : activeDay.title
+              }
+              places={dayMapPlaces}
+              activeStepIdx={mapStepIdx}
+              activeViewMode={mapViewMode}
+              variant="detailed"
+              onSelectStop={handleDiagramSelectStop}
+              onSelectLeg={handleDiagramSelectLeg}
+            />
+          )}
+
+          {/* Panel 2: Clean Hourly Schedule Timeline with Dual Food/Venue Visuals */}
+          {activePanel === 'hourly' && (
+            <div className="timeline-block day-animate">
+              <ol className="hourly-list">
+                {schedule.map((item, idx) => (
+                  <li key={`${activeDay.id}-${idx}-${item.time}`} className="hourly-item">
+                    <time dateTime={item.time} className="hourly-time">
+                      {item.time}
+                    </time>
+                    <div className="hourly-content">
+                      <h3>{item.title}</h3>
+                      <p>{item.detail}</p>
+
+                      {item.meals && item.meals.length > 0 && (
+                        <div className="hourly-meals">
+                          {item.meals.map((code) => {
+                            const meal = MEALS[code];
+                            if (!meal) return null;
+                            const city = MEAL_CITIES[code[0]] || '';
+                            return (
+                              <div key={code} className="meal-callout">
+                                {(meal.dishPhoto || meal.venuePhoto) && (
+                                  <div className="meal-dual-media is-mini">
+                                    {meal.dishPhoto && (
+                                      <figure className="meal-photo-tile">
+                                        <img src={meal.dishPhoto} alt={`${meal.name} 招牌餐點`} loading="lazy" />
+                                        <span>招牌餐點</span>
+                                      </figure>
+                                    )}
+                                    {meal.venuePhoto && (
+                                      <figure className="meal-photo-tile">
+                                        <img src={meal.venuePhoto} alt={`${meal.name} 餐廳環境`} loading="lazy" />
+                                        <span>餐廳環境</span>
+                                      </figure>
+                                    )}
+                                  </div>
+                                )}
+                                <div className="meal-callout-top">
+                                  <span className="meal-icon" aria-hidden="true">
+                                    <ForkKnife size={14} weight="regular" />
+                                  </span>
+                                  <a
+                                    href={meal.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="meal-name-link"
+                                  >
+                                    {meal.name}
+                                    <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
+                                  </a>
+                                </div>
+                                <p>{meal.info}</p>
+                                <a
+                                  href={googleMapSearch(`${meal.name} ${city}`)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="meal-map-link"
+                                >
+                                  <MapPin size={13} weight="regular" aria-hidden="true" />
+                                  <span>Google Maps 位置</span>
+                                </a>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </details>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          {/* Panel 3: Transport Planner & Reference Details */}
+          {activePanel === 'notes' && (
+            <div className="notes-panel day-animate">
+              {activeDay.source && !isAltSalzburg && (
+                <a
+                  href={activeDay.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-ext-link transport-source-link"
+                  style={{ marginBottom: '1rem' }}
+                >
+                  <span>查官方班次時刻</span>
+                  <ArrowSquareOut size={14} weight="regular" aria-hidden="true" />
+                </a>
+              )}
+
+              <TransportPlanner
+                bodyIndex={activeBodyIndex}
+                times={tripState.times}
+                alternate={tripState.alternate}
+                onTimeChange={onTimeChange}
+                onToggleAlternate={onToggleAlternate}
+              />
+
+              <ul className="ref-list is-open-panel">
+                {refBlocks.map((block, i) => (
+                  <li key={i}>
+                    <p>{renderBoldText(block.text)}</p>
+                    {block.sources && block.sources.length > 0 && (
+                      <div className="ref-sources">
+                        {block.sources.map((src) => (
+                          <a
+                            key={src.url}
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-ext-link"
+                          >
+                            <span>{src.name}</span>
+                            <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </article>
 
         {/* Contextual Sidebar: Direct Google Maps Tour + Tonight's Stay + Landmark */}
