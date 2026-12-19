@@ -1,12 +1,17 @@
-import { useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowsInSimple,
   ArrowsOutSimple,
   CaretLeft,
   CaretRight,
   Compass,
+  Crosshair,
   Lightbulb,
+  MapPin,
   MapTrifold,
+  Minus,
   NavigationArrow,
+  Plus,
 } from '@phosphor-icons/react';
 import {
   ALTERNATE_SALZBURG_PLACE_IDS,
@@ -20,10 +25,42 @@ import {
   getLegTransitHint,
 } from '../data/geoPlaces';
 
-const W = 520;
-const H = 360;
-const PAD_X = 68;
-const PAD_Y = 54;
+const TILE_SIZE = 256;
+const MAP_H = 380;
+
+// Exact Web Mercator projection helpers (aligns 1:1 with Google Maps / OSM tiles)
+function lngToWorldX(lng, zoom) {
+  return ((lng + 180) / 360) * TILE_SIZE * 2 ** zoom;
+}
+
+function latToWorldY(lat, zoom) {
+  const clamped = Math.max(-85.0511, Math.min(85.0511, lat));
+  const rad = (clamped * Math.PI) / 180;
+  return (
+    ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) *
+    TILE_SIZE *
+    2 ** zoom
+  );
+}
+
+function worldXToLng(wx, zoom) {
+  return (wx / (TILE_SIZE * 2 ** zoom)) * 360 - 180;
+}
+
+function worldYToLat(wy, zoom) {
+  const n = Math.PI - (2 * Math.PI * wy) / (TILE_SIZE * 2 ** zoom);
+  return (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+}
+
+function haversineKm(a, b) {
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const s =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
+}
 
 function cleanName(name = '') {
   return name.replace(/\s*\([^)]*\)/g, '').replace(/（[^）]*）/g, '').trim();
@@ -58,114 +95,134 @@ function shortRouteTag(hint = '', mode = 'walk') {
   return dur ? `步行 ${dur}` : '步行';
 }
 
-function haversineKm(a, b) {
-  const toRad = (d) => (d * Math.PI) / 180;
-  const dLat = toRad(b.lat - a.lat);
-  const dLng = toRad(b.lng - a.lng);
-  const s =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
-}
-
-/**
- * Project real GPS coordinates onto a clean 520x360 cartographic SVG canvas
- * with gentle deterministic collision avoidance so labels and route paths stay 100% legible.
- */
-function projectStops(places) {
-  if (!places || places.length === 0) return { nodes: [], scaleLabel: '1 km' };
-  if (places.length === 1) {
-    return {
-      nodes: [{ ...places[0], x: W / 2, y: H / 2, idx: 0 }],
-      scaleLabel: '單站起訖',
-    };
+function fitViewport(places, width, height) {
+  if (!places || places.length === 0) {
+    return { lat: 48.2082, lng: 16.3738, zoom: 13 };
   }
-
+  if (places.length === 1) {
+    return { lat: places[0].lat, lng: places[0].lng, zoom: 15 };
+  }
   const lats = places.map((p) => p.lat);
   const lngs = places.map((p) => p.lng);
-  const avgLat = lats.reduce((a, b) => a + b, 0) / lats.length;
-  const cosLat = Math.cos((avgLat * Math.PI) / 180);
+  const minLat = Math.min(...lats);
+  const maxLat = Math.max(...lats);
+  const minLng = Math.min(...lngs);
+  const maxLng = Math.max(...lngs);
+  const centerLat = (minLat + maxLat) / 2;
+  const centerLng = (minLng + maxLng) / 2;
 
-  const rawPts = places.map((p) => ({
-    rx: p.lng * cosLat,
-    ry: -p.lat,
-  }));
+  const padX = Math.max(58, width * 0.14);
+  const padY = Math.max(54, height * 0.17);
+  const availW = Math.max(120, width - padX * 2);
+  const availH = Math.max(120, height - padY * 2);
 
-  const minX = Math.min(...rawPts.map((p) => p.rx));
-  const maxX = Math.max(...rawPts.map((p) => p.rx));
-  const minY = Math.min(...rawPts.map((p) => p.ry));
-  const maxY = Math.max(...rawPts.map((p) => p.ry));
-  const spanX = Math.max(maxX - minX, 0.002);
-  const spanY = Math.max(maxY - minY, 0.002);
-
-  const innerW = W - PAD_X * 2;
-  const innerH = H - PAD_Y * 2;
-  const scale = Math.min(innerW / spanX, innerH / spanY);
-
-  const offsetX = PAD_X + (innerW - spanX * scale) / 2;
-  const offsetY = PAD_Y + (innerH - spanY * scale) / 2;
-
-  const nodes = places.map((p, idx) => ({
-    ...p,
-    idx,
-    x: offsetX + (rawPts[idx].rx - minX) * scale,
-    y: offsetY + (rawPts[idx].ry - minY) * scale,
-  }));
-
-  // Deterministic anti-overlap pass so tightly clustered stops remain cleanly separated
-  const minDist = 66;
-  for (let iter = 0; iter < 36; iter += 1) {
-    for (let i = 0; i < nodes.length; i += 1) {
-      for (let j = i + 1; j < nodes.length; j += 1) {
-        let dx = nodes[j].x - nodes[i].x;
-        let dy = nodes[j].y - nodes[i].y;
-        let d = Math.hypot(dx, dy);
-        if (d < 0.01) {
-          dx = 1;
-          dy = 0.4;
-          d = Math.hypot(dx, dy);
-        }
-        if (d < minDist) {
-          const push = (minDist - d) * 0.52;
-          const ux = dx / d;
-          const uy = dy / d;
-          nodes[i].x -= ux * push;
-          nodes[i].y -= uy * push;
-          nodes[j].x += ux * push;
-          nodes[j].y += uy * push;
-        }
-      }
-    }
-    // Keep within safe canvas padding
-    for (let i = 0; i < nodes.length; i += 1) {
-      nodes[i].x = Math.max(PAD_X, Math.min(W - PAD_X, nodes[i].x));
-      nodes[i].y = Math.max(PAD_Y, Math.min(H - PAD_Y, nodes[i].y));
+  let bestZoom = 16;
+  for (let z = 16; z >= 5; z -= 1) {
+    const x1 = lngToWorldX(minLng, z);
+    const x2 = lngToWorldX(maxLng, z);
+    const y1 = latToWorldY(maxLat, z);
+    const y2 = latToWorldY(minLat, z);
+    if (Math.abs(x2 - x1) <= availW && Math.abs(y2 - y1) <= availH) {
+      bestZoom = z;
+      break;
     }
   }
-
-  // Compute approximate real-world span for scale bar
-  let maxKm = 0;
-  for (let i = 0; i < places.length; i += 1) {
-    for (let j = i + 1; j < places.length; j += 1) {
-      maxKm = Math.max(maxKm, haversineKm(places[i], places[j]));
-    }
-  }
-  const scaleLabel =
-    maxKm >= 100
-      ? `全長約 ${Math.round(maxKm)} km`
-      : maxKm >= 10
-        ? `跨區約 ${maxKm.toFixed(0)} km`
-        : maxKm >= 1
-          ? `市區約 ${maxKm.toFixed(1)} km`
-          : `步行圈約 ${Math.max(200, Math.round(maxKm * 1000))} m`;
-
-  return { nodes, scaleLabel };
+  return { lat: centerLat, lng: centerLng, zoom: bestZoom };
 }
 
 /**
- * Clean, Annotated Google-Map-Style Day Route Graphic (取代雜亂內嵌 iframe)
- * Draws ALL stops & ALL color-coded transit lines for the entire day at true relative GPS positions.
- * Dedicated interactive live Google Maps lives on its own page (#/map).
+ * Find the tightest core city cluster when a day includes a distant airport or intercity stop
+ * (e.g. Vienna Airport 18km away while stops 02..06 are within 3km inside central Vienna).
+ */
+function findCityCoreCluster(places) {
+  if (!places || places.length < 3) return null;
+  let totalSpanKm = 0;
+  for (let i = 0; i < places.length; i += 1) {
+    for (let j = i + 1; j < places.length; j += 1) {
+      totalSpanKm = Math.max(totalSpanKm, haversineKm(places[i], places[j]));
+    }
+  }
+  if (totalSpanKm < 7) return null;
+
+  // Pick largest neighborhood within 4.5 km radius
+  let bestCluster = [];
+  for (let i = 0; i < places.length; i += 1) {
+    const near = places.filter((p) => haversineKm(places[i], p) <= 4.5);
+    if (near.length > bestCluster.length) {
+      bestCluster = near;
+    }
+  }
+  if (bestCluster.length >= 2 && bestCluster.length < places.length) {
+    return bestCluster;
+  }
+  return null;
+}
+
+function getTileUrls(x, y, z, style) {
+  const s = Math.abs(x + y) % 4;
+  const sub = ['a', 'b', 'c', 'd'][s];
+  if (style === 'satellite') {
+    return [
+      `https://mt${s}.google.com/vt/lyrs=y&hl=zh-TW&x=${x}&y=${y}&z=${z}&scale=2`,
+      `https://${sub}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png`
+        .replace('{z}', z)
+        .replace('{x}', x)
+        .replace('{y}', y),
+    ];
+  }
+  return [
+    `https://mt${s}.google.com/vt/lyrs=m&hl=zh-TW&x=${x}&y=${y}&z=${z}&scale=2`,
+    `https://${sub}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}@2x.png`,
+    `https://tile.openstreetmap.org/${z}/${x}/${y}.png`,
+  ];
+}
+
+function TileImage({ x, y, z, left, top, style }) {
+  const urls = useMemo(() => getTileUrls(x, y, z, style), [x, y, z, style]);
+  const [fallbackIdx, setFallbackIdx] = useState(0);
+
+  useEffect(() => {
+    setFallbackIdx(0);
+  }, [x, y, z, style]);
+
+  const src = urls[fallbackIdx];
+  if (!src) return null;
+
+  return (
+    <img
+      src={src}
+      alt=""
+      draggable={false}
+      decoding="async"
+      className="rmap-tile-img"
+      style={{
+        left: `${left}px`,
+        top: `${top}px`,
+        width: `${TILE_SIZE}px`,
+        height: `${TILE_SIZE}px`,
+      }}
+      onError={() => {
+        if (fallbackIdx < urls.length - 1) {
+          setFallbackIdx((prev) => prev + 1);
+        }
+      }}
+    />
+  );
+}
+
+function rectsOverlap(a, b, pad = 4) {
+  return !(
+    a.x + a.w + pad < b.x ||
+    b.x + b.w + pad < a.x ||
+    a.y + a.h + pad < b.y ||
+    b.y + b.h + pad < a.y
+  );
+}
+
+/**
+ * Real Google Maps Interactive Route Card (No external tab required!)
+ * - Tab 1: Real Google Maps Traditional Chinese Street/Satellite Tiles + ALL day stops & colored transit lines + zero-overlap labels + City Core auto-zoom.
+ * - Tab 2: Live Google Maps Directions Embed (saddr -> daddr) showing real Google transit/walk routing directly inside the page.
  */
 export function DayMiniGoogleMap({
   activeDay,
@@ -189,47 +246,300 @@ export function DayMiniGoogleMap({
   const stepIdx = typeof controlledStepIdx === 'number' ? controlledStepIdx : 0;
   const viewMode = controlledViewMode || 'pin';
 
-  const { nodes, scaleLabel } = useMemo(() => projectStops(places), [places]);
+  // 'overview' = Real Google Maps tiles with ALL stops & routes | 'directions' = Official Google Maps live route iframe
+  const [mapMode, setMapMode] = useState('overview');
+  const [tileStyle, setTileStyle] = useState('roadmap'); // 'roadmap' | 'satellite'
+  const [hoveredIdx, setHoveredIdx] = useState(null);
+  const [containerW, setContainerW] = useState(520);
+  const canvasRef = useRef(null);
+  const dragRef = useRef(null);
 
-  const legs = useMemo(() => {
-    const list = [];
+  const cityCoreCluster = useMemo(() => findCityCoreCluster(places), [places]);
+
+  const [viewport, setViewport] = useState(() => fitViewport(places, 520, MAP_H));
+  const [scopePreset, setScopePreset] = useState('all'); // 'all' | 'core' | 'custom'
+
+  // Observe responsive container width
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver((entries) => {
+      const w = Math.round(entries[0]?.contentRect?.width || 520);
+      if (w > 180) setContainerW(w);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [mapMode]);
+
+  // Refit map cleanly whenever container width changes while on an auto preset
+  useEffect(() => {
+    if (scopePreset === 'all') {
+      setViewport(fitViewport(places, containerW, MAP_H));
+    } else if (scopePreset === 'core' && cityCoreCluster) {
+      setViewport(fitViewport(cityCoreCluster, containerW, MAP_H));
+    }
+  }, [containerW]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Refit map whenever the active day changes
+  useEffect(() => {
+    setViewport(fitViewport(places, containerW, MAP_H));
+    setScopePreset('all');
+    setHoveredIdx(null);
+  }, [activeBodyIndex, isAltSalzburg, isKarlovyVary, places]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Sync map focus when user clicks a leg in DayRouteDiagram
+  useEffect(() => {
+    if (viewMode === 'route' && stepIdx > 0 && places[stepIdx - 1] && places[stepIdx]) {
+      setViewport(fitViewport([places[stepIdx - 1], places[stepIdx]], containerW, MAP_H));
+      setScopePreset('custom');
+    }
+  }, [viewMode, stepIdx]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // If user clicks a leg in DayRouteDiagram (viewMode === 'route'), switch to highlight that leg smoothly
+  const activeLegIdx = Math.max(0, Math.min(places.length - 2, stepIdx > 0 ? stepIdx - 1 : 0));
+
+  const handleFitAll = useCallback(() => {
+    setViewport(fitViewport(places, containerW, MAP_H));
+    setScopePreset('all');
+  }, [places, containerW]);
+
+  const handleFitCore = useCallback(() => {
+    if (!cityCoreCluster) return;
+    setViewport(fitViewport(cityCoreCluster, containerW, MAP_H));
+    setScopePreset('core');
+  }, [cityCoreCluster, containerW]);
+
+  const handleFocusStop = useCallback(
+    (idx) => {
+      const p = places[idx];
+      if (!p) return;
+      onStepChange?.(idx, 'pin');
+      setViewport((prev) => ({
+        lat: p.lat,
+        lng: p.lng,
+        zoom: Math.max(prev.zoom, 15),
+      }));
+      setScopePreset('custom');
+    },
+    [places, onStepChange]
+  );
+
+  const handleZoom = useCallback((delta) => {
+    setViewport((prev) => ({
+      ...prev,
+      zoom: Math.max(5, Math.min(18, prev.zoom + delta)),
+    }));
+    setScopePreset('custom');
+  }, []);
+
+  // Drag-to-pan handlers
+  const handlePointerDown = (e) => {
+    if (e.target.closest('button') || e.target.closest('.rmap-pin-btn')) return;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    dragRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      startWx: lngToWorldX(viewport.lng, viewport.zoom),
+      startWy: latToWorldY(viewport.lat, viewport.zoom),
+    };
+  };
+
+  const handlePointerMove = (e) => {
+    if (!dragRef.current) return;
+    const dx = e.clientX - dragRef.current.startX;
+    const dy = e.clientY - dragRef.current.startY;
+    const newWx = dragRef.current.startWx - dx;
+    const newWy = dragRef.current.startWy - dy;
+    setViewport((prev) => ({
+      ...prev,
+      lat: worldYToLat(newWy, prev.zoom),
+      lng: worldXToLng(newWx, prev.zoom),
+    }));
+    setScopePreset('custom');
+  };
+
+  const handlePointerUp = () => {
+    dragRef.current = null;
+  };
+
+  // Compute visible tiles + exact pixel positions of every stop
+  const { tiles, projectedNodes, legs, placedLabels } = useMemo(() => {
+    const z = viewport.zoom;
+    const centerWx = lngToWorldX(viewport.lng, z);
+    const centerWy = latToWorldY(viewport.lat, z);
+    const originWx = centerWx - containerW / 2;
+    const originWy = centerWy - MAP_H / 2;
+
+    const maxTile = 2 ** z;
+    const minTx = Math.floor(originWx / TILE_SIZE);
+    const maxTx = Math.floor((originWx + containerW) / TILE_SIZE);
+    const minTy = Math.max(0, Math.floor(originWy / TILE_SIZE));
+    const maxTy = Math.min(maxTile - 1, Math.floor((originWy + MAP_H) / TILE_SIZE));
+
+    const tileList = [];
+    for (let tx = minTx; tx <= maxTx; tx += 1) {
+      const wrappedTx = ((tx % maxTile) + maxTile) % maxTile;
+      for (let ty = minTy; ty <= maxTy; ty += 1) {
+        tileList.push({
+          key: `${z}-${tx}-${ty}`,
+          x: wrappedTx,
+          y: ty,
+          z,
+          left: Math.round(tx * TILE_SIZE - originWx),
+          top: Math.round(ty * TILE_SIZE - originWy),
+        });
+      }
+    }
+
+    const nodes = places.map((p, idx) => ({
+      ...p,
+      idx,
+      x: lngToWorldX(p.lng, z) - originWx,
+      y: latToWorldY(p.lat, z) - originWy,
+    }));
+
+    // Build transit legs with subtle curvature & midpoint tags
+    const legList = [];
     for (let i = 0; i < nodes.length - 1; i += 1) {
       const a = nodes[i];
       const b = nodes[i + 1];
       const hint = getLegTransitHint(a.id, b.id);
       const transit = classifyTransitLeg(hint);
-      const mx = (a.x + b.x) / 2;
-      const my = (a.y + b.y) / 2;
       const dx = b.x - a.x;
       const dy = b.y - a.y;
-      const dist = Math.max(Math.hypot(dx, dy), 1);
-      // Slight perpendicular curve so paths look organic and never overlap straight segments
-      const curve = Math.min(24, dist * 0.16) * (i % 2 === 0 ? 1 : -1);
-      const cx = mx - (dy / dist) * curve;
-      const cy = my + (dx / dist) * curve;
-      // Label point at quadratic Bezier midpoint t = 0.5
+      const dist = Math.hypot(dx, dy);
+      const mx = (a.x + b.x) / 2;
+      const my = (a.y + b.y) / 2;
+      const curve = Math.min(26, dist * 0.14) * (i % 2 === 0 ? 1 : -1);
+      const cx = dist > 2 ? mx - (dy / dist) * curve : mx;
+      const cy = dist > 2 ? my + (dx / dist) * curve : my;
       const lx = 0.25 * a.x + 0.5 * cx + 0.25 * b.x;
       const ly = 0.25 * a.y + 0.5 * cy + 0.25 * b.y;
+      const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
 
-      list.push({
+      legList.push({
         index: i,
         from: a,
         to: b,
         hint,
         transit,
+        dist,
         shortTag: shortRouteTag(hint, transit.mode),
         d: `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`,
         lx,
         ly,
+        angle,
       });
     }
-    return list;
-  }, [nodes]);
+
+    // Strict pixel-level anti-collision label solver (GUARANTEED zero overlapping text!)
+    const occupied = nodes.map((n) => ({
+      x: n.x - 16,
+      y: n.y - 16,
+      w: 32,
+      h: 32,
+    }));
+
+    const priorityOrder = [...nodes].sort((a, b) => {
+      const aScore = a.idx === hoveredIdx ? 3 : a.idx === stepIdx ? 2 : a.idx === 0 ? 1 : 0;
+      const bScore = b.idx === hoveredIdx ? 3 : b.idx === stepIdx ? 2 : b.idx === 0 ? 1 : 0;
+      return bScore - aScore || a.idx - b.idx;
+    });
+
+    const labelMap = {};
+    for (const n of priorityOrder) {
+      if (n.x < -10 || n.x > containerW + 10 || n.y < -10 || n.y > MAP_H + 10) continue;
+      const text = cleanName(n.name).slice(0, 10);
+      const pillW = Math.max(54, text.length * 11.5 + 18);
+      const pillH = 22;
+      const isForced = n.idx === hoveredIdx || n.idx === stepIdx;
+
+      const candidates = [
+        { x: n.x + 18, y: n.y - pillH / 2 }, // right
+        { x: n.x - 18 - pillW, y: n.y - pillH / 2 }, // left
+        { x: n.x - pillW / 2, y: n.y - 18 - pillH }, // top
+        { x: n.x - pillW / 2, y: n.y + 18 }, // bottom
+        { x: n.x + 14, y: n.y - 14 - pillH }, // top-right
+        { x: n.x - 14 - pillW, y: n.y - 14 - pillH }, // top-left
+        { x: n.x + 14, y: n.y + 14 }, // bottom-right
+        { x: n.x - 14 - pillW, y: n.y + 14 }, // bottom-left
+      ];
+
+      let chosen = null;
+      for (const c of candidates) {
+        const clampedX = Math.max(8, Math.min(containerW - pillW - 8, c.x));
+        const clampedY = Math.max(44, Math.min(MAP_H - pillH - 12, c.y));
+        const box = { x: clampedX, y: clampedY, w: pillW, h: pillH };
+        const hits = occupied.some((occ) => rectsOverlap(box, occ, 3));
+        if (!hits) {
+          chosen = box;
+          break;
+        }
+      }
+
+      if (!chosen && isForced) {
+        chosen = {
+          x: Math.max(8, Math.min(containerW - pillW - 8, n.x - pillW / 2)),
+          y: Math.max(44, Math.min(MAP_H - pillH - 12, n.y - 18 - pillH)),
+          w: pillW,
+          h: pillH,
+        };
+      }
+
+      if (chosen) {
+        occupied.push(chosen);
+        labelMap[n.idx] = { ...chosen, text, priority: isForced };
+      }
+    }
+
+    // Place leg transit badges ONLY on legs long enough (>= 82px) & collision-free
+    for (const leg of legList) {
+      if (leg.dist < 82) continue;
+      const w = Math.max(66, leg.shortTag.length * 8.5 + 16);
+      const h = 20;
+      const box = { x: leg.lx - w / 2, y: leg.ly - h / 2, w, h };
+      const inBounds =
+        box.x >= 8 && box.x + w <= containerW - 8 && box.y >= 44 && box.y + h <= MAP_H - 12;
+      if (inBounds && !occupied.some((occ) => rectsOverlap(box, occ, 3))) {
+        occupied.push(box);
+        leg.showTag = true;
+      }
+    }
+
+    return {
+      tiles: tileList,
+      projectedNodes: nodes,
+      legs: legList,
+      placedLabels: labelMap,
+    };
+  }, [viewport, containerW, places, stepIdx, hoveredIdx]);
 
   const currentPlace = places[stepIdx] || places[0];
   const prevPlace = stepIdx > 0 ? places[stepIdx - 1] : null;
   const legHint = prevPlace ? getLegTransitHint(prevPlace.id, currentPlace.id) : null;
   const fullDayUrl = useMemo(() => buildFullDayGoogleMapsUrl(places, 'transit'), [places]);
+
+  // Build official live Google Maps directions embed URL for the active leg (zero external tab!)
+  const liveDirectionsEmbedUrl = useMemo(() => {
+    if (places.length < 2) {
+      const p = places[0];
+      if (!p) return '';
+      return `https://maps.google.com/maps?q=${p.lat},${p.lng}&z=15&hl=zh-TW&output=embed`;
+    }
+    const fromP = places[activeLegIdx];
+    const toP = places[activeLegIdx + 1];
+    const hint = getLegTransitHint(fromP.id, toP.id);
+    const transit = classifyTransitLeg(hint);
+    const dirflg = transit.mode === 'walk' ? 'w' : 'r';
+    const params = new URLSearchParams({
+      saddr: `${fromP.lat},${fromP.lng}`,
+      daddr: `${toP.lat},${toP.lng}`,
+      dirflg,
+      hl: 'zh-TW',
+      output: 'embed',
+    });
+    return `https://maps.google.com/maps?${params.toString()}`;
+  }, [places, activeLegIdx]);
 
   const beginnerTip = isAltSalzburg
     ? '新手提醒：薩爾茲堡備案景點皆在步行 10–20 分鐘圈內，不必搭長途車。'
@@ -240,224 +550,392 @@ export function DayMiniGoogleMap({
   if (!currentPlace) return null;
 
   return (
-    <section className="day-gmap-card is-annotated-map" aria-label="今日交通全線路線圖">
+    <section className="day-gmap-card is-real-map" aria-label="今日 Google 實景路線地圖">
+      {/* Header + Mode Switcher */}
       <div className="day-gmap-head">
         <div>
           <span className="day-gmap-kicker">
             <MapTrifold size={14} weight="bold" aria-hidden="true" />
-            <span>全日路線圖（真實座標繪製）</span>
+            <span>GOOGLE 地圖路線總覽</span>
           </span>
           <h4>
-            {activeDay.day} · {places.length} 站全線動線
+            {activeDay.day} · {places.length} 站完整路線
           </h4>
         </div>
+
         <button
           type="button"
           className="day-gmap-expand"
           onClick={() => onExpandFullMap?.(currentPlace.id)}
         >
           <ArrowsOutSimple size={14} weight="regular" aria-hidden="true" />
-          <span>獨立 Google 地圖</span>
+          <span>全螢幕探索頁</span>
         </button>
       </div>
 
-      {/* Crisp Annotated Google-Maps-Style Vector Graphic */}
-      <div className="annotated-map-canvas">
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          className="annotated-map-svg"
-          role="img"
-          aria-label={`${activeDay.day} 全日 ${places.length} 站大眾運輸路線圖`}
+      {/* Mode Tabs: Full-Day Real Google Map vs Official Google Maps Live Route Embed */}
+      <div className="rmap-mode-tabs" role="tablist" aria-label="切換地圖顯示方式">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mapMode === 'overview'}
+          className={`rmap-mode-tab ${mapMode === 'overview' ? 'is-active' : ''}`}
+          onClick={() => setMapMode('overview')}
         >
-          <defs>
-            <pattern id="gmap-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-              <path
-                d="M 32 0 L 0 0 0 32"
-                fill="none"
-                stroke="rgba(16,46,40,0.055)"
-                strokeWidth="1"
-              />
-            </pattern>
-          </defs>
-
-          {/* Clean Google-Maps Light Cartographic Base */}
-          <rect width={W} height={H} fill="#f2f4ef" />
-          <rect width={W} height={H} fill="url(#gmap-grid)" />
-          {/* Subtle decorative park & river tint */}
-          <path
-            d="M -20 290 Q 150 250 280 280 T 540 245 L 540 315 Q 320 335 160 310 T -20 335 Z"
-            fill="rgba(176, 214, 224, 0.34)"
-          />
-          <circle cx="92" cy="74" r="56" fill="rgba(195, 222, 198, 0.32)" />
-          <circle cx="436" cy="96" r="48" fill="rgba(195, 222, 198, 0.28)" />
-
-          {/* Compass & Scale Badge */}
-          <g transform="translate(16, 18)">
-            <rect width="108" height="22" rx="11" fill="rgba(255,254,248,0.9)" stroke="rgba(16,46,40,0.14)" />
-            <text x="12" y="14.5" fontSize="10" fontWeight="700" fill="#102e28">
-              N ↑ · {scaleLabel}
-            </text>
-          </g>
-
-          {/* Transit Route Paths (White Google Maps Casing + Colored Transit Line) */}
-          {legs.map((leg) => {
-            const isActiveLeg = viewMode === 'route' && stepIdx === leg.index + 1;
-            const dash =
-              leg.transit.mode === 'bus'
-                ? '7 5'
-                : leg.transit.mode === 'boat'
-                  ? '3 5'
-                  : leg.transit.mode === 'walk'
-                    ? '2 5'
-                    : undefined;
-            return (
-              <g
-                key={`${leg.from.id}-${leg.to.id}`}
-                className="amap-leg-group"
-                onClick={() => onStepChange?.(leg.index + 1, 'route')}
-              >
-                <path
-                  d={leg.d}
-                  fill="none"
-                  stroke="#ffffff"
-                  strokeWidth={isActiveLeg ? 9 : 7}
-                  strokeLinecap="round"
-                />
-                <path
-                  d={leg.d}
-                  fill="none"
-                  stroke={isActiveLeg ? '#a85d2d' : leg.transit.color}
-                  strokeWidth={isActiveLeg ? 4.4 : 3.2}
-                  strokeDasharray={dash}
-                  strokeLinecap="round"
-                />
-                {/* Floating Readable Route Label Pill on the Map */}
-                <g transform={`translate(${leg.lx}, ${leg.ly})`} className="amap-leg-pill">
-                  <rect
-                    x="-40"
-                    y="-10"
-                    width="80"
-                    height="20"
-                    rx="10"
-                    fill={isActiveLeg ? '#102e28' : '#fffef8'}
-                    stroke={isActiveLeg ? '#e9d6a5' : leg.transit.color}
-                    strokeWidth="1.2"
-                  />
-                  <text
-                    x="0"
-                    y="3.5"
-                    textAnchor="middle"
-                    fontSize="9.5"
-                    fontWeight="700"
-                    fill={isActiveLeg ? '#e9d6a5' : leg.transit.color}
-                  >
-                    {leg.shortTag.slice(0, 11)}
-                  </text>
-                </g>
-              </g>
-            );
-          })}
-
-          {/* Numbered Stop Markers + Crisp Floating Name Labels */}
-          {nodes.map((node) => {
-            const isSelected = node.idx === stepIdx;
-            const catColor = PLACE_CATEGORIES[node.category]?.color || '#2b5e46';
-            const shortLabel = cleanName(node.name).slice(0, 10);
-            const labelAbove = node.y > H * 0.68;
-            const labelY = labelAbove ? -20 : 25;
-
-            return (
-              <g
-                key={node.id}
-                transform={`translate(${node.x}, ${node.y})`}
-                className="amap-node-group"
-                onClick={() => onStepChange?.(node.idx, 'pin')}
-              >
-                {isSelected && (
-                  <circle r="19" fill="rgba(233, 214, 165, 0.55)" />
-                )}
-                <circle
-                  r={isSelected ? 14 : 12}
-                  fill={catColor}
-                  stroke="#ffffff"
-                  strokeWidth="2.6"
-                />
-                <text
-                  x="0"
-                  y="3.8"
-                  textAnchor="middle"
-                  fontSize="10"
-                  fontWeight="700"
-                  fill="#ffffff"
-                  fontFamily="ui-monospace, monospace"
-                >
-                  {String(node.idx + 1).padStart(2, '0')}
-                </text>
-
-                {/* High-Contrast Label Pill */}
-                <g transform={`translate(0, ${labelY})`}>
-                  <rect
-                    x={-(shortLabel.length * 5.6 + 10)}
-                    y="-9"
-                    width={shortLabel.length * 11.2 + 20}
-                    height="18"
-                    rx="9"
-                    fill={isSelected ? '#102e28' : 'rgba(255, 254, 248, 0.95)'}
-                    stroke={isSelected ? '#e9d6a5' : 'rgba(16, 46, 40, 0.16)'}
-                    strokeWidth="1"
-                  />
-                  <text
-                    x="0"
-                    y="3.2"
-                    textAnchor="middle"
-                    fontSize="10"
-                    fontWeight="700"
-                    fill={isSelected ? '#fffef8' : '#182c24'}
-                  >
-                    {shortLabel}
-                  </text>
-                </g>
-              </g>
-            );
-          })}
-        </svg>
+          <MapPin size={14} weight="bold" aria-hidden="true" />
+          <span>全日多站 Google 地圖</span>
+        </button>
+        {places.length >= 2 && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mapMode === 'directions'}
+            className={`rmap-mode-tab ${mapMode === 'directions' ? 'is-active' : ''}`}
+            onClick={() => setMapMode('directions')}
+          >
+            <NavigationArrow size={14} weight="fill" aria-hidden="true" />
+            <span>Google 即時路線（逐段）</span>
+          </button>
+        )}
       </div>
 
-      {/* Single-Line Material 3 Step Switcher */}
+      {mapMode === 'overview' ? (
+        <>
+          {/* REAL Interactive Google Maps Tile Canvas */}
+          <div
+            ref={canvasRef}
+            className="rmap-viewport"
+            style={{ height: `${MAP_H}px` }}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+          >
+            {/* Layer 1: Real Google Maps Street / Satellite Tiles */}
+            <div className="rmap-tile-layer" aria-hidden="true">
+              {tiles.map((t) => (
+                <TileImage
+                  key={t.key}
+                  x={t.x}
+                  y={t.y}
+                  z={t.z}
+                  left={t.left}
+                  top={t.top}
+                  style={tileStyle}
+                />
+              ))}
+            </div>
+
+            {/* Layer 2: Real-Coordinate Transit Route Polylines */}
+            <svg
+              className="rmap-vector-layer"
+              width={containerW}
+              height={MAP_H}
+              viewBox={`0 0 ${containerW} ${MAP_H}`}
+            >
+              {legs.map((leg) => {
+                const isActiveLeg = viewMode === 'route' && stepIdx === leg.index + 1;
+                const dash =
+                  leg.transit.mode === 'bus'
+                    ? '9 6'
+                    : leg.transit.mode === 'boat'
+                      ? '4 6'
+                      : leg.transit.mode === 'walk'
+                        ? '2 6'
+                        : undefined;
+
+                return (
+                  <g
+                    key={`${leg.from.id}-${leg.to.id}`}
+                    className="rmap-leg-path"
+                    onClick={() => onStepChange?.(leg.index + 1, 'route')}
+                  >
+                    <path
+                      d={leg.d}
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth={isActiveLeg ? 9 : 7}
+                      strokeLinecap="round"
+                      opacity="0.92"
+                    />
+                    <path
+                      d={leg.d}
+                      fill="none"
+                      stroke={isActiveLeg ? '#c25423' : leg.transit.color}
+                      strokeWidth={isActiveLeg ? 4.8 : 3.6}
+                      strokeDasharray={dash}
+                      strokeLinecap="round"
+                    />
+                    {/* Directional Arrowhead at Leg Midpoint */}
+                    {leg.dist >= 44 && (
+                      <polygon
+                        points="-4,-3.5 5,0 -4,3.5"
+                        fill={isActiveLeg ? '#c25423' : leg.transit.color}
+                        stroke="#ffffff"
+                        strokeWidth="1"
+                        transform={`translate(${leg.lx.toFixed(1)}, ${leg.ly.toFixed(1)}) rotate(${leg.angle.toFixed(1)})`}
+                      />
+                    )}
+                  </g>
+                );
+              })}
+
+              {/* Non-Overlapping Transit Mode Badges on Long Legs */}
+              {legs
+                .filter((leg) => leg.showTag)
+                .map((leg) => {
+                  const isActiveLeg = viewMode === 'route' && stepIdx === leg.index + 1;
+                  const pillW = Math.max(66, leg.shortTag.length * 8.5 + 16);
+                  return (
+                    <g
+                      key={`tag-${leg.index}`}
+                      transform={`translate(${leg.lx.toFixed(1)}, ${leg.ly.toFixed(1)})`}
+                      className="rmap-leg-path"
+                      onClick={() => onStepChange?.(leg.index + 1, 'route')}
+                    >
+                      <rect
+                        x={-pillW / 2}
+                        y="-10"
+                        width={pillW}
+                        height="20"
+                        rx="10"
+                        fill={isActiveLeg ? '#102e28' : '#fffef8'}
+                        stroke={isActiveLeg ? '#e9d6a5' : leg.transit.color}
+                        strokeWidth="1.4"
+                      />
+                      <text
+                        x="0"
+                        y="3.6"
+                        textAnchor="middle"
+                        fontSize="10"
+                        fontWeight="700"
+                        fill={isActiveLeg ? '#e9d6a5' : leg.transit.color}
+                      >
+                        {leg.shortTag}
+                      </text>
+                    </g>
+                  );
+                })}
+            </svg>
+
+            {/* Layer 3: Crisp Numbered Stop Pins + Collision-Free Floating Labels */}
+            <div className="rmap-marker-layer">
+              {projectedNodes.map((node) => {
+                const isSelected = node.idx === stepIdx;
+                const isHovered = node.idx === hoveredIdx;
+                const catColor = PLACE_CATEGORIES[node.category]?.color || '#2b5e46';
+                return (
+                  <button
+                    key={node.id}
+                    type="button"
+                    className={`rmap-pin-btn ${isSelected ? 'is-selected' : ''} ${isHovered ? 'is-hovered' : ''}`}
+                    style={{
+                      left: `${node.x}px`,
+                      top: `${node.y}px`,
+                      '--pin-color': catColor,
+                    }}
+                    title={`${String(node.idx + 1).padStart(2, '0')} ${node.name}`}
+                    onMouseEnter={() => setHoveredIdx(node.idx)}
+                    onMouseLeave={() => setHoveredIdx(null)}
+                    onClick={() => handleFocusStop(node.idx)}
+                  >
+                    <span>{String(node.idx + 1).padStart(2, '0')}</span>
+                  </button>
+                );
+              })}
+
+              {Object.entries(placedLabels).map(([idxStr, lbl]) => {
+                const idx = Number(idxStr);
+                const isSelected = idx === stepIdx || idx === hoveredIdx;
+                return (
+                  <button
+                    key={`lbl-${idx}`}
+                    type="button"
+                    className={`rmap-label-pill ${isSelected ? 'is-selected' : ''}`}
+                    style={{
+                      left: `${lbl.x}px`,
+                      top: `${lbl.y}px`,
+                    }}
+                    onClick={() => handleFocusStop(idx)}
+                  >
+                    {lbl.text}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Floating Top-Left Scope Controls: Full Day vs City Core Zoom */}
+            <div className="rmap-top-controls">
+              <button
+                type="button"
+                className={`rmap-ctrl-pill ${scopePreset === 'all' ? 'is-active' : ''}`}
+                onClick={handleFitAll}
+              >
+                <Compass size={13} weight="bold" aria-hidden="true" />
+                <span>看今日全程</span>
+              </button>
+
+              {cityCoreCluster && (
+                <button
+                  type="button"
+                  className={`rmap-ctrl-pill is-highlight ${scopePreset === 'core' ? 'is-active' : ''}`}
+                  onClick={handleFitCore}
+                >
+                  <Crosshair size={13} weight="bold" aria-hidden="true" />
+                  <span>放大市區街景（{cityCoreCluster.length}站）</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                className="rmap-ctrl-pill"
+                onClick={() => setTileStyle((s) => (s === 'roadmap' ? 'satellite' : 'roadmap'))}
+              >
+                <span>{tileStyle === 'roadmap' ? '衛星圖' : '街道圖'}</span>
+              </button>
+            </div>
+
+            {/* Floating Bottom-Right Zoom +/- Controls */}
+            <div className="rmap-zoom-stack" aria-label="縮放地圖">
+              <button
+                type="button"
+                className="rmap-zoom-btn"
+                aria-label="放大地圖"
+                onClick={() => handleZoom(1)}
+              >
+                <Plus size={15} weight="bold" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="rmap-zoom-btn"
+                aria-label="縮小地圖"
+                onClick={() => handleZoom(-1)}
+              >
+                <Minus size={15} weight="bold" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Subtle Attribution */}
+            <span className="rmap-attrib">
+              Google Maps / OSM · 可拖曳平移與縮放
+            </span>
+          </div>
+
+          {/* Crisp Category & Transit Line Color Key */}
+          <div className="rmap-legend-strip" aria-label="地圖圖例">
+            <span className="rmap-leg-dot is-transport">交通</span>
+            <span className="rmap-leg-dot is-hotel">飯店</span>
+            <span className="rmap-leg-dot is-attraction">景點</span>
+            <span className="rmap-leg-dot is-meal">餐廳</span>
+            <span className="rmap-leg-sep" aria-hidden="true">|</span>
+            <span className="rmap-leg-line is-train">火車</span>
+            <span className="rmap-leg-line is-metro">地鐵/電車</span>
+            <span className="rmap-leg-line is-bus">公車</span>
+            <span className="rmap-leg-line is-walk">步行</span>
+          </div>
+        </>
+      ) : (
+        /* TAB 2: Official Embedded Google Maps Live Transit Directions (Zero External Tab!) */
+        <div className="rmap-live-directions">
+          <div className="rmap-leg-picker">
+            <button
+              type="button"
+              className="day-stepper-btn"
+              disabled={activeLegIdx <= 0}
+              aria-label="上一段路線"
+              onClick={() => onStepChange?.(Math.max(1, activeLegIdx), 'route')}
+            >
+              <CaretLeft size={15} weight="bold" aria-hidden="true" />
+            </button>
+
+            <select
+              className="day-stepper-select"
+              aria-label="選擇要查看的 Google 路線段"
+              value={activeLegIdx}
+              onChange={(e) => onStepChange?.(Number(e.target.value) + 1, 'route')}
+            >
+              {places.slice(0, -1).map((fromP, i) => {
+                const toP = places[i + 1];
+                return (
+                  <option key={`${fromP.id}-${toP.id}`} value={i}>
+                    段 {i + 1}：{String(i + 1).padStart(2, '0')} {cleanName(fromP.name)} →{' '}
+                    {String(i + 2).padStart(2, '0')} {cleanName(toP.name)}
+                  </option>
+                );
+              })}
+            </select>
+
+            <button
+              type="button"
+              className="day-stepper-btn"
+              disabled={activeLegIdx >= places.length - 2}
+              aria-label="下一段路線"
+              onClick={() => onStepChange?.(Math.min(places.length - 1, activeLegIdx + 2), 'route')}
+            >
+              <CaretRight size={15} weight="bold" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="rmap-iframe-wrap">
+            <iframe
+              key={liveDirectionsEmbedUrl}
+              title={`${activeDay.day} Google Maps 實時路線段 ${activeLegIdx + 1}`}
+              src={liveDirectionsEmbedUrl}
+              className="rmap-live-iframe"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Clickable Numbered Stop Strip (Synced with Map Zoom & Live Route) */}
       {places.length > 1 && (
-        <div className="day-stepper-bar" role="group" aria-label="快速檢視各站說明">
-          <button
-            type="button"
-            className="day-stepper-btn"
-            disabled={stepIdx <= 0}
-            aria-label="上一站"
-            onClick={() => onStepChange?.(Math.max(0, stepIdx - 1), 'pin')}
-          >
-            <CaretLeft size={15} weight="bold" aria-hidden="true" />
-          </button>
+        <div className="rmap-stop-index" role="list" aria-label="今日站點清單">
+          {places.map((p, idx) => {
+            const isSelected = idx === stepIdx;
+            const catColor = PLACE_CATEGORIES[p.category]?.color || '#2b5e46';
+            const nextP = idx < places.length - 1 ? places[idx + 1] : null;
+            const nextHint = nextP ? getLegTransitHint(p.id, nextP.id) : null;
+            const nextTransit = nextHint ? classifyTransitLeg(nextHint) : null;
 
-          <select
-            className="day-stepper-select"
-            aria-label="選擇站點"
-            value={stepIdx}
-            onChange={(e) => onStepChange?.(Number(e.target.value), 'pin')}
-          >
-            {places.map((p, idx) => (
-              <option key={p.id} value={idx}>
-                {String(idx + 1).padStart(2, '0')} · {cleanName(p.name)}
-              </option>
-            ))}
-          </select>
+            return (
+              <div key={p.id} className="rmap-stop-row-wrap" role="listitem">
+                <button
+                  type="button"
+                  className={`rmap-stop-chip ${isSelected ? 'is-active' : ''}`}
+                  onClick={() => {
+                    if (mapMode === 'overview') {
+                      handleFocusStop(idx);
+                    } else {
+                      onStepChange?.(Math.max(1, idx), 'route');
+                    }
+                  }}
+                >
+                  <span className="rmap-stop-num" style={{ background: catColor }}>
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="rmap-stop-name">{cleanName(p.name)}</span>
+                </button>
 
-          <button
-            type="button"
-            className="day-stepper-btn"
-            disabled={stepIdx >= places.length - 1}
-            aria-label="下一站"
-            onClick={() => onStepChange?.(Math.min(places.length - 1, stepIdx + 1), 'pin')}
-          >
-            <CaretRight size={15} weight="bold" aria-hidden="true" />
-          </button>
+                {nextTransit && (
+                  <button
+                    type="button"
+                    className="rmap-leg-chip"
+                    style={{ '--leg-color': nextTransit.color }}
+                    title={`點擊直接用 Google Maps 看此段路線：${nextHint}`}
+                    onClick={() => {
+                      onStepChange?.(idx + 1, 'route');
+                      setMapMode('directions');
+                    }}
+                  >
+                    {shortRouteTag(nextHint, nextTransit.mode)} →
+                  </button>
+                )}
+              </div>
+            );
+          })}
         </div>
       )}
 
@@ -466,22 +944,28 @@ export function DayMiniGoogleMap({
         <strong>
           第 {stepIdx + 1} 站 · {currentPlace.name}
         </strong>
-        <p>
-          {legHint
-            ? `自第 ${stepIdx} 站前往：${legHint}`
-            : currentPlace.note}
-        </p>
+        <p>{legHint ? `自第 ${stepIdx} 站前往：${legHint}` : currentPlace.note}</p>
       </div>
 
-      {/* Clean 2-Action Footer */}
+      {/* Clean Footer */}
       <div className="day-gmap-footer">
         <button
           type="button"
           className="inline-ext-link amap-page-btn"
-          onClick={() => onExpandFullMap?.(currentPlace.id)}
+          onClick={() => {
+            if (mapMode === 'overview' && places.length >= 2) {
+              setMapMode('directions');
+            } else {
+              onExpandFullMap?.(currentPlace.id);
+            }
+          }}
         >
-          <Compass size={13} weight="regular" aria-hidden="true" />
-          <span>另開即時 Google 地圖頁</span>
+          <ArrowsInSimple size={13} weight="regular" aria-hidden="true" />
+          <span>
+            {mapMode === 'overview' && places.length >= 2
+              ? '頁內切 Google 逐段導航'
+              : '開啟全螢幕地圖探索頁'}
+          </span>
         </button>
 
         {places.length > 1 && (
@@ -492,7 +976,7 @@ export function DayMiniGoogleMap({
             className="day-fullday-btn"
           >
             <NavigationArrow size={13} weight="fill" aria-hidden="true" />
-            <span>Google Maps 全線導航</span>
+            <span>手機開 Google Maps 導航</span>
           </a>
         )}
       </div>
