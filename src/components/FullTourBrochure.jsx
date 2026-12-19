@@ -3,7 +3,6 @@ import {
   AirplaneTilt,
   ArrowRight,
   ArrowSquareOut,
-  Bed,
   Compass,
   ForkKnife,
   MapPin,
@@ -44,6 +43,30 @@ function getDayPhoto(bodyIndex, city, isAltSalzburg, isKarlovyVary) {
 
 function googleMapSearch(query) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+// Match a timeline slot to a relevant attraction/transport stop on that day (for inline map jump)
+function matchSlotPlace(slot, places) {
+  const hay = `${slot.title || ''} ${slot.detail || ''}`.toLowerCase();
+  const candidates = places.filter((p) => p.category === 'attraction' || p.category === 'transport');
+  for (const p of candidates) {
+    const cleanZh = p.name.replace(/\s*\([^)]*\)/g, '').replace(/（[^）]*）/g, '').trim();
+    const tokens = [
+      ...cleanZh.split(/[・＆與、\s]+/).filter((t) => t.length >= 2),
+      ...(p.en ? p.en.toLowerCase().split(/[\s,]+/).filter((t) => t.length >= 4 && !['vienna', 'prague', 'budapest', 'salzburg', 'austria', 'station'].includes(t)) : []),
+    ];
+    if (tokens.some((tok) => hay.includes(tok.toLowerCase()))) {
+      return p;
+    }
+  }
+  return null;
+}
+
+// Identify the exact check-in / hotel arrival slot in a day's schedule (if any)
+function findHotelSlotIndex(schedule) {
+  const priority = schedule.findIndex((s) => /回飯店入住|入住|抵達\s*B&B|寄放行李|放行李/.test(s.title));
+  if (priority >= 0) return priority;
+  return -1;
 }
 
 const TRANSIT_PASS_CARDS = [
@@ -301,11 +324,6 @@ export function FullTourBrochure({
             const fullDayMapUrl = buildFullDayGoogleMapsUrl(places, 'transit');
 
             const stay = d.stay ? STAYS[d.stay] : null;
-            const dayMeals = (d.meals || []).map((code) => ({
-              code,
-              city: MEAL_CITIES[code[0]] || d.city,
-              ...MEALS[code],
-            })).filter((m) => m.name);
 
             const [time, routeTitle, routeNote] = isAltSalzburg
               ? ['09:30', '飯店 → 薩爾茲堡老城', '國王湖遇雨備案']
@@ -393,140 +411,174 @@ export function FullTourBrochure({
                   </figure>
 
                   <div className="brochure-schedule-wrap">
-                    <ol className="brochure-schedule-list">
-                      {schedule.map((slot, sIdx) => (
-                        <li key={`${d.id}-${sIdx}`}>
-                          <time>{slot.time}</time>
-                          <div>
-                            <strong>{slot.title}</strong>
-                            <p>{slot.detail}</p>
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                </div>
-
-                {/* SP Collection Style Bottom Strip: Dining + Accommodation */}
-                <div className="brochure-day-footer">
-                  <div className="brochure-info-box">
-                    <div className="brochure-box-title">
-                      <ForkKnife size={15} weight="bold" aria-hidden="true" />
-                      <h4>今日精選餐食（免訂位・非咖啡・順路）</h4>
-                    </div>
-                    {dayMeals.length > 0 ? (
-                      <ul className="brochure-meal-list">
-                        {dayMeals.map((m) => (
-                          <li key={m.code} className="bmeal-compact-item">
-                            <div className="bmeal-row">
-                              {(m.dishPhoto || m.venuePhoto) && (
-                                <div className="bmeal-thumbs">
-                                  {m.dishPhoto && (
-                                    <figure className="bmeal-thumb">
-                                      <img src={m.dishPhoto} alt={`${m.name} 招牌餐點`} loading="lazy" />
-                                      <span>餐點</span>
-                                    </figure>
-                                  )}
-                                  {m.venuePhoto && (
-                                    <figure className="bmeal-thumb">
-                                      <img src={m.venuePhoto} alt={`${m.name} 餐廳實景`} loading="lazy" />
-                                      <span>餐廳</span>
-                                    </figure>
-                                  )}
-                                </div>
-                              )}
-                              <div className="bmeal-copy">
-                                <div className="bmeal-head">
-                                  <strong>{m.name}</strong>
-                                  <span>{m.when}</span>
-                                </div>
+                    {(() => {
+                      const hotelSlotIdx = stay ? findHotelSlotIndex(schedule) : -1;
+                      const renderInlineStay = () => (
+                        <div className="bslot-inline-card is-stay">
+                          <div className="brochure-stay-summary is-horizontal is-minimal">
+                            {stay.photo && (
+                              <figure className="brochure-stay-thumb is-compact">
+                                <img src={stay.photo} alt={`${stay.name} 飯店實景`} loading="lazy" />
+                              </figure>
+                            )}
+                            <div className="bstay-body">
+                              <div className="bstay-head">
+                                <strong>{stay.name}</strong>
+                                <span>{stay.dates}</span>
+                              </div>
+                              <p className="bstay-price">{stay.price}</p>
+                              <div className="bstay-key-row">
+                                <span className="bstay-meta">
+                                  {stay.station} · {stay.walk}
+                                </span>
                                 <a
-                                  href={googleMapSearch(`${m.name} ${m.city}`)}
+                                  href={stay.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="inline-ext-link"
                                 >
-                                  <MapPin size={12} weight="regular" aria-hidden="true" />
-                                  <span>Google Maps 位置</span>
+                                  <span>查房</span>
+                                  <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
                                 </a>
                               </div>
                             </div>
-
-                            {m.dishes && m.dishes.length > 0 && (
-                              <div className="bmeal-dishes-inline">
-                                <span className="bmeal-dishes-badge">必點</span>
-                                <div className="bmeal-dish-pills">
-                                  {m.dishes.map((dish) => (
-                                    <span key={dish.name} className="bmeal-dish-pill" title={dish.note}>
-                                      {dish.name}
-                                    </span>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="brochure-empty-copy">
-                        {idx === 0 || idx === 20 || idx === 21
-                          ? '機場航廈簡餐與機上餐飲為主。'
-                          : '依當日行程順路彈性用餐。'}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="brochure-info-box">
-                    <div className="brochure-box-title">
-                      <Bed size={15} weight="bold" aria-hidden="true" />
-                      <h4>今晚住宿（雙人房・NT$2,100–3,200）</h4>
-                    </div>
-                    {stay ? (
-                      <div className="brochure-stay-summary is-horizontal">
-                        {stay.photo && (
-                          <figure className="brochure-stay-thumb is-compact">
-                            <img src={stay.photo} alt={`${stay.name} 飯店實景`} loading="lazy" />
-                          </figure>
-                        )}
-                        <div className="bstay-body">
-                          <div className="bstay-head">
-                            <strong>{stay.name}</strong>
-                            <span>{stay.dates}</span>
-                          </div>
-                          <p className="bstay-price">{stay.price}</p>
-                          <p className="bstay-meta">
-                            {stay.station} · {stay.walk}
-                          </p>
-                          <div className="bstay-links">
-                            <a
-                              href={stay.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-ext-link"
-                            >
-                              <span>Booking 2人房</span>
-                              <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
-                            </a>
-                            {stay.bookingLinks?.map((lnk) => (
-                              <a
-                                key={lnk.url}
-                                href={lnk.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-ext-link"
-                              >
-                                <span>{lnk.label}</span>
-                                <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
-                              </a>
-                            ))}
                           </div>
                         </div>
-                      </div>
-                    ) : (
-                      <p className="brochure-empty-copy">
-                        {idx === 0 ? '夜宿飛往維也納直飛班機。' : '平安返抵台灣溫暖的家。'}
-                      </p>
-                    )}
+                      );
+
+                      return (
+                        <ol className="brochure-schedule-list">
+                          {schedule.map((slot, sIdx) => {
+                            const slotMeals = (slot.meals || [])
+                              .map((code) => ({
+                                code,
+                                city: MEAL_CITIES[code[0]] || d.city,
+                                ...MEALS[code],
+                              }))
+                              .filter((m) => m.name);
+                            const isHotelSlot = stay && sIdx === hotelSlotIdx;
+                            const matchedPlace =
+                              !slotMeals.length && !isHotelSlot
+                                ? matchSlotPlace(slot, places)
+                                : null;
+
+                            const slotTag = slotMeals.length
+                              ? { cls: 'is-meal', label: '餐食' }
+                              : isHotelSlot
+                                ? { cls: 'is-stay', label: '住宿' }
+                                : matchedPlace?.category === 'attraction'
+                                  ? { cls: 'is-spot', label: '景點' }
+                                  : matchedPlace?.category === 'transport'
+                                    ? { cls: 'is-transit', label: '交通' }
+                                    : null;
+
+                            return (
+                              <li key={`${d.id}-${sIdx}`}>
+                                <time>{slot.time}</time>
+                                <div className="bslot-content">
+                                  <div className="bslot-head-row">
+                                    <strong>
+                                      {slotTag && (
+                                        <span className={`bslot-tag ${slotTag.cls}`}>
+                                          {slotTag.label}
+                                        </span>
+                                      )}
+                                      <span>{slot.title}</span>
+                                    </strong>
+                                    {matchedPlace && (
+                                      <button
+                                        type="button"
+                                        className="bslot-pin-btn"
+                                        onClick={() => onOpenPlaceInGoogleMap(matchedPlace.id)}
+                                      >
+                                        <MapPin size={11} weight="fill" aria-hidden="true" />
+                                        <span>地圖座標</span>
+                                      </button>
+                                    )}
+                                  </div>
+                                  <p>{slot.detail}</p>
+
+                                  {/* Inline Dining Card right inside this meal's exact time slot */}
+                                  {slotMeals.length > 0 && (
+                                    <div className="bslot-inline-stack">
+                                      {slotMeals.map((m) => (
+                                        <div key={m.code} className="bslot-inline-card is-meal">
+                                          <div className="bmeal-row">
+                                            {(m.dishPhoto || m.venuePhoto) && (
+                                              <div className="bmeal-thumbs">
+                                                {m.dishPhoto && (
+                                                  <figure className="bmeal-thumb">
+                                                    <img src={m.dishPhoto} alt={`${m.name} 招牌餐點`} loading="lazy" />
+                                                    <span>餐點</span>
+                                                  </figure>
+                                                )}
+                                                {m.venuePhoto && (
+                                                  <figure className="bmeal-thumb">
+                                                    <img src={m.venuePhoto} alt={`${m.name} 餐廳實景`} loading="lazy" />
+                                                    <span>餐廳</span>
+                                                  </figure>
+                                                )}
+                                              </div>
+                                            )}
+                                            <div className="bmeal-copy">
+                                              <div className="bmeal-head">
+                                                <strong>{m.name}</strong>
+                                                <span>{m.when}</span>
+                                              </div>
+                                              <a
+                                                href={googleMapSearch(`${m.name} ${m.city}`)}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-ext-link"
+                                              >
+                                                <MapPin size={12} weight="regular" aria-hidden="true" />
+                                                <span>Google Maps 位置</span>
+                                              </a>
+                                            </div>
+                                          </div>
+
+                                          {m.dishes && m.dishes.length > 0 && (
+                                            <div className="bmeal-dishes-inline">
+                                              <span className="bmeal-dishes-badge">必點</span>
+                                              <div className="bmeal-dish-pills">
+                                                {m.dishes.map((dish) => (
+                                                  <span key={dish.name} className="bmeal-dish-pill" title={dish.note}>
+                                                    {dish.name}
+                                                  </span>
+                                                ))}
+                                              </div>
+                                            </div>
+                                          )}
+                                        </div>
+                                      ))}
+                                    </div>
+                                  )}
+
+                                  {/* Inline Hotel Card right inside check-in / hotel slot */}
+                                  {isHotelSlot && renderInlineStay()}
+                                </div>
+                              </li>
+                            );
+                          })}
+
+                          {/* If consecutive stay night has no explicit check-in slot, append compact Tonight's Stay row at end of timeline */}
+                          {stay && hotelSlotIdx === -1 && (
+                            <li className="bslot-stay-tail">
+                              <time>今晚</time>
+                              <div className="bslot-content">
+                                <div className="bslot-head-row">
+                                  <strong>
+                                    <span className="bslot-tag is-stay">住宿</span>
+                                    <span>續住 {stay.name}</span>
+                                  </strong>
+                                </div>
+                                {renderInlineStay()}
+                              </div>
+                            </li>
+                          )}
+                        </ol>
+                      );
+                    })()}
                   </div>
                 </div>
               </article>

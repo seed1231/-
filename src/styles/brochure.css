@@ -670,9 +670,114 @@
 }
 
 .brochure-schedule-list p {
-  font-size: 0.81rem;
+  font-size: 0.82rem;
   color: var(--ink-muted);
-  line-height: 1.55;
+  line-height: 1.56;
+}
+
+/* Inline Integrated Timeline Badges, Attraction Pins, Meal & Hotel Cards */
+.bslot-content {
+  min-width: 0;
+}
+
+.bslot-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.6rem;
+  margin-bottom: 0.16rem;
+}
+
+.bslot-head-row strong {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+  margin-bottom: 0;
+}
+
+.bslot-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.44rem;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+}
+
+.bslot-tag.is-spot {
+  background: rgba(43, 94, 70, 0.13);
+  color: #1c4734;
+}
+
+.bslot-tag.is-transit {
+  background: rgba(29, 77, 107, 0.13);
+  color: #163d56;
+}
+
+.bslot-tag.is-meal {
+  background: rgba(143, 71, 38, 0.14);
+  color: #7d3b1d;
+}
+
+.bslot-tag.is-stay {
+  background: rgba(168, 93, 45, 0.15);
+  color: #8a491f;
+}
+
+.bslot-pin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(43, 94, 70, 0.24);
+  background: var(--bg-bone);
+  color: var(--brand-sage);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.bslot-pin-btn:hover {
+  background: var(--brand-deep);
+  color: #fffef8;
+  border-color: var(--brand-deep);
+}
+
+.bslot-inline-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.48rem;
+}
+
+.bslot-inline-card {
+  margin-top: 0.45rem;
+  padding: 0.6rem 0.72rem;
+  border-radius: 10px;
+  background: var(--bg-bone);
+  border: 1px solid var(--border);
+}
+
+.bslot-inline-stack .bslot-inline-card {
+  margin-top: 0;
+}
+
+.bslot-inline-card.is-meal {
+  border-left: 3px solid #8f4726;
+}
+
+.bslot-inline-card.is-stay {
+  border-left: 3px solid #a85d2d;
+}
+
+.bslot-stay-tail time {
+  color: var(--brand-sage);
 }
 
 /* SP Collection Style Footer: Dining + Stay */
@@ -802,19 +907,19 @@
   line-height: 1.35;
 }
 
-/* Compact Horizontal Hotel Card in Brochure Footer */
+/* Compact Horizontal Hotel Card in Brochure Timeline (Key Facts Only) */
 .brochure-stay-summary.is-horizontal {
   display: grid;
-  grid-template-columns: 128px minmax(0, 1fr);
-  gap: 0.78rem;
-  align-items: start;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 0.68rem;
+  align-items: center;
 }
 
 .brochure-stay-thumb.is-compact {
   margin: 0 !important;
-  width: 128px;
-  height: 92px;
-  border-radius: 9px;
+  width: 88px;
+  height: 62px;
+  border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--border);
 }
@@ -828,6 +933,22 @@
 
 .bstay-body {
   min-width: 0;
+}
+
+.bstay-key-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.65rem;
+}
+
+.bstay-key-row .bstay-meta {
+  margin-bottom: 0;
+}
+
+.bstay-key-row .inline-ext-link {
+  font-size: 0.74rem;
 }
 
 .bmeal-head,
