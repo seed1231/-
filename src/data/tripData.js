@@ -1028,7 +1028,6 @@ export const MEALS = {
   "V-R2": {
     "name": "Reinthaler's Beisl（4.6★ 維也納經典炸排小館）",
     "dishPhoto": "./images/food/schnitzel.jpg",
-    "venuePhoto": "./images/venues/schnitzelwirt.jpg",
     "url": "https://www.reinthalersbeisl.com/",
     "when": "4/27 週二晚餐 · 約 NT$550–750",
     "info": "【4.6★ · 老城口碑 Beisl · 酥脆不油膩】汰換偏油擁擠的網紅店！位在老城 Dorotheergasse，小牛與豬肉炸排皆拍打薄脆不吸油、微酸洋芋沙拉口碑極佳，飯後順逛市政廳夜景零折返。",
@@ -1120,7 +1119,7 @@ export const MEALS = {
   "B-R2": {
     "name": "Gettó Gulyás（4.6★ 猶太區正統燉肉名館）",
     "dishPhoto": "./images/food/gulyas.jpg",
-    "venuePhoto": "./images/venues/frici_papa.jpg",
+    "venuePhoto": "./images/venues/getto_gulyas.jpg",
     "url": "https://gettogulyas.hu/",
     "when": "4/30 晚餐 · 約 NT$450–650",
     "info": "【4.6★ · 零負評匈牙利燉肉 · 猶太區正核心】汰換保溫大食堂！位在煙草街猶太會堂步行 3 分處，慢燉牛肉湯、紅椒小牛燉肉與烤牛骨髓濃郁入味，價位親民且吃完走 2 分就到 Szimpla Kert！",
@@ -1143,7 +1142,6 @@ export const MEALS = {
   "B-R3": {
     "name": "Kisharang Étkezde（聖殿旁阿嬤小廚房）",
     "dishPhoto": "./images/food/kisharang.jpg",
-    "venuePhoto": "./images/venues/frici_papa.jpg",
     "url": "https://kisharang.hu/",
     "when": "5/2 週日午餐 · 約 NT$300–450",
     "info": "【4.5★ · 在地家庭小館 · 動線正中】聖史蒂芬聖殿步行 3 分鐘，往國會大廈與遊船碼頭必經路上！家庭式匈牙利燉肉與湯品口碑爆棚，11:30 或 17:30 錯峰幾乎免等。",
@@ -1166,7 +1164,6 @@ export const MEALS = {
   "S-R1": {
     "name": "Augustiner Bräustübl Mülln（修道院啤酒大廳）",
     "dishPhoto": "./images/food/augustiner.jpg",
-    "venuePhoto": "./images/venues/augustiner.jpg",
     "url": "https://www.augustinerbier.at/en/",
     "when": "5/3 晚餐 · 約 NT$350–550",
     "info": "【4.6★ · 2,400 席超大花園 · 河岸順路】從米拉貝爾花園過河漫步 10 分鐘即達！室內 900＋戶外 1,500 席永遠有位，自己挑美食街烤豬腳、烤雞、蝴蝶餅配木桶現拉啤酒，高 CP 值又好玩！",
@@ -1235,7 +1232,7 @@ export const MEALS = {
   "H-R1": {
     "name": "Gasthof Zauner（130 年湖區鮮魚老店）",
     "dishPhoto": "./images/food/hallstatt_trout.jpg",
-    "venuePhoto": "./images/venues/hallstatt_tavern.jpg",
+    "venuePhoto": "./images/venues/zauner_hallstatt.jpg",
     "url": "https://www.seewirt-zauner.at/",
     "when": "5/5 週三午餐 · 約 NT$550–800",
     "info": "【4.4★ · 百年湖魚正宗老館 · 廣場中心】避開 4.1★ 服務急躁的觀光大店！家族經營逾 130 年，就在哈修塔特市集廣場正中，專烹在地現捕哈修塔特湖魚（Reinanke）與鹽湖區傳統菜，週三照常營業。",
@@ -1281,7 +1278,6 @@ export const MEALS = {
   "P-R1": {
     "name": "Lokál Dlouhááá（4.6★ 現煮正統捷克餐酒館）",
     "dishPhoto": "./images/food/svickova.jpg",
-    "venuePhoto": "./images/venues/havelska.jpg",
     "url": "https://lokal-dlouha.ambi.cz/en/",
     "when": "5/8 週六晚餐 · 約 NT$350–500",
     "info": "【4.6★ · 與 Kantýna 同集團 · 飯店走 8 分】告別保溫燈自助餐！堅持當日小農食材現點現煮、絕不用半成品，奶油燉牛肉 Svíčková 清爽帶有蔬菜自然甜味，配精準現拉槽裝皮爾森生啤零失誤！",
