@@ -224,7 +224,7 @@ export function FullTourBrochure({
             />
             <figcaption>
               <span>奧地利・匈牙利・德國・捷克</span>
-              <strong>100% 大眾運輸・33 間不重複美食・104 處座標</strong>
+              <strong>100% 大眾運輸・33 間不重複美食・106 處座標</strong>
             </figcaption>
           </figure>
         </div>

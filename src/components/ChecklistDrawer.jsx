@@ -28,7 +28,7 @@ export const CHECKLIST_GROUPS = [
       { id: 'bus-ck-shuttle', label: '5/7 薩爾茲堡 → 庫倫洛夫 Bean Shuttle 接駁', hint: '填 B&B Salzburg-Nord 上車、Masná 134 下車' },
       { id: 'bus-ck-prg', label: '5/8 國定假日 CK → 布拉格 RegioJet 巴士座位', hint: '5/8 捷克解放日極熱門務必提早訂' },
       { id: 'book-restaurants', label: '線上訂位順路米其林＆人氣名店（皆好訂）',
-        hint: '4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆Marumba、5/7 地窖 Šatlava、5/10 Kuchyň、5/11 Výčep、5/12 帝國咖啡廳、5/13 Meixners' },
+        hint: "4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆Marumba、5/2 94' Konyha、5/7 地窖 Šatlava、5/10 Kuchyň、5/11 Sugo Pasta Bar、5/12 帝國咖啡廳、5/13 Meixners" },
       { id: 'book-photoshoot', label: '預約 5/9（或 5/11）布拉格清晨 06:15 旅拍攝影師', hint: '查理大橋＋小城 2h 黃金空景；清晨 8–13°C 備風衣與平底鞋' },
     ],
   },

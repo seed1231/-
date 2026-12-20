@@ -49,22 +49,6 @@ export const EXTRA_MEALS = {
     orderTip: '人氣超旺！建議 11:30 營業即入座，或出發前於官網填寫訂位表單。',
     mapQuery: 'Paprika Vendeglo Dozsa Gyorgy ut 72 Budapest',
   },
-  'EX-B3': {
-    city: '布達佩斯',
-    name: 'Menza Étterem（李斯特廣場復古餐酒館）',
-    dishPhoto: './images/food/bp_menza_dish.jpg',
-    venuePhoto: './images/food/bp_menza.jpg',
-    url: 'https://menzaetterem.hu/en/',
-    when: '5/2 週日 18:30 晚餐 · 約 5,500–7,800 HUF（NT$500–720）',
-    info: '【4.5★ · 安德拉什大街林蔭廣場 · 西站走 10 分】1970 年代摩登復古設計的布達佩斯人氣餐酒館，逛完西站百年麥當勞後散步過來吃告別晚餐，氣氛時髦又好訂。',
-    dishes: [
-      { name: 'Sült fokhagymakrémleves（烤大蒜奶油濃湯）', note: '香濃溫潤配烤起司脆片，全店必點｜約 2,390 HUF' },
-      { name: 'Rosé kacsamell（嫩煎粉紅鴨胸配南瓜泥）', note: '火候精準、皮脆肉嫩超有水準｜約 6,490 HUF' },
-      { name: 'Túrógombóc（手工瑞可達乳酪球）', note: '輕盈酸奶配焦糖麵包屑，收尾必點｜約 2,590 HUF' },
-    ],
-    orderTip: '官網支援即時線上預約！週日晚上照常營業至 23:00，吃完搭電車去自由橋拍告別夜景超順。',
-    mapQuery: 'Menza Etterem Liszt Ferenc ter 2 Budapest',
-  },
   'EX-S1': {
     city: '薩爾茲堡',
     name: 'Bärenwirt（1663 薩爾茲堡百年烤雞名館）',
