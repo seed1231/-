@@ -6,20 +6,20 @@ export function DateNavigator({ dayIndex, getCurrentDay, onSelectDay }) {
   const stripRef = useRef(null);
   const btnRefs = useRef([]);
 
-  // Smoothly keep active day centered inside the horizontal scrubber
+  // Always smoothly center the selected day pill dead-center inside the horizontal scrubber
   useEffect(() => {
     const strip = stripRef.current;
     const activeBtn = btnRefs.current[dayIndex];
     if (!strip || !activeBtn) return;
 
-    const btnLeft = activeBtn.offsetLeft;
-    const btnRight = btnLeft + activeBtn.offsetWidth;
-    if (btnLeft < strip.scrollLeft + 24 || btnRight > strip.scrollLeft + strip.clientWidth - 24) {
-      strip.scrollTo({
-        left: Math.max(0, btnLeft - strip.clientWidth / 2 + activeBtn.offsetWidth / 2),
-        behavior: 'smooth',
-      });
-    }
+    const stripRect = strip.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const btnLeftInScroll = strip.scrollLeft + (btnRect.left - stripRect.left);
+    const targetLeft = Math.max(
+      0,
+      btnLeftInScroll - strip.clientWidth / 2 + btnRect.width / 2
+    );
+    strip.scrollTo({ left: targetLeft, behavior: 'smooth' });
   }, [dayIndex]);
 
   return (

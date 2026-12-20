@@ -121,14 +121,18 @@ export function FullTourBrochure({
     };
   }, []);
 
-  // Automatically scroll the horizontal Day 1..22 rail so the active day pill is ALWAYS visible & centered
+  // Automatically scroll the horizontal Day 1..22 rail so the active day pill is ALWAYS centered and never clipped
   useEffect(() => {
     const rail = railPillsRef.current;
     const activeBtn = pillRefs.current[visibleDay];
     if (!rail || !activeBtn) return;
+    // Measure strictly relative to the scrollable rail container using getBoundingClientRect
+    const railRect = rail.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const btnLeftInScroll = rail.scrollLeft + (btnRect.left - railRect.left);
     const targetLeft = Math.max(
       0,
-      activeBtn.offsetLeft - rail.clientWidth / 2 + activeBtn.offsetWidth / 2
+      btnLeftInScroll - rail.clientWidth / 2 + btnRect.width / 2
     );
     rail.scrollTo({ left: targetLeft, behavior: 'smooth' });
   }, [visibleDay]);
@@ -142,8 +146,6 @@ export function FullTourBrochure({
     const top = window.scrollY + el.getBoundingClientRect().top - railH - 14;
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   };
-
-  const currentVisibleDayObj = getCurrentDay(visibleDay);
 
   return (
     <div className="brochure-page page-view-padded">
@@ -305,13 +307,9 @@ export function FullTourBrochure({
         </div>
       </section>
 
-      {/* 3. Sticky Day 1..22 Quick-Jump Rail (Live Scroll-Synced Current Day Badge + Auto-Centering Pills) */}
+      {/* 3. Sticky Day 1..22 Quick-Jump Rail (Zero-Clip Auto-Centering Active Day Pill) */}
       <div id="brochure-daily" className="brochure-sticky-rail" role="navigation" aria-label="22 天快速跳轉列">
         <div className="shell brochure-rail-inner">
-          <span className="brochure-rail-current" aria-live="polite">
-            <strong>D{visibleDay + 1}</strong>
-            <span>{currentVisibleDayObj.day} {currentVisibleDayObj.city}</span>
-          </span>
           <div ref={railPillsRef} className="brochure-rail-pills">
             {DAYS.map((_, idx) => {
               const d = getCurrentDay(idx);
@@ -329,6 +327,7 @@ export function FullTourBrochure({
                 >
                   <strong>Day {idx + 1}</strong>
                   <small>{d.day}</small>
+                  {active && <span className="brochure-pill-city">{d.city}</span>}
                 </button>
               );
             })}
