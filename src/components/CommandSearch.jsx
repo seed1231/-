@@ -154,8 +154,8 @@ export function CommandSearch({
         type: 'day',
         badge: `${guide.tags[0]} · ${d.day} ${time}`,
         title: `${d.city}｜${slot.title}`,
-        sub: guide.tip,
-        haystack: `拍攝 攝影 旅拍 vlog 機位 打卡 拍照 ${guide.tags.join(' ')} ${d.day} ${d.city} ${slot.title} ${guide.tip}`.toLowerCase(),
+        sub: guide.spot ? `機位：${guide.spot}` : guide.tip,
+        haystack: `拍攝 攝影 旅拍 vlog 機位 打卡 拍照 ${guide.tags.join(' ')} ${d.day} ${d.city} ${slot.title} ${guide.spot || ''} ${guide.tip}`.toLowerCase(),
         action: () => onJumpToDay(dayIdx),
       });
     });

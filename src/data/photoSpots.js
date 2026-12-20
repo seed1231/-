@@ -1,5 +1,6 @@
 // 中歐 22 日行程專屬「旅拍・Vlog・明信片機位・拍攝提醒」標註資料庫
 // 鍵值格式：`${dayId}|${time}`（與 tripData.js HOURLY 完全對齊）
+// 凡標註「旅拍首選」者皆附實景參考照（photo）、精準機位（spot）與 Google Maps 機位座標（mapQuery）
 
 export const PHOTO_TAG_META = {
   '旅拍首選': { cls: 'is-portrait', icon: 'camera' },
@@ -18,12 +19,18 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-04-26|13:15': {
     tags: ['旅拍首選'],
+    photo: './images/photospots/heldenplatz.jpg',
+    spot: '英雄廣場中央歐根親王雕像前草坪，面朝新霍夫堡弧形柱廊（焦段 24–50mm）',
+    mapQuery: '48.2063,16.3634',
     tip: '英雄廣場弧形柱廊與大草坪人少又好構圖，適合拍歐風大衣走路回眸照。',
   },
 
   // === D3 4/27 美泉宮 ===
   '2027-04-27|10:00': {
     tags: ['旅拍首選', '明信片機位'],
+    photo: './images/vienna.webp',
+    spot: '美泉宮南側花壇中軸步道＆凱旋門草坡石階（焦段 35–85mm，上午順光）',
+    mapQuery: '48.1818,16.3106',
     tip: '美泉宮「特蕾莎黃」宮牆配對稱碎石樹籬超顯白，上午順光拍雙人全身與牽手背影絕美。',
   },
   '2027-04-27|11:15': {
@@ -42,7 +49,10 @@ export const SLOT_PHOTO_GUIDES = {
   // === D4 4/28 美景宮＆音樂會 ===
   '2027-04-28|10:00': {
     tags: ['旅拍首選', '明信片機位'],
-    tip: '上美景宮北側「鏡面水池」蹲低貼近水面拍宮殿完美對稱倒影，穿淺色或大地色大衣最出片！',
+    photo: './images/belvedere.jpg',
+    spot: '上美景宮南側「鏡面水池」南緣正中央，蹲低貼水面 20cm 仰拍對稱倒影',
+    mapQuery: '48.1904,16.3808',
+    tip: '上美景宮鏡面水池蹲低貼近水面拍宮殿完美對稱倒影，穿淺色或大地色大衣最出片！',
   },
   '2027-04-28|13:50': {
     tags: ['明信片機位', '拍攝注意'],
@@ -50,6 +60,9 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-04-28|15:05': {
     tags: ['旅拍首選'],
+    photo: './images/photospots/votivkirche.jpg',
+    spot: 'Sigmund-Freud-Park 草坪對街拍雙尖塔全景＋教堂中殿午後彩繪玻璃光束',
+    mapQuery: '48.2153,16.3586',
     tip: '剛拆鷹架的純白新哥德外牆＋午後陽光穿過 78 面彩繪玻璃，室內光束與拱頂超夢幻。',
   },
   '2027-04-28|16:05': {
@@ -72,6 +85,9 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-04-29|20:00': {
     tags: ['藍調夜景', '旅拍首選'],
+    photo: './images/days/day05_chain_bridge.jpg',
+    spot: '佩斯側 Széchenyi István tér 石欄杆南側 50m，一次框進鏈橋與亮燈布達城堡',
+    mapQuery: '47.4992,19.0462',
     tip: '佩斯河岸拍對岸亮燈布達城堡與鏈橋光軌，帶小腳架或靠石欄長曝人像超浪漫。',
   },
 
@@ -82,6 +98,9 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-04-30|11:30': {
     tags: ['旅拍首選'],
+    photo: './images/photospots/vajdahunyad.jpg',
+    spot: '城市公園湖畔南岸步道（Zielinski 橋旁）拍城堡尖塔倒影＋入口石橋側拍',
+    mapQuery: '47.5150,19.0823',
     tip: '沃伊達奇城堡護城河石橋＋童話尖塔幾乎沒觀光團，構圖乾淨超適合拍雙人散步照。',
   },
   '2027-04-30|19:45': {
@@ -92,6 +111,9 @@ export const SLOT_PHOTO_GUIDES = {
   // === D7 5/1 漁人堡＆多瑙河夜景 ===
   '2027-05-01|07:00': {
     tags: ['旅拍首選', '空景晨光'],
+    photo: './images/days/day07_fishermans_bastion.jpg',
+    spot: '漁人堡「下層免費迴廊」純白拱門（07:00 無人），人坐拱窗內以國會大廈為背景',
+    mapQuery: '47.5022,19.0348',
     tip: '布達佩斯第一旅拍神位！07:00 抵達獨享純白拱門框住對岸國會大廈＋黃金順光，隨手拍都像婚紗大片。',
   },
   '2027-05-01|20:00': {
@@ -110,6 +132,9 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-05-02|16:00': {
     tags: ['明信片機位', '旅拍首選'],
+    photo: './images/budapest_danube.jpg',
+    spot: '布達岸 Batthyány tér 碼頭正北側石梯（下階至貼近河面），正對國會大廈圓頂中軸線',
+    mapQuery: '47.5068,19.0394',
     tip: '對岸 Batthyány tér 河堤是拍「國會大廈完整對稱正面」的唯一黃金角度，午後順光超清晰！',
   },
   '2027-05-02|17:15': {
@@ -120,6 +145,9 @@ export const SLOT_PHOTO_GUIDES = {
   // === D9 5/3 薩爾茲堡 ===
   '2027-05-03|15:30': {
     tags: ['旅拍首選', '明信片機位'],
+    photo: './images/days/day09_mirabell.jpg',
+    spot: '米拉貝爾花園北側「飛馬噴泉階梯正中央」，以 50–85mm 壓縮花壇與遠方要塞',
+    mapQuery: '47.8056,13.0419',
     tip: '《真善美》取景地！站花園階梯中央拍「對稱花壇＋遠方霍亨薩爾茲堡要塞」經典軸線構圖。',
   },
   '2027-05-03|16:45': {
@@ -138,6 +166,9 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-05-04|10:30': {
     tags: ['旅拍首選', '明信片機位'],
+    photo: './images/koenigssee.jpg',
+    spot: '聖巴多羅買碼頭往南沿湖走 5 分至「半島礫石灘」，紅蔥頭教堂＋瓦茲曼東壁雪峰同框',
+    mapQuery: '47.5439,12.9726',
     tip: '順湖畔步道走 5 分到碎石灘，拍「紅蔥頭教堂＋垂直阿爾卑斯雪峰＋翡翠湖面」經典明信片照！',
   },
   '2027-05-04|14:45': {
@@ -152,10 +183,16 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-05-05|11:30': {
     tags: ['旅拍首選', '明信片機位'],
+    photo: './images/hallstatt.webp',
+    spot: 'Gosaumühlstraße 67 號北側「Aussichtspunkt Hallstatt 經典明信片觀景台」護欄',
+    mapQuery: '47.5637,13.6499',
     tip: '走至 Gosaumühlstraße 北側「經典明信片觀景台」拍 S 型湖灣與尖頂教堂，上午順光湖水最藍！',
   },
   '2027-05-05|13:45': {
     tags: ['旅拍首選'],
+    photo: './images/photospots/hallstatt_lakefront.jpg',
+    spot: 'Seestraße 南側木船屋與湖岸斜坡步道（教堂南側往 Lahn 方向），拍彩色花窗與湖面天鵝',
+    mapQuery: '47.5608,13.6487',
     tip: '避開主街人潮往南側或天鵝湖岸散步，木屋窗台天竺葵與湖面游天鵝超適合拍自然互動旅拍。',
   },
 
@@ -166,6 +203,9 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-05-06|14:30': {
     tags: ['旅拍首選', 'Vlog 必錄'],
+    photo: './images/photospots/st_wolfgang.jpg',
+    spot: '聖沃夫岡 Schafbergbahn 渡船碼頭木棧橋＋白馬飯店（Weisses Rössl）前彩繪木屋湖岸',
+    mapQuery: '47.7372,13.4480',
     tip: '聖沃夫岡白馬飯店湖畔棧橋＋百年彩繪木屋超夢幻，搭沃夫岡湖渡船拍湖光山色鬆弛感滿分。',
   },
 
@@ -176,6 +216,9 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-05-07|15:00': {
     tags: ['旅拍首選', '明信片機位'],
+    photo: './images/krumlov.webp',
+    spot: '穿過斗篷橋後「城堡第五中庭觀景圓洞牆（Vyhlídka）」，俯瞰馬蹄河彎＋紅屋頂全景',
+    mapQuery: '48.8124,14.3127',
     tip: '穿過斗篷橋（Cloak Bridge）上城堡觀景牆，是俯瞰「伏爾塔瓦河馬蹄大彎＋橘色屋頂」的最經典機位！',
   },
   '2027-05-07|20:00': {
@@ -186,6 +229,9 @@ export const SLOT_PHOTO_GUIDES = {
   // === D14 5/8 庫倫洛夫晨拍 → 布拉格 ===
   '2027-05-08|07:30': {
     tags: ['旅拍首選', '空景晨光'],
+    photo: './images/photospots/ck_morning_lane.jpg',
+    spot: '拉賽尼基木橋（Lazebnický most）中央＋Seminární zahrada 觀景露台（07:30 無人空景）',
+    mapQuery: '48.8116,14.3150',
     tip: '住一晚的獨家特權！07:30 團客進城前，獨佔整個無人童話石板巷、河岸木橋與斗篷橋自拍拍到飽。',
   },
   '2027-05-08|17:00': {
@@ -200,10 +246,16 @@ export const SLOT_PHOTO_GUIDES = {
   // === D15 5/9 布拉格旅拍日 ===
   '2027-05-09|06:15': {
     tags: ['旅拍首選', '空景晨光'],
+    photo: './images/prague_charles_bridge.jpg',
+    spot: '查理大橋「老城橋塔拱門內」→ 橋中段聖約翰雕像（逆晨光）→ 小城橋塔下階梯＆坎帕島水車',
+    mapQuery: '50.0865,14.4114',
     tip: '⭐ 全程最高規格黃金旅拍！趁 06:15 空無一人拍查理大橋巴洛克雕像、小城橋塔拱門與坎帕島水車晨霧。',
   },
   '2027-05-09|11:00': {
     tags: ['旅拍首選'],
+    photo: './images/photospots/wallenstein_garden.jpg',
+    spot: '華倫斯坦花園 Sala Terrena 巴洛克三連拱門前，以山丘上聖維特大教堂為遠景背景',
+    mapQuery: '50.0899,14.4068',
     tip: '華倫斯坦花園有白孔雀漫步、鐘乳石牆與鏡面鯉魚池，免費入場卻超像貴族莊園私房拍攝地！',
   },
   '2027-05-09|13:30': {
@@ -212,6 +264,9 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-05-09|15:45': {
     tags: ['明信片機位', '旅拍首選'],
+    photo: './images/photospots/strahov_view.jpg',
+    spot: '斯特拉霍夫修道院旁「Great Strahov Vineyard 葡萄園石牆露台」（午後斜陽順光拍紅屋頂海）',
+    mapQuery: '50.0859,14.3914',
     tip: '斯特拉霍夫葡萄園觀景台斜陽順光拍整片紅瓦老城，接著走下坡涅魯達瓦古街拍百年彩色家徽門牌。',
   },
   '2027-05-09|19:30': {
@@ -226,6 +281,9 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-05-10|11:30': {
     tags: ['旅拍首選'],
+    photo: './images/photospots/golden_lane.jpg',
+    spot: '黃金巷第 19 號水藍小屋＆第 22 號卡夫卡粉藍門前（用 50mm 帶出彩色低矮屋簷景深）',
+    mapQuery: '50.0920,14.4042',
     tip: '黃金巷低矮粉嫩彩色小屋超像繪本場景，門框取景拍半身復古穿搭很有電影感。',
   },
   '2027-05-10|14:15': {
@@ -240,6 +298,9 @@ export const SLOT_PHOTO_GUIDES = {
   // === D17 5/11 高堡＆十字軍廣場 ===
   '2027-05-11|10:30': {
     tags: ['旅拍首選', '明信片機位'],
+    photo: './images/photospots/vysehrad_view.jpg',
+    spot: '高堡西北側「聖馬丁城牆角樓觀景台（Vyhlídka na Vyšehradě）」，伏爾塔瓦河大橋群一覽無遺',
+    mapQuery: '50.0649,14.4158',
     tip: '高堡城牆幾乎沒團客，能從南側居高臨下拍伏爾塔瓦河大橋群與遠方城堡，自然風吹髮超好拍。',
   },
   '2027-05-11|15:30': {
@@ -254,6 +315,9 @@ export const SLOT_PHOTO_GUIDES = {
   // === D18 5/12 新世界＆帝國咖啡廳 ===
   '2027-05-12|09:30': {
     tags: ['旅拍首選', '空景晨光'],
+    photo: './images/photospots/novy_svet.jpg',
+    spot: 'Nový Svět 街 1 號金梨小屋轉角往 11 號斜坡石牆（09:30 晨光斜射石板路零遊客）',
+    mapQuery: '50.0906,14.3911',
     tip: '布拉格最私房童話巷 Nový Svět！石板坡道＋奶油色低矮老宅幾乎零遊客，拍膠片感散步寫真一流。',
   },
   '2027-05-12|18:00': {
@@ -264,6 +328,9 @@ export const SLOT_PHOTO_GUIDES = {
   // === D19 5/13 藝術史博物館 ===
   '2027-05-13|15:00': {
     tags: ['旅拍首選', '明信片機位'],
+    photo: './images/days/day19_khm_vienna.jpg',
+    spot: 'KHM 一樓中央大理石樓梯中段仰拍克林姆拱門＋二樓八角圓頂咖啡廳迴廊對稱俯拍',
+    mapQuery: '48.2038,16.3618',
     tip: 'KHM 大理石中央大廳階梯＋二樓圓頂咖啡廳對稱構圖震撼全歐，週四延長開館避開白天人潮更好拍！',
   },
 
@@ -278,16 +345,25 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-05-14|15:35': {
     tags: ['旅拍首選', '明信片機位'],
+    photo: './images/wachau.jpg',
+    spot: '杜倫施坦碼頭東側葡萄園高台步道＆修道院中庭仰拍粉藍巴洛克鐘塔',
+    mapQuery: '48.3955,15.5194',
     tip: '杜倫施坦夢幻粉藍色教堂鐘塔是瓦豪地標！沿主街走進小巷與河畔拍藍白建築與酒莊看板超上相。',
   },
 
   // === 選配方案 ===
   'ALT_SALZBURG|10:30': {
     tags: ['旅拍首選', '明信片機位'],
+    photo: './images/days/day09_mirabell.jpg',
+    spot: '米拉貝爾花園北側「飛馬噴泉階梯正中央」，對稱花壇＋遠方要塞中軸線',
+    mapQuery: '47.8056,13.0419',
     tip: '米拉貝爾花園對稱花壇與城堡中軸線，上午光線柔和最容易拍出經典合照。',
   },
   'KARLOVY_VARY|11:30': {
     tags: ['旅拍首選', 'Vlog 必錄'],
+    photo: './images/karlovy-vary.jpg',
+    spot: '磨坊溫泉迴廊（Mlýnská kolonáda）新文藝復興石柱長廊＆白色雕花市場迴廊',
+    mapQuery: '50.2252,12.8825',
     tip: '手持造型溫泉杯在白色雕花「市場溫泉迴廊」與「磨坊石柱迴廊」邊散步邊喝溫泉水，復古感滿分！',
   },
 };

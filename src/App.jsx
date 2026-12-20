@@ -117,7 +117,7 @@ export default function App() {
     const el = mainRef.current;
     if (!el) return undefined;
     const SELECTOR =
-      '.brochure-day-photo img, .bmeal-thumb img, .brochure-stay-thumb img, .meal-photo-tile img, .dossier-card-media img, .stay-photo-frame img';
+      '.brochure-day-photo img, .bmeal-thumb img, .brochure-stay-thumb img, .meal-photo-tile img, .dossier-card-media img, .stay-photo-frame img, .spg-photo img';
     const onClick = (e) => {
       const img = e.target.closest(SELECTOR);
       if (!img || !img.src) return;

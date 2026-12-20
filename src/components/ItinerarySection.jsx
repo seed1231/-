@@ -410,24 +410,58 @@ export function ItinerarySection({
                       <p>{item.detail}</p>
 
                       {photoGuide && (
-                        <div className="slot-photo-guide" aria-label="拍攝與 Vlog 建議">
-                          <div className="spg-tags">
-                            {photoGuide.tags.map((tag) => {
-                              const meta = PHOTO_TAG_META[tag] || { cls: 'is-postcard' };
-                              const isVideo = tag === 'Vlog 必錄';
-                              return (
-                                <span key={tag} className={`spg-tag ${meta.cls}`}>
-                                  {isVideo ? (
-                                    <VideoCamera size={11} weight="fill" aria-hidden="true" />
-                                  ) : (
-                                    <Camera size={11} weight="fill" aria-hidden="true" />
-                                  )}
-                                  <span>{tag}</span>
-                                </span>
-                              );
-                            })}
+                        <div
+                          className={`slot-photo-guide ${photoGuide.photo ? 'has-photo' : ''}`}
+                          aria-label="拍攝與 Vlog 建議"
+                        >
+                          {photoGuide.photo && (
+                            <figure className="spg-photo">
+                              <img
+                                src={photoGuide.photo}
+                                alt={`${item.title} 旅拍機位實景參考`}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                              <span>機位參考</span>
+                            </figure>
+                          )}
+                          <div className="spg-body">
+                            <div className="spg-tags">
+                              {photoGuide.tags.map((tag) => {
+                                const meta = PHOTO_TAG_META[tag] || { cls: 'is-postcard' };
+                                const isVideo = tag === 'Vlog 必錄';
+                                return (
+                                  <span key={tag} className={`spg-tag ${meta.cls}`}>
+                                    {isVideo ? (
+                                      <VideoCamera size={11} weight="fill" aria-hidden="true" />
+                                    ) : (
+                                      <Camera size={11} weight="fill" aria-hidden="true" />
+                                    )}
+                                    <span>{tag}</span>
+                                  </span>
+                                );
+                              })}
+                              {photoGuide.mapQuery && (
+                                <a
+                                  href={googleMapSearch(photoGuide.mapQuery)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="spg-map-link"
+                                >
+                                  <MapPin size={11} weight="fill" aria-hidden="true" />
+                                  <span>機位導航</span>
+                                  <ArrowSquareOut size={11} weight="regular" aria-hidden="true" />
+                                </a>
+                              )}
+                            </div>
+                            {photoGuide.spot && (
+                              <p className="spg-spot">
+                                <strong>推薦機位：</strong>
+                                <span>{photoGuide.spot}</span>
+                              </p>
+                            )}
+                            <p className="spg-tip">{photoGuide.tip}</p>
                           </div>
-                          <p className="spg-tip">{photoGuide.tip}</p>
                         </div>
                       )}
 
