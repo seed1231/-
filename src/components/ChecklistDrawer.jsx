@@ -13,25 +13,30 @@ export const CHECKLIST_GROUPS = [
     ],
   },
   {
-    stage: '階段 2 · 出發前 60–90 天搶跨國早鳥火車',
+    stage: '階段 2 · 出發前 60–90 天搶跨國早鳥火車＆音樂會',
     items: [
       { id: 'train-vie-bud', label: 'ÖBB 早鳥：4/29 維也納 → 布達佩斯（09:40）', hint: '約 €15–29／人' },
       { id: 'train-bud-szg', label: 'ÖBB 早鳥：5/3 布達佩斯 → 薩爾茲堡（08:40）', hint: '約 €29–39／人' },
       { id: 'train-prg-vie', label: 'ČD 早鳥：5/13 布拉格 → 維也納（08:36）', hint: '約 €19–29／人' },
+      { id: 'ticket-musikverein', label: '2027/2 月搶 4/28 維也納金色大廳正規場坐票', hint: 'musikverein.at（€35–55／U30 €20；備案 20:15 卡爾教堂《四季》）' },
     ],
   },
   {
-    stage: '階段 3 · 出發前 3–4 週預訂熱門場次與巴士',
+    stage: '階段 3 · 出發前 2–4 週預訂場次、餐廳、旅拍與巴士',
     items: [
-      { id: 'ticket-saltmine', label: '5/4 貝希特斯加登百年鹽礦 14:00 場次門票', hint: '官網先訂免現場售罄（€24.5／人）' },
+      { id: 'ticket-saltmine', label: '5/4 貝希特斯加登百年鹽礦 15:00 場次門票', hint: '官網先訂免現場售罄（€24.5／人，14:45 報到最從容）' },
       { id: 'bus-ck-shuttle', label: '5/7 薩爾茲堡 → 庫倫洛夫 Bean Shuttle 接駁', hint: '填 B&B Salzburg-Nord 上車、Masná 134 下車' },
       { id: 'bus-ck-prg', label: '5/8 國定假日 CK → 布拉格 RegioJet 巴士座位', hint: '5/8 捷克解放日極熱門務必提早訂' },
+      { id: 'book-restaurants', label: '線上訂位 3 間必搶名店（Gettó Gulyás / Kuchyň 露台 / 帝國咖啡廳）', hint: '4/30 布達佩斯、5/10 城堡露台、5/12 布拉格告別晚餐（＋任選米其林必比登）' },
+      { id: 'book-photoshoot', label: '預約 5/9（或 5/11）布拉格清晨 06:15 旅拍攝影師', hint: '查理大橋＋小城 2h 黃金空景；清晨 8–13°C 備風衣與平底鞋' },
     ],
   },
   {
-    stage: '階段 4 · 出發前 1 週必備 App 與隨身清單',
+    stage: '階段 4 · 出發前 1 週必備 App、交通確認與隨身清單',
     items: [
-      { id: 'prep-apps', label: '下載 4 大交通 App＋歐洲 eSIM＋溫泉泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / PID；5/4 去德國國王湖務必帶護照正本！' },
+      { id: 'prep-apps', label: '下載 6 大必備 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID / Bolt；5/4 跨境德國務必帶護照正本！' },
+      { id: 'prep-noodles', label: '3 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋純粉包無肉塊泡麵', hint: 'B&B 房內多無熱水壺；歐盟海關禁攜含真實肉塊泡麵，務必挑無肉塊款！' },
+      { id: 'prep-2027-check', label: '出發前 2 週最終確認：dpp.cz 佩特任纜車＆5/6 聖沃夫岡假日公車表', hint: '同時留意 2027 維也納 S7 施工，往返機場一律搭 Railjet／REX7 直達 Wien Hbf' },
     ],
   },
 ];
