@@ -3,7 +3,32 @@
    GPU-accelerated (transform / opacity / clip-path only), print-safe
    ===================================================================== */
 
-/* 1. Header Scroll Progress Bar & Interactive Tools (⌘K Search + Checklist) */
+/* 1. Header Auto-Hide Headroom, Scroll Progress Bar & Interactive Tools (⌘K Search + Checklist) */
+.site-header {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease !important;
+  will-change: transform;
+}
+
+.site-header.is-hidden {
+  transform: translate3d(0, -104%, 0);
+}
+
+.date-bar-sticky,
+.brochure-sticky-rail {
+  transition: top 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.header-is-hidden .date-bar-sticky,
+html.header-is-hidden .brochure-sticky-rail {
+  top: 0 !important;
+}
+
+@media (max-width: 900px) {
+  .lux-cursor-root {
+    display: none !important;
+  }
+}
+
 .header-scroll-track {
   position: absolute;
   left: 0;

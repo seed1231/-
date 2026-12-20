@@ -27,14 +27,37 @@ export function Header({
   checklistTotal = 12,
 }) {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const progressRef = useRef(null);
+  const lastYRef = useRef(0);
+
+  useEffect(() => {
+    setHidden(false);
+    document.documentElement.classList.remove('header-is-hidden');
+    lastYRef.current = window.scrollY;
+  }, [currentPage]);
 
   useEffect(() => {
     let rafId = 0;
     const update = () => {
       rafId = 0;
-      const y = window.scrollY;
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastYRef.current;
       setScrolled(y > 36);
+
+      // Material Design 3 Headroom auto-hide: hide on scroll down, reveal cleanly on scroll up
+      if (y <= 48) {
+        setHidden(false);
+        document.documentElement.classList.remove('header-is-hidden');
+      } else if (delta > 8 && y > 84) {
+        setHidden(true);
+        document.documentElement.classList.add('header-is-hidden');
+      } else if (delta < -6) {
+        setHidden(false);
+        document.documentElement.classList.remove('header-is-hidden');
+      }
+      lastYRef.current = y;
+
       if (progressRef.current) {
         const docH = document.documentElement.scrollHeight - window.innerHeight;
         const ratio = docH > 80 ? Math.min(1, Math.max(0, y / docH)) : 0;
@@ -51,6 +74,7 @@ export function Header({
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      document.documentElement.classList.remove('header-is-hidden');
     };
   }, [currentPage]);
 
@@ -58,7 +82,7 @@ export function Header({
 
   return (
     <>
-      <header className={`site-header ${isSolid ? 'is-scrolled' : ''}`}>
+      <header className={`site-header ${isSolid ? 'is-scrolled' : ''} ${hidden ? 'is-hidden' : ''}`}>
         <div className="shell header-inner">
           <a
             href="#/"
