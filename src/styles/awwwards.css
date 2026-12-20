@@ -1741,7 +1741,7 @@ html.header-is-hidden .brochure-sticky-rail {
   position: absolute;
   top: 12px;
   right: 12px;
-  z-index: 10;
+  z-index: 460;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -2136,6 +2136,10 @@ html.header-is-hidden .brochure-sticky-rail {
 .gmap-cat-pill,
 .gmap-layer-btn,
 .gmap-foot-btn,
+.gmap-step-btn,
+.gmap-float-layers button,
+.rmap-mode-tab,
+.rmap-ctrl-pill,
 .day-nav-pill,
 .day-tab-btn,
 .copy-address-btn,
@@ -2203,6 +2207,8 @@ html.header-is-hidden .brochure-sticky-rail {
   .gmap-scope-pill,
   .gmap-cat-pill,
   .gmap-foot-btn,
+  .gmap-step-btn,
+  .gmap-float-layers button,
   .day-nav-pill,
   .copy-address-btn,
   .inline-ext-link,

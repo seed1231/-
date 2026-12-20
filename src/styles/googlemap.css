@@ -298,6 +298,253 @@
   color: #fffcf0;
 }
 
+/* Leaflet Interactive Map Canvas Shell (Fixed height, zero layout shift) */
+.gmap-canvas-shell {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background: #e5eaec;
+  overflow: hidden;
+}
+
+.gmap-leaflet-canvas {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: #e5eaec;
+}
+
+.gmap-leaflet-canvas.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gmap-street-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 420;
+  background: #14362d;
+}
+
+/* Floating Top-Left Layer Switcher (above Leaflet panes z-index: 400) */
+.gmap-float-layers {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 460;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 46, 40, 0.2);
+  background: rgba(255, 254, 248, 0.94);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.gmap-float-layers button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0.24rem 0.68rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #102e28;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.gmap-float-layers button:hover {
+  background: rgba(16, 46, 40, 0.08);
+}
+
+.gmap-float-layers button.is-active {
+  background: #102e28;
+  color: #f5e6bf;
+}
+
+/* Leaflet Custom Markers (ZERO hover scale/jump for effortless clicking!) */
+.lf-pin-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+.lf-pin {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lf-pin-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 2.5px solid #ffffff;
+  background: #2b5e46;
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.34);
+}
+
+.lf-pin.is-attraction .lf-pin-dot { background: #2b5e46; }
+.lf-pin.is-hotel .lf-pin-dot { background: #a85d2d; }
+.lf-pin.is-transport .lf-pin-dot { background: #1d4d6b; }
+.lf-pin.is-meal .lf-pin-dot { background: #8f4726; }
+
+.lf-pin.is-selected .lf-pin-dot {
+  width: 32px;
+  height: 32px;
+  font-size: 11.5px;
+  border-color: #e9d6a5;
+  box-shadow: 0 0 0 4px rgba(233, 214, 165, 0.72), 0 5px 16px rgba(0, 0, 0, 0.45);
+}
+
+.lf-pin-tag {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #102e28;
+  border: 1.5px solid #e9d6a5;
+  color: #fffef8;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
+  pointer-events: none;
+}
+
+/* Fixed Bottom Guided-Tour Stepper Dock */
+.gmap-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 18px 14px;
+  border-top: 1px solid rgba(233, 214, 165, 0.16);
+  background: rgba(11, 34, 29, 0.92);
+}
+
+.gmap-dock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gmap-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gmap-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(233, 214, 165, 0.32);
+  background: rgba(16, 46, 40, 0.78);
+  color: #f8f5e9;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.gmap-step-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--pine);
+}
+
+.gmap-step-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.gmap-step-counter {
+  min-width: 54px;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.gmap-dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gmap-dock-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.gmap-dock-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gmap-dock-title-row h3 {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #fffcf0;
+  line-height: 1.35;
+}
+
+.gmap-dock-leg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: #bfe0cd;
+  line-height: 1.45;
+}
+
+.gmap-dock-leg svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.gmap-dock-leg strong {
+  color: var(--accent);
+}
+
+.gmap-dock-note {
+  font-size: 0.83rem;
+  line-height: 1.52;
+  color: rgba(246, 243, 230, 0.82);
+}
+
 /* Embedded Iframe Canvas */
 .gmap-frame-box {
   position: relative;
@@ -406,7 +653,7 @@
 .gmap-sidebar {
   display: flex;
   flex-direction: column;
-  max-height: 560px;
+  max-height: 640px;
   background: rgba(9, 28, 24, 0.9);
 }
 
@@ -442,7 +689,7 @@
 .gmap-pin-item {
   width: 100%;
   text-align: left;
-  padding: 11px 12px;
+  padding: 9px 11px;
   border: 1px solid rgba(233, 214, 165, 0.16);
   border-radius: var(--radius-sm);
   background: rgba(16, 46, 40, 0.42);
@@ -450,7 +697,8 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  transition: background 0.2s, border-color 0.2s;
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s;
 }
 
 .gmap-pin-item:hover {
@@ -557,9 +805,13 @@
     min-height: 340px;
   }
 
+  .gmap-canvas-shell {
+    height: 380px;
+  }
+
   .gmap-sidebar {
-    max-height: none;
-    overflow: visible;
+    max-height: 440px;
+    overflow: hidden;
   }
 }
 
@@ -569,7 +821,8 @@
   }
 
   .gmap-viewer-head,
-  .gmap-viewer-foot {
+  .gmap-viewer-foot,
+  .gmap-dock {
     padding: 11px 12px;
   }
 
@@ -577,6 +830,25 @@
     min-height: 290px;
   }
 
+  .gmap-canvas-shell {
+    height: 340px;
+  }
+
+  .gmap-float-layers {
+    top: 8px;
+    left: 8px;
+  }
+
+  .gmap-float-layers button {
+    padding: 0.22rem 0.54rem;
+    font-size: 0.74rem;
+  }
+
+  .gmap-dock-top {
+    gap: 8px;
+  }
+
+  .gmap-dock-actions,
   .gmap-viewer-actions {
     width: 100%;
   }

@@ -26,14 +26,26 @@ export function LuxuryCursor({ reducedMotion }) {
     const qRingY = gsap.quickTo(ring, 'y', { duration: 0.34, ease: 'power3.out' });
 
     const onMove = (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+
+      // Never obstruct interactive maps (Leaflet, 3D WebGL, Google Maps embeds, route maps)
+      if (
+        target.closest(
+          '.rmap-viewport, .rmap-iframe-wrap, .rmap-live-directions, .gmap-canvas-shell, .gmap-embedded, .gmap-multi-stage, .leaflet-container, .gmap-frame-box, .atlas-canvas-wrap, .atlas-viewport, .terrain-stage-wrap'
+        )
+      ) {
+        setVisible(false);
+        setLabel('');
+        setActive(false);
+        return;
+      }
+
       setVisible(true);
       qDotX(e.clientX);
       qDotY(e.clientY);
       qRingX(e.clientX);
       qRingY(e.clientY);
-
-      const target = e.target;
-      if (!(target instanceof Element)) return;
 
       if (
         target.closest(
@@ -44,9 +56,6 @@ export function LuxuryCursor({ reducedMotion }) {
         setActive(true);
       } else if (target.closest('.chapter-card, .passport-holo-card')) {
         setLabel('探索');
-        setActive(true);
-      } else if (target.closest('.rmap-viewport, .atlas-flyover-pill, .bslot-pin-btn')) {
-        setLabel('地圖');
         setActive(true);
       } else if (target.closest('a[target="_blank"]')) {
         setLabel('↗');

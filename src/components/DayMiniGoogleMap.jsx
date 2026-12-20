@@ -111,10 +111,10 @@ function fitViewport(places, width, height) {
   const centerLat = (minLat + maxLat) / 2;
   const centerLng = (minLng + maxLng) / 2;
 
-  const padX = Math.max(58, width * 0.14);
-  const padY = Math.max(54, height * 0.17);
+  const padX = Math.max(68, width * 0.17);
+  const padY = Math.max(82, height * 0.24);
   const availW = Math.max(120, width - padX * 2);
-  const availH = Math.max(120, height - padY * 2);
+  const availH = Math.max(110, height - padY * 2);
 
   let bestZoom = 16;
   for (let z = 16; z >= 5; z -= 1) {
@@ -244,7 +244,6 @@ export function DayMiniGoogleMap({
   // 'overview' = Real Google Maps tiles with ALL stops & routes | 'directions' = Official Google Maps live route iframe
   const [mapMode, setMapMode] = useState('overview');
   const [tileStyle, setTileStyle] = useState('roadmap'); // 'roadmap' | 'satellite'
-  const [hoveredIdx, setHoveredIdx] = useState(null);
   const [containerW, setContainerW] = useState(520);
   const canvasRef = useRef(null);
   const dragRef = useRef(null);
@@ -281,7 +280,6 @@ export function DayMiniGoogleMap({
   useEffect(() => {
     setViewport(fitViewport(places, containerW, MAP_H));
     setScopePreset('all');
-    setHoveredIdx(null);
   }, [activeBodyIndex, isAltSalzburg, isKarlovyVary, places]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Sync map focus when user clicks a leg in DayRouteDiagram
@@ -331,7 +329,7 @@ export function DayMiniGoogleMap({
 
   // Drag-to-pan handlers
   const handlePointerDown = (e) => {
-    if (e.target.closest('button') || e.target.closest('.rmap-pin-btn')) return;
+    if (e.target.closest('button, .rmap-pin-btn, .rmap-leg-path')) return;
     e.currentTarget.setPointerCapture?.(e.pointerId);
     dragRef.current = {
       startX: e.clientX,
@@ -430,16 +428,21 @@ export function DayMiniGoogleMap({
     }
 
     // Strict pixel-level anti-collision label solver (GUARANTEED zero overlapping text!)
-    const occupied = nodes.map((n) => ({
-      x: n.x - 16,
-      y: n.y - 16,
-      w: 32,
-      h: 32,
-    }));
+    const occupied = [
+      // Reserve top floating controls bar & bottom-right zoom stack so labels never collide with controls
+      { x: 0, y: 0, w: containerW, h: 52 },
+      { x: containerW - 52, y: MAP_H - 104, w: 52, h: 104 },
+      ...nodes.map((n) => ({
+        x: n.x - 16,
+        y: n.y - 16,
+        w: 32,
+        h: 32,
+      })),
+    ];
 
     const priorityOrder = [...nodes].sort((a, b) => {
-      const aScore = a.idx === hoveredIdx ? 3 : a.idx === stepIdx ? 2 : a.idx === 0 ? 1 : 0;
-      const bScore = b.idx === hoveredIdx ? 3 : b.idx === stepIdx ? 2 : b.idx === 0 ? 1 : 0;
+      const aScore = a.idx === stepIdx ? 2 : a.idx === 0 ? 1 : 0;
+      const bScore = b.idx === stepIdx ? 2 : b.idx === 0 ? 1 : 0;
       return bScore - aScore || a.idx - b.idx;
     });
 
@@ -449,7 +452,7 @@ export function DayMiniGoogleMap({
       const text = cleanName(n.name).slice(0, 10);
       const pillW = Math.max(54, text.length * 11.5 + 18);
       const pillH = 22;
-      const isForced = n.idx === hoveredIdx || n.idx === stepIdx;
+      const isForced = n.idx === stepIdx;
 
       const candidates = [
         { x: n.x + 18, y: n.y - pillH / 2 }, // right
@@ -465,7 +468,7 @@ export function DayMiniGoogleMap({
       let chosen = null;
       for (const c of candidates) {
         const clampedX = Math.max(8, Math.min(containerW - pillW - 8, c.x));
-        const clampedY = Math.max(44, Math.min(MAP_H - pillH - 12, c.y));
+        const clampedY = Math.max(54, Math.min(MAP_H - pillH - 26, c.y));
         const box = { x: clampedX, y: clampedY, w: pillW, h: pillH };
         const hits = occupied.some((occ) => rectsOverlap(box, occ, 3));
         if (!hits) {
@@ -477,7 +480,7 @@ export function DayMiniGoogleMap({
       if (!chosen && isForced) {
         chosen = {
           x: Math.max(8, Math.min(containerW - pillW - 8, n.x - pillW / 2)),
-          y: Math.max(44, Math.min(MAP_H - pillH - 12, n.y - 18 - pillH)),
+          y: Math.max(54, Math.min(MAP_H - pillH - 26, n.y - 18 - pillH)),
           w: pillW,
           h: pillH,
         };
@@ -496,7 +499,7 @@ export function DayMiniGoogleMap({
       const h = 20;
       const box = { x: leg.lx - w / 2, y: leg.ly - h / 2, w, h };
       const inBounds =
-        box.x >= 8 && box.x + w <= containerW - 8 && box.y >= 44 && box.y + h <= MAP_H - 12;
+        box.x >= 8 && box.x + w <= containerW - 8 && box.y >= 54 && box.y + h <= MAP_H - 26;
       if (inBounds && !occupied.some((occ) => rectsOverlap(box, occ, 3))) {
         occupied.push(box);
         leg.showTag = true;
@@ -509,7 +512,7 @@ export function DayMiniGoogleMap({
       legs: legList,
       placedLabels: labelMap,
     };
-  }, [viewport, containerW, places, stepIdx, hoveredIdx]);
+  }, [viewport, containerW, places, stepIdx]);
 
   const currentPlace = places[stepIdx] || places[0];
   const prevPlace = stepIdx > 0 ? places[stepIdx - 1] : null;
@@ -719,21 +722,18 @@ export function DayMiniGoogleMap({
             <div className="rmap-marker-layer">
               {projectedNodes.map((node) => {
                 const isSelected = node.idx === stepIdx;
-                const isHovered = node.idx === hoveredIdx;
                 const catColor = PLACE_CATEGORIES[node.category]?.color || '#2b5e46';
                 return (
                   <button
                     key={node.id}
                     type="button"
-                    className={`rmap-pin-btn ${isSelected ? 'is-selected' : ''} ${isHovered ? 'is-hovered' : ''}`}
+                    className={`rmap-pin-btn ${isSelected ? 'is-selected' : ''}`}
                     style={{
                       left: `${node.x}px`,
                       top: `${node.y}px`,
                       '--pin-color': catColor,
                     }}
                     title={`${String(node.idx + 1).padStart(2, '0')} ${node.name}`}
-                    onMouseEnter={() => setHoveredIdx(node.idx)}
-                    onMouseLeave={() => setHoveredIdx(null)}
                     onClick={() => handleFocusStop(node.idx)}
                   >
                     <span>{String(node.idx + 1).padStart(2, '0')}</span>
@@ -743,7 +743,7 @@ export function DayMiniGoogleMap({
 
               {Object.entries(placedLabels).map(([idxStr, lbl]) => {
                 const idx = Number(idxStr);
-                const isSelected = idx === stepIdx || idx === hoveredIdx;
+                const isSelected = idx === stepIdx;
                 return (
                   <button
                     key={`lbl-${idx}`}

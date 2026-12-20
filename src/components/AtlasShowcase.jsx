@@ -248,17 +248,13 @@ export function AtlasShowcase({
       {/* Main Stage */}
       <div className="shell">
         <div className="atlas-stage-frame">
-          <div className="atlas-status-bar">
-            <span
-              className={`status-indicator ${tourState.playing ? 'is-live' : ''}`}
-              aria-hidden="true"
-            />
-            <span className="status-text">
-              {mapMode === '3d'
-                ? tourState.label
-                : `Google Maps 實景座標模式 · 涵蓋景點、飯店、車站碼頭與精選餐館`}
-            </span>
-            {mapMode === '3d' ? (
+          {mapMode === '3d' && (
+            <div className="atlas-status-bar">
+              <span
+                className={`status-indicator ${tourState.playing ? 'is-live' : ''}`}
+                aria-hidden="true"
+              />
+              <span className="status-text">{tourState.label}</span>
               <div className="atlas-legend" aria-label="路線圖例">
                 <span className="legend-item">
                   <i className="legend-solid" aria-hidden="true" /> 城際移動
@@ -267,23 +263,8 @@ export function AtlasShowcase({
                   <i className="legend-branch" aria-hidden="true" /> 當日往返
                 </span>
               </div>
-            ) : (
-              <div className="atlas-legend" aria-label="座標分類圖例">
-                <span className="legend-item">
-                  <i className="gmap-cat-dot is-attraction" aria-hidden="true" /> 景點
-                </span>
-                <span className="legend-item">
-                  <i className="gmap-cat-dot is-hotel" aria-hidden="true" /> 飯店
-                </span>
-                <span className="legend-item">
-                  <i className="gmap-cat-dot is-transport" aria-hidden="true" /> 交通
-                </span>
-                <span className="legend-item">
-                  <i className="gmap-cat-dot is-meal" aria-hidden="true" /> 餐廳
-                </span>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
 
           <div className="atlas-viewport">
             {mapMode === '3d' ? (
