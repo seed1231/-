@@ -247,7 +247,7 @@ export function DossierSection({
                         rel="noopener noreferrer"
                         className="inline-ext-link"
                       >
-                        <span>Booking.com</span>
+                        <span>住宿官網</span>
                         <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
                       </a>
                     </div>

@@ -802,7 +802,7 @@ export const STAYS = {
  "V1": {
  "name": "B&B Hotel Wien-Hbf",
  "photo": "./images/hotels/bb_vienna.jpg",
- "url": "https://www.booking.com/hotel/at/b-amp-b-wien-hbf.html?checkin=2027-04-26&checkout=2027-04-29&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
+ "url": "https://www.hotel-bb.com/en/hotel/wien-hbf",
  "dates": "4/26 → 4/29，3 晚",
  "address": "Bloch-Bauer-Promenade 5, 1100 Wien",
  "price": "約 NT$2,600–3,200／晚 · 3 晚約 NT$8,700（評價 8.8★）",
@@ -812,37 +812,37 @@ export const STAYS = {
  "walk": "步行約 4 分鐘（320 公尺）",
  "origin": "Wien Hauptbahnhof",
  "destination": "B&B Hotel Wien-Hbf",
- "bookingTip": "最便宜秘訣：先免費加入 B&B Hotels 官網 B&me 會員直訂，並同步比對 Google Hotels 與 Agoda 不含早餐純住宿價。",
+ "bookingTip": "最便宜秘訣：先加入 B&B Hotels 官網 B&me 會員直訂，並同步比對 Google Hotels 與 Booking 雙人房價。",
  "bookingLinks": [
- { "label": "B&B 官網 B&me 直訂", "url": "https://www.hotel-bb.com/en/hotel/wien-hbf" },
- { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Wien-Hbf&checkin=2027-04-26&checkout=2027-04-29&adults=2&hl=zh-TW&gl=TW" },
- { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=B%26B+Hotel+Wien-Hbf&checkIn=2027-04-26&los=3&rooms=1&adults=2&currency=TWD" }
+ { "label": "B&B 官網直訂", "url": "https://www.hotel-bb.com/en/hotel/wien-hbf" },
+ { "label": "Google Hotels 比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Wien-Hbf&checkin=2027-04-26&checkout=2027-04-29&adults=2&hl=zh-TW&gl=TW" },
+ { "label": "Booking 查房", "url": "https://www.booking.com/searchresults.zh-tw.html?ss=B%26B+Hotel+Wien-Hbf&checkin=2027-04-26&checkout=2027-04-29&group_adults=2&no_rooms=1" }
  ]
  },
  "B1": {
  "name": "B&B Hotel Budapest City",
  "photo": "./images/hotels/bb_budapest.jpg",
- "url": "https://www.booking.com/hotel/hu/b-amp-b-budapest-city.html?checkin=2027-04-29&checkout=2027-05-03&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
+ "url": "https://www.hotel-bb.com/en/hotel/budapest-city",
  "dates": "4/29 → 5/3，4 晚",
  "address": "Angyal utca 1-3, 1094 Budapest",
  "price": "約 NT$2,100–2,700／晚 · 4 晚約 NT$9,600（評價 8.5★）",
- "info": "可免費取消（選不含早餐純住宿最省！）。緊鄰多瑙河畔，步行 3 分鐘即達 2 號多瑙河景觀電車與 4/6 號電車站，去中央市場僅 3 站、晚間免費搭 2 號電車賞國會夜景超方便！",
+ "info": "可免費取消（選不含早餐純住宿最省！）。緊鄰多瑙河畔，步行 3 分鐘即達 2 號多瑙河景觀電車與 4/6 號電車站，去中央市場僅 3 站、晚間搭 2 號電車賞國會夜景超方便！",
  "city": "布達佩斯",
  "station": "Haller utca / Boráros tér · 2 號＆4/6 號電車",
  "walk": "步行約 3 分鐘（250 公尺）",
  "origin": "Boráros tér Budapest",
  "destination": "B&B Hotel Budapest City",
- "bookingTip": "最便宜秘訣：比對官網 B&me 會員價與 Agoda 手機限定價（5/1 勞動節連假請早鎖免費取消）。",
+ "bookingTip": "最便宜秘訣：比對 B&B 官網 B&me 會員價與 Google Hotels（5/1 勞動節連假請提早鎖定可取消房型）。",
  "bookingLinks": [
- { "label": "B&B 官網 B&me 直訂", "url": "https://www.hotel-bb.com/en/hotel/budapest-city" },
- { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Budapest+City&checkin=2027-04-29&checkout=2027-05-03&adults=2&hl=zh-TW&gl=TW" },
- { "label": "Agoda 隱藏低價", "url": "https://www.agoda.com/search?text=B%26B+Hotel+Budapest+City&checkIn=2027-04-29&los=4&rooms=1&adults=2&currency=TWD" }
+ { "label": "B&B 官網直訂", "url": "https://www.hotel-bb.com/en/hotel/budapest-city" },
+ { "label": "Google Hotels 比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Budapest+City&checkin=2027-04-29&checkout=2027-05-03&adults=2&hl=zh-TW&gl=TW" },
+ { "label": "Booking 查房", "url": "https://www.booking.com/searchresults.zh-tw.html?ss=B%26B+Hotel+Budapest+City&checkin=2027-04-29&checkout=2027-05-03&group_adults=2&no_rooms=1" }
  ]
  },
  "S1": {
  "name": "B&B Hotel Salzburg-Nord",
  "photo": "./images/hotels/bb_salzburg.jpg",
- "url": "https://www.booking.com/hotel/at/ibis-salzburg-nord.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
+ "url": "https://www.hotel-bb.com/en/hotel/salzburg-nord",
  "dates": "5/3 → 5/7，4 晚",
  "address": "Carl-Zuckmayer-Straße 1, 5020 Salzburg",
  "price": "約 NT$2,500–3,100／晚 · 4 晚約 NT$11,200（評價 8.5★）",
@@ -852,23 +852,23 @@ export const STAYS = {
  "walk": "公車約 12 分鐘（下車步行 2 分）",
  "origin": "Salzburg Hauptbahnhof",
  "destination": "B&B Hotel Salzburg-Nord",
- "bookingTip": "最便宜秘訣：B&B 官網 B&me 會員價同步比對 Booking/Agoda（5/6 基督升天節連假請提早鎖房）。",
+ "bookingTip": "最便宜秘訣：B&B 官網 B&me 會員價同步比對 Google Hotels（5/6 基督升天節連假請提早鎖房）。",
  "bookingLinks": [
- { "label": "B&B 官網 B&me 直訂", "url": "https://www.hotel-bb.com/en/hotel/salzburg-nord" },
- { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Salzburg-Nord&checkin=2027-05-03&checkout=2027-05-07&adults=2&hl=zh-TW&gl=TW" },
- { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=B%26B+Hotel+Salzburg-Nord&checkIn=2027-05-03&los=4&rooms=1&adults=2&currency=TWD" }
+ { "label": "B&B 官網直訂", "url": "https://www.hotel-bb.com/en/hotel/salzburg-nord" },
+ { "label": "Google Hotels 比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Salzburg-Nord&checkin=2027-05-03&checkout=2027-05-07&adults=2&hl=zh-TW&gl=TW" },
+ { "label": "Booking 查房", "url": "https://www.booking.com/searchresults.zh-tw.html?ss=B%26B+Hotel+Salzburg-Nord&checkin=2027-05-03&checkout=2027-05-07&group_adults=2&no_rooms=1" }
  ],
  "backup": {
  "name": "Hotel Adlerhof（車站步行 4 分免公車備案）",
  "price": "約 NT$3,200–4,000／晚 · 4 晚約 NT$14,400（評價 8.6★）",
  "info": "若想省去 12 分鐘公車、直接走 4 分鐘到車站搭 840 公車，可選這間近車站高分家族飯店。",
- "url": "https://www.booking.com/hotel/at/adlerhof-salzburg.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD"
+ "url": "https://www.gosalzburg.com/"
  }
  },
  "C1": {
  "name": "Pension Kristian",
  "photo": "./images/hotels/pension_kristian.jpg",
- "url": "https://www.booking.com/hotel/cz/pension-kristian.html?checkin=2027-05-07&checkout=2027-05-08&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
+ "url": "https://pensionkristian.cz/",
  "dates": "5/7 → 5/8，1 晚",
  "address": "Masná 134, 381 01 Český Krumlov",
  "price": "約 NT$2,600–3,100／晚 · 1 晚約 NT$2,900（Google 4.9★ / 9.6★）",
@@ -878,17 +878,17 @@ export const STAYS = {
  "walk": "老城廣場步行 2 分｜往客運站步行約 10 分",
  "origin": "Český Krumlov autobusové nádraží",
  "destination": "Pension Kristian, Masná 134, Český Krumlov",
- "bookingTip": "最便宜秘訣：全館僅 8 間雙人房！官網直訂免 15–20% 平台抽成常最便宜，同步對照 Agoda 與 Booking.com 即早鎖房。",
+ "bookingTip": "最便宜秘訣：全館僅 8 間雙人房！官網直訂免平台抽成常最划算，同步對照 Google Hotels 與 Booking 盡早鎖房。",
  "bookingLinks": [
- { "label": "民宿官網直訂（免抽成首選）", "url": "https://pensionkristian.cz/" },
- { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=Pension+Kristian+Cesky+Krumlov&checkin=2027-05-07&checkout=2027-05-08&adults=2&hl=zh-TW&gl=TW" },
- { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=Pension+Kristian+Cesky+Krumlov&checkIn=2027-05-07&los=1&rooms=1&adults=2&currency=TWD" }
+ { "label": "民宿官網直訂", "url": "https://pensionkristian.cz/" },
+ { "label": "Google Hotels 比價", "url": "https://www.google.com/travel/hotels?q=Pension+Kristian+Cesky+Krumlov&checkin=2027-05-07&checkout=2027-05-08&adults=2&hl=zh-TW&gl=TW" },
+ { "label": "Booking 查房", "url": "https://www.booking.com/searchresults.zh-tw.html?ss=Pension+Kristian+Cesky+Krumlov&checkin=2027-05-07&checkout=2027-05-08&group_adults=2&no_rooms=1" }
  ]
  },
  "P1": {
  "name": "B&B Hotel Prague-City",
  "photo": "./images/hotels/bb_prague.jpg",
- "url": "https://www.booking.com/hotel/cz/b-amp-b-prague-city.html?checkin=2027-05-08&checkout=2027-05-13&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
+ "url": "https://www.hotel-bb.com/en/hotel/prague-city",
  "dates": "5/8 → 5/13，5 晚",
  "address": "Prvního pluku 29, 186 00 Praha 8",
  "price": "約 NT$2,100–2,800／晚 · 5 晚約 NT$12,250（評價 8.4★）",
@@ -898,17 +898,17 @@ export const STAYS = {
  "walk": "步行約 3 分鐘（260 公尺）",
  "origin": "Florenc Metro Station, Prague",
  "destination": "B&B Hotel Prague-City",
- "bookingTip": "訂房建議：免費加入 B&B 官網 B&me 會員直訂，並同步比對 Google Hotels 與 Agoda。",
+ "bookingTip": "訂房建議：加入 B&B 官網 B&me 會員直訂，並同步比對 Google Hotels 與 Booking。",
  "bookingLinks": [
- { "label": "B&B 官網 B&me 直訂", "url": "https://www.hotel-bb.com/en/hotel/prague-city" },
- { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Prague-City&checkin=2027-05-08&checkout=2027-05-13&adults=2&hl=zh-TW&gl=TW" },
- { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=B%26B+Hotel+Prague-City&checkIn=2027-05-08&los=5&rooms=1&adults=2&currency=TWD" }
+ { "label": "B&B 官網直訂", "url": "https://www.hotel-bb.com/en/hotel/prague-city" },
+ { "label": "Google Hotels 比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Prague-City&checkin=2027-05-08&checkout=2027-05-13&adults=2&hl=zh-TW&gl=TW" },
+ { "label": "Booking 查房", "url": "https://www.booking.com/searchresults.zh-tw.html?ss=B%26B+Hotel+Prague-City&checkin=2027-05-08&checkout=2027-05-13&group_adults=2&no_rooms=1" }
  ]
  },
  "V2": {
  "name": "B&B Hotel Wien-Hbf",
  "photo": "./images/hotels/bb_vienna.jpg",
- "url": "https://www.booking.com/hotel/at/b-amp-b-wien-hbf.html?checkin=2027-05-13&checkout=2027-05-15&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
+ "url": "https://www.hotel-bb.com/en/hotel/wien-hbf",
  "dates": "5/13 → 5/15，2 晚",
  "address": "Bloch-Bauer-Promenade 5, 1100 Wien",
  "price": "約 NT$2,600–3,200／晚 · 2 晚約 NT$5,800（評價 8.8★）",
@@ -918,11 +918,11 @@ export const STAYS = {
  "walk": "步行約 4 分鐘（320 公尺）",
  "origin": "Wien Hauptbahnhof",
  "destination": "B&B Hotel Wien-Hbf",
- "bookingTip": "最便宜秘訣：直接沿用 B&B 官網 B&me 會員帳號直訂，同步比對 Google Hotels 與 Agoda！",
+ "bookingTip": "最便宜秘訣：直接沿用 B&B 官網 B&me 會員帳號直訂，同步比對 Google Hotels 與 Booking！",
  "bookingLinks": [
- { "label": "B&B 官網 B&me 直訂", "url": "https://www.hotel-bb.com/en/hotel/wien-hbf" },
- { "label": "Google Hotels 全網比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Wien-Hbf&checkin=2027-05-13&checkout=2027-05-15&adults=2&hl=zh-TW&gl=TW" },
- { "label": "Agoda 查價", "url": "https://www.agoda.com/search?text=B%26B+Hotel+Wien-Hbf&checkIn=2027-05-13&los=2&rooms=1&adults=2&currency=TWD" }
+ { "label": "B&B 官網直訂", "url": "https://www.hotel-bb.com/en/hotel/wien-hbf" },
+ { "label": "Google Hotels 比價", "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Wien-Hbf&checkin=2027-05-13&checkout=2027-05-15&adults=2&hl=zh-TW&gl=TW" },
+ { "label": "Booking 查房", "url": "https://www.booking.com/searchresults.zh-tw.html?ss=B%26B+Hotel+Wien-Hbf&checkin=2027-05-13&checkout=2027-05-15&group_adults=2&no_rooms=1" }
  ]
  }
 };

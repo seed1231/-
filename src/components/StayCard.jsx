@@ -198,7 +198,7 @@ export function StayCard({
           rel="noopener noreferrer"
           className="inline-ext-link"
         >
-          <span>Booking.com</span>
+          <span>住宿官網</span>
           <ArrowSquareOut size={14} weight="regular" aria-hidden="true" />
         </a>
 
@@ -243,7 +243,7 @@ export function StayCard({
               rel="noopener noreferrer"
               className="inline-ext-link"
             >
-              <span>Booking.com 查備案</span>
+              <span>備案飯店官網</span>
               <ArrowSquareOut size={14} weight="regular" aria-hidden="true" />
             </a>
           </div>

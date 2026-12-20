@@ -503,7 +503,7 @@ export function FullTourBrochure({
                                     rel="noopener noreferrer"
                                     className="inline-ext-link"
                                   >
-                                    <span>查房</span>
+                                    <span>住宿官網</span>
                                     <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
                                   </a>
                                 </div>
