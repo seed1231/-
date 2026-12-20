@@ -139,11 +139,6 @@ export function FullTourBrochure({
               </div>
               <div className="brochure-date-divider" aria-hidden="true" />
               <div className="brochure-date-item">
-                <span>雙人 19 晚住宿估計</span>
-                <strong>約 NT$50,450（均 NT$2,655／晚）</strong>
-              </div>
-              <div className="brochure-date-divider" aria-hidden="true" />
-              <div className="brochure-date-item">
                 <span>含機票 22 日總旅費估計</span>
                 <strong>約 NT$10.3 萬／人（雙人 $20.6 萬）</strong>
               </div>

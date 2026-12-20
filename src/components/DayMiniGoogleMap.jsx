@@ -160,19 +160,14 @@ function findCityCoreCluster(places) {
 
 function getTileUrls(x, y, z, style) {
   const s = Math.abs(x + y) % 4;
-  const sub = ['a', 'b', 'c', 'd'][s];
   if (style === 'satellite') {
     return [
       `https://mt${s}.google.com/vt/lyrs=y&hl=zh-TW&x=${x}&y=${y}&z=${z}&scale=2`,
-      `https://${sub}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png`
-        .replace('{z}', z)
-        .replace('{x}', x)
-        .replace('{y}', y),
+      `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,
     ];
   }
   return [
     `https://mt${s}.google.com/vt/lyrs=m&hl=zh-TW&x=${x}&y=${y}&z=${z}&scale=2`,
-    `https://${sub}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}@2x.png`,
     `https://tile.openstreetmap.org/${z}/${x}/${y}.png`,
   ];
 }

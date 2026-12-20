@@ -141,7 +141,7 @@ export function GoogleMapExplorer({
   const [mapType, setMapType] = useState('m'); // 'm' roadmap | 'k' satellite
   const [iframeLoading, setIframeLoading] = useState(true);
   const [copiedId, setCopiedId] = useState(null);
-  const [tileProvider, setTileProvider] = useState('google'); // 'google' | 'carto'
+  const [tileProvider, setTileProvider] = useState('google'); // 'google' | 'osm'
 
   const mapWrapRef = useRef(null);
   const [mapW, setMapW] = useState(680);
@@ -323,7 +323,7 @@ export function GoogleMapExplorer({
         const src =
           tileProvider === 'google'
             ? `https://mt${sub}.google.com/vt/lyrs=m&hl=zh-TW&scale=2&x=${wrapX}&y=${ty}&z=${vp.zoom}`
-            : `https://${['a', 'b', 'c', 'd'][sub]}.basemaps.cartocdn.com/rastertiles/voyager/${vp.zoom}/${wrapX}/${ty}@2x.png`;
+            : `https://tile.openstreetmap.org/${vp.zoom}/${wrapX}/${ty}.png`;
         out.push({ key: `${vp.zoom}-${tx}-${ty}-${tileProvider}`, left, top, src });
       }
     }
@@ -620,7 +620,7 @@ export function GoogleMapExplorer({
                     className="gmap-tile-img"
                     style={{ left: `${t.left}px`, top: `${t.top}px` }}
                     onError={() => {
-                      if (tileProvider === 'google') setTileProvider('carto');
+                      if (tileProvider === 'google') setTileProvider('osm');
                     }}
                   />
                 ))}
