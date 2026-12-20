@@ -4,9 +4,9 @@ import gsap from 'gsap';
 const BUDGET_ITEMS = [
   { id: 'flight', label: '來回機票（已購）', single: 33153, color: '#102e28', note: '直飛維也納來回含稅' },
   { id: 'stay', label: '19 晚精選住宿', single: 25225, color: '#a85d2d', note: 'B&B Hotels＋Pension Kristian（雙人分攤）' },
-  { id: 'meals', label: '20 日餐食（含 3 晚泡麵）', single: 20500, color: '#c87b46', note: '16 間嚴選名店＋帝國咖啡廳／必比登（3 晚泡麵平衡餐費）' },
-  { id: 'transit', label: '全程大眾運輸＆遊船', single: 12500, color: '#1d4d6b', note: 'ÖBB/ČD 早鳥、城市票、聖沃夫岡渡船、瓦豪 DDSG 船' },
-  { id: 'tickets', label: '門票＆維也納音樂會', single: 7200, color: '#2b5e46', note: '金色大廳音樂會、溫泉、國王湖、鹽礦、要塞、城堡、KHM' },
+  { id: 'meals', label: '20 日餐食（含 3 晚泡麵）', single: 20200, color: '#c87b46', note: '16 間嚴選名店＋帝國咖啡廳／Gelarto Rosa（3 晚泡麵平衡）' },
+  { id: 'transit', label: '全程大眾運輸＆遊船', single: 12800, color: '#1d4d6b', note: 'ÖBB/ČD 早鳥、城市票、聖沃夫岡渡船、瓦豪 DDSG 船、Bolt' },
+  { id: 'tickets', label: '門票＆維也納音樂會', single: 7000, color: '#2b5e46', note: '金色大廳音樂會、溫泉、國王湖、鹽礦、要塞、城堡、KHM' },
   { id: 'misc', label: '保險・eSIM・雜支', single: 4500, color: '#517862', note: '申根旅平險＋歐洲高速 eSIM（旅拍與伴手禮另計）' },
   { id: 'tax', label: '歐洲城市稅', single: 2000, color: '#8f7d65', note: '各城市飯店現場支付' },
 ];
