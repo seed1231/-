@@ -1973,6 +1973,119 @@ html.header-is-hidden .brochure-sticky-rail {
   }
 }
 
+/* =====================================================================
+   17. Google Mobile UX: Zero Chinese Button Wrapping & Crisp Single-Line Pills
+   ===================================================================== */
+.brand-title,
+.hdr-tool-btn,
+.nav-link,
+.mobile-tab-item,
+.hero-actions button,
+.hero-actions a,
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.sp-hero-btn,
+.pass-jump-btn,
+.terrain-launch-btn,
+.terrain-mini-btn,
+.tsh-go-btn,
+.atlas-flyover-pill,
+.atlas-action-btn,
+.atlas-tool-btn,
+.mode-btn,
+.landmark-jump-btn,
+.landmark-gmap-btn,
+.gmap-scope-pill,
+.gmap-cat-pill,
+.gmap-layer-btn,
+.gmap-foot-btn,
+.day-nav-pill,
+.day-tab-btn,
+.copy-address-btn,
+.inline-ext-link,
+.ledger-jump-btn,
+.atlas-fly-btn,
+.dossier-tab,
+.filter-chip,
+.budget-party-toggle button,
+.brochure-anchor-btn,
+.brochure-day-pill,
+.brochure-head-btn,
+.bslot-pin-btn,
+.m3-back-top-fab,
+.cmd-tag-btn,
+.drawer-reset-btn,
+.rmap-tab-btn,
+.rmap-ctrl-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  /* Single-row horizontally scrollable tab bars when narrow (never break Chinese labels mid-word) */
+  .dossier-tabs,
+  .city-filter-bar,
+  .gmap-layer-switch,
+  .mode-switch {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dossier-tabs::-webkit-scrollbar,
+  .city-filter-bar::-webkit-scrollbar,
+  .gmap-layer-switch::-webkit-scrollbar,
+  .mode-switch::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dossier-tab,
+  .filter-chip,
+  .gmap-layer-btn,
+  .mode-btn {
+    flex: 0 0 auto;
+    font-size: 0.78rem;
+    padding: 0.42rem 0.76rem;
+  }
+
+  /* Compact button padding on 360px-430px phones so side-by-side Chinese CTAs stay crisp single-line */
+  .hero-actions {
+    gap: 0.55rem;
+  }
+
+  .hero-actions button,
+  .hero-actions a,
+  .sp-hero-btn {
+    font-size: 0.84rem;
+    padding-left: 0.95rem;
+    padding-right: 0.95rem;
+  }
+
+  .gmap-scope-pill,
+  .gmap-cat-pill,
+  .gmap-foot-btn,
+  .day-nav-pill,
+  .copy-address-btn,
+  .inline-ext-link,
+  .brochure-anchor-btn,
+  .atlas-action-btn,
+  .atlas-tool-btn,
+  .pass-jump-btn,
+  .terrain-launch-btn {
+    font-size: 0.76rem;
+  }
+
+  /* Ensure Chinese titles wrap naturally without awkward single-char orphans */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
 .terrain-preview-foot {
   display: flex;
   flex-wrap: wrap;
