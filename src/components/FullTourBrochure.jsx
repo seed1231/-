@@ -28,6 +28,7 @@ import {
   buildFullDayGoogleMapsUrl,
 } from '../data/geoPlaces';
 import { DAILY_LANDMARKS, LANDMARKS, PHOTOS } from '../data/media';
+import { resolveMealByCode } from '../data/michelin';
 
 function getDayPhoto(bodyIndex, city, isAltSalzburg, isKarlovyVary) {
   const key = isAltSalzburg
@@ -517,27 +518,25 @@ export function FullTourBrochure({
                         <ol className="brochure-schedule-list">
                           {schedule.map((slot, sIdx) => {
                             const slotMeals = (slot.meals || [])
-                              .map((code) => ({
-                                code,
-                                city: MEAL_CITIES[code[0]] || d.city,
-                                ...MEALS[code],
-                              }))
-                              .filter((m) => m.name);
+                              .map((code) => resolveMealByCode(code, MEALS, MEAL_CITIES, d.city))
+                              .filter(Boolean);
                             const isHotelSlot = stay && sIdx === hotelSlotIdx;
                             const matchedPlace =
                               !slotMeals.length && !isHotelSlot
                                 ? matchSlotPlace(slot, places)
                                 : null;
 
-                            const slotTag = slotMeals.length
-                              ? { cls: 'is-meal', label: '餐食' }
-                              : isHotelSlot
-                                ? { cls: 'is-stay', label: '住宿' }
-                                : matchedPlace?.category === 'attraction'
-                                  ? { cls: 'is-spot', label: '景點' }
-                                  : matchedPlace?.category === 'transport'
-                                    ? { cls: 'is-transit', label: '交通' }
-                                    : null;
+                            const slotTag =
+                              slotMeals.length ||
+                              /泡麵|午餐|晚餐|早午餐|冰淇淋|星巴克|麥當勞/.test(slot.title)
+                                ? { cls: 'is-meal', label: '餐食' }
+                                : isHotelSlot
+                                  ? { cls: 'is-stay', label: '住宿' }
+                                  : matchedPlace?.category === 'attraction'
+                                    ? { cls: 'is-spot', label: '景點' }
+                                    : matchedPlace?.category === 'transport'
+                                      ? { cls: 'is-transit', label: '交通' }
+                                      : null;
 
                             return (
                               <li key={`${d.id}-${sIdx}`}>
@@ -597,15 +596,28 @@ export function FullTourBrochure({
                                                 <strong>{m.name}</strong>
                                                 <span>{m.when}</span>
                                               </div>
-                                              <a
-                                                href={googleMapSearch(`${m.name} ${m.city}`)}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-ext-link"
-                                              >
-                                                <MapPin size={12} weight="regular" aria-hidden="true" />
-                                                <span>Google Maps 位置</span>
-                                              </a>
+                                              <div className="bmeal-links-row" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
+                                                <a
+                                                  href={googleMapSearch(m.mapQuery || `${m.name} ${m.city}`)}
+                                                  target="_blank"
+                                                  rel="noopener noreferrer"
+                                                  className="inline-ext-link"
+                                                >
+                                                  <MapPin size={12} weight="regular" aria-hidden="true" />
+                                                  <span>Google Maps 位置</span>
+                                                </a>
+                                                {m.url && (
+                                                  <a
+                                                    href={m.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-ext-link"
+                                                  >
+                                                    <span>官網／訂位</span>
+                                                    <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
+                                                  </a>
+                                                )}
+                                              </div>
                                             </div>
                                           </div>
 

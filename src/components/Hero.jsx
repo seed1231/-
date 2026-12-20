@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { ArrowRight, BookOpenText, Cube, MapPinLine, Play } from '@phosphor-icons/react';
+import { ArrowRight, BookOpenText, MapPinLine, MapTrifold } from '@phosphor-icons/react';
 import { HeroScene } from './HeroScene';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -50,7 +50,6 @@ export function Hero({
   reducedMotion,
   onOpenItinerary,
   onOpenFullBrochure,
-  onStartAtlasTour,
   onOpenGoogleMap,
 }) {
   const heroRef = useRef(null);
@@ -193,7 +192,7 @@ export function Hero({
           </h1>
 
           <p className="hero-lead">
-            維也納、布達佩斯、國王湖、哈修塔特、庫倫洛夫、布拉格與瓦豪河谷——結合真實 Google 路線地圖、3D 立體地形航線與 22 天實景手冊。
+            維也納、布達佩斯、國王湖、哈修塔特、庫倫洛夫、布拉格與瓦豪河谷——結合真實 Google 互動路線地圖與 22 天實景手冊。
           </p>
 
           <div className="hero-actions">
@@ -202,17 +201,14 @@ export function Hero({
               <span>一頁預覽 22 日全行程</span>
               <ArrowRight size={16} weight="regular" aria-hidden="true" />
             </button>
-            <button type="button" className="btn-ghost is-magnetic" onClick={onStartAtlasTour}>
-              <Cube size={16} weight="bold" aria-hidden="true" />
-              <span>啟動 3D 飛行巡禮</span>
-              <Play size={13} weight="fill" aria-hidden="true" />
+            <button type="button" className="btn-ghost is-magnetic" onClick={onOpenGoogleMap}>
+              <MapTrifold size={16} weight="bold" aria-hidden="true" />
+              <span>開啟 Google 路線地圖</span>
+              <ArrowRight size={14} weight="bold" aria-hidden="true" />
             </button>
             <button type="button" className="btn-text-subtle" onClick={onOpenItinerary}>
-              <span>每日互動行程</span>
-            </button>
-            <button type="button" className="btn-text-subtle" onClick={onOpenGoogleMap}>
               <MapPinLine size={15} weight="regular" aria-hidden="true" />
-              <span>91 處座標</span>
+              <span>每日互動行程</span>
             </button>
           </div>
         </div>

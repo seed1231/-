@@ -24,6 +24,7 @@ import {
   STAYS,
 } from '../data/tripData';
 import { DAILY_LANDMARKS, LANDMARKS, PHOTOS } from '../data/media';
+import { resolveMealByCode } from '../data/michelin';
 import { DateNavigator } from './DateNavigator';
 import { TransportPlanner } from './TransportPlanner';
 import { StayCard } from './StayCard';
@@ -381,9 +382,9 @@ export function ItinerarySection({
                       {item.meals && item.meals.length > 0 && (
                         <div className="hourly-meals">
                           {item.meals.map((code) => {
-                            const meal = MEALS[code];
+                            const meal = resolveMealByCode(code, MEALS, MEAL_CITIES, activeDay.city);
                             if (!meal) return null;
-                            const city = MEAL_CITIES[code[0]] || '';
+                            const city = meal.city || '';
                             return (
                               <div key={code} className="meal-callout">
                                 {(meal.dishPhoto || meal.venuePhoto) && (
@@ -437,7 +438,7 @@ export function ItinerarySection({
                                   </div>
                                 )}
                                 <a
-                                  href={googleMapSearch(`${meal.name} ${city}`)}
+                                  href={googleMapSearch(meal.mapQuery || `${meal.name} ${city}`)}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="meal-map-link"
@@ -574,7 +575,7 @@ export function ItinerarySection({
                     onClick={() => onFocusCityInAtlas(atlasCity)}
                   >
                     <Compass size={15} weight="regular" aria-hidden="true" />
-                    <span>在 3D 地圖聚焦 {atlasCity}</span>
+                    <span>在 Google 地圖查看 {atlasCity}</span>
                   </button>
                   <a href="#credits" className="credit-mini-link">
                     圖片來源

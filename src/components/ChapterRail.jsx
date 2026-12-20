@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { ArrowUpRight, Cube, Play } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight, MapTrifold } from '@phosphor-icons/react';
 import { CHAPTERS } from '../data/media';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -85,13 +85,13 @@ export function ChapterRail({
             <h2 id="chapters-title" className="section-title">
               六段旅程章節
             </h2>
-            <p className="section-sub">點選任一章節，立即跳至該城市首日行程與立體地圖焦點。</p>
+            <p className="section-sub">點選任一章節，立即跳至該城市首日行程與路線規劃。</p>
           </div>
           {onStartAtlasTour && (
             <button type="button" className="atlas-flyover-pill" onClick={onStartAtlasTour}>
-              <Cube size={16} weight="bold" aria-hidden="true" />
-              <span>體驗 Three.js 3D 立體航線巡禮</span>
-              <Play size={13} weight="fill" aria-hidden="true" />
+              <MapTrifold size={16} weight="bold" aria-hidden="true" />
+              <span>開啟中歐 Google 路線地圖</span>
+              <ArrowRight size={13} weight="bold" aria-hidden="true" />
             </button>
           )}
         </div>

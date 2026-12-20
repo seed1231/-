@@ -1,3 +1,5 @@
+import { EXTRA_MEALS } from './extraMeals.js';
+
 // Curated high-CP Michelin Bib Gourmand dining guide (~NT$800–1,200/person, easy booking, 4.6★+)
 // All official URLs verified live HTTP 200.
 
@@ -207,8 +209,8 @@ export const MICHELIN_RESTAURANTS = [
     bookingEase: '官網即時線上訂位（全年每日營業）',
     hoursNote: '每日 11:30–23:00 營業，無公休日超好排',
     transitTip: '位於質感住宅區 Vinohrady，搭地鐵 A 線 Jiřího z Poděbrad 或電車 10／16 直達',
-    dayHint: '推薦 5/9（週日）晚餐或 5/11（週二）晚餐',
-    dayNumber: 15,
+    dayHint: '已排入 5/11（週二）18:00 布拉格晚餐（地鐵 A 線 10 分直達）！',
+    dayNumber: 17,
     dishes: [
       { name: '羊奶起司煙燻脆培根 Langoš', note: '米其林評審點名必吃，鹹香酥脆｜約 215 CZK' },
       { name: '慢燉野豬肉馬鈴薯丸配紫甘藍', note: '自製熟成醬汁濃郁不死鹹｜約 395 CZK' },
@@ -291,3 +293,41 @@ export const MICHELIN_RESTAURANTS = [
     mapQuery: 'Cafe Imperial Na Porici 15 Prague',
   },
 ];
+
+export const MICHELIN_BY_ID = Object.fromEntries(
+  MICHELIN_RESTAURANTS.map((item) => [item.id, item])
+);
+
+export function resolveMealByCode(code, mealsDict, mealCities, fallbackCity = '') {
+  if (mealsDict[code]) {
+    return {
+      code,
+      city: mealCities[code[0]] || fallbackCity,
+      ...mealsDict[code],
+    };
+  }
+  if (EXTRA_MEALS[code]) {
+    return {
+      code,
+      ...EXTRA_MEALS[code],
+      city: EXTRA_MEALS[code].city || fallbackCity,
+    };
+  }
+  const mich = MICHELIN_BY_ID[code];
+  if (mich) {
+    return {
+      code,
+      city: mich.city || fallbackCity,
+      name: `${mich.name}（${mich.award}）`,
+      dishPhoto: mich.photo,
+      venuePhoto: null,
+      url: mich.url,
+      when: `${mich.rating} · ${mich.price}`,
+      info: `【${mich.award} · ${mich.bookingEase}】${mich.tip}`,
+      dishes: mich.dishes,
+      orderTip: mich.transitTip,
+      mapQuery: mich.mapQuery,
+    };
+  }
+  return null;
+}

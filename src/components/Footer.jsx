@@ -45,15 +45,7 @@ export function Footer() {
               </p>
             ))}
             <p>
-              國界底圖{' '}
-              <a
-                href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Natural Earth 50m Cultural Vectors
-              </a>
-              。3D 地形起伏與路線弧線為互動視覺示意。
+              互動地圖圖磚由 Google Maps / OpenStreetMap / Esri 提供。
             </p>
           </div>
         </details>

@@ -1,22 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import {
   ArrowLeft,
   ArrowRight,
-  Compass,
-  Cube,
+  Crosshair,
+  GlobeHemisphereWest,
+  MapTrifold,
   Pause,
   Play,
   Stamp,
   Train,
 } from '@phosphor-icons/react';
-import { createCentralEuropeMapTexture, geoToWorld } from '../utils/centralEuropeMapTexture';
 
-// Exact 5:4 aspect ratio matching our Web Mercator Central Europe tile window
-const STAGE_MAP_W = 15.0;
-const STAGE_MAP_H = 12.0;
-
-// 8 chronological stops along the 22-day Central Europe loop with real GPS & upgraded photography
+// 8 chronological stops along the 22-day Central Europe loop with real GPS & photography
 const STOPS = [
   {
     num: '01',
@@ -30,8 +27,6 @@ const STOPS = [
     leg: 'EC 143 跨國火車 2h 49m → 布達佩斯',
     highlight: '聖史蒂芬大教堂・美泉宮花園・普拉特夜景',
     photo: './images/vienna_spring.jpg',
-    labelOffset: [16, -20],
-    tone: 523.25,
   },
   {
     num: '02',
@@ -45,8 +40,6 @@ const STOPS = [
     leg: 'RJX 62 直達高鐵 5h 23m → 薩爾茲堡',
     highlight: '平日塞切尼溫泉・漁人堡・多瑙河黃金夜景',
     photo: './images/budapest_danube.jpg',
-    labelOffset: [0, -24],
-    tone: 587.33,
   },
   {
     num: '03',
@@ -60,8 +53,6 @@ const STOPS = [
     leg: '840 景觀公車 50m → 德國國王湖',
     highlight: '霍亨薩爾茲堡要塞・莫札特老城・米拉貝爾花園',
     photo: './images/salzburg.webp',
-    labelOffset: [-14, -28],
-    tone: 622.25,
   },
   {
     num: '04',
@@ -75,8 +66,6 @@ const STOPS = [
     leg: '電動遊船＋貝希特斯加登百年鹽礦滑梯',
     highlight: '紅蔥頭教堂・回音壁・德奧阿爾卑斯峽灣',
     photo: './images/koenigssee.jpg',
-    labelOffset: [-44, 18],
-    tone: 659.25,
   },
   {
     num: '05',
@@ -90,8 +79,6 @@ const STOPS = [
     leg: '5/7 CK Shuttle 跨國直達 → 庫倫洛夫',
     highlight: '湖岸渡輪登島・明信片觀景點・鹽礦小鎮',
     photo: './images/hallstatt.webp',
-    labelOffset: [38, 18],
-    tone: 698.46,
   },
   {
     num: '06',
@@ -105,8 +92,6 @@ const STOPS = [
     leg: 'RegioJet 巴士 2h 45m → 布拉格',
     highlight: '伏爾塔瓦河 S 彎・彩繪塔・無團客藍調夜景',
     photo: './images/krumlov.webp',
-    labelOffset: [-14, -20],
-    tone: 739.99,
   },
   {
     num: '07',
@@ -120,8 +105,6 @@ const STOPS = [
     leg: 'RJ 73 直達快車 4h 13m → 維也納',
     highlight: '查理大橋日出・布拉格城堡・佩特任纜車',
     photo: './images/prague_charles_bridge.jpg',
-    labelOffset: [0, -24],
-    tone: 783.99,
   },
   {
     num: '08',
@@ -135,8 +118,6 @@ const STOPS = [
     leg: 'DDSG 多瑙河遊船 → 杜倫施坦 → 返回維也納賦歸',
     highlight: '梅爾克金色修道院・河谷葡萄梯田・藍塔小鎮',
     photo: './images/wachau.jpg',
-    labelOffset: [-12, 20],
-    tone: 880.0,
   },
 ];
 
@@ -149,7 +130,6 @@ const STAMPS = [
     coords: '48.2082° N, 16.3738° E',
     stopIdx: 0,
     dayIndex: 1,
-    tone: 523.25,
   },
   {
     code: 'HU',
@@ -159,7 +139,6 @@ const STAMPS = [
     coords: '47.4979° N, 19.0402° E',
     stopIdx: 1,
     dayIndex: 4,
-    tone: 587.33,
   },
   {
     code: 'DE',
@@ -169,7 +148,6 @@ const STAMPS = [
     coords: '47.5892° N, 12.9890° E',
     stopIdx: 3,
     dayIndex: 9,
-    tone: 659.25,
   },
   {
     code: 'CZ',
@@ -179,29 +157,62 @@ const STAMPS = [
     coords: '50.0875° N, 14.4213° E',
     stopIdx: 6,
     dayIndex: 13,
-    tone: 783.99,
   },
 ];
 
+const TILE_PROVIDERS = {
+  road: [
+    {
+      url: 'https://mt{s}.google.com/vt/lyrs=m&hl=zh-TW&scale=2&x={x}&y={y}&z={z}',
+      subdomains: '0123',
+      maxZoom: 18,
+    },
+    {
+      url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      subdomains: 'abc',
+      maxZoom: 18,
+    },
+    {
+      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+      subdomains: '',
+      maxZoom: 18,
+    },
+  ],
+  satellite: [
+    {
+      url: 'https://mt{s}.google.com/vt/lyrs=y&hl=zh-TW&scale=2&x={x}&y={y}&z={z}',
+      subdomains: '0123',
+      maxZoom: 18,
+    },
+    {
+      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      subdomains: '',
+      maxZoom: 18,
+    },
+  ],
+};
+
 /**
- * Interactive Competition Centerpiece on Home:
- * Left: 3D Spring-Tilt Holographic Metallic-Foil Rail Pass with 4 country wax stamps
- * Right: True Geographic 3D Central Europe Interactive Map (real Web Mercator CartoDB map tiles,
- *        sub-pixel GPS beacons, elevated 3D parabolic rail arcs, 8 clickable 3D-projected labels,
- *        chronological auto-cruise, and live real-photo telemetry HUD)
+ * Home Interactive Showcase:
+ * Left: Interactive Holographic Metallic-Foil Rail Pass with 4 country stamps
+ * Right: Interactive Google Maps Central Europe 8-Stop Loop (Leaflet + Google zh-TW tiles,
+ *        zero flicker, zero hover jump, chronological auto-cruise, and real-photo HUD)
  */
 export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reducedMotion }) {
   const [activeStopIdx, setActiveStopIdx] = useState(0);
   const [autoCruise, setAutoCruise] = useState(!reducedMotion);
   const [stampedCode, setStampedCode] = useState(null);
+  const [mapLayer, setMapLayer] = useState('road'); // 'road' | 'satellite'
 
   const passRef = useRef(null);
-  const glWrapRef = useRef(null);
-  const pinElsRef = useRef([]);
-  const activeStopRef = useRef(0);
-  const userYawRef = useRef(0);
+  const mapElRef = useRef(null);
+  const mapRef = useRef(null);
+  const tileLayerRef = useRef(null);
+  const routeLayerRef = useRef(null);
+  const markerLayerRef = useRef(null);
+  const fallbackIdxRef = useRef(0);
+  const tileErrorsRef = useRef(0);
 
-  activeStopRef.current = activeStopIdx;
   const activeStop = STOPS[activeStopIdx];
   const activeStamp = STAMPS.find((s) => s.code === activeStop.code) || STAMPS[0];
 
@@ -213,10 +224,10 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
     return () => window.clearInterval(timer);
   }, [autoCruise, reducedMotion]);
 
-  const handleSelectStop = (idx, pauseCruise = true) => {
+  const handleSelectStop = useCallback((idx, pauseCruise = true) => {
     setActiveStopIdx(idx);
     if (pauseCruise) setAutoCruise(false);
-  };
+  }, []);
 
   const handleSelectStamp = (stamp) => {
     setActiveStopIdx(stamp.stopIdx);
@@ -243,249 +254,171 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
     passRef.current.style.transform = '';
   };
 
+  const fitAllStops = useCallback((animate = false) => {
+    const map = mapRef.current;
+    if (!map) return;
+    const bounds = L.latLngBounds(STOPS.map((st) => [st.lat, st.lng]));
+    map.fitBounds(bounds, {
+      paddingTopLeft: [40, 32],
+      paddingBottomRight: [40, 128],
+      maxZoom: 8,
+      animate,
+      duration: 0.45,
+    });
+  }, []);
+
+  const applyTileLayer = useCallback((styleKey, providerIdx = 0) => {
+    const map = mapRef.current;
+    if (!map) return;
+    const list = TILE_PROVIDERS[styleKey] || TILE_PROVIDERS.road;
+    const cfg = list[Math.min(providerIdx, list.length - 1)];
+
+    if (tileLayerRef.current) {
+      map.removeLayer(tileLayerRef.current);
+      tileLayerRef.current = null;
+    }
+
+    fallbackIdxRef.current = providerIdx;
+    tileErrorsRef.current = 0;
+
+    const layer = L.tileLayer(cfg.url, {
+      subdomains: cfg.subdomains,
+      maxZoom: cfg.maxZoom,
+      keepBuffer: 4,
+      updateWhenIdle: false,
+    });
+
+    layer.on('tileerror', () => {
+      tileErrorsRef.current += 1;
+      if (tileErrorsRef.current >= 4 && fallbackIdxRef.current < list.length - 1) {
+        applyTileLayer(styleKey, fallbackIdxRef.current + 1);
+      }
+    });
+
+    layer.addTo(map);
+    tileLayerRef.current = layer;
+  }, []);
+
+  // Mount persistent Leaflet Google Map once
   useEffect(() => {
-    const container = glWrapRef.current;
-    if (!container) return undefined;
+    const el = mapElRef.current;
+    if (!el || mapRef.current) return undefined;
 
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    } catch {
-      return undefined;
-    }
-
-    let w = container.clientWidth || 620;
-    let h = container.clientHeight || 420;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(w, h);
-    renderer.setClearColor(0x000000, 0);
-    container.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
-    const disposables = [];
-
-    // 1. Real Draped Central Europe Web Mercator Map Table
-    const mapTexHandle = createCentralEuropeMapTexture(renderer);
-    const planeGeo = new THREE.PlaneGeometry(STAGE_MAP_W, STAGE_MAP_H);
-    planeGeo.rotateX(-Math.PI / 2);
-    const planeMat = new THREE.MeshBasicMaterial({ map: mapTexHandle.texture });
-    const mapPlane = new THREE.Mesh(planeGeo, planeMat);
-    mapPlane.position.y = 0.04;
-    scene.add(mapPlane);
-    disposables.push(planeGeo, planeMat);
-
-    // Subtle Architectural Plinth + Champagne Rim Frame
-    const plinthGeo = new THREE.BoxGeometry(STAGE_MAP_W + 0.24, 0.16, STAGE_MAP_H + 0.24);
-    const plinthMat = new THREE.MeshBasicMaterial({ color: 0x0c221d });
-    const plinth = new THREE.Mesh(plinthGeo, plinthMat);
-    plinth.position.y = -0.05;
-    scene.add(plinth);
-    disposables.push(plinthGeo, plinthMat);
-
-    const rimPts = [
-      new THREE.Vector3(-STAGE_MAP_W / 2, 0.06, -STAGE_MAP_H / 2),
-      new THREE.Vector3(STAGE_MAP_W / 2, 0.06, -STAGE_MAP_H / 2),
-      new THREE.Vector3(STAGE_MAP_W / 2, 0.06, STAGE_MAP_H / 2),
-      new THREE.Vector3(-STAGE_MAP_W / 2, 0.06, STAGE_MAP_H / 2),
-      new THREE.Vector3(-STAGE_MAP_W / 2, 0.06, -STAGE_MAP_H / 2),
-    ];
-    const rimGeo = new THREE.BufferGeometry().setFromPoints(rimPts);
-    const rimMat = new THREE.LineBasicMaterial({ color: 0xe9d6a5, transparent: true, opacity: 0.42 });
-    scene.add(new THREE.Line(rimGeo, rimMat));
-    disposables.push(rimGeo, rimMat);
-
-    // 2. Exact GPS World Positions for All 8 Real Stops
-    const stopWorlds = STOPS.map((st) => {
-      const { wx, wz } = geoToWorld(st.lat, st.lng, STAGE_MAP_W, STAGE_MAP_H);
-      return new THREE.Vector3(wx, 0.11, wz);
+    const map = L.map(el, {
+      center: [48.45, 15.6],
+      zoom: 6,
+      zoomControl: false,
+      attributionControl: false,
+      fadeAnimation: false,
+      preferCanvas: true,
+      scrollWheelZoom: false,
     });
 
-    // 3. Elevated 3D Parabolic Rail & Ferry Arcs
-    const legCurves = [];
-    const legMats = [];
-    for (let i = 0; i < stopWorlds.length; i += 1) {
-      const a = stopWorlds[i];
-      const b = stopWorlds[(i + 1) % stopWorlds.length];
-      const dist = a.distanceTo(b);
-      const mid = a.clone().lerp(b, 0.5);
-      mid.y += Math.min(1.25, 0.28 + dist * 0.16);
-      const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
-      legCurves.push(curve);
+    routeLayerRef.current = L.layerGroup().addTo(map);
+    markerLayerRef.current = L.layerGroup().addTo(map);
+    mapRef.current = map;
 
-      const arcGeo = new THREE.TubeGeometry(curve, 44, 0.032, 8, false);
-      const arcMat = new THREE.MeshBasicMaterial({
-        color: 0xe9d6a5,
-        transparent: true,
-        opacity: 0.45,
-      });
-      legMats.push(arcMat);
-      scene.add(new THREE.Mesh(arcGeo, arcMat));
-      disposables.push(arcGeo, arcMat);
-    }
+    applyTileLayer('road', 0);
+    fitAllStops(false);
 
-    // 4. Glowing City Beacons + Pulsing Active Ring
-    const beaconGeo = new THREE.SphereGeometry(0.11, 16, 16);
-    const beaconMats = [];
-    const beacons = stopWorlds.map((pos) => {
-      const mat = new THREE.MeshBasicMaterial({ color: 0x102e28 });
-      const mesh = new THREE.Mesh(beaconGeo, mat);
-      mesh.position.copy(pos);
-      scene.add(mesh);
-      beaconMats.push(mat);
-      disposables.push(mat);
-      return mesh;
+    const ro = new ResizeObserver(() => {
+      map.invalidateSize({ animate: false });
     });
-    disposables.push(beaconGeo);
-
-    const pulseRingGeo = new THREE.RingGeometry(0.16, 0.25, 32);
-    pulseRingGeo.rotateX(-Math.PI / 2);
-    const pulseRingMat = new THREE.MeshBasicMaterial({
-      color: 0xf5e6bf,
-      transparent: true,
-      opacity: 0.9,
-      side: THREE.DoubleSide,
-    });
-    const pulseRing = new THREE.Mesh(pulseRingGeo, pulseRingMat);
-    scene.add(pulseRing);
-    disposables.push(pulseRingGeo, pulseRingMat);
-
-    // 5. Express Train Light-Comet Gliding Along the Active Outbound Arc
-    const trainGeo = new THREE.SphereGeometry(0.1, 14, 14);
-    const trainMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const trainMesh = new THREE.Mesh(trainGeo, trainMat);
-    scene.add(trainMesh);
-    disposables.push(trainGeo, trainMat);
-
-    // Drag-to-orbit support
-    let dragX = null;
-    const onDown = (e) => {
-      if (e.target.closest('button')) return;
-      dragX = e.clientX;
-    };
-    const onMove = (e) => {
-      if (dragX === null) return;
-      userYawRef.current += (e.clientX - dragX) * 0.0065;
-      userYawRef.current = Math.max(-0.85, Math.min(0.85, userYawRef.current));
-      dragX = e.clientX;
-    };
-    const onUp = () => {
-      dragX = null;
-    };
-    container.addEventListener('pointerdown', onDown);
-    window.addEventListener('pointermove', onMove, { passive: true });
-    window.addEventListener('pointerup', onUp);
-
-    const onResize = () => {
-      w = container.clientWidth || 620;
-      h = container.clientHeight || 420;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    };
-    window.addEventListener('resize', onResize);
-
-    const curLook = new THREE.Vector3(0.2, 0.1, 0.6);
-    const curCamPos = new THREE.Vector3(0.2, 8.8, 9.2);
-    const projVec = new THREE.Vector3();
-    const clock = new THREE.Clock();
-    let rafId = 0;
-
-    const tick = () => {
-      const t = clock.getElapsedTime();
-      const idx = activeStopRef.current;
-      const focusPos = stopWorlds[idx];
-
-      // Keep the real European map cleanly framed while smoothly favoring the focused stop
-      const goalLookX = focusPos.x * 0.36;
-      const goalLookZ = focusPos.z * 0.36 + 0.55;
-      curLook.x += (goalLookX - curLook.x) * 0.055;
-      curLook.z += (goalLookZ - curLook.z) * 0.055;
-
-      const yaw = userYawRef.current + Math.sin(t * 0.2) * 0.06;
-      const radius = 8.4;
-      curCamPos.x += (curLook.x + Math.sin(yaw) * radius - curCamPos.x) * 0.06;
-      curCamPos.y += (7.8 - curCamPos.y) * 0.06;
-      curCamPos.z += (curLook.z + Math.cos(yaw) * radius - curCamPos.z) * 0.06;
-
-      camera.position.copy(curCamPos);
-      camera.lookAt(curLook.x, 0.1, curLook.z);
-
-      for (let i = 0; i < legMats.length; i += 1) {
-        if (i === idx) {
-          legMats[i].color.setHex(0xc85d28);
-          legMats[i].opacity = 0.98;
-        } else {
-          legMats[i].color.setHex(0x102e28);
-          legMats[i].opacity = 0.42;
-        }
-      }
-
-      beacons.forEach((b, i) => {
-        const isCur = i === idx;
-        const s = isCur ? 1.45 : 0.95;
-        b.scale.set(s, s, s);
-        beaconMats[i].color.setHex(isCur ? 0xc85d28 : 0x102e28);
-      });
-
-      pulseRing.position.set(focusPos.x, focusPos.y + 0.02, focusPos.z);
-      const pulse = 1 + ((t * 1.05) % 1) * 1.5;
-      pulseRing.scale.set(pulse, pulse, pulse);
-      pulseRingMat.color.setHex(0xc85d28);
-      pulseRingMat.opacity = Math.max(0, 0.9 * (1 - ((t * 1.05) % 1)));
-
-      const trainU = (t * 0.32) % 1;
-      trainMesh.position.copy(legCurves[idx].getPointAt(trainU));
-
-      renderer.render(scene, camera);
-
-      for (let i = 0; i < stopWorlds.length; i += 1) {
-        const el = pinElsRef.current[i];
-        if (!el) continue;
-        projVec.copy(stopWorlds[i]);
-        projVec.y += 0.16;
-        projVec.project(camera);
-        const sx = (projVec.x * 0.5 + 0.5) * w + STOPS[i].labelOffset[0];
-        const sy = (-projVec.y * 0.5 + 0.5) * h + STOPS[i].labelOffset[1];
-        const visible = projVec.z < 1 && sx > 12 && sx < w - 12 && sy > 12 && sy < h - 12;
-        el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%)`;
-        el.style.opacity = visible ? '1' : '0';
-      }
-
-      if (!reducedMotion) {
-        rafId = window.requestAnimationFrame(tick);
-      }
-    };
-
-    tick();
+    ro.observe(el);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      container.removeEventListener('pointerdown', onDown);
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
-      window.removeEventListener('resize', onResize);
-      mapTexHandle.dispose();
-      disposables.forEach((d) => d.dispose?.());
-      renderer.dispose();
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
-      }
+      ro.disconnect();
+      map.remove();
+      mapRef.current = null;
+      tileLayerRef.current = null;
+      routeLayerRef.current = null;
+      markerLayerRef.current = null;
     };
-  }, [reducedMotion]);
+  }, [applyTileLayer, fitAllStops]);
+
+  // Switch street <-> satellite tiles cleanly without resetting view
+  useEffect(() => {
+    applyTileLayer(mapLayer, 0);
+  }, [mapLayer, applyTileLayer]);
+
+  // Render 8-stop Central Europe loop & crisp numbered city pins
+  useEffect(() => {
+    const routeLayer = routeLayerRef.current;
+    const markerLayer = markerLayerRef.current;
+    if (!routeLayer || !markerLayer) return;
+
+    routeLayer.clearLayers();
+    markerLayer.clearLayers();
+
+    for (let i = 0; i < STOPS.length; i += 1) {
+      const a = STOPS[i];
+      const b = STOPS[(i + 1) % STOPS.length];
+      const isCurLeg = i === activeStopIdx;
+
+      L.polyline(
+        [
+          [a.lat, a.lng],
+          [b.lat, b.lng],
+        ],
+        {
+          color: '#ffffff',
+          weight: isCurLeg ? 7.5 : 5,
+          opacity: isCurLeg ? 0.95 : 0.72,
+          interactive: false,
+        }
+      ).addTo(routeLayer);
+
+      L.polyline(
+        [
+          [a.lat, a.lng],
+          [b.lat, b.lng],
+        ],
+        {
+          color: isCurLeg ? '#d96b27' : '#102e28',
+          weight: isCurLeg ? 4 : 2.5,
+          opacity: isCurLeg ? 1 : 0.75,
+          dashArray: i === 2 || i === 3 || i === 4 ? '6 6' : undefined,
+          interactive: false,
+        }
+      ).addTo(routeLayer);
+    }
+
+    STOPS.forEach((st, i) => {
+      const isCur = i === activeStopIdx;
+      const icon = L.divIcon({
+        className: 'lf-pin-wrapper',
+        html: `
+          <div class="home-gmap-pin ${isCur ? 'is-active' : ''}">
+            <em>${st.num}</em>
+            <span>${st.name}</span>
+          </div>
+        `,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      });
+
+      const marker = L.marker([st.lat, st.lng], {
+        icon,
+        zIndexOffset: isCur ? 900 : 100 + i,
+      });
+
+      marker.on('click', () => handleSelectStop(i, true));
+      marker.addTo(markerLayer);
+    });
+  }, [activeStopIdx, handleSelectStop]);
 
   return (
     <section className="passport-stage-section" aria-labelledby="passport-stage-title">
       <div className="shell">
         <div className="passport-stage-grid">
-          {/* LEFT: Interactive 3D Holographic Metallic-Foil Rail Pass */}
+          {/* LEFT: Interactive Holographic Metallic-Foil Rail Pass */}
           <div className="passport-col">
             <span className="sp-en-kicker">INTERACTIVE DIGITAL RAIL PASS · 2027</span>
             <h2 id="passport-stage-title" className="passport-stage-title">
-              中歐四國互動護照與 3D 實景航線
+              中歐四國互動護照與 Google 路線圖
             </h2>
             <p className="passport-stage-sub">
-              點擊四國郵戳或右側真實歐洲地圖上任一座城市座標，鏡頭即時飛越奧匈德捷真實疆界與河谷，預覽每一站的交通銜接與實景。
+              點擊四國郵戳或右側 Google 地圖上任一座城市座標，即可查看奧匈德捷 8 大站點的位置、城際鐵道銜接與實景預覽。
             </p>
 
             <div
@@ -549,53 +482,49 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
             </div>
           </div>
 
-          {/* RIGHT: True Geographic 3D Central Europe Interactive Map */}
+          {/* RIGHT: Interactive Google Maps Central Europe 8-Stop Loop */}
           <div className="terrain-preview-card">
             <div className="terrain-preview-head">
               <div>
                 <span className="terrain-live-dot" aria-hidden="true" />
-                <strong>奧匈德捷 3D 真實地理鐵道圖 · 8 站 1,420 km</strong>
+                <strong>奧匈德捷 Google 路線地圖 · 8 站 1,420 km</strong>
               </div>
               <div className="terrain-head-controls">
                 <button
                   type="button"
                   className={`terrain-mini-btn ${autoCruise ? 'is-on' : ''}`}
                   onClick={() => setAutoCruise((v) => !v)}
-                  aria-label={autoCruise ? '暫停自動巡航' : '開啟自動巡航'}
+                  aria-label={autoCruise ? '暫停自動輪播' : '開啟自動輪播'}
                 >
                   {autoCruise ? <Pause size={12} weight="fill" /> : <Play size={12} weight="fill" />}
-                  <span>{autoCruise ? '巡航中' : '自動巡航'}</span>
+                  <span>{autoCruise ? '巡航中' : '自動輪播'}</span>
                 </button>
-                <span className="terrain-drag-hint">
-                  <Compass size={13} weight="bold" aria-hidden="true" />
-                  拖曳旋轉
-                </span>
+                <button
+                  type="button"
+                  className={`terrain-mini-btn ${mapLayer === 'satellite' ? 'is-on' : ''}`}
+                  onClick={() => setMapLayer((m) => (m === 'road' ? 'satellite' : 'road'))}
+                >
+                  <GlobeHemisphereWest size={12} weight="bold" aria-hidden="true" />
+                  <span>{mapLayer === 'satellite' ? '街道' : '衛星'}</span>
+                </button>
+                <button
+                  type="button"
+                  className="terrain-mini-btn"
+                  onClick={() => fitAllStops(true)}
+                  title="重設全覽視野"
+                >
+                  <Crosshair size={12} weight="bold" aria-hidden="true" />
+                  <span>全覽</span>
+                </button>
               </div>
             </div>
 
             <div className="terrain-stage-wrap">
-              <div ref={glWrapRef} className="terrain-gl-canvas" />
-
-              {/* 8 Clickable 3D-Projected City Pins */}
-              <div className="terrain-pins-layer" role="group" aria-label="中歐 8 站 3D 互動座標">
-                {STOPS.map((st, i) => {
-                  const isCur = i === activeStopIdx;
-                  return (
-                    <button
-                      key={st.num}
-                      ref={(el) => {
-                        pinElsRef.current[i] = el;
-                      }}
-                      type="button"
-                      className={`terrain-city-pin ${isCur ? 'is-active' : ''}`}
-                      onClick={() => handleSelectStop(i)}
-                    >
-                      <em>{st.num}</em>
-                      <span>{st.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
+              <div
+                ref={mapElRef}
+                className="home-gmap-canvas"
+                aria-label="奧匈德捷 8 站 Google 互動路線地圖"
+              />
 
               {/* Live Focused Stop Real-Photo Telemetry HUD */}
               <div className="terrain-stop-hud">
@@ -652,11 +581,11 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
             </div>
 
             <div className="terrain-preview-foot">
-              <span>真實 Web Mercator 歐洲底圖 × GPS 精準座標，點擊任一城市即飛往該站</span>
+              <span>Google 中文底圖 × 8 大城市 GPS 精準座標，點選任一城市查看交通銜接</span>
               <button type="button" className="terrain-launch-btn" onClick={onStartAtlasTour}>
-                <Cube size={15} weight="bold" aria-hidden="true" />
-                <span>全螢幕 3D 飛行巡禮</span>
-                <Play size={12} weight="fill" aria-hidden="true" />
+                <MapTrifold size={15} weight="bold" aria-hidden="true" />
+                <span>開啟完整 Google 地圖</span>
+                <ArrowRight size={12} weight="bold" aria-hidden="true" />
               </button>
             </div>
           </div>

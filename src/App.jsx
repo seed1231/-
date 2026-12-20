@@ -45,10 +45,8 @@ export default function App() {
   const reducedMotion = useReducedMotion();
   const mainRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(parsePageFromHash);
-  const [mapMode, setMapMode] = useState('google');
   const [dossierTab, setDossierTab] = useState('stays');
   const [focusedPlaceId, setFocusedPlaceId] = useState(null);
-  const [tourTrigger, setTourTrigger] = useState(0);
   const [showBackTop, setShowBackTop] = useState(false);
 
   // Interactive Awwwards Overlays
@@ -183,7 +181,6 @@ export default function App() {
     toggleAlternate,
     toggleKarlovyVary,
     setTimeValue,
-    itineraryLegs,
   } = useTripState();
 
   useEffect(() => {
@@ -223,9 +220,8 @@ export default function App() {
   const handleFocusCityInAtlas = useCallback(
     (city) => {
       setSelectedCity(city);
-      setMapMode('3d');
       navigateTo('map');
-      announce(`已於 3D 地圖聚焦 ${city}`);
+      announce(`已於 Google 地圖聚焦 ${city}`);
     },
     [setSelectedCity, navigateTo, announce]
   );
@@ -233,7 +229,6 @@ export default function App() {
   const handleOpenPlaceInGoogleMap = useCallback(
     (placeId) => {
       setFocusedPlaceId(placeId);
-      setMapMode('google');
       navigateTo('map');
     },
     [navigateTo]
@@ -247,14 +242,7 @@ export default function App() {
     [selectDay, navigateTo]
   );
 
-  const handleStartAtlasTour = useCallback(() => {
-    setMapMode('3d');
-    navigateTo('map');
-    setTourTrigger((n) => n + 1);
-  }, [navigateTo]);
-
   const handleOpenGoogleMap = useCallback(() => {
-    setMapMode('google');
     navigateTo('map');
   }, [navigateTo]);
 
@@ -286,12 +274,11 @@ export default function App() {
               reducedMotion={reducedMotion}
               onOpenItinerary={() => navigateTo('itinerary')}
               onOpenFullBrochure={() => navigateTo('full')}
-              onStartAtlasTour={handleStartAtlasTour}
               onOpenGoogleMap={handleOpenGoogleMap}
             />
             <InteractivePassportStage
               onJumpToDay={handleJumpToDay}
-              onStartAtlasTour={handleStartAtlasTour}
+              onStartAtlasTour={handleOpenGoogleMap}
               reducedMotion={reducedMotion}
             />
             <JourneyPhilosophy
@@ -301,7 +288,7 @@ export default function App() {
             <ChapterRail
               activeDayIndex={dayIndex}
               onSelectChapter={handleSelectChapter}
-              onStartAtlasTour={handleStartAtlasTour}
+              onStartAtlasTour={handleOpenGoogleMap}
               reducedMotion={reducedMotion}
             />
             <MasterOverview
@@ -325,18 +312,10 @@ export default function App() {
             activeBodyIndex={activeBodyIndex}
             isAltSalzburg={isAltSalzburg}
             isKarlovyVary={isKarlovyVary}
-            mapMode={mapMode}
-            onMapModeChange={setMapMode}
             focusedPlaceId={focusedPlaceId}
             getCurrentDay={getCurrentDay}
             onSelectDay={(idx) => selectDay(idx)}
-            getLandmarkDay={getLandmarkDay}
-            getLandmarkNote={getLandmarkNote}
-            onJumpToDay={handleJumpToDay}
             onAnnounce={announce}
-            itineraryLegs={itineraryLegs}
-            reducedMotion={reducedMotion}
-            tourTrigger={tourTrigger}
           />
         )}
 
