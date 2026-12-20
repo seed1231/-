@@ -1260,6 +1260,18 @@ export const GEO_PLACES = {
   note: '5/11 週二晚餐｜4.7★ 摩拉維亞職人手作新派捷克必比登，地鐵 A 線 10 分直達！',
   query: 'Vycep Korunni 1304/92 Prague',
  },
+ 'mich-pho100': {
+  id: 'mich-pho100',
+  name: 'PHO 100（米其林必比登・越式河粉）',
+  en: 'PHO 100 Prague',
+  city: '布拉格',
+  category: 'meal',
+  lat: 50.0686,
+  lng: 14.4079,
+  zoom: 17,
+  note: '5/12 週三午餐｜米其林必比登！河內製麵機每日現磨鮮米河粉配隔夜牛骨熱湯，搭地鐵 B 線 8 分直達火藥塔！',
+  query: 'PHO 100 Nadrazni 300/100 Prague',
+ },
 };
 
 export const ALL_GEO_PLACES = Object.values(GEO_PLACES);
@@ -1283,7 +1295,7 @@ export const DAY_PLACE_IDS = {
  14: ['stay-p1', 'charles-bridge', 'kampa-island', 'wallenstein-garden', 'petrin-tower', 'meal-p2'],
  15: ['stay-p1', 'prague-castle', 'golden-lane', 'meal-p3', 'starbucks-prague-castle', 'dancing-house'],
  16: ['stay-p1', 'florenc-station', 'vysehrad', 'meal-p4', 'old-town-sq', 'mich-vycep'],
- 17: ['stay-p1', 'strahov-library', 'municipal-house', 'cafe-imperial'],
+ 17: ['stay-p1', 'strahov-library', 'mich-pho100', 'municipal-house', 'cafe-imperial'],
  18: ['stay-p1', 'florenc-station', 'praha-hl-n', 'wien-hbf', 'stay-v2', 'khm-vienna', 'stephansdom', 'mich-meixners'],
  19: ['stay-v2', 'wien-hbf', 'melk-abbey', 'melk-pier', 'duernstein', 'krems-station', 'meal-v4'],
  20: ['stay-v2', 'wien-hbf', 'vie-airport'],
@@ -1514,6 +1526,8 @@ export const LEG_TRANSIT_LABELS = {
  'old-town-sq->mich-vycep': '搭地鐵 A 線（Staroměstská → Jiřího z Poděbrad）約 10 分抵必比登 Výčep 晚餐',
  'stay-p1->strahov-library': '搭電車轉 22 號直達新世界秘境靜巷約 30 分',
  'strahov-library->municipal-house': '搭 22 號電車下山約 15 分賞火藥塔與市民會館外觀',
+ 'strahov-library->mich-pho100': '從新世界／小城搭 20 或 12 號電車約 12 分抵 Anděl 吃米其林必比登 PHO 100 熱河粉',
+ 'mich-pho100->municipal-house': '從 Anděl 搭地鐵 B 線直達 Náměstí Republiky 僅 8 分抵市民會館＆火藥塔',
  'municipal-house->cafe-imperial': '步行 3 分抵帝國咖啡廳吃告別晚餐，飯後走 6 分直回飯店！',
  'florenc-station->praha-hl-n': '搭地鐵 C 線 1 站（3 分鐘）免叫車！',
  'praha-hl-n->wien-hbf': '直達城際列車 4 小時 13 分',

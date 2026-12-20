@@ -8,6 +8,8 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { DAYS, HOURLY, MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
+import { MICHELIN_RESTAURANTS } from '../data/michelin';
+import { EXTRA_MEALS } from '../data/extraMeals';
 import { ALL_GEO_PLACES } from '../data/geoPlaces';
 
 const QUICK_TAGS = ['鹽礦', '炸豬排', '塞切尼溫泉', '退稅', 'B&B', '必比登', '哈修塔特', '瓦豪'];
@@ -60,6 +62,32 @@ export function CommandSearch({
         sub: m.dishes?.[0]?.name ? `必點：${m.dishes.map((d) => d.name.split('（')[0]).join(' / ')}` : m.when,
         haystack: `${code} ${city} ${m.name} ${m.when} ${m.info} ${dishNames} ${m.orderTip || ''}`.toLowerCase(),
         action: () => onOpenDossierTab('meals'),
+      });
+    });
+
+    Object.entries(EXTRA_MEALS).forEach(([code, m]) => {
+      const dishNames = (m.dishes || []).map((x) => `${x.name} ${x.note}`).join(' ');
+      items.push({
+        id: `extra-${code}`,
+        type: 'meal',
+        badge: `沿線餐館 · ${m.city}`,
+        title: m.name,
+        sub: m.when,
+        haystack: `${code} ${m.city} ${m.name} ${m.when} ${m.info} ${dishNames}`.toLowerCase(),
+        action: () => onOpenDossierTab('meals'),
+      });
+    });
+
+    MICHELIN_RESTAURANTS.forEach((m) => {
+      const dishNames = (m.dishes || []).map((x) => `${x.name} ${x.note}`).join(' ');
+      items.push({
+        id: `mich-${m.id}`,
+        type: 'meal',
+        badge: `米其林 · ${m.city}`,
+        title: m.name,
+        sub: `${m.award} · ${m.price}`,
+        haystack: `${m.id} ${m.city} ${m.name} ${m.subtitle} ${m.award} ${m.price} ${m.tip} ${dishNames}`.toLowerCase(),
+        action: () => onOpenDossierTab('michelin'),
       });
     });
 

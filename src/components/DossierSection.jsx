@@ -426,16 +426,29 @@ export function DossierSection({
             <div className="michelin-grid">
               {michelinEntries.map((item) => (
                 <article key={item.id} className="michelin-card dossier-item">
-                  {item.photo && (
-                    <figure className="dossier-card-media michelin-card-media">
-                      <img
-                        src={item.photo}
-                        alt={`${item.name} 招牌料理實景`}
-                        width="640"
-                        height="420"
-                        loading="lazy"
-                      />
-                    </figure>
+                  {(item.photo || item.venuePhoto) && (
+                    item.photo && item.venuePhoto ? (
+                      <div className="meal-dual-media">
+                        <figure className="meal-photo-tile">
+                          <img src={item.photo} alt={`${item.name} 招牌餐點`} width="400" height="280" loading="lazy" />
+                          <span>招牌餐點</span>
+                        </figure>
+                        <figure className="meal-photo-tile">
+                          <img src={item.venuePhoto} alt={`${item.name} 餐廳實景`} width="400" height="280" loading="lazy" />
+                          <span>餐廳實景</span>
+                        </figure>
+                      </div>
+                    ) : (
+                      <figure className="dossier-card-media michelin-card-media">
+                        <img
+                          src={item.photo || item.venuePhoto}
+                          alt={`${item.name} 招牌料理實景`}
+                          width="640"
+                          height="420"
+                          loading="lazy"
+                        />
+                      </figure>
+                    )
                   )}
                   <div className="michelin-card-top">
                     <div className="michelin-badges-left">

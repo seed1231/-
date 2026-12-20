@@ -12,7 +12,7 @@ export const MICHELIN_GUIDES = [
   },
   {
     title: '最聰明預約節奏（好訂不踩雷）',
-    text: '這 11 間皆非半年搶不到的超難訂餐廳，出發前 1–2 週透過官網線上系統（或 Email）即可輕鬆訂位；若想更省預算，平日「午間套餐（Mittagsmenü / Daily Lunch）」常只要 NT$650–950。',
+    text: '這 12 間皆非半年搶不到的超難訂餐廳（PHO 100 更可現場直接入座、翻桌快），出發前 1–2 週透過官網線上系統（或 Email）即可輕鬆訂位；若想更省預算，平日「午間套餐（Mittagsmenü / Daily Lunch）」常只要 NT$650–950。',
   },
   {
     title: '避開公休日與支付提醒',
@@ -25,6 +25,7 @@ export const MICHELIN_RESTAURANTS = [
   {
     id: 'mich-v-meixner',
     photo: './images/michelin/meixners.jpg',
+    venuePhoto: './images/venues/meixners.jpg',
     city: '維也納',
     country: '奧地利',
     name: 'Meixners Gastwirtschaft',
@@ -49,6 +50,7 @@ export const MICHELIN_RESTAURANTS = [
   {
     id: 'mich-v-woracziczky',
     photo: './images/michelin/woracziczky.jpg',
+    venuePhoto: './images/venues/woracziczky.jpg',
     city: '維也納',
     country: '奧地利',
     name: 'Gasthaus Woracziczky',
@@ -99,6 +101,7 @@ export const MICHELIN_RESTAURANTS = [
   {
     id: 'mich-b-stand25',
     photo: './images/michelin/stand25.jpg',
+    venuePhoto: './images/venues/stand25.jpg',
     city: '布達佩斯',
     country: '匈牙利',
     name: 'Stand25 Bisztró',
@@ -147,6 +150,7 @@ export const MICHELIN_RESTAURANTS = [
   {
     id: 'mich-b-marumba',
     photo: './images/michelin/marumba.jpg',
+    venuePhoto: './images/venues/marumba.jpg',
     city: '布達佩斯',
     country: '匈牙利',
     name: 'Marumba',
@@ -199,6 +203,7 @@ export const MICHELIN_RESTAURANTS = [
   {
     id: 'mich-p-vycep',
     photo: './images/michelin/vycep.jpg',
+    venuePhoto: './images/venues/vycep.jpg',
     city: '布拉格',
     country: '捷克',
     name: 'Výčep（Korunní）',
@@ -271,6 +276,7 @@ export const MICHELIN_RESTAURANTS = [
   {
     id: 'mich-p-imperial',
     photo: './images/michelin/imperial.jpg',
+    venuePhoto: './images/venues/imperial_prague.jpg',
     city: '布拉格',
     country: '捷克',
     name: 'Café Imperial（布拉格帝國咖啡廳）',
@@ -291,6 +297,31 @@ export const MICHELIN_RESTAURANTS = [
     tip: '別被名字誤會——這裡是名廚 Zdeněk Pohlreich 坐鎮的正統餐館，不喝咖啡也能享用頂級熱食！百年藝術裝飾馬賽克磁磚大廳媲美紐約宮殿，料理水準卻遠勝觀光打卡店。',
     url: 'https://www.cafeimperial.cz/en/',
     mapQuery: 'Cafe Imperial Na Porici 15 Prague',
+  },
+  {
+    id: 'mich-p-pho100',
+    photo: './images/food/pho100_dish.jpg',
+    venuePhoto: './images/venues/pho100_prague.jpg',
+    city: '布拉格',
+    country: '捷克',
+    name: 'PHO 100（米其林必比登越式河粉）',
+    subtitle: '米其林一星 Taro 團隊打造・河內進口製麵機每日現磨米河粉',
+    award: '米其林必比登 Bib Gourmand',
+    rating: '4.6★',
+    price: '約 245–340 CZK／人（NT$345–480）',
+    bookingEase: '現場直接入座（翻桌極快，12:00–13:30 略候 10 分）',
+    hoursNote: '週一至五 11:00–21:00｜週六日 12:00–21:00',
+    transitTip: '位於 Smíchov / Anděl（Nádražní 300/100），搭地鐵 B 線 8 分直達市民會館與飯店 Florenc！',
+    dayHint: '已排入 5/12（週三）12:30 布拉格解膩熱湯河粉午餐！',
+    dayNumber: 18,
+    dishes: [
+      { name: 'Phở Bò（隔夜慢熬牛骨高湯＋現磨鮮米河粉）', note: '河內製麵機現作滑嫩米河粉配嫩牛肉與醃蒜片｜約 245 CZK' },
+      { name: 'Phở Gà（舒肥嫩雞清甜河粉）', note: '清爽鮮美、連吃多天歐餐後超解膩｜約 235 CZK' },
+      { name: 'Bánh Quẩy（現炸酥脆越式油條）', note: '在地老饕必加點，沾牛骨熱湯吃絕配｜約 45 CZK' },
+    ],
+    tip: '歐洲連吃十幾天排餐馬鈴薯後的終極救星！由布拉格米其林一星 Taro 兄弟檔創立，開放廚房現磨河粉香氣四溢，三百多台幣就能吃到米其林必比登！',
+    url: 'https://pho100.cz/',
+    mapQuery: 'PHO 100 Nadrazni 300/100 Prague',
   },
 ];
 
@@ -320,7 +351,7 @@ export function resolveMealByCode(code, mealsDict, mealCities, fallbackCity = ''
       city: mich.city || fallbackCity,
       name: `${mich.name}（${mich.award}）`,
       dishPhoto: mich.photo,
-      venuePhoto: null,
+      venuePhoto: mich.venuePhoto || null,
       url: mich.url,
       when: `${mich.rating} · ${mich.price}`,
       info: `【${mich.award} · ${mich.bookingEase}】${mich.tip}`,

@@ -4,7 +4,7 @@ import gsap from 'gsap';
 const BUDGET_ITEMS = [
   { id: 'flight', label: '來回機票（已購）', single: 33153, color: '#102e28', note: '直飛維也納來回含稅' },
   { id: 'stay', label: '19 晚精選住宿', single: 25225, color: '#a85d2d', note: 'B&B Hotels＋Pension Kristian（雙人分攤）' },
-  { id: 'meals', label: '20 日餐食（6 餐米其林＋3 晚泡麵）', single: 21200, color: '#c87b46', note: '維布布三大首都 6 間米其林名店＋16 間順路食堂＋3 晚泡麵平衡' },
+  { id: 'meals', label: '20 日餐食（9 餐米其林＋3 晚泡麵）', single: 21200, color: '#c87b46', note: '33 間全程不重複餐館（含 PHO 100、帝國咖啡廳、Stand25 等 9 餐米其林）＋3 晚泡麵平衡' },
   { id: 'transit', label: '全程大眾運輸＆遊船', single: 12800, color: '#1d4d6b', note: 'ÖBB/ČD 早鳥、城市票、聖沃夫岡渡船、瓦豪 DDSG 船、Bolt' },
   { id: 'tickets', label: '門票＆維也納音樂會', single: 7000, color: '#2b5e46', note: '金色大廳音樂會、溫泉、國王湖、鹽礦、要塞、城堡、KHM' },
   { id: 'misc', label: '保險・eSIM・雜支', single: 4500, color: '#517862', note: '申根旅平險＋歐洲高速 eSIM（旅拍與伴手禮另計）' },

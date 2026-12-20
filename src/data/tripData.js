@@ -641,7 +641,7 @@ export const DAYS = [
     "stay": "P1",
     "blocks": [
       {
-        "text": "**09:30** 搭 22 號電車上山，漫步幾乎零團客的彩色童話秘境巷**新世界（Nový Svět）**與城堡北側鹿護城河步道，接著下山順吃老城午餐（或點上方按鈕切換成**卡羅維瓦利溫泉小鎮一日遊**，從 B&B 走 3 分即到 Florenc 巴士站超方便！）。",
+        "text": "**09:30** 搭 22 號電車上山，漫步幾乎零團客的彩色童話秘境巷**新世界（Nový Svět）**與城堡北側鹿護城河步道。**12:30** 搭電車 12 分赴 Smíchov 吃米其林必比登 **PHO 100** 現磨鮮米牛肉河粉（連吃多日歐餐後超解膩！亦可點上方按鈕切換成**卡羅維瓦利溫泉小鎮一日遊**，從 B&B 走 3 分即到 Florenc 巴士站超方便！）。",
         "sources": []
       },
       {
@@ -657,7 +657,7 @@ export const DAYS = [
     ],
     "source": null,
     "meals": [
-      "EX-P2",
+      "mich-p-pho100",
       "mich-p-imperial"
     ]
   },
@@ -1028,6 +1028,7 @@ export const MEALS = {
   "V-R2": {
     "name": "Reinthaler's Beisl（4.6★ 維也納經典炸排小館）",
     "dishPhoto": "./images/food/schnitzel.jpg",
+    "venuePhoto": "./images/venues/reinthalers.jpg",
     "url": "https://www.reinthalersbeisl.com/",
     "when": "4/27 週二晚餐 · 約 NT$550–750",
     "info": "【4.6★ · 老城口碑 Beisl · 酥脆不油膩】汰換偏油擁擠的網紅店！位在老城 Dorotheergasse，小牛與豬肉炸排皆拍打薄脆不吸油、微酸洋芋沙拉口碑極佳，飯後順逛市政廳夜景零折返。",
@@ -1142,6 +1143,7 @@ export const MEALS = {
   "B-R3": {
     "name": "Kisharang Étkezde（聖殿旁阿嬤小廚房）",
     "dishPhoto": "./images/food/kisharang.jpg",
+    "venuePhoto": "./images/venues/kisharang.jpg",
     "url": "https://kisharang.hu/",
     "when": "5/2 週日午餐 · 約 NT$300–450",
     "info": "【4.5★ · 在地家庭小館 · 動線正中】聖史蒂芬聖殿步行 3 分鐘，往國會大廈與遊船碼頭必經路上！家庭式匈牙利燉肉與湯品口碑爆棚，11:30 或 17:30 錯峰幾乎免等。",
@@ -1164,6 +1166,7 @@ export const MEALS = {
   "S-R1": {
     "name": "Augustiner Bräustübl Mülln（修道院啤酒大廳）",
     "dishPhoto": "./images/food/augustiner.jpg",
+    "venuePhoto": "./images/venues/augustiner_hall.jpg",
     "url": "https://www.augustinerbier.at/en/",
     "when": "5/3 晚餐 · 約 NT$350–550",
     "info": "【4.6★ · 2,400 席超大花園 · 河岸順路】從米拉貝爾花園過河漫步 10 分鐘即達！室內 900＋戶外 1,500 席永遠有位，自己挑美食街烤豬腳、烤雞、蝴蝶餅配木桶現拉啤酒，高 CP 值又好玩！",
@@ -1278,6 +1281,7 @@ export const MEALS = {
   "P-R1": {
     "name": "Lokál Dlouhááá（4.6★ 現煮正統捷克餐酒館）",
     "dishPhoto": "./images/food/svickova.jpg",
+    "venuePhoto": "./images/venues/lokal_dlouha.jpg",
     "url": "https://lokal-dlouha.ambi.cz/en/",
     "when": "5/8 週六晚餐 · 約 NT$350–500",
     "info": "【4.6★ · 與 Kantýna 同集團 · 飯店走 8 分】告別保溫燈自助餐！堅持當日小農食材現點現煮、絕不用半成品，奶油燉牛肉 Svíčková 清爽帶有蔬菜自然甜味，配精準現拉槽裝皮爾森生啤零失誤！",
@@ -1300,6 +1304,7 @@ export const MEALS = {
   "P-R2": {
     "name": "Kantýna（布拉格傳奇肉舖大食堂）",
     "dishPhoto": "./images/food/kantyna.jpg",
+    "venuePhoto": "./images/venues/kantyna_hall.jpg",
     "url": "https://www.kantyna.ambi.cz/en/",
     "when": "5/9 週日傍晚 · 約 NT$400–650",
     "info": "【4.6★ · 現場直接候位 · 飯店走 7 分】百年銀行改建的捷克肉舖大食堂！拿紙卡現點現切烤豬肉、嫩牛排與湯品，14:00–16:30 錯峰幾乎免排隊，大口吃肉超爽快！",
@@ -2418,12 +2423,12 @@ export const HOURLY = {
     },
     {
       "time": "12:30",
-      "title": "老城廣場旁鑄幣廠名館 Mincovna 午餐",
-      "detail": "從新世界秘境巷下山逛老城，於老城廣場北側 4.6★ Mincovna 享平日午間特餐或紅酒慢燉牛頰（完全不踩觀光雷店；若切卡羅維瓦利則於溫泉河岸用餐）。",
+      "title": "米其林必比登越式河粉午餐：PHO 100（河內現磨米河粉）",
+      "detail": "從新世界／小城搭 20 或 12 號電車 12 分抵 Smíchov！由米其林一星 Taro 團隊打造的必比登河粉神店，隔夜慢熬牛骨高湯配每日現磨滑嫩米河粉與酥炸油條（現場直接入座、翻桌快；飯後搭地鐵 B 線僅 8 分直達市民會館與火藥塔！）。",
       "meals": [
-        "EX-P2"
+        "mich-p-pho100"
       ],
-      "cost": "約 320–480 CZK／人（約 NT$450–670）"
+      "cost": "約 245–340 CZK／人（約 NT$345–480）"
     },
     {
       "time": "14:15",

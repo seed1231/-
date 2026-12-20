@@ -1,11 +1,11 @@
-// Daily on-route lunch & dinner cards so every single lunch/dinner across all 22 days
-// has its own unique non-duplicate restaurant, photo, price range, dishes & Google Maps link.
+// Daily on-route lunch & dinner cards — EVERY restaurant has BOTH verified dishPhoto & venuePhoto!
 
 export const EXTRA_MEALS = {
   'EX-V1': {
     city: '維也納',
     name: 'Bitzinger Würstelstand Albertina（歌劇院百年香腸攤）',
     dishPhoto: './images/food/vienna_bitzinger.jpg',
+    venuePhoto: './images/venues/bitzinger_vienna.jpg',
     url: 'https://www.bitzinger-wien.at/en/wuerstelstaende/',
     when: '4/28 週三 17:30 晚餐 · 約 €8–12（NT$280–420）',
     info: '【4.5★ · 維也納國家歌劇院轉角 1 分鐘】金色大廳音樂會開演前最經典道地的輕食晚餐！現煎爆汁起司香腸配黑麥麵包與現磨辣根，吃飽剛好步行 7 分進音樂廳。',
@@ -20,7 +20,8 @@ export const EXTRA_MEALS = {
   'EX-B1': {
     city: '布達佩斯',
     name: '布達佩斯中央市場二樓熟食區（Fakanál / Lángos）',
-    dishPhoto: './images/food/bp_langos.jpg',
+    dishPhoto: './images/food/bp_langos_dish.jpg',
+    venuePhoto: './images/food/bp_langos.jpg',
     url: 'https://piaconline.hu/en/nagycsarnok/',
     when: '4/29 週四 13:15 午餐 · 約 3,500–5,500 HUF（NT$320–500）',
     info: '【4.5★ · 百年鐵藝市集二樓 · 抵步首餐】從飯店搭地鐵或電車 10 分鐘即達中央市場，先上二樓現點熱騰騰起司酸奶炸餅 Lángos 配紅椒牛肉湯，一樓順手買鵝肝醬與辣椒粉伴手禮。',
@@ -35,7 +36,8 @@ export const EXTRA_MEALS = {
   'EX-B2': {
     city: '布達佩斯',
     name: 'Paprika Vendéglő（4.6★ 英雄廣場旁經典紅椒餐館）',
-    dishPhoto: './images/food/bp_paprika.jpg',
+    dishPhoto: './images/food/bp_paprika_dish.jpg',
+    venuePhoto: './images/food/bp_paprika.jpg',
     url: 'https://paprikavendeglo.hu/en/',
     when: '4/30 週五 11:30 午餐 · 約 4,500–6,500 HUF（NT$420–600）',
     info: '【4.6★ · 英雄廣場＆塞切尼溫泉走 6 分】泡完溫泉逛城市公園最順路的超高人氣木質傳統小館！份量豪邁、烤鴨腿與紅椒燉雞口碑極佳，11:30 剛開門入座免久候。',
@@ -50,7 +52,8 @@ export const EXTRA_MEALS = {
   'EX-B3': {
     city: '布達佩斯',
     name: 'Menza Étterem（李斯特廣場復古餐酒館）',
-    dishPhoto: './images/food/bp_menza.jpg',
+    dishPhoto: './images/food/bp_menza_dish.jpg',
+    venuePhoto: './images/food/bp_menza.jpg',
     url: 'https://menzaetterem.hu/en/',
     when: '5/2 週日 18:30 晚餐 · 約 5,500–7,800 HUF（NT$500–720）',
     info: '【4.5★ · 安德拉什大街林蔭廣場 · 西站走 10 分】1970 年代摩登復古設計的布達佩斯人氣餐酒館，逛完西站百年麥當勞後散步過來吃告別晚餐，氣氛時髦又好訂。',
@@ -66,6 +69,7 @@ export const EXTRA_MEALS = {
     city: '薩爾茲堡',
     name: 'Bärenwirt（1663 薩爾茲堡百年烤雞名館）',
     dishPhoto: './images/food/sbg_baerenwirt.jpg',
+    venuePhoto: './images/venues/baerenwirt.jpg',
     url: 'https://www.baerenwirt-salzburg.at/',
     when: '5/4 週二 17:45 晚餐 · 約 €17–24（NT$595–840）',
     info: '【4.6★ · 逾 360 年歷史 · 河岸老館】從國王湖搭 840 公車返抵薩爾茲堡後的完美慰勞餐！在地人公認全城最強的酥脆奧地利炸烤雞（Backhendl），份量足又不油膩。',
@@ -81,6 +85,7 @@ export const EXTRA_MEALS = {
     city: '薩爾茲堡',
     name: 'Zwettler’s Wirtshaus（老城核心傳統奧地利酒館）',
     dishPhoto: './images/food/sbg_zwettlers.jpg',
+    venuePhoto: './images/venues/zwettlers.jpg',
     url: 'https://www.zwettlers.com/',
     when: '5/6 週四 19:30 晚餐 · 約 €18–25（NT$630–875）',
     info: '【4.6★ · 老城心臟 Kaigasse · 賞要塞夜景零折返】從聖沃夫岡湖區返抵薩爾茲堡後，直接在老城溫馨木質酒館吃正統奧地利熱菜，餐後散步 3 分鐘即抵薩爾察赫河岸拍點燈要塞！',
@@ -96,6 +101,7 @@ export const EXTRA_MEALS = {
     city: '庫倫洛夫',
     name: 'Krčma Šatlava（庫倫洛夫百年地窖炭烤餐廳）',
     dishPhoto: './images/food/ck_satlava.jpg',
+    venuePhoto: './images/venues/ck_satlava.jpg',
     url: 'https://www.satlava.cz/en/',
     when: '5/7 週五 12:30 午餐 · 約 380–550 CZK（NT$530–770）',
     info: '【4.6★ · 旅伴指定地窖餐廳 · 老城廣場 2 分】深藏在 14 世紀古石地窖裡的超人氣明火炭烤餐館！開放式烤爐原木直火炙烤豬肋排與豬腳，香氣撲鼻、氛圍滿分。',
@@ -110,7 +116,8 @@ export const EXTRA_MEALS = {
   'EX-P1': {
     city: '布拉格',
     name: 'U Glaubiců（小城廣場百年拱頂地窖餐館）',
-    dishPhoto: './images/food/prg_uglaubicu.jpg',
+    dishPhoto: './images/food/prg_uglaubicu_dish.jpg',
+    venuePhoto: './images/food/prg_uglaubicu.jpg',
     url: 'https://www.uglaubicu.com/en/',
     when: '5/9 週日 12:00 午餐 · 約 320–480 CZK（NT$450–670）',
     info: '【4.6★ · 小城廣場聖尼古拉教堂旁 2 分】逛完華倫斯坦花園正順路的百年石砌拱頂酒館！觀光核心區少見的親民良心價，現烤油封鴨與全城最平價的新鮮槽裝皮爾森生啤。',
@@ -122,40 +129,27 @@ export const EXTRA_MEALS = {
     orderTip: '下樓進入古老石砌地窖區最涼爽有氣氛，12:00 前抵達通常免排隊！',
     mapQuery: 'U Glaubicu Malostranske namesti 266 Prague',
   },
-  'EX-P2': {
-    city: '布拉格',
-    name: 'Mincovna（4.6★ 老城廣場旁捷克鑄幣廠餐館）',
-    dishPhoto: './images/food/prg_mincovna.jpg',
-    url: 'https://www.restauracemincovna.cz/en/',
-    when: '5/12 週三 12:30 午餐 · 約 380–540 CZK（NT$530–755）',
-    info: '【4.6★ · 老城廣場北側 1 分鐘 · 絕不踩雷】從新世界秘境巷下山逛老城的最佳午餐站！改建自歷史鑄幣廠、裝潢摩登明亮，平日午間主餐只要 230–320 CZK，CP 值超高。',
-    dishes: [
-      { name: 'Hovězí líčka na červeném víně（紅酒慢燉牛頰）', note: '軟嫩化口配綿密奶油薯泥｜約 395 CZK' },
-      { name: 'Denní obědové menu（平日午間主廚特餐）', note: '週三限定現煮熱菜＋例湯超划算｜約 250–310 CZK' },
-      { name: 'Kynutý borůvkový knedlík（波希米亞熱藍莓包子）', note: '淋上熱奶油與乳酪碎，經典必試｜約 185 CZK' },
-    ],
-    orderTip: '離老城廣場僅 50 公尺卻完全不是觀光雷店，官網可提前預約 12:30 座位。',
-    mapQuery: 'Restaurace Mincovna Staromestske namesti 930 Prague',
-  },
   'EX-V2': {
     city: '維也納',
     name: 'Nordsee Wien Hbf（中央車站現煎海鮮輕食）',
     dishPhoto: './images/food/wien_nordsee.jpg',
+    venuePhoto: './images/venues/nordsee_wien.jpg',
     url: 'https://www.nordsee.com/at/',
     when: '5/13 週四 13:15 午餐 · 約 €10–14（NT$350–490）',
-    info: '【4.3★ · Wien Hbf 站內美食街 · 快速零折返】搭跨國火車抵維也納寄放完行李後，直接在中央車站換換口味吃德奧超人氣海鮮速食！現煎鮭魚與酥炸鱈魚排清爽無負擔，準時接 15:00 藝術史博物館。',
+    info: '【4.3★ · Wien Hbf 站內美食街 · 快速零折返】搭跨國火車抵維也納寄放完行李後，直接在中央車站換換口味吃德奧超人氣海鮮速食！現煎鮭魚與酥炸魚排清爽無負擔，準時接 15:00 藝術史博物館。',
     dishes: [
       { name: 'Bremer / Backfisch Baguette（酥炸鮮魚排塔塔醬堡）', note: '外脆內嫩、德奧車站必買人氣王｜約 €5.5' },
       { name: 'Gegrilltes Lachsfilet（香煎鮭魚排配香草馬鈴薯）', note: '現煎熱騰騰、旅途後半段解膩首選｜約 €12.9' },
       { name: 'Kartoffelsalat（奧地利微酸洋芋沙拉）', note: '配炸魚排剛剛好｜約 €3.9' },
     ],
-    orderTip: '就在 Wien Hbf 地下商場 BahnhofCity 內，免預約、5 分鐘就能取餐開吃！',
+    orderTip: '就在 Wien Hbf 地下商場 BahnhofCity 內，現場點餐 5 分鐘就能取餐開吃！',
     mapQuery: 'NORDSEE Wien Hauptbahnhof',
   },
   'EX-W1': {
     city: '瓦豪河谷',
     name: 'Rathauskeller Melk（梅爾克市政廳百年老街餐館）',
     dishPhoto: './images/food/melk_apricot.jpg',
+    venuePhoto: './images/venues/melk_rathauskeller.jpg',
     url: 'https://www.rathauskeller-melk.at/',
     when: '5/14 週五 12:15 午餐 · 約 €16–22（NT$560–770）',
     info: '【4.5★ · 梅爾克老城廣場正中 · 往碼頭必經】參觀完金色梅爾克修道院走下老街即達！在百年文藝復興老屋裡吃多瑙河鮮魚與瓦豪河谷特產「杏桃餃」，吃飽漫步 8 分登 DDSG 遊船。',
