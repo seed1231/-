@@ -333,6 +333,26 @@
   white-space: nowrap;
 }
 
+.brochure-rail-current {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: 999px;
+  background: var(--brand-deep, #102e28);
+  color: #fffef8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(16, 46, 40, 0.2);
+}
+
+.brochure-rail-current strong {
+  color: var(--brand-gold, #e9d6a5);
+  font-family: var(--font-mono);
+}
+
 .brochure-rail-pills {
   display: flex;
   align-items: center;

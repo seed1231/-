@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AirplaneTilt,
   ArrowRight,
@@ -86,30 +86,64 @@ export function FullTourBrochure({
   onOpenPlaceInGoogleMap,
 }) {
   const [visibleDay, setVisibleDay] = useState(0);
+  const railPillsRef = useRef(null);
+  const pillRefs = useRef([]);
 
+  // Exact rAF scroll-spy: deterministically tracks which Day article is currently in view (works on tall mobile cards!)
   useEffect(() => {
-    const sections = document.querySelectorAll('.brochure-day-article');
-    if (!sections.length) return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const hit = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (hit) {
-          const idx = Number(hit.target.getAttribute('data-day-idx'));
-          if (!Number.isNaN(idx)) setVisibleDay(idx);
+    let rafId = 0;
+    const syncActiveDay = () => {
+      rafId = 0;
+      const sections = document.querySelectorAll('.brochure-day-article');
+      if (!sections.length) return;
+      const anchorY = Math.min(180, window.innerHeight * 0.24);
+      let activeIdx = 0;
+      sections.forEach((el, i) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY) {
+          activeIdx = i;
         }
-      },
-      { rootMargin: '-22% 0px -60% 0px', threshold: [0.05, 0.25] }
-    );
-    sections.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      });
+      setVisibleDay((prev) => (prev === activeIdx ? prev : activeIdx));
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(syncActiveDay);
+    };
+
+    syncActiveDay();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
-  const scrollToSection = (id) => {
+  // Automatically scroll the horizontal Day 1..22 rail so the active day pill is ALWAYS visible & centered
+  useEffect(() => {
+    const rail = railPillsRef.current;
+    const activeBtn = pillRefs.current[visibleDay];
+    if (!rail || !activeBtn) return;
+    const targetLeft = Math.max(
+      0,
+      activeBtn.offsetLeft - rail.clientWidth / 2 + activeBtn.offsetWidth / 2
+    );
+    rail.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  }, [visibleDay]);
+
+  const scrollToSection = (id, dayIdx) => {
+    if (typeof dayIdx === 'number') setVisibleDay(dayIdx);
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el) return;
+    const railEl = document.getElementById('brochure-daily');
+    const railH = railEl ? railEl.getBoundingClientRect().height : 56;
+    const top = window.scrollY + el.getBoundingClientRect().top - railH - 14;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   };
+
+  const currentVisibleDayObj = getCurrentDay(visibleDay);
 
   return (
     <div className="brochure-page page-view-padded">
@@ -271,21 +305,27 @@ export function FullTourBrochure({
         </div>
       </section>
 
-      {/* 3. Sticky Day 1..22 Quick-Jump Rail */}
+      {/* 3. Sticky Day 1..22 Quick-Jump Rail (Live Scroll-Synced Current Day Badge + Auto-Centering Pills) */}
       <div id="brochure-daily" className="brochure-sticky-rail" role="navigation" aria-label="22 天快速跳轉列">
         <div className="shell brochure-rail-inner">
-          <span className="brochure-rail-label">DAILY TOUR</span>
-          <div className="brochure-rail-pills">
+          <span className="brochure-rail-current" aria-live="polite">
+            <strong>D{visibleDay + 1}</strong>
+            <span>{currentVisibleDayObj.day} {currentVisibleDayObj.city}</span>
+          </span>
+          <div ref={railPillsRef} className="brochure-rail-pills">
             {DAYS.map((_, idx) => {
               const d = getCurrentDay(idx);
               const active = visibleDay === idx;
               return (
                 <button
                   key={d.id}
+                  ref={(el) => {
+                    pillRefs.current[idx] = el;
+                  }}
                   type="button"
                   className={`brochure-day-pill ${active ? 'is-active' : ''}`}
                   aria-current={active ? 'location' : undefined}
-                  onClick={() => scrollToSection(`brochure-day-${idx + 1}`)}
+                  onClick={() => scrollToSection(`brochure-day-${idx + 1}`, idx)}
                 >
                   <strong>Day {idx + 1}</strong>
                   <small>{d.day}</small>
