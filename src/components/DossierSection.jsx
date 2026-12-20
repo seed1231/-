@@ -7,10 +7,14 @@ import {
   Bed,
   ForkKnife,
   Footprints,
+  Gift,
+  Info,
   MapPin,
   MapPinLine,
+  SuitcaseRolling,
 } from '@phosphor-icons/react';
 import { MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
+import { SOUVENIRS, SOUVENIR_COUNTRIES, SOUVENIR_GUIDES } from '../data/souvenirs';
 import { STAY_TO_PLACE_ID } from '../data/geoPlaces';
 import { buildWalkUrl } from './StayCard';
 import { BudgetVisualizer } from './BudgetVisualizer';
@@ -65,6 +69,7 @@ export function DossierSection({
     onTabChange?.(next);
   };
   const [cityFilter, setCityFilter] = useState('全部');
+  const [souvenirCountry, setSouvenirCountry] = useState('全部');
   const sectionRef = useRef(null);
 
   const stayEntries = useMemo(() => Object.entries(STAYS), []);
@@ -77,6 +82,14 @@ export function DossierSection({
       }))
       .filter((m) => cityFilter === '全部' || m.city === cityFilter);
   }, [cityFilter]);
+
+  const souvenirEntries = useMemo(
+    () =>
+      souvenirCountry === '全部'
+        ? SOUVENIRS
+        : SOUVENIRS.filter((s) => s.country === souvenirCountry),
+    [souvenirCountry]
+  );
 
   useGSAP(
     () => {
@@ -94,7 +107,7 @@ export function DossierSection({
         }
       );
     },
-    { scope: sectionRef, dependencies: [activeTab, cityFilter, reducedMotion] }
+    { scope: sectionRef, dependencies: [activeTab, cityFilter, souvenirCountry, reducedMotion] }
   );
 
   return (
@@ -103,14 +116,14 @@ export function DossierSection({
         <div className="dossier-header">
           <div>
             <h1 id="dossier-title" className="section-title">
-              住宿與餐桌檔案
+              住宿、餐桌與伴手禮檔案
             </h1>
             <p className="section-sub">
-              19 晚高分精選住宿估約 NT$50,450（平均約 NT$2,655／晚，全落於 NT$2,100–3,200、評價 8.4–9.6★ 且全可免費取消；含機票 NT$33,153 之 22 天總旅費約 NT$10.3 萬／人），搭配 16 間「平價不排長隊 × 嚴格順路」在地餐館（含布拉格 NT$500 平價米其林必比登午間菜單）。
+              19 晚高分精選住宿估約 NT$50,450（平均約 NT$2,655／晚，全落於 NT$2,100–3,200、評價 8.4–9.6★ 且全可免費取消；含機票 NT$33,153 之 22 天總旅費約 NT$10.3 萬／人），搭配 16 間順路在地餐館與 16 項四國必買伴手禮指南。
             </p>
           </div>
 
-          <div className="dossier-tabs" role="tablist" aria-label="切換住宿或餐飲清單">
+          <div className="dossier-tabs" role="tablist" aria-label="切換住宿、餐飲或伴手禮清單">
             <button
               type="button"
               role="tab"
@@ -119,7 +132,7 @@ export function DossierSection({
               onClick={() => setActiveTab('stays')}
             >
               <Bed size={16} weight="regular" aria-hidden="true" />
-              <span>精選住宿（6 間 · 19 晚）</span>
+              <span>精選住宿（6）</span>
             </button>
             <button
               type="button"
@@ -129,7 +142,17 @@ export function DossierSection({
               onClick={() => setActiveTab('meals')}
             >
               <ForkKnife size={16} weight="regular" aria-hidden="true" />
-              <span>在地順路餐桌（16 間）</span>
+              <span>順路餐桌（16）</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'souvenirs'}
+              className={`dossier-tab ${activeTab === 'souvenirs' ? 'is-active' : ''}`}
+              onClick={() => setActiveTab('souvenirs')}
+            >
+              <Gift size={16} weight="regular" aria-hidden="true" />
+              <span>必買伴手禮（{SOUVENIRS.length}）</span>
             </button>
           </div>
         </div>
@@ -241,7 +264,7 @@ export function DossierSection({
               );
             })}
           </div>
-        ) : (
+        ) : activeTab === 'meals' ? (
           <div className="meals-panel">
             <div className="city-filter-bar" role="group" aria-label="依城市篩選餐廳">
               {CITY_FILTERS.map((city) => (
@@ -348,6 +371,81 @@ export function DossierSection({
                   </article>
                 );
               })}
+            </div>
+          </div>
+        ) : (
+          <div className="souvenirs-panel">
+            {/* Practical Customs, Tax-Free & Holiday Closure Cheat Sheet */}
+            <div className="souvenir-guide-grid">
+              {SOUVENIR_GUIDES.map((g) => (
+                <div key={g.title} className="souvenir-guide-box">
+                  <div className="sgb-head">
+                    <Info size={16} weight="bold" aria-hidden="true" />
+                    <strong>{g.title}</strong>
+                  </div>
+                  <p>{g.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="city-filter-bar" role="group" aria-label="依國家篩選伴手禮">
+              {SOUVENIR_COUNTRIES.map((country) => (
+                <button
+                  key={country}
+                  type="button"
+                  className={`filter-chip ${souvenirCountry === country ? 'is-active' : ''}`}
+                  aria-pressed={souvenirCountry === country}
+                  onClick={() => setSouvenirCountry(country)}
+                >
+                  {country}
+                </button>
+              ))}
+            </div>
+
+            <div className="souvenirs-grid">
+              {souvenirEntries.map((item) => (
+                <article key={item.id} className="souvenir-card dossier-item">
+                  <div className="souvenir-card-top">
+                    <span className="meal-city-badge">
+                      {item.country} · {item.city}
+                    </span>
+                    <span className="souvenir-luggage-pill">
+                      <SuitcaseRolling size={12} weight="bold" aria-hidden="true" />
+                      <span>{item.luggage}</span>
+                    </span>
+                  </div>
+
+                  <h3>{item.name}</h3>
+                  <small className="souvenir-en">{item.en}</small>
+                  <p className="souvenir-price">{item.price}</p>
+
+                  <div className="souvenir-where-box">
+                    <div>
+                      <strong>順路採買：</strong>
+                      <span>{item.where}</span>
+                    </div>
+                    <div>
+                      <strong>建議時機：</strong>
+                      <span>{item.dayHint}</span>
+                    </div>
+                  </div>
+
+                  <p className="souvenir-tip">{item.tip}</p>
+
+                  <div className="souvenir-card-foot">
+                    <a
+                      href={googleMapSearch(item.mapQuery)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-ext-link"
+                    >
+                      <MapPin size={13} weight="fill" aria-hidden="true" />
+                      <span>Google Maps 採買點</span>
+                      <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         )}

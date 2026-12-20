@@ -1822,6 +1822,157 @@ html.header-is-hidden .brochure-sticky-rail {
   }
 }
 
+/* =====================================================================
+   16. Dossier Souvenir & Shopping Guide Panel
+   ===================================================================== */
+.souvenir-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+
+.souvenir-guide-box {
+  padding: 0.95rem 1.05rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-left: 3.5px solid var(--copper);
+}
+
+.sgb-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--forest);
+  font-size: 0.86rem;
+  margin-bottom: 0.36rem;
+}
+
+.sgb-head svg {
+  color: var(--copper);
+  flex-shrink: 0;
+}
+
+.souvenir-guide-box p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.souvenirs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.05rem;
+  margin-top: 1rem;
+}
+
+.souvenir-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.2rem;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 10px 26px -20px rgba(16, 46, 40, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.souvenir-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--forest);
+}
+
+.souvenir-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+
+.souvenir-luggage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background: rgba(16, 46, 40, 0.08);
+  color: var(--forest);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.souvenir-card h3 {
+  margin: 0 0 0.14rem;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.souvenir-en {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.souvenir-price {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--copper);
+}
+
+.souvenir-where-box {
+  padding: 0.58rem 0.72rem;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: var(--ink);
+  margin-bottom: 0.65rem;
+}
+
+.souvenir-where-box strong {
+  color: var(--pine);
+}
+
+.souvenir-tip {
+  margin: 0 0 0.85rem;
+  font-size: 0.81rem;
+  line-height: 1.6;
+  color: var(--muted);
+  flex: 1 1 auto;
+}
+
+.souvenir-card-foot {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1024px) {
+  .souvenir-guide-grid,
+  .souvenirs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .souvenir-guide-grid,
+  .souvenirs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .terrain-preview-foot {
   display: flex;
   flex-wrap: wrap;
