@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Train } from '@phosphor-icons/react';
-import { alpineAudio } from '../utils/alpineAudio';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -114,7 +113,6 @@ export function StationSplitFlap({ onJumpToDay, reducedMotion }) {
   const handleSelectLeg = (idx) => {
     setSelectedLeg(idx);
     setFlipTick((n) => n + 1);
-    alpineAudio.playChime(440 + idx * 55);
   };
 
   return (

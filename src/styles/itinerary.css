@@ -10,24 +10,30 @@
   padding-top: var(--header-h);
 }
 
-/* Sticky Date Scrubber Bar */
+/* Non-sticky intro header above the slim sticky date scrubber (maximizes mobile reading viewport) */
+.date-bar-intro {
+  background: var(--paper);
+  padding: 16px 0 8px;
+}
+
+/* Slim Sticky Date Scrubber Bar */
 .date-bar-sticky {
   position: sticky;
   top: var(--header-h);
   z-index: 35;
-  background: rgba(245, 245, 235, 0.94);
+  background: rgba(245, 245, 235, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
-  padding: 18px 0 14px;
+  padding: 10px 0 9px;
 }
 
 .date-bar-top {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 14px;
+  gap: 12px;
+  margin-bottom: 0;
   flex-wrap: wrap;
 }
 
@@ -1620,27 +1626,77 @@
   }
 }
 
-@media (max-width: 760px) {
-  .date-bar-sticky {
-    padding: 12px 0 10px;
+@media (max-width: 820px) {
+  .date-bar-intro {
+    padding: 10px 0 4px;
   }
 
-  .timezone-note {
+  .date-bar-top {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .date-bar-heading .section-title {
+    font-size: 1.25rem;
+  }
+
+  .date-jump-select {
+    min-height: 36px;
+    padding: 0.25rem 0.52rem;
+    font-size: 0.82rem;
+  }
+
+  .date-bar-sticky {
+    padding: 6px 0 5px;
+  }
+
+  .timezone-note,
+  .date-jump-label span {
     display: none;
   }
 
   .date-scrubber {
-    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
     gap: 5px;
   }
 
   .scrubber-arrow {
-    min-height: 54px;
+    min-height: 44px;
+  }
+
+  .date-strip {
+    gap: 5px;
+    padding-bottom: 0;
+    scrollbar-width: none;
+  }
+
+  .date-strip::-webkit-scrollbar {
+    display: none;
   }
 
   .date-pill {
-    flex-basis: 64px;
-    min-height: 56px;
+    flex: 0 0 60px;
+    min-height: 44px;
+    padding: 0.2rem 0.28rem;
+  }
+
+  .date-pill strong {
+    font-size: 0.86rem;
+  }
+
+  .date-pill span {
+    display: none;
+  }
+
+  .date-pill small {
+    margin-top: 1px;
+    font-size: 0.65rem;
+    max-width: 54px;
+  }
+
+  .itinerary-grid {
+    padding-top: 16px;
+    gap: 20px;
   }
 
   .transit-blueprint-grid,
@@ -2134,13 +2190,60 @@
 
 @media (max-width: 820px) {
   .m3-back-top-fab {
-    right: 14px;
-    bottom: 78px;
+    right: 12px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    min-height: 40px;
+    padding: 0 0.85rem;
   }
 
   .day-masthead-top {
     align-items: flex-start;
   }
+}
+
+/* Compact Continuation Stay Card (續住精簡版) */
+.stay-card.is-continuation {
+  padding: 0.95rem 1.05rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-left: 3.5px solid var(--pine);
+}
+
+.stay-cont-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.stay-badge.is-cont {
+  padding: 0.16rem 0.56rem;
+  border-radius: 999px;
+  background: rgba(43, 94, 70, 0.11);
+  color: var(--forest);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.stay-name.is-cont {
+  margin: 0 0 0.24rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.stay-cont-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.65rem;
+}
+
+.stay-actions.is-cont {
+  margin-top: 0;
+  gap: 0.42rem;
 }
 
 .hourly-cost-pill {

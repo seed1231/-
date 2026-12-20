@@ -20,7 +20,13 @@ export function buildWalkUrl(stay) {
   return `https://www.google.com/maps/dir/?${query.toString()}`;
 }
 
-export function StayCard({ stayCode, stay, onOpenPlaceInGoogleMap, onAnnounce }) {
+export function StayCard({
+  stayCode,
+  stay,
+  isContinuation = false,
+  onOpenPlaceInGoogleMap,
+  onAnnounce,
+}) {
   const [copied, setCopied] = useState(false);
 
   if (!stay) return null;
@@ -38,6 +44,64 @@ export function StayCard({ stayCode, stay, onOpenPlaceInGoogleMap, onAnnounce })
     }
   };
 
+  // Ultra-compact continuation card for consecutive nights (續住精簡版，不重複展開飯店詳情)
+  if (isContinuation) {
+    return (
+      <section className="stay-card is-continuation" aria-label="今晚續住">
+        <div className="stay-cont-head">
+          <span className="stay-badge is-cont">
+            <Bed size={14} weight="fill" aria-hidden="true" />
+            <span>續住 · {stay.city}</span>
+          </span>
+          <span className="stay-dates">{stay.dates}</span>
+        </div>
+
+        <h3 className="stay-name is-cont">{stay.name}</h3>
+        <div className="stay-cont-meta">
+          <Footprints size={14} weight="regular" aria-hidden="true" />
+          <span>
+            {stay.station} · {stay.walk}
+          </span>
+        </div>
+
+        <div className="stay-actions is-cont">
+          {placeId && onOpenPlaceInGoogleMap && (
+            <button
+              type="button"
+              className="copy-address-btn is-accent"
+              onClick={() => onOpenPlaceInGoogleMap(placeId)}
+            >
+              <MapPinLine size={13} weight="regular" aria-hidden="true" />
+              <span>地圖定位</span>
+            </button>
+          )}
+          <a
+            href={buildWalkUrl(stay)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-ext-link"
+          >
+            <span>步行路線</span>
+            <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
+          </a>
+          <button type="button" className="copy-address-btn" onClick={handleCopy}>
+            {copied ? (
+              <>
+                <Check size={13} weight="bold" aria-hidden="true" />
+                <span>已複製</span>
+              </>
+            ) : (
+              <>
+                <Copy size={13} weight="regular" aria-hidden="true" />
+                <span>複製地址</span>
+              </>
+            )}
+          </button>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="stay-card" aria-label="今晚住宿">
       {stay.photo && (
@@ -48,6 +112,7 @@ export function StayCard({ stayCode, stay, onOpenPlaceInGoogleMap, onAnnounce })
             width="640"
             height="360"
             loading="lazy"
+            decoding="async"
           />
           <span className="stay-photo-city">{stay.city}</span>
         </figure>

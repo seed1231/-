@@ -27,7 +27,8 @@ export function HeroScene({ reducedMotion }) {
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio, 2);
+    const isCompact = window.innerWidth <= 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1.4 : 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
@@ -132,8 +133,8 @@ export function HeroScene({ reducedMotion }) {
     auroraMesh.position.set(0, 0, -4.5);
     scene.add(auroraMesh);
 
-    // 2. Floating golden-hour bokeh light motes
-    const particleCount = reducedMotion ? 45 : 130;
+    // 2. Floating golden-hour bokeh light motes (lighter on mobile for smooth 60fps)
+    const particleCount = reducedMotion ? 45 : isCompact ? 55 : 130;
     const positions = new Float32Array(particleCount * 3);
     const scales = new Float32Array(particleCount);
     const phases = new Float32Array(particleCount);

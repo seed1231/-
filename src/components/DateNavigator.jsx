@@ -23,89 +23,97 @@ export function DateNavigator({ dayIndex, getCurrentDay, onSelectDay }) {
   }, [dayIndex]);
 
   return (
-    <div className="date-bar-sticky">
-      <div className="shell">
-        <div className="date-bar-top">
-          <div className="date-bar-heading">
-            <h2 id="itinerary-title" className="section-title">
-              每日行程
-            </h2>
-            <span className="day-counter" aria-live="polite">
-              DAY {String(dayIndex + 1).padStart(2, '0')} / {DAYS.length}
-            </span>
-          </div>
+    <>
+      {/* Non-sticky top header on mobile so scrolling frees ~100px+ extra vertical reading space */}
+      <div className="date-bar-intro">
+        <div className="shell">
+          <div className="date-bar-top">
+            <div className="date-bar-heading">
+              <h2 id="itinerary-title" className="section-title">
+                每日行程
+              </h2>
+              <span className="day-counter" aria-live="polite">
+                DAY {String(dayIndex + 1).padStart(2, '0')} / {DAYS.length}
+              </span>
+            </div>
 
-          <div className="date-bar-controls">
-            <span className="timezone-note">所有時間皆為當地時間</span>
-            <label className="date-jump-label">
-              <span>跳至日期</span>
-              <select
-                className="date-jump-select"
-                value={dayIndex}
-                onChange={(e) => onSelectDay(Number(e.target.value))}
-                aria-label="跳至指定旅行日期"
-              >
-                {DAYS.map((_, i) => {
-                  const d = getCurrentDay(i);
-                  return (
-                    <option key={d.id} value={i}>
-                      {d.day}（{d.weekday}）{d.city}
-                    </option>
-                  );
-                })}
-              </select>
-            </label>
-          </div>
-        </div>
-
-        <div className="date-scrubber">
-          <button
-            type="button"
-            className="scrubber-arrow"
-            disabled={dayIndex === 0}
-            onClick={() => onSelectDay(dayIndex - 1)}
-            aria-label="前一天"
-          >
-            <CaretLeft size={20} weight="regular" />
-          </button>
-
-          <div ref={stripRef} className="date-strip" role="tablist" aria-label="22 天旅行日期選擇">
-            {DAYS.map((_, i) => {
-              const d = getCurrentDay(i);
-              const isCurrent = i === dayIndex;
-              return (
-                <button
-                  key={d.id}
-                  ref={(el) => {
-                    btnRefs.current[i] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  aria-selected={isCurrent}
-                  aria-current={isCurrent ? 'date' : undefined}
-                  aria-label={`${d.day} 週${d.weekday}，${d.city}`}
-                  className={`date-pill ${isCurrent ? 'is-active' : ''}`}
-                  onClick={() => onSelectDay(i)}
+            <div className="date-bar-controls">
+              <span className="timezone-note">所有時間皆為當地時間</span>
+              <label className="date-jump-label">
+                <span>跳至日期</span>
+                <select
+                  className="date-jump-select"
+                  value={dayIndex}
+                  onChange={(e) => onSelectDay(Number(e.target.value))}
+                  aria-label="跳至指定旅行日期"
                 >
-                  <strong>{d.day}</strong>
-                  <span>週{d.weekday}</span>
-                  <small>{d.city}</small>
-                </button>
-              );
-            })}
+                  {DAYS.map((_, i) => {
+                    const d = getCurrentDay(i);
+                    return (
+                      <option key={d.id} value={i}>
+                        {d.day}（{d.weekday}）{d.city}
+                      </option>
+                    );
+                  })}
+                </select>
+              </label>
+            </div>
           </div>
-
-          <button
-            type="button"
-            className="scrubber-arrow"
-            disabled={dayIndex === DAYS.length - 1}
-            onClick={() => onSelectDay(dayIndex + 1)}
-            aria-label="後一天"
-          >
-            <CaretRight size={20} weight="regular" />
-          </button>
         </div>
       </div>
-    </div>
+
+      {/* Slim Sticky Scrubber Strip: ultra-compact (~52px) on mobile so 80% of screen remains scrollable */}
+      <div className="date-bar-sticky">
+        <div className="shell">
+          <div className="date-scrubber">
+            <button
+              type="button"
+              className="scrubber-arrow"
+              disabled={dayIndex === 0}
+              onClick={() => onSelectDay(dayIndex - 1)}
+              aria-label="前一天"
+            >
+              <CaretLeft size={18} weight="bold" />
+            </button>
+
+            <div ref={stripRef} className="date-strip" role="tablist" aria-label="22 天旅行日期選擇">
+              {DAYS.map((_, i) => {
+                const d = getCurrentDay(i);
+                const isCurrent = i === dayIndex;
+                return (
+                  <button
+                    key={d.id}
+                    ref={(el) => {
+                      btnRefs.current[i] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={isCurrent}
+                    aria-current={isCurrent ? 'date' : undefined}
+                    aria-label={`${d.day} 週${d.weekday}，${d.city}`}
+                    className={`date-pill ${isCurrent ? 'is-active' : ''}`}
+                    onClick={() => onSelectDay(i)}
+                  >
+                    <strong>{d.day}</strong>
+                    <span>週{d.weekday}</span>
+                    <small>{d.city}</small>
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              className="scrubber-arrow"
+              disabled={dayIndex === DAYS.length - 1}
+              onClick={() => onSelectDay(dayIndex + 1)}
+              aria-label="後一天"
+            >
+              <CaretRight size={18} weight="bold" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }

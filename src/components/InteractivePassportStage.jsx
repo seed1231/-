@@ -10,7 +10,6 @@ import {
   Stamp,
   Train,
 } from '@phosphor-icons/react';
-import { alpineAudio } from '../utils/alpineAudio';
 import { createCentralEuropeMapTexture, geoToWorld } from '../utils/centralEuropeMapTexture';
 
 // Exact 5:4 aspect ratio matching our Web Mercator Central Europe tile window
@@ -217,14 +216,12 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
   const handleSelectStop = (idx, pauseCruise = true) => {
     setActiveStopIdx(idx);
     if (pauseCruise) setAutoCruise(false);
-    alpineAudio.playChime(STOPS[idx].tone);
   };
 
   const handleSelectStamp = (stamp) => {
     setActiveStopIdx(stamp.stopIdx);
     setAutoCruise(false);
     setStampedCode(stamp.code);
-    alpineAudio.playChime(stamp.tone);
     window.setTimeout(() => setStampedCode(null), 460);
   };
 

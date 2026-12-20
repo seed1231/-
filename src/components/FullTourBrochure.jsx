@@ -24,6 +24,7 @@ import {
   DAY_PLACE_IDS,
   GEO_PLACES,
   KARLOVY_VARY_PLACE_IDS,
+  STAY_TO_PLACE_ID,
   buildFullDayGoogleMapsUrl,
 } from '../data/geoPlaces';
 import { DAILY_LANDMARKS, LANDMARKS, PHOTOS } from '../data/media';
@@ -407,39 +408,71 @@ export function FullTourBrochure({
 
                   <div className="brochure-schedule-wrap">
                     {(() => {
+                      const isContinuationStay =
+                        idx > 0 && Boolean(d.stay) && getCurrentDay(idx - 1)?.stay === d.stay;
                       const hotelSlotIdx = stay ? findHotelSlotIndex(schedule) : -1;
-                      const renderInlineStay = () => (
-                        <div className="bslot-inline-card is-stay">
-                          <div className="brochure-stay-summary is-horizontal is-minimal">
-                            {stay.photo && (
-                              <figure className="brochure-stay-thumb is-compact">
-                                <img src={stay.photo} alt={`${stay.name} 飯店實景`} loading="lazy" />
-                              </figure>
-                            )}
-                            <div className="bstay-body">
-                              <div className="bstay-head">
-                                <strong>{stay.name}</strong>
-                                <span>{stay.dates}</span>
-                              </div>
-                              <p className="bstay-price">{stay.price}</p>
-                              <div className="bstay-key-row">
-                                <span className="bstay-meta">
+                      const renderInlineStay = () => {
+                        if (isContinuationStay) {
+                          const stayPlaceId = d.stay ? STAY_TO_PLACE_ID[d.stay] : null;
+                          return (
+                            <div className="bslot-inline-card is-stay is-continuation">
+                              <div className="bstay-cont-line">
+                                <span className="bstay-cont-name">續住 {stay.name}</span>
+                                <span className="bstay-cont-walk">
                                   {stay.station} · {stay.walk}
                                 </span>
-                                <a
-                                  href={stay.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-ext-link"
-                                >
-                                  <span>查房</span>
-                                  <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
-                                </a>
+                                {stayPlaceId && onOpenPlaceInGoogleMap && (
+                                  <button
+                                    type="button"
+                                    className="bslot-pin-btn"
+                                    onClick={() => onOpenPlaceInGoogleMap(stayPlaceId)}
+                                  >
+                                    <MapPin size={12} weight="fill" aria-hidden="true" />
+                                    <span>座標</span>
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        }
+                        return (
+                          <div className="bslot-inline-card is-stay">
+                            <div className="brochure-stay-summary is-horizontal is-minimal">
+                              {stay.photo && (
+                                <figure className="brochure-stay-thumb is-compact">
+                                  <img
+                                    src={stay.photo}
+                                    alt={`${stay.name} 飯店實景`}
+                                    loading="lazy"
+                                    decoding="async"
+                                  />
+                                </figure>
+                              )}
+                              <div className="bstay-body">
+                                <div className="bstay-head">
+                                  <strong>{stay.name}</strong>
+                                  <span>{stay.dates}</span>
+                                </div>
+                                <p className="bstay-price">{stay.price}</p>
+                                <div className="bstay-key-row">
+                                  <span className="bstay-meta">
+                                    {stay.station} · {stay.walk}
+                                  </span>
+                                  <a
+                                    href={stay.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-ext-link"
+                                  >
+                                    <span>查房</span>
+                                    <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
+                                  </a>
+                                </div>
                               </div>
                             </div>
                           </div>
-                        </div>
-                      );
+                        );
+                      };
 
                       return (
                         <ol className="brochure-schedule-list">
@@ -561,18 +594,24 @@ export function FullTourBrochure({
                             );
                           })}
 
-                          {/* If consecutive stay night has no explicit check-in slot, append compact Tonight's Stay row at end of timeline */}
+                          {/* If consecutive stay night has no explicit check-in slot, append minimal 1-line Tonight's Stay row */}
                           {stay && hotelSlotIdx === -1 && (
                             <li className="bslot-stay-tail">
                               <time>今晚</time>
                               <div className="bslot-content">
-                                <div className="bslot-head-row">
-                                  <strong>
-                                    <span className="bslot-tag is-stay">住宿</span>
-                                    <span>續住 {stay.name}</span>
-                                  </strong>
-                                </div>
-                                {renderInlineStay()}
+                                {isContinuationStay ? (
+                                  renderInlineStay()
+                                ) : (
+                                  <>
+                                    <div className="bslot-head-row">
+                                      <strong>
+                                        <span className="bslot-tag is-stay">住宿</span>
+                                        <span>入住 {stay.name}</span>
+                                      </strong>
+                                    </div>
+                                    {renderInlineStay()}
+                                  </>
+                                )}
                               </div>
                             </li>
                           )}

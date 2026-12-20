@@ -18,7 +18,6 @@ import { IntroPreloader } from './components/IntroPreloader';
 import { LuxuryCursor } from './components/LuxuryCursor';
 import { InteractivePassportStage } from './components/InteractivePassportStage';
 import { StationSplitFlap } from './components/StationSplitFlap';
-import { alpineAudio } from './utils/alpineAudio';
 import { useTripState } from './hooks/useTripState';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
@@ -58,12 +57,6 @@ export default function App() {
   const [checklistOpen, setChecklistOpen] = useState(false);
   const [checkedMap, setCheckedMap] = useState(loadChecklist);
   const [lightboxState, setLightboxState] = useState(null);
-  const [audioOn, setAudioOn] = useState(false);
-
-  const handleToggleAudio = useCallback(() => {
-    const next = alpineAudio.toggle();
-    setAudioOn(next);
-  }, []);
 
   const checklistDone = Object.values(checkedMap).filter(Boolean).length;
 
@@ -84,6 +77,27 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // Resilient Image Loader: auto-retry transiently failed images on mobile networks (up to 2 retries)
+  useEffect(() => {
+    const onImgError = (e) => {
+      const target = e.target;
+      if (!(target instanceof HTMLImageElement)) return;
+      const src = target.getAttribute('src');
+      if (!src || src.startsWith('data:')) return;
+      const tries = Number(target.dataset.retryCount || 0);
+      if (tries >= 2) return;
+      target.dataset.retryCount = String(tries + 1);
+      const baseSrc = target.dataset.origSrc || src;
+      target.dataset.origSrc = baseSrc;
+      const sep = baseSrc.includes('?') ? '&' : '?';
+      window.setTimeout(() => {
+        target.src = `${baseSrc}${sep}retry=${tries + 1}`;
+      }, tries === 0 ? 600 : 1600);
+    };
+    document.addEventListener('error', onImgError, true);
+    return () => document.removeEventListener('error', onImgError, true);
   }, []);
 
   // Smooth GSAP Editorial Page Entrance on page switch
@@ -123,7 +137,6 @@ export default function App() {
   }, []);
 
   const handleToggleChecklist = useCallback((id) => {
-    alpineAudio.playChime(740);
     setCheckedMap((prev) => {
       const next = { ...prev, [id]: !prev[id] };
       try {
@@ -187,7 +200,6 @@ export default function App() {
       if (target === 'dossier' && options.tab) {
         setDossierTab(options.tab);
       }
-      alpineAudio.playChime(587.33);
       setCurrentPage(target);
       const nextHash = target === 'home' ? '#/' : `#/${target}`;
       if (window.location.hash !== nextHash) {
@@ -264,8 +276,6 @@ export default function App() {
         onOpenChecklist={() => setChecklistOpen(true)}
         checklistDone={checklistDone}
         checklistTotal={TOTAL_CHECKLIST_ITEMS}
-        audioOn={audioOn}
-        onToggleAudio={handleToggleAudio}
       />
 
       <main id="main-content" ref={mainRef} className="page-main">

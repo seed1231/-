@@ -531,6 +531,9 @@ export function ItinerarySection({
               <StayCard
                 stayCode={activeDay.stay}
                 stay={home}
+                isContinuation={
+                  dayIndex > 0 && Boolean(activeDay.stay) && getCurrentDay(dayIndex - 1)?.stay === activeDay.stay
+                }
                 onOpenPlaceInGoogleMap={onOpenPlaceInGoogleMap}
                 onAnnounce={onAnnounce}
               />

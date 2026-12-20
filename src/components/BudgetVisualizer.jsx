@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { alpineAudio } from '../utils/alpineAudio';
 
 const BUDGET_ITEMS = [
   { id: 'flight', label: '來回機票（已購）', single: 33153, color: '#102e28', note: '直飛維也納來回含稅' },
@@ -82,20 +81,14 @@ export function BudgetVisualizer({ reducedMotion }) {
           <button
             type="button"
             className={party === 1 ? 'is-active' : ''}
-            onClick={() => {
-              setParty(1);
-              alpineAudio.playChime(523.25);
-            }}
+            onClick={() => setParty(1)}
           >
             單人精算
           </button>
           <button
             type="button"
             className={party === 2 ? 'is-active' : ''}
-            onClick={() => {
-              setParty(2);
-              alpineAudio.playChime(659.25);
-            }}
+            onClick={() => setParty(2)}
           >
             雙人合計
           </button>
