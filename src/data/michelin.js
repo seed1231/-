@@ -265,7 +265,7 @@ export const MICHELIN_RESTAURANTS = [
     tip: '連續多年穩居布拉格必比登榜單的溫馨家庭餐館，法餐底蘊卻只要捷克小館價錢；單點前菜＋主餐約 NT$850–1,050，CP 值無敵！',
     url: 'https://www.nakopci.com/',
     mapQuery: 'Restaurace Na Kopci K Zaverce 2774/20 Prague',
-  },,
+  },
   {
     id: 'mich-p-imperial',
     photo: './images/michelin/imperial.jpg',
