@@ -49,7 +49,7 @@ export const CHECKLIST_GROUPS = [
     stage: '階段 4 · 出發前 1 週必備 App、交通確認與隨身清單',
     items: [
       { id: 'prep-apps', label: '下載 6 大必備 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID / Bolt；5/4 跨境德國務必帶護照正本！' },
-      { id: 'prep-noodles', label: '3 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋純粉包無肉塊泡麵', hint: 'B&B 房內多無熱水壺；歐盟海關禁攜含真實肉塊泡麵，務必挑無肉塊款！' },
+      { id: 'prep-noodles', label: '5 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋摺疊碗＋10 包純粉包袋麵', hint: 'B&B 房內多無熱水壺；2 人 5 晚共 10 包袋麵最省行李空間，歐盟禁攜含真實肉塊泡麵！' },
       { id: 'prep-2027-check', label: '出發前 2 週最終確認：dpp.cz 佩特任纜車＆5/6 聖沃夫岡假日公車表', hint: '同時留意 2027 維也納 S7 施工，往返機場一律搭 Railjet／REX7 直達 Wien Hbf' },
     ],
   },

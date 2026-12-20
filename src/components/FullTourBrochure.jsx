@@ -228,7 +228,7 @@ export function FullTourBrochure({
             />
             <figcaption>
               <span>奧地利・匈牙利・德國・捷克</span>
-              <strong>100% 大眾運輸・33 間不重複美食・106 處座標</strong>
+              <strong>100% 大眾運輸・32 間不重複美食・106 處座標</strong>
             </figcaption>
           </figure>
         </div>
@@ -739,7 +739,7 @@ export function FullTourBrochure({
               <ForkKnife size={18} weight="regular" aria-hidden="true" />
               <h3>22 天總旅費精算（含已購機票 NT$33,153）</h3>
               <p>
-                單人總估約 <strong>NT$105,878（約 NT$10.6 萬／人，雙人約 NT$21.2 萬）</strong>：機票 $33,153 ＋ 住宿分攤 $25,225 ＋ 城市稅 $2,000 ＋ 跨國＆市區交通含瓦豪船 $12,800 ＋ 門票＆金色大廳音樂會 $7,000 ＋ 20 天午晚餐（含 10 餐米其林＋3 晚泡麵）$21,200 ＋ 保險網卡 $4,500。
+                單人總估約 <strong>NT$104,878（約 NT$10.5 萬／人，雙人約 NT$21.0 萬）</strong>：機票 $33,153 ＋ 住宿分攤 $25,225 ＋ 城市稅 $2,000 ＋ 跨國＆市區交通含瓦豪船 $12,800 ＋ 門票＆金色大廳音樂會 $7,000 ＋ 20 天午晚餐（含 10 餐米其林＋5 晚泡麵配超市熟食）$20,200 ＋ 保險網卡 $4,500。
               </p>
             </div>
             <div className="brochure-note-card">
