@@ -12,7 +12,7 @@ export function Footer() {
             </span>
             <span>中歐旅行手冊 · 2027</span>
           </a>
-          <p className="footer-meta">行程資料查核日 2026.11.21</p>
+          <p className="footer-meta">2027 春季專版 · 四國假日與交通施工實測校對</p>
         </div>
 
         <details className="footer-credits">

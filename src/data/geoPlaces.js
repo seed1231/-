@@ -945,7 +945,7 @@ export const GEO_PLACES = {
  lat: 50.0902,
  lng: 14.4063,
  zoom: 17,
- note: '5/9 週日免費清幽巴洛克貴族花園，賞白孔雀與鐘乳石牆，避開老城人潮。',
+ note: '5/9 週日清幽巴洛克貴族花園，賞白孔雀與鐘乳石牆，避開老城人潮。',
  query: 'Wallenstein Garden Prague',
  },
  'strahov-library': {
@@ -1077,7 +1077,7 @@ export const GEO_PLACES = {
  lat: 50.0876,
  lng: 14.4281,
  zoom: 17,
- note: '5/12 午後老城免費建築巡禮與伴手禮採買，距 B&B Prague-City 步行約 10 分鐘。',
+ note: '5/12 午後老城建築巡禮與伴手禮採買（17:00 前避開布拉格之春開幕交管），距 B&B Prague-City 步行約 10 分鐘。',
  query: 'Municipal House Prague',
  },
  'meal-p1': {
