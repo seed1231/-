@@ -17,7 +17,6 @@ import { ImageLightbox } from './components/ImageLightbox';
 import { IntroPreloader } from './components/IntroPreloader';
 import { LuxuryCursor } from './components/LuxuryCursor';
 import { InteractivePassportStage } from './components/InteractivePassportStage';
-import { StationSplitFlap } from './components/StationSplitFlap';
 import { useTripState } from './hooks/useTripState';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
@@ -301,10 +300,6 @@ export default function App() {
               activeDayIndex={dayIndex}
               onSelectChapter={handleSelectChapter}
               onStartAtlasTour={handleStartAtlasTour}
-              reducedMotion={reducedMotion}
-            />
-            <StationSplitFlap
-              onJumpToDay={handleJumpToDay}
               reducedMotion={reducedMotion}
             />
             <MasterOverview
