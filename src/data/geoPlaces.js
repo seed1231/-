@@ -1101,7 +1101,7 @@ export const GEO_PLACES = {
  lat: 47.4959,
  lng: 19.0605,
  zoom: 16,
- note: '4/30 午後｜歐洲最大猶太會堂，距地鐵 Astoria 步行僅 3 分鐘！',
+ note: '4/30 週五 14:15｜重要防雷：週五安息日 15:00 截止售票、16:00 休館（週六全日休）；務必 14:30 前進場或改 5/2 週日！',
  query: 'Dohány Street Synagogue Budapest',
  },
  'szimpla-kert': {
@@ -1394,7 +1394,7 @@ export const LEG_TRANSIT_LABELS = {
  'meal-b3->parliament-bp': '搭 2 號電車或步行 10 分抵國會廣場外觀',
  'parliament-bp->shoes-danube': '沿河岸南行步行約 10 分（可搭 M2 過河拍國會正面全景）',
  'shoes-danube->nyugati-mcdonalds': '搭電車或 M3 至 Nyugati 拍世界最美百年古蹟麥當勞',
- 'stay-b1->budapest-keleti': '搭 4/6 電車轉 M2 或 23 號公車約 18 分抵東站',
+ 'stay-b1->budapest-keleti': '飯店在 9 區非 M2 沿線！建議 07:30 叫 Bolt（12 分、約 €7–9）或搭 23 公車（約 25–30 分）',
  'budapest-keleti->salzburg-hbf': '舒適班次 08:40–14:03（5 小時 23 分）',
  'salzburg-hbf->stay-s1': '搭 21／22 號公車約 10 分抵 B&B Salzburg-Nord',
  'stay-s1->mirabell': '搭公車約 12 分至米拉貝爾花園',

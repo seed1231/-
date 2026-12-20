@@ -39,7 +39,7 @@ export const SOUVENIRS = [
     en: 'Original Salzburger Mozartkugel (Café Fürst)',
     price: '約 €2／顆；超市紅金版約 €5／袋',
     where: '薩爾茲堡老城 Café-Konditorei Fürst（總店）',
-    dayHint: '5/4 傍晚逛糧食街順買（避開 5/6 假日）',
+    dayHint: '5/3 週一下午抵薩爾茲堡先買（開至 19:00；總店 5/6 假日亦開至 17:00）',
     luggage: '隨身避免壓碎融化',
     tip: '只有「銀藍包裝」才是 1890 年創始店手工製作（開心果杏仁膏內餡）；想大量分送再於超市補紅金 Mirabell 版。',
     mapQuery: 'Café-Konditorei Fürst Alter Markt Salzburg',
