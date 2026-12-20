@@ -11,10 +11,13 @@ import {
   Info,
   MapPin,
   MapPinLine,
+  Medal,
+  Star,
   SuitcaseRolling,
 } from '@phosphor-icons/react';
 import { MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
 import { SOUVENIRS, SOUVENIR_COUNTRIES, SOUVENIR_GUIDES } from '../data/souvenirs';
+import { MICHELIN_CITIES, MICHELIN_GUIDES, MICHELIN_RESTAURANTS } from '../data/michelin';
 import { STAY_TO_PLACE_ID } from '../data/geoPlaces';
 import { buildWalkUrl } from './StayCard';
 import { BudgetVisualizer } from './BudgetVisualizer';
@@ -69,6 +72,7 @@ export function DossierSection({
     onTabChange?.(next);
   };
   const [cityFilter, setCityFilter] = useState('全部');
+  const [michelinCity, setMichelinCity] = useState('全部');
   const [souvenirCountry, setSouvenirCountry] = useState('全部');
   const sectionRef = useRef(null);
 
@@ -82,6 +86,14 @@ export function DossierSection({
       }))
       .filter((m) => cityFilter === '全部' || m.city === cityFilter);
   }, [cityFilter]);
+
+  const michelinEntries = useMemo(
+    () =>
+      michelinCity === '全部'
+        ? MICHELIN_RESTAURANTS
+        : MICHELIN_RESTAURANTS.filter((m) => m.city === michelinCity),
+    [michelinCity]
+  );
 
   const souvenirEntries = useMemo(
     () =>
@@ -107,7 +119,7 @@ export function DossierSection({
         }
       );
     },
-    { scope: sectionRef, dependencies: [activeTab, cityFilter, souvenirCountry, reducedMotion] }
+    { scope: sectionRef, dependencies: [activeTab, cityFilter, michelinCity, souvenirCountry, reducedMotion] }
   );
 
   return (
@@ -116,14 +128,14 @@ export function DossierSection({
         <div className="dossier-header">
           <div>
             <h1 id="dossier-title" className="section-title">
-              住宿、餐桌與伴手禮檔案
+              住宿、餐桌與米其林檔案
             </h1>
             <p className="section-sub">
-              19 晚高分精選住宿估約 NT$50,450（平均約 NT$2,655／晚，全落於 NT$2,100–3,200、評價 8.4–9.6★ 且全可免費取消；含機票 NT$33,153 之 22 天總旅費約 NT$10.3 萬／人），搭配 16 間順路在地餐館與 16 項四國必買伴手禮指南。
+              19 晚高分精選住宿估約 NT$50,450（平均約 NT$2,655／晚，評價 8.4–9.6★；含機票 NT$33,153 之 22 天總旅費約 NT$10.3 萬／人），搭配 16 間嚴選順路餐館、10 間千元級高分米其林必比登推薦與 16 項四國必買伴手禮。
             </p>
           </div>
 
-          <div className="dossier-tabs" role="tablist" aria-label="切換住宿、餐飲或伴手禮清單">
+          <div className="dossier-tabs" role="tablist" aria-label="切換住宿、餐飲、米其林或伴手禮清單">
             <button
               type="button"
               role="tab"
@@ -143,6 +155,16 @@ export function DossierSection({
             >
               <ForkKnife size={16} weight="regular" aria-hidden="true" />
               <span>順路餐桌（16）</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'michelin'}
+              className={`dossier-tab ${activeTab === 'michelin' ? 'is-active' : ''}`}
+              onClick={() => setActiveTab('michelin')}
+            >
+              <Medal size={16} weight="regular" aria-hidden="true" />
+              <span>米其林推薦（{MICHELIN_RESTAURANTS.length}）</span>
             </button>
             <button
               type="button"
@@ -371,6 +393,126 @@ export function DossierSection({
                   </article>
                 );
               })}
+            </div>
+          </div>
+        ) : activeTab === 'michelin' ? (
+          <div className="michelin-panel">
+            <div className="souvenir-guide-grid">
+              {MICHELIN_GUIDES.map((g) => (
+                <div key={g.title} className="souvenir-guide-box michelin-guide-box">
+                  <div className="sgb-head">
+                    <Medal size={16} weight="fill" aria-hidden="true" />
+                    <strong>{g.title}</strong>
+                  </div>
+                  <p>{g.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="city-filter-bar" role="group" aria-label="依城市篩選米其林餐廳">
+              {MICHELIN_CITIES.map((city) => (
+                <button
+                  key={city}
+                  type="button"
+                  className={`filter-chip ${michelinCity === city ? 'is-active' : ''}`}
+                  aria-pressed={michelinCity === city}
+                  onClick={() => setMichelinCity(city)}
+                >
+                  {city}
+                </button>
+              ))}
+            </div>
+
+            <div className="michelin-grid">
+              {michelinEntries.map((item) => (
+                <article key={item.id} className="michelin-card dossier-item">
+                  <div className="michelin-card-top">
+                    <div className="michelin-badges-left">
+                      <span className="meal-city-badge">
+                        {item.city} · {item.country}
+                      </span>
+                      <span className="michelin-award-pill">
+                        <Medal size={12} weight="fill" aria-hidden="true" />
+                        <span>{item.award}</span>
+                      </span>
+                    </div>
+                    <span className="michelin-rating-pill">
+                      <Star size={12} weight="fill" aria-hidden="true" />
+                      <span>{item.rating}</span>
+                    </span>
+                  </div>
+
+                  <h3>{item.name}</h3>
+                  <small className="souvenir-en">{item.subtitle}</small>
+                  <p className="souvenir-price">{item.price}</p>
+
+                  <div className="souvenir-where-box">
+                    <div>
+                      <strong>預約方式：</strong>
+                      <span>{item.bookingEase}</span>
+                    </div>
+                    <div>
+                      <strong>營業時間：</strong>
+                      <span>{item.hoursNote}</span>
+                    </div>
+                    <div>
+                      <strong>大眾交通：</strong>
+                      <span>{item.transitTip}</span>
+                    </div>
+                    <div>
+                      <strong>建議安排：</strong>
+                      <span>{item.dayHint}</span>
+                    </div>
+                  </div>
+
+                  <div className="meal-dishes-box">
+                    <span className="meal-dishes-title">必點推薦餐點</span>
+                    <ul className="meal-dishes-list">
+                      {item.dishes.map((dish) => (
+                        <li key={dish.name}>
+                          <strong>{dish.name}</strong>
+                          <span>{dish.note}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <p className="souvenir-tip michelin-tip">{item.tip}</p>
+
+                  <div className="michelin-card-foot">
+                    <div className="ledger-links">
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-ext-link"
+                      >
+                        <span>官網預約</span>
+                        <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
+                      </a>
+                      <a
+                        href={googleMapSearch(item.mapQuery)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-ext-link"
+                      >
+                        <MapPin size={13} weight="fill" aria-hidden="true" />
+                        <span>導航</span>
+                      </a>
+                    </div>
+                    {item.dayNumber && onJumpToDay && (
+                      <button
+                        type="button"
+                        className="ledger-jump-btn"
+                        onClick={() => onJumpToDay(item.dayNumber)}
+                      >
+                        <span>該日行程</span>
+                        <ArrowRight size={14} weight="regular" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         ) : (

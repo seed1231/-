@@ -1959,10 +1959,119 @@ html.header-is-hidden .brochure-sticky-rail {
   border-top: 1px solid var(--line);
 }
 
+/* Michelin Bib Gourmand High-CP Section */
+.michelin-panel {
+  margin-top: 0.6rem;
+}
+
+.michelin-guide-box {
+  border-left-color: #9e2a2b;
+}
+
+.michelin-guide-box .sgb-head svg {
+  color: #9e2a2b;
+}
+
+.michelin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 1rem;
+}
+
+.michelin-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.3rem;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid #9e2a2b;
+  box-shadow: 0 12px 30px -22px rgba(16, 46, 40, 0.28);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.michelin-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--forest);
+  border-top-color: #9e2a2b;
+}
+
+.michelin-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-bottom: 0.6rem;
+}
+
+.michelin-badges-left {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.michelin-award-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.16rem 0.54rem;
+  border-radius: 999px;
+  background: rgba(158, 42, 43, 0.11);
+  color: #8f1d1e;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.michelin-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background: rgba(196, 138, 44, 0.16);
+  color: #8c5a08;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.michelin-card h3 {
+  margin: 0 0 0.16rem;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.michelin-tip {
+  margin-top: 0.72rem;
+}
+
+.michelin-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
 @media (max-width: 1024px) {
   .souvenir-guide-grid,
   .souvenirs-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .michelin-grid {
+    grid-template-columns: 1fr;
   }
 }
 
