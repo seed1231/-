@@ -10,7 +10,7 @@ export const MICHELIN_GUIDES = [
   },
   {
     title: '最聰明預約節奏（好訂不踩雷）',
-    text: '這 10 間皆非半年搶不到的超難訂餐廳，出發前 1–2 週透過官網線上系統（或 Email）即可輕鬆訂位；若想更省預算，平日「午間套餐（Mittagsmenü / Daily Lunch）」常只要 NT$650–950。',
+    text: '這 11 間皆非半年搶不到的超難訂餐廳，出發前 1–2 週透過官網線上系統（或 Email）即可輕鬆訂位；若想更省預算，平日「午間套餐（Mittagsmenü / Daily Lunch）」常只要 NT$650–950。',
   },
   {
     title: '避開公休日與支付提醒',
@@ -255,5 +255,28 @@ export const MICHELIN_RESTAURANTS = [
     tip: '連續多年穩居布拉格必比登榜單的溫馨家庭餐館，法餐底蘊卻只要捷克小館價錢；單點前菜＋主餐約 NT$850–1,050，CP 值無敵！',
     url: 'https://www.nakopci.com/',
     mapQuery: 'Restaurace Na Kopci K Zaverce 2774/20 Prague',
+  },,
+  {
+    id: 'mich-p-imperial',
+    city: '布拉格',
+    country: '捷克',
+    name: 'Café Imperial（布拉格帝國咖啡廳）',
+    subtitle: '1914 絕美馬賽克磁磚殿堂・米其林名廚正統熱食餐廳',
+    award: '米其林指南推薦 Selected',
+    rating: '4.6★',
+    price: '約 600–850 CZK／人（NT$850–1,190）',
+    bookingEase: '官網即時線上預約（務必提前 1–2 週訂位）',
+    hoursNote: '每日 07:00–23:00 營業（午晚餐全時段供應熱食）',
+    transitTip: '就在 Na Poříčí 15！從 B&B Hotel Prague-City 步行僅 6 分鐘、市民會館走 3 分',
+    dayHint: '已排入 5/12（週三）18:00 布拉格告別晚餐！',
+    dayNumber: 18,
+    dishes: [
+      { name: 'Braised Veal Cheeks（紅酒慢燉小牛頰配馬鈴薯泥）', note: '全店必吃王牌主餐，入口即化｜約 545 CZK' },
+      { name: 'Kulajda（南波希米亞蒔蘿菌菇水波蛋濃湯）', note: '捷克傳統名湯天花板｜約 185 CZK' },
+      { name: 'Beef Wellington / Imperial Cake（威靈頓牛排／帝國蛋糕）', note: '想慶祝可直接升級招牌威靈頓牛排｜約 699 CZK' },
+    ],
+    tip: '別被名字誤會——這裡是名廚 Zdeněk Pohlreich 坐鎮的正統餐館，不喝咖啡也能享用頂級熱食！百年藝術裝飾馬賽克磁磚大廳媲美紐約宮殿，料理水準卻遠勝觀光打卡店。',
+    url: 'https://www.cafeimperial.cz/en/',
+    mapQuery: 'Cafe Imperial Na Porici 15 Prague',
   },
 ];
