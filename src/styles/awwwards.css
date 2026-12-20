@@ -3490,3 +3490,143 @@ html.header-is-hidden .brochure-sticky-rail {
     display: none;
   }
 }
+
+
+/* =====================================================================
+   20. Photography, Travel Photoshoot & Vlog Spot Annotations
+   ===================================================================== */
+.day-photo-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  margin-top: 0.65rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 93, 45, 0.3);
+  background: rgba(168, 93, 45, 0.09);
+  color: var(--copper);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.day-photo-summary-pill:hover {
+  background: var(--copper);
+  border-color: var(--copper);
+  color: #fffdf9;
+}
+
+.brochure-photo-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  margin-bottom: 1.15rem;
+  padding: 0.72rem 0.95rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+.bpl-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  margin-right: 0.25rem;
+  color: var(--forest);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.slot-photo-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+  margin-top: 0.52rem;
+  padding: 0.6rem 0.78rem;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(247, 241, 228, 0.88) 0%, rgba(252, 249, 242, 0.95) 100%);
+  border: 1px solid rgba(168, 93, 45, 0.22);
+  border-left: 3px solid var(--copper);
+}
+
+.slot-photo-guide.is-brochure {
+  margin-top: 0.44rem;
+  padding: 0.52rem 0.72rem;
+}
+
+.spg-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.spg-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.spg-tag.is-portrait {
+  background: #8b2f3c;
+  color: #fff8f2;
+}
+
+.spg-tag.is-vlog {
+  background: #102e28;
+  color: #f3dfba;
+}
+
+.spg-tag.is-golden {
+  background: rgba(196, 134, 34, 0.18);
+  color: #8a5607;
+}
+
+.spg-tag.is-postcard {
+  background: rgba(168, 93, 45, 0.15);
+  color: #8f481d;
+}
+
+.spg-tag.is-night {
+  background: #1f3454;
+  color: #eef4ff;
+}
+
+.spg-tag.is-caution {
+  background: rgba(180, 56, 40, 0.12);
+  color: #9b2a1c;
+}
+
+.slot-photo-guide .spg-tip {
+  margin: 0 !important;
+  font-size: 0.79rem !important;
+  line-height: 1.54 !important;
+  color: #364540 !important;
+}
+
+@media (max-width: 680px) {
+  .brochure-photo-legend {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .brochure-photo-legend::-webkit-scrollbar {
+    display: none;
+  }
+
+  .day-photo-summary-pill {
+    font-size: 0.74rem;
+    padding: 0.32rem 0.68rem;
+  }
+}

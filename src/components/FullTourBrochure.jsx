@@ -3,12 +3,14 @@ import {
   AirplaneTilt,
   ArrowRight,
   ArrowSquareOut,
+  Camera,
   Compass,
   ForkKnife,
   MapPin,
   NavigationArrow,
   Printer,
   Train,
+  VideoCamera,
 } from '@phosphor-icons/react';
 import {
   DAYS,
@@ -30,6 +32,7 @@ import {
 import { DAILY_LANDMARKS, LANDMARKS, PHOTOS } from '../data/media';
 import { resolveMealByCode } from '../data/michelin';
 import { PACKING_GROUPS, PACKING_IMPORTANT_NOTES } from '../data/packing';
+import { getSlotPhotoGuide, PHOTO_TAG_META } from '../data/photoSpots';
 
 function getDayPhoto(bodyIndex, city, isAltSalzburg, isKarlovyVary) {
   const key = isAltSalzburg
@@ -340,6 +343,18 @@ export function FullTourBrochure({
       {/* 4. All 22 Days Rendered Sequentially on One Editorial Page */}
       <section className="brochure-days-wrap" aria-label="完整 22 天每日行程">
         <div className="shell">
+          <div className="brochure-photo-legend" aria-label="拍攝與 Vlog 標註圖例">
+            <span className="bpl-title">
+              <Camera size={14} weight="bold" aria-hidden="true" />
+              <span>行程拍攝建議標註：</span>
+            </span>
+            <span className="spg-tag is-portrait">旅拍首選</span>
+            <span className="spg-tag is-vlog">Vlog 必錄</span>
+            <span className="spg-tag is-golden">空景晨光</span>
+            <span className="spg-tag is-postcard">明信片機位</span>
+            <span className="spg-tag is-night">藍調夜景</span>
+            <span className="spg-tag is-caution">拍攝注意</span>
+          </div>
           {DAYS.map((_, idx) => {
             const d = getCurrentDay(idx);
             const bodyIndex = DAYS.findIndex((item) => item.title === d.title);
@@ -521,6 +536,10 @@ export function FullTourBrochure({
                             const slotMeals = (slot.meals || [])
                               .map((code) => resolveMealByCode(code, MEALS, MEAL_CITIES, d.city))
                               .filter(Boolean);
+                            const photoGuide = getSlotPhotoGuide(DAYS[bodyIndex].id, slot.time, {
+                              isAltSalzburg,
+                              isKarlovyVary,
+                            });
                             const isHotelSlot = stay && sIdx === hotelSlotIdx;
                             const matchedPlace =
                               !slotMeals.length && !isHotelSlot
@@ -569,6 +588,28 @@ export function FullTourBrochure({
                                     </div>
                                   </div>
                                   <p>{slot.detail}</p>
+
+                                  {photoGuide && (
+                                    <div className="slot-photo-guide is-brochure" aria-label="拍攝與 Vlog 建議">
+                                      <div className="spg-tags">
+                                        {photoGuide.tags.map((tag) => {
+                                          const meta = PHOTO_TAG_META[tag] || { cls: 'is-postcard' };
+                                          const isVideo = tag === 'Vlog 必錄';
+                                          return (
+                                            <span key={tag} className={`spg-tag ${meta.cls}`}>
+                                              {isVideo ? (
+                                                <VideoCamera size={11} weight="fill" aria-hidden="true" />
+                                              ) : (
+                                                <Camera size={11} weight="fill" aria-hidden="true" />
+                                              )}
+                                              <span>{tag}</span>
+                                            </span>
+                                          );
+                                        })}
+                                      </div>
+                                      <p className="spg-tip">{photoGuide.tip}</p>
+                                    </div>
+                                  )}
 
                                   {/* Inline Dining Card right inside this meal's exact time slot */}
                                   {slotMeals.length > 0 && (

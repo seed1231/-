@@ -12,8 +12,9 @@ import { MICHELIN_RESTAURANTS } from '../data/michelin';
 import { EXTRA_MEALS } from '../data/extraMeals';
 import { ALL_GEO_PLACES } from '../data/geoPlaces';
 import { ALL_PACKING_ITEMS, PACKING_IMPORTANT_NOTES } from '../data/packing';
+import { SLOT_PHOTO_GUIDES } from '../data/photoSpots';
 
-const QUICK_TAGS = ['鹽礦', '炸豬排', '塞切尼溫泉', '退稅', '必比登', '攜帶物品', '快煮壺', '哈修塔特'];
+const QUICK_TAGS = ['旅拍', 'Vlog', '鹽礦', '塞切尼溫泉', '必比登', '攜帶物品', '哈修塔特', '藍調夜景'];
 
 export function CommandSearch({
   isOpen,
@@ -138,6 +139,24 @@ export function CommandSearch({
         sub: n.body,
         haystack: `備註 提醒 注意 攜帶 物品 ${n.tag} ${n.title} ${n.body}`.toLowerCase(),
         action: () => onOpenDossierTab('packing'),
+      });
+    });
+
+    Object.entries(SLOT_PHOTO_GUIDES).forEach(([key, guide]) => {
+      const [dayId, time] = key.split('|');
+      const dayIdx = DAYS.findIndex((d) => d.id === dayId);
+      if (dayIdx < 0) return;
+      const d = DAYS[dayIdx];
+      const slot = (HOURLY[dayId] || []).find((s) => s.time === time);
+      if (!slot) return;
+      items.push({
+        id: `photo-${key}`,
+        type: 'day',
+        badge: `${guide.tags[0]} · ${d.day} ${time}`,
+        title: `${d.city}｜${slot.title}`,
+        sub: guide.tip,
+        haystack: `拍攝 攝影 旅拍 vlog 機位 打卡 拍照 ${guide.tags.join(' ')} ${d.day} ${d.city} ${slot.title} ${guide.tip}`.toLowerCase(),
+        action: () => onJumpToDay(dayIdx),
       });
     });
 

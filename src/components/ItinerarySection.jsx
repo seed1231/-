@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react';
 import {
   ArrowsLeftRight,
   ArrowSquareOut,
+  Camera,
   CaretDown,
   CaretLeft,
   CaretRight,
@@ -11,6 +12,7 @@ import {
   ForkKnife,
   MapPin,
   Train,
+  VideoCamera,
 } from '@phosphor-icons/react';
 import {
   ALTERNATE_SALZBURG_BLOCKS,
@@ -25,6 +27,7 @@ import {
 } from '../data/tripData';
 import { DAILY_LANDMARKS, LANDMARKS, PHOTOS } from '../data/media';
 import { resolveMealByCode } from '../data/michelin';
+import { getDayPhotoSummary, getSlotPhotoGuide, PHOTO_TAG_META } from '../data/photoSpots';
 import { DateNavigator } from './DateNavigator';
 import { TransportPlanner } from './TransportPlanner';
 import { StayCard } from './StayCard';
@@ -163,6 +166,9 @@ export function ItinerarySection({
       ? HOURLY_KARLOVY_VARY
       : HOURLY[DAYS[activeBodyIndex].id] || [];
 
+  const bodyDayId = DAYS[activeBodyIndex].id;
+  const dayPhotoSummary = getDayPhotoSummary(bodyDayId, schedule, { isAltSalzburg, isKarlovyVary });
+
   let refBlocks = isAltSalzburg
     ? ALTERNATE_SALZBURG_BLOCKS
     : isKarlovyVary
@@ -251,6 +257,25 @@ export function ItinerarySection({
                   ? '卡羅維瓦利溫泉小鎮一日遊（選配方案）'
                   : activeDay.title}
             </h1>
+            {dayPhotoSummary.count > 0 && (
+              <button
+                type="button"
+                className="day-photo-summary-pill"
+                onClick={() => setActivePanel('hourly')}
+              >
+                <Camera size={14} weight="bold" aria-hidden="true" />
+                <span>
+                  今日 {dayPhotoSummary.count} 處拍攝機位建議
+                  {dayPhotoSummary.hasPortrait && dayPhotoSummary.hasVlog
+                    ? '（含旅拍首選・Vlog 必錄）'
+                    : dayPhotoSummary.hasPortrait
+                      ? '（含旅拍首選）'
+                      : dayPhotoSummary.hasVlog
+                        ? '（含 Vlog 必錄）'
+                        : ''}
+                </span>
+              </button>
+            )}
           </header>
 
           {/* Compact Google Material 3 Transport Summary Bar */}
@@ -367,7 +392,12 @@ export function ItinerarySection({
           {activePanel === 'hourly' && (
             <div className="timeline-block day-animate">
               <ol className="hourly-list">
-                {schedule.map((item, idx) => (
+                {schedule.map((item, idx) => {
+                  const photoGuide = getSlotPhotoGuide(bodyDayId, item.time, {
+                    isAltSalzburg,
+                    isKarlovyVary,
+                  });
+                  return (
                   <li key={`${activeDay.id}-${idx}-${item.time}`} className="hourly-item">
                     <time dateTime={item.time} className="hourly-time">
                       {item.time}
@@ -378,6 +408,28 @@ export function ItinerarySection({
                         <span className="hourly-cost-pill">{item.cost}</span>
                       )}
                       <p>{item.detail}</p>
+
+                      {photoGuide && (
+                        <div className="slot-photo-guide" aria-label="拍攝與 Vlog 建議">
+                          <div className="spg-tags">
+                            {photoGuide.tags.map((tag) => {
+                              const meta = PHOTO_TAG_META[tag] || { cls: 'is-postcard' };
+                              const isVideo = tag === 'Vlog 必錄';
+                              return (
+                                <span key={tag} className={`spg-tag ${meta.cls}`}>
+                                  {isVideo ? (
+                                    <VideoCamera size={11} weight="fill" aria-hidden="true" />
+                                  ) : (
+                                    <Camera size={11} weight="fill" aria-hidden="true" />
+                                  )}
+                                  <span>{tag}</span>
+                                </span>
+                              );
+                            })}
+                          </div>
+                          <p className="spg-tip">{photoGuide.tip}</p>
+                        </div>
+                      )}
 
                       {item.meals && item.meals.length > 0 && (
                         <div className="hourly-meals">
@@ -453,7 +505,8 @@ export function ItinerarySection({
                       )}
                     </div>
                   </li>
-                ))}
+                  );
+                })}
               </ol>
             </div>
           )}
