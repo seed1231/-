@@ -22,6 +22,7 @@ export const MICHELIN_RESTAURANTS = [
   // === 維也納 ===
   {
     id: 'mich-v-meixner',
+    photo: './images/michelin/meixners.jpg',
     city: '維也納',
     country: '奧地利',
     name: 'Meixners Gastwirtschaft',
@@ -32,8 +33,8 @@ export const MICHELIN_RESTAURANTS = [
     bookingEase: '官網 Email／Google 線上預約',
     hoursNote: '週一至週六 11:30–22:00（週日＆國定假日公休）',
     transitTip: '就在第 10 區！從 B&B Hotel Wien-Hbf 步行約 10 分或搭電車 2 站直達',
-    dayHint: '推薦 4/28（週三）或 5/14（週五）瓦豪回程晚餐',
-    dayNumber: 4,
+    dayHint: '已排入 5/13（週四）19:15 維也納必比登晚餐（離飯店走 10 分）！',
+    dayNumber: 19,
     dishes: [
       { name: 'Zwiebelrostbraten（洋蔥烤牛排）', note: '焦糖洋蔥酥香軟嫩、經典必點｜約 €26' },
       { name: 'Fledermaus（酥炸秘製嫩豬排）', note: '奧地利老饕部位，外酥內嫩多汁｜約 €22' },
@@ -45,6 +46,7 @@ export const MICHELIN_RESTAURANTS = [
   },
   {
     id: 'mich-v-woracziczky',
+    photo: './images/michelin/woracziczky.jpg',
     city: '維也納',
     country: '奧地利',
     name: 'Gasthaus Woracziczky',
@@ -55,7 +57,7 @@ export const MICHELIN_RESTAURANTS = [
     bookingEase: '官網 Email／電話預約（提前 1 週）',
     hoursNote: '週一至週五午晚餐（週六日公休・只收歐元現金）',
     transitTip: '地鐵 U4 Pilgramgasse 站步行約 7 分，搭 U4 往返美泉宮超順路',
-    dayHint: '推薦 4/27（週二）美泉宮後午餐或 4/28（週三）午餐',
+    dayHint: '已排入 4/27（週二）12:45 美泉宮 U4 回程必比登午間特餐！',
     dayNumber: 3,
     dishes: [
       { name: 'Rindstatar mit Avocado（酪梨生牛肉塔塔）', note: '鎮店招牌前菜，鮮甜清爽｜約 €16' },
@@ -68,6 +70,7 @@ export const MICHELIN_RESTAURANTS = [
   },
   {
     id: 'mich-v-mast',
+    photo: './images/michelin/mast.jpg',
     city: '維也納',
     country: '奧地利',
     name: 'MAST Weinbistro',
@@ -93,6 +96,7 @@ export const MICHELIN_RESTAURANTS = [
   // === 布達佩斯 ===
   {
     id: 'mich-b-stand25',
+    photo: './images/michelin/stand25.jpg',
     city: '布達佩斯',
     country: '匈牙利',
     name: 'Stand25 Bisztró',
@@ -103,8 +107,8 @@ export const MICHELIN_RESTAURANTS = [
     bookingEase: '官網 SevenRooms 即時線上預約',
     hoursNote: '週一至週六 12:00–22:00（週日公休；5/1 勞動節先於官網確認）',
     transitTip: '就在布達城堡山腳 Attila út 10，逛完漁人堡與城堡區步行下山即達',
-    dayHint: '推薦 4/30（週五）午餐／晚餐，或 5/1（週六）布達城堡日',
-    dayNumber: 6,
+    dayHint: '已排入 5/1（週六）12:00 布達城堡下山必比登午餐（備案 4/30 N28）！',
+    dayNumber: 7,
     dishes: [
       { name: 'Gulyásleves（主廚版匈牙利燉牛肉湯）', note: '二星團隊黃金比例，湯頭濃郁深邃｜約 4,900 HUF' },
       { name: 'Brassói（嫩煎豬菲力配脆薯）', note: '布達佩斯名菜天花板，蒜香迷人｜約 8,500 HUF' },
@@ -116,6 +120,7 @@ export const MICHELIN_RESTAURANTS = [
   },
   {
     id: 'mich-b-n28',
+    photo: './images/michelin/n28.jpg',
     city: '布達佩斯',
     country: '匈牙利',
     name: 'N28 Wine & Kitchen',
@@ -139,6 +144,7 @@ export const MICHELIN_RESTAURANTS = [
   },
   {
     id: 'mich-b-marumba',
+    photo: './images/michelin/marumba.jpg',
     city: '布達佩斯',
     country: '匈牙利',
     name: 'Marumba',
@@ -164,6 +170,7 @@ export const MICHELIN_RESTAURANTS = [
   // === 薩爾茲堡 ===
   {
     id: 'mich-s-brandstaetter',
+    photo: './images/michelin/brandstaetter.jpg',
     city: '薩爾茲堡',
     country: '奧地利',
     name: 'Gasthof Brandstätter',
@@ -189,6 +196,7 @@ export const MICHELIN_RESTAURANTS = [
   // === 布拉格 ===
   {
     id: 'mich-p-vycep',
+    photo: './images/michelin/vycep.jpg',
     city: '布拉格',
     country: '捷克',
     name: 'Výčep（Korunní）',
@@ -212,6 +220,7 @@ export const MICHELIN_RESTAURANTS = [
   },
   {
     id: 'mich-p-umateje',
+    photo: './images/michelin/umateje.jpg',
     city: '布拉格',
     country: '捷克',
     name: 'U Matěje',
@@ -235,6 +244,7 @@ export const MICHELIN_RESTAURANTS = [
   },
   {
     id: 'mich-p-nakopci',
+    photo: './images/michelin/nakopci.jpg',
     city: '布拉格',
     country: '捷克',
     name: 'Na Kopci',
@@ -258,6 +268,7 @@ export const MICHELIN_RESTAURANTS = [
   },,
   {
     id: 'mich-p-imperial',
+    photo: './images/michelin/imperial.jpg',
     city: '布拉格',
     country: '捷克',
     name: 'Café Imperial（布拉格帝國咖啡廳）',

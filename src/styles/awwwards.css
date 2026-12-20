@@ -2004,6 +2004,26 @@ html.header-is-hidden .brochure-sticky-rail {
   border-top-color: #9e2a2b;
 }
 
+.michelin-card-media {
+  margin: -0.2rem 0 0.85rem;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+}
+
+.michelin-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.michelin-card:hover .michelin-card-media img {
+  transform: scale(1.03);
+}
+
 .michelin-card-top {
   display: flex;
   flex-wrap: wrap;
