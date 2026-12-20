@@ -19,6 +19,7 @@ import { LuxuryCursor } from './components/LuxuryCursor';
 import { InteractivePassportStage } from './components/InteractivePassportStage';
 import { useTripState } from './hooks/useTripState';
 import { useReducedMotion } from './hooks/useReducedMotion';
+import { usePackingState } from './hooks/usePackingState';
 
 const VALID_PAGES = new Set(['home', 'map', 'itinerary', 'full', 'dossier']);
 const CHECKLIST_STORAGE_KEY = 'ce2027_checklist_v1';
@@ -54,6 +55,7 @@ export default function App() {
   const [checklistOpen, setChecklistOpen] = useState(false);
   const [checkedMap, setCheckedMap] = useState(loadChecklist);
   const [lightboxState, setLightboxState] = useState(null);
+  const packingState = usePackingState();
 
   const checklistDone = Object.values(checkedMap).filter(Boolean).length;
 
@@ -354,6 +356,7 @@ export default function App() {
             onTabChange={setDossierTab}
             onJumpToDay={handleJumpToDay}
             onOpenPlaceInGoogleMap={handleOpenPlaceInGoogleMap}
+            packingState={packingState}
             reducedMotion={reducedMotion}
           />
         )}
@@ -387,6 +390,11 @@ export default function App() {
         checkedMap={checkedMap}
         onToggleItem={handleToggleChecklist}
         onReset={handleResetChecklist}
+        packingState={packingState}
+        onOpenFullPacking={() => {
+          setChecklistOpen(false);
+          navigateTo('dossier', { tab: 'packing' });
+        }}
       />
 
       <ImageLightbox

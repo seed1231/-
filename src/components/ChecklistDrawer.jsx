@@ -1,5 +1,15 @@
-import { useEffect } from 'react';
-import { Check, CheckCircle, Sparkle, X } from '@phosphor-icons/react';
+import { useEffect, useState } from 'react';
+import {
+  ArrowRight,
+  Check,
+  CheckCircle,
+  Checks,
+  NotePencil,
+  Sparkle,
+  SuitcaseRolling,
+  X,
+} from '@phosphor-icons/react';
+import { PACKING_GROUPS } from '../data/packing';
 
 export const CHECKLIST_GROUPS = [
   {
@@ -27,8 +37,11 @@ export const CHECKLIST_GROUPS = [
       { id: 'ticket-saltmine', label: '5/4 貝希特斯加登百年鹽礦 15:00 場次門票', hint: '官網先訂免現場售罄（€24.5／人，14:45 報到最從容）' },
       { id: 'bus-ck-shuttle', label: '5/7 薩爾茲堡 → 庫倫洛夫 Bean Shuttle 接駁', hint: '填 B&B Salzburg-Nord 上車、Masná 134 下車' },
       { id: 'bus-ck-prg', label: '5/8 國定假日 CK → 布拉格 RegioJet 巴士座位', hint: '5/8 捷克解放日極熱門務必提早訂' },
-      { id: 'book-restaurants', label: '線上訂位順路米其林＆人氣名店（皆好訂）',
-        hint: "4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆Marumba、5/2 94' Konyha、5/7 地窖 Šatlava、5/10 Kuchyň、5/11 Sugo Pasta Bar、5/12 帝國咖啡廳、5/13 Meixners" },
+      {
+        id: 'book-restaurants',
+        label: '線上訂位順路米其林＆人氣名店（皆好訂）',
+        hint: "4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆Marumba、5/2 94' Konyha、5/7 地窖 Šatlava、5/10 Kuchyň、5/11 Sugo Pasta Bar、5/12 帝國咖啡廳、5/13 Meixners",
+      },
       { id: 'book-photoshoot', label: '預約 5/9（或 5/11）布拉格清晨 06:15 旅拍攝影師', hint: '查理大橋＋小城 2h 黃金空景；清晨 8–13°C 備風衣與平底鞋' },
     ],
   },
@@ -44,7 +57,17 @@ export const CHECKLIST_GROUPS = [
 
 export const TOTAL_CHECKLIST_ITEMS = CHECKLIST_GROUPS.reduce((sum, g) => sum + g.items.length, 0);
 
-export function ChecklistDrawer({ isOpen, onClose, checkedMap, onToggleItem, onReset }) {
+export function ChecklistDrawer({
+  isOpen,
+  onClose,
+  checkedMap,
+  onToggleItem,
+  onReset,
+  packingState,
+  onOpenFullPacking,
+}) {
+  const [drawerTab, setDrawerTab] = useState('bookings');
+
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKey = (e) => {
@@ -59,12 +82,16 @@ export function ChecklistDrawer({ isOpen, onClose, checkedMap, onToggleItem, onR
   const doneCount = Object.values(checkedMap).filter(Boolean).length;
   const pct = Math.round((doneCount / TOTAL_CHECKLIST_ITEMS) * 100);
 
+  const packDone = packingState?.stats?.done || 0;
+  const packTotal = packingState?.stats?.total || 0;
+  const packPct = packingState?.stats?.pct || 0;
+
   return (
     <div
       className="drawer-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="行前預訂與準備清單"
+      aria-label="行前預訂、攜帶物品與個人備註"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -72,75 +99,223 @@ export function ChecklistDrawer({ isOpen, onClose, checkedMap, onToggleItem, onR
       <aside className="checklist-drawer">
         <div className="drawer-head">
           <div>
-            <span className="drawer-kicker">PRE-TRIP CHECKLIST</span>
-            <h3>行前預訂與出發檢查表</h3>
+            <span className="drawer-kicker">PRE-TRIP & PACKING</span>
+            <h3>行前預訂・攜帶與備註</h3>
           </div>
           <button type="button" className="cmd-close-btn" onClick={onClose} aria-label="關閉清單">
             <X size={18} weight="bold" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="drawer-progress-wrap">
-          <div className="drawer-progress-meta">
-            <span>
-              已完成 <strong>{doneCount}</strong> / {TOTAL_CHECKLIST_ITEMS} 項
-            </span>
-            <strong>{pct}%</strong>
-          </div>
-          <div className="drawer-progress-track" aria-hidden="true">
-            <div className="drawer-progress-fill" style={{ width: `${pct}%` }} />
-          </div>
-          {doneCount === TOTAL_CHECKLIST_ITEMS && (
-            <p className="drawer-all-done">
-              <Sparkle size={15} weight="fill" aria-hidden="true" />
-              <span>太棒了！全部行前準備就緒，安心出發中歐 22 日！</span>
-            </p>
-          )}
+        {/* Drawer Mode Switch: Pre-trip Bookings vs Packing & Notes */}
+        <div className="drawer-mode-tabs" role="tablist" aria-label="切換行前預訂或攜帶物品清單">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={drawerTab === 'bookings'}
+            className={`drawer-mode-tab ${drawerTab === 'bookings' ? 'is-active' : ''}`}
+            onClick={() => setDrawerTab('bookings')}
+          >
+            <Checks size={14} weight="bold" aria-hidden="true" />
+            <span>行前預訂 ({doneCount}/{TOTAL_CHECKLIST_ITEMS})</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={drawerTab === 'packing'}
+            className={`drawer-mode-tab ${drawerTab === 'packing' ? 'is-active' : ''}`}
+            onClick={() => setDrawerTab('packing')}
+          >
+            <SuitcaseRolling size={14} weight="bold" aria-hidden="true" />
+            <span>攜帶＆備註 ({packDone}/{packTotal})</span>
+          </button>
         </div>
 
-        <div className="drawer-body">
-          {CHECKLIST_GROUPS.map((group) => (
-            <section key={group.stage} className="drawer-group">
-              <h4>{group.stage}</h4>
-              <ul>
-                {group.items.map((item) => {
-                  const checked = Boolean(checkedMap[item.id]);
-                  return (
-                    <li key={item.id}>
-                      <button
-                        type="button"
-                        role="checkbox"
-                        aria-checked={checked}
-                        className={`drawer-check-row ${checked ? 'is-done' : ''}`}
-                        onClick={() => onToggleItem(item.id)}
-                      >
-                        <span className="drawer-checkbox" aria-hidden="true">
-                          {checked && <Check size={13} weight="bold" />}
-                        </span>
-                        <span className="drawer-check-copy">
-                          <strong>{item.label}</strong>
-                          <small>{item.hint}</small>
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          ))}
-        </div>
+        {drawerTab === 'bookings' ? (
+          <>
+            <div className="drawer-progress-wrap">
+              <div className="drawer-progress-meta">
+                <span>
+                  預訂進度 <strong>{doneCount}</strong> / {TOTAL_CHECKLIST_ITEMS} 項
+                </span>
+                <strong>{pct}%</strong>
+              </div>
+              <div className="drawer-progress-track" aria-hidden="true">
+                <div className="drawer-progress-fill" style={{ width: `${pct}%` }} />
+              </div>
+              {doneCount === TOTAL_CHECKLIST_ITEMS && (
+                <p className="drawer-all-done">
+                  <Sparkle size={15} weight="fill" aria-hidden="true" />
+                  <span>太棒了！全部行前預訂就緒，安心出發中歐 22 日！</span>
+                </p>
+              )}
+            </div>
 
-        <div className="drawer-footer">
-          <span className="drawer-saved-hint">
-            <CheckCircle size={14} weight="fill" aria-hidden="true" />
-            <span>進度自動儲存在本機瀏覽器</span>
-          </span>
-          {doneCount > 0 && (
-            <button type="button" className="drawer-reset-btn" onClick={onReset}>
-              重設清單
-            </button>
-          )}
-        </div>
+            <div className="drawer-body">
+              {CHECKLIST_GROUPS.map((group) => (
+                <section key={group.stage} className="drawer-group">
+                  <h4>{group.stage}</h4>
+                  <ul>
+                    {group.items.map((item) => {
+                      const checked = Boolean(checkedMap[item.id]);
+                      return (
+                        <li key={item.id}>
+                          <button
+                            type="button"
+                            role="checkbox"
+                            aria-checked={checked}
+                            className={`drawer-check-row ${checked ? 'is-done' : ''}`}
+                            onClick={() => onToggleItem(item.id)}
+                          >
+                            <span className="drawer-checkbox" aria-hidden="true">
+                              {checked && <Check size={13} weight="bold" />}
+                            </span>
+                            <span className="drawer-check-copy">
+                              <strong>{item.label}</strong>
+                              <small>{item.hint}</small>
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ))}
+            </div>
+
+            <div className="drawer-footer">
+              <span className="drawer-saved-hint">
+                <CheckCircle size={14} weight="fill" aria-hidden="true" />
+                <span>進度自動儲存在本機瀏覽器</span>
+              </span>
+              {doneCount > 0 && (
+                <button type="button" className="drawer-reset-btn" onClick={onReset}>
+                  重設清單
+                </button>
+              )}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="drawer-progress-wrap">
+              <div className="drawer-progress-meta">
+                <span>
+                  打包進度 <strong>{packDone}</strong> / {packTotal} 項
+                </span>
+                <strong>{packPct}%</strong>
+              </div>
+              <div className="drawer-progress-track" aria-hidden="true">
+                <div className="drawer-progress-fill" style={{ width: `${packPct}%` }} />
+              </div>
+              {onOpenFullPacking && (
+                <button
+                  type="button"
+                  className="drawer-open-full-btn"
+                  onClick={onOpenFullPacking}
+                >
+                  <span>開啟完整「備註與攜帶物品」專頁（可新增自訂物品）</span>
+                  <ArrowRight size={13} weight="bold" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            <div className="drawer-body">
+              {/* Quick Personal Memo right inside the drawer */}
+              {packingState && (
+                <section className="drawer-group">
+                  <h4 className="drawer-memo-h4">
+                    <NotePencil size={13} weight="bold" aria-hidden="true" />
+                    <span>個人隨手備註（自動同步）</span>
+                  </h4>
+                  <textarea
+                    className="drawer-memo-input"
+                    rows={3}
+                    value={packingState.personalNote}
+                    onChange={(e) => packingState.updatePersonalNote(e.target.value)}
+                    placeholder="快速記下訂房確認號、想買的伴手禮或出發提醒…"
+                    aria-label="個人隨手備註"
+                  />
+                </section>
+              )}
+
+              {packingState?.customItems?.length > 0 && (
+                <section className="drawer-group">
+                  <h4>自訂攜帶物品</h4>
+                  <ul>
+                    {packingState.customItems.map((item) => {
+                      const checked = Boolean(packingState.packedMap[item.id]);
+                      return (
+                        <li key={item.id}>
+                          <button
+                            type="button"
+                            role="checkbox"
+                            aria-checked={checked}
+                            className={`drawer-check-row ${checked ? 'is-done' : ''}`}
+                            onClick={() => packingState.togglePacked(item.id)}
+                          >
+                            <span className="drawer-checkbox" aria-hidden="true">
+                              {checked && <Check size={13} weight="bold" />}
+                            </span>
+                            <span className="drawer-check-copy">
+                              <strong>{item.name}</strong>
+                              <small>{item.carry} · {item.note}</small>
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              )}
+
+              {PACKING_GROUPS.map((group) => (
+                <section key={group.id} className="drawer-group">
+                  <h4>{group.title}</h4>
+                  <ul>
+                    {group.items.map((item) => {
+                      const checked = Boolean(packingState?.packedMap?.[item.id]);
+                      return (
+                        <li key={item.id}>
+                          <button
+                            type="button"
+                            role="checkbox"
+                            aria-checked={checked}
+                            className={`drawer-check-row ${checked ? 'is-done' : ''}`}
+                            onClick={() => packingState?.togglePacked(item.id)}
+                          >
+                            <span className="drawer-checkbox" aria-hidden="true">
+                              {checked && <Check size={13} weight="bold" />}
+                            </span>
+                            <span className="drawer-check-copy">
+                              <strong>{item.name}</strong>
+                              <small>{item.carry}｜{item.note}</small>
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ))}
+            </div>
+
+            <div className="drawer-footer">
+              <span className="drawer-saved-hint">
+                <CheckCircle size={14} weight="fill" aria-hidden="true" />
+                <span>打包狀態與備忘錄自動儲存在本機</span>
+              </span>
+              {packDone > 0 && (
+                <button
+                  type="button"
+                  className="drawer-reset-btn"
+                  onClick={() => packingState?.resetPacked()}
+                >
+                  重設打包
+                </button>
+              )}
+            </div>
+          </>
+        )}
       </aside>
     </div>
   );

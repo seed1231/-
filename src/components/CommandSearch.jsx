@@ -11,8 +11,9 @@ import { DAYS, HOURLY, MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
 import { MICHELIN_RESTAURANTS } from '../data/michelin';
 import { EXTRA_MEALS } from '../data/extraMeals';
 import { ALL_GEO_PLACES } from '../data/geoPlaces';
+import { ALL_PACKING_ITEMS, PACKING_IMPORTANT_NOTES } from '../data/packing';
 
-const QUICK_TAGS = ['鹽礦', '炸豬排', '塞切尼溫泉', '退稅', 'B&B', '必比登', '哈修塔特', '瓦豪'];
+const QUICK_TAGS = ['鹽礦', '炸豬排', '塞切尼溫泉', '退稅', '必比登', '攜帶物品', '快煮壺', '哈修塔特'];
 
 export function CommandSearch({
   isOpen,
@@ -113,6 +114,30 @@ export function CommandSearch({
         sub: p.note || p.en,
         haystack: `${p.city} ${p.name} ${p.en || ''} ${p.note || ''}`.toLowerCase(),
         action: () => onOpenPlaceInGoogleMap(p.id),
+      });
+    });
+
+    ALL_PACKING_ITEMS.forEach((p) => {
+      items.push({
+        id: `pack-${p.id}`,
+        type: 'stay',
+        badge: `攜帶物品 · ${p.carry}`,
+        title: p.name,
+        sub: `${p.groupTitle}｜${p.note}`,
+        haystack: `攜帶 物品 清單 行李 備註 打包 ${p.groupTitle} ${p.name} ${p.carry} ${p.priority} ${p.note}`.toLowerCase(),
+        action: () => onOpenDossierTab('packing'),
+      });
+    });
+
+    PACKING_IMPORTANT_NOTES.forEach((n) => {
+      items.push({
+        id: `note-${n.id}`,
+        type: 'stay',
+        badge: `行前備註 · ${n.tag}`,
+        title: n.title,
+        sub: n.body,
+        haystack: `備註 提醒 注意 攜帶 物品 ${n.tag} ${n.title} ${n.body}`.toLowerCase(),
+        action: () => onOpenDossierTab('packing'),
       });
     });
 

@@ -21,6 +21,7 @@ import { MICHELIN_CITIES, MICHELIN_GUIDES, MICHELIN_RESTAURANTS } from '../data/
 import { STAY_TO_PLACE_ID } from '../data/geoPlaces';
 import { buildWalkUrl } from './StayCard';
 import { BudgetVisualizer } from './BudgetVisualizer';
+import { PackingPanel } from './PackingPanel';
 
 gsap.registerPlugin(useGSAP);
 
@@ -63,6 +64,7 @@ export function DossierSection({
   onTabChange,
   onJumpToDay,
   onOpenPlaceInGoogleMap,
+  packingState,
   reducedMotion,
 }) {
   const [internalTab, setInternalTab] = useState('stays');
@@ -131,11 +133,11 @@ export function DossierSection({
               住宿、餐桌與米其林檔案
             </h1>
             <p className="section-sub">
-              19 晚高分精選住宿估約 NT$50,450（平均約 NT$2,655／晚，評價 8.4–9.6★；含機票 NT$33,153 之 22 天總旅費約 NT$10.6 萬／人），搭配 16 間嚴選順路餐館、{MICHELIN_RESTAURANTS.length} 間千元級高分米其林推薦與 16 項四國必買伴手禮。
+              19 晚高分精選住宿估約 NT$50,450（平均約 NT$2,655／晚，評價 8.4–9.6★；含機票 NT$33,153 之 22 天總旅費約 NT$10.6 萬／人），搭配 16 間嚴選順路餐館、{MICHELIN_RESTAURANTS.length} 間千元級高分米其林推薦、16 項四國必買伴手禮與行前備註・攜帶物品清單。
             </p>
           </div>
 
-          <div className="dossier-tabs" role="tablist" aria-label="切換住宿、餐飲、米其林或伴手禮清單">
+          <div className="dossier-tabs" role="tablist" aria-label="切換住宿、餐飲、米其林、伴手禮或攜帶清單">
             <button
               type="button"
               role="tab"
@@ -175,6 +177,16 @@ export function DossierSection({
             >
               <Gift size={16} weight="regular" aria-hidden="true" />
               <span>必買伴手禮（{SOUVENIRS.length}）</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'packing'}
+              className={`dossier-tab ${activeTab === 'packing' ? 'is-active' : ''}`}
+              onClick={() => setActiveTab('packing')}
+            >
+              <SuitcaseRolling size={16} weight="regular" aria-hidden="true" />
+              <span>攜帶與備註（{packingState ? `${packingState.stats.done}/${packingState.stats.total}` : '28'}）</span>
             </button>
           </div>
         </div>
@@ -539,6 +551,8 @@ export function DossierSection({
               ))}
             </div>
           </div>
+        ) : activeTab === 'packing' && packingState ? (
+          <PackingPanel packingState={packingState} />
         ) : (
           <div className="souvenirs-panel">
             {/* Practical Customs, Tax-Free & Holiday Closure Cheat Sheet */}

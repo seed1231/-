@@ -29,6 +29,7 @@ import {
 } from '../data/geoPlaces';
 import { DAILY_LANDMARKS, LANDMARKS, PHOTOS } from '../data/media';
 import { resolveMealByCode } from '../data/michelin';
+import { PACKING_GROUPS, PACKING_IMPORTANT_NOTES } from '../data/packing';
 
 function getDayPhoto(bodyIndex, city, isAltSalzburg, isKarlovyVary) {
   const key = isAltSalzburg
@@ -697,7 +698,7 @@ export function FullTourBrochure({
               <ForkKnife size={18} weight="regular" aria-hidden="true" />
               <h3>22 天總旅費精算（含已購機票 NT$33,153）</h3>
               <p>
-                單人總估約 <strong>NT$103,300（雙人約 NT$206,600）</strong>：機票 $33,153 ＋ 住宿分攤 $25,225 ＋ 城市稅 $2,000 ＋ 跨國＆市區交通含瓦豪船 $11,800 ＋ 精選門票（溫泉、國王湖船、鹽礦、要塞、布拉格城堡、國家圖書館、平價夜船）$5,600 ＋ 20 天午晚餐 $21,000 ＋ 保險網卡 $4,500。
+                單人總估約 <strong>NT$105,878（約 NT$10.6 萬／人，雙人約 NT$21.2 萬）</strong>：機票 $33,153 ＋ 住宿分攤 $25,225 ＋ 城市稅 $2,000 ＋ 跨國＆市區交通含瓦豪船 $12,800 ＋ 門票＆金色大廳音樂會 $7,000 ＋ 20 天午晚餐（含 10 餐米其林＋3 晚泡麵）$21,200 ＋ 保險網卡 $4,500。
               </p>
             </div>
             <div className="brochure-note-card">
@@ -721,6 +722,48 @@ export function FullTourBrochure({
                 依奧地利、德國法規，<strong>星期日與國定假日（如 5/6 基督升天節）多數一般商店、百貨與超市皆不營業</strong>（5/8 捷克解放日 200㎡ 以上賣場亦休市）。伴手禮請提前於平日（5/4–5/5 薩爾茲堡、5/11–5/12 布拉格、5/14 維也納）買齊；假日緊急採買可善用我們飯店旁 3–4 分鐘的例外營業站內超市：<strong>Salzburg Hbf SPAR（06:00–23:00）</strong>、<strong>Wien Hbf INTERSPAR pronto（06:00–23:00）</strong>與機場 T3 免稅店。
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Printable Packing List & Travel Notes */}
+      <section id="brochure-packing" className="brochure-section brochure-packing-section">
+        <div className="shell">
+          <div className="brochure-section-head">
+            <span className="brochure-en-label">PACKING CHECKLIST &amp; NOTES</span>
+            <h2>備註・中歐 22 日攜帶物品清單（可列印對照）</h2>
+          </div>
+
+          <div className="brochure-packing-notes-strip">
+            {PACKING_IMPORTANT_NOTES.map((n) => (
+              <div key={n.id} className="bpn-item">
+                <strong>[{n.tag}] {n.title}</strong>
+                <span>{n.body}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="brochure-packing-grid">
+            {PACKING_GROUPS.map((group) => (
+              <div key={group.id} className="brochure-packing-card">
+                <h3>{group.title}</h3>
+                <p className="bpc-sub">{group.subtitle}</p>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item.id}>
+                      <span className="bpc-box" aria-hidden="true">☐</span>
+                      <div className="bpc-copy">
+                        <strong>
+                          {item.name}
+                          <em className="bpc-carry">{item.carry}</em>
+                        </strong>
+                        <small>{item.note}</small>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
