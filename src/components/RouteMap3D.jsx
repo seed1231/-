@@ -60,8 +60,9 @@ export function RouteMap3D({
   const initialCityMountRef = useRef(true);
   const [hoveredCity, setHoveredCity] = useState(null);
 
-  const propsRef = useRef({ selectedCity, onSelectCity, tourState, reducedMotion });
-  propsRef.current = { selectedCity, onSelectCity, tourState, reducedMotion };
+  const propsRef = useRef({ selectedCity, onSelectCity, tourState, reducedMotion, onWebGLFallback });
+  propsRef.current = { selectedCity, onSelectCity, tourState, reducedMotion, onWebGLFallback };
+  const lastHoverRef = useRef(null);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -75,7 +76,7 @@ export function RouteMap3D({
         powerPreference: 'high-performance',
       });
     } catch {
-      onWebGLFallback?.();
+      propsRef.current.onWebGLFallback?.();
       return undefined;
     }
 
@@ -89,8 +90,8 @@ export function RouteMap3D({
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2('#0b201b', 0.015);
-    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 140);
+    scene.fog = new THREE.FogExp2('#0b201b', 0.009);
+    const camera = new THREE.PerspectiveCamera(38, width / height, 0.5, 140);
 
     // Subtle museum lighting
     scene.add(new THREE.AmbientLight('#ffffff', 0.95));
@@ -118,7 +119,7 @@ export function RouteMap3D({
       metalness: 0.25,
     });
     const plinth = new THREE.Mesh(plinthGeo, plinthMat);
-    plinth.position.y = -0.09;
+    plinth.position.y = -0.16;
     scene.add(plinth);
 
     // Champagne gold rim frame around the 3D map table
@@ -228,19 +229,21 @@ export function RouteMap3D({
         color: isDayTrip ? '#c85d28' : '#102e28',
         transparent: true,
         opacity: 0.85,
+        depthWrite: false,
         side: THREE.DoubleSide,
       });
       const ring = new THREE.Mesh(ringGeo, ringMat);
-      ring.position.y = 0.03;
+      ring.position.y = 0.04;
 
       const pulseMat = new THREE.MeshBasicMaterial({
         color: '#c85d28',
         transparent: true,
         opacity: 0,
+        depthWrite: false,
         side: THREE.DoubleSide,
       });
       const pulse = new THREE.Mesh(pulseGeo, pulseMat);
-      pulse.position.y = 0.04;
+      pulse.position.y = 0.06;
 
       const hit = new THREE.Mesh(hitGeo, hitMat);
       hit.position.y = 0.44;
@@ -360,7 +363,10 @@ export function RouteMap3D({
         raycaster.setFromCamera(ndc, camera);
         const hits = raycaster.intersectObjects(hitTargets, false);
         const hitName = hits[0]?.object?.userData?.cityName || null;
-        setHoveredCity(hitName);
+        if (lastHoverRef.current !== hitName) {
+          lastHoverRef.current = hitName;
+          setHoveredCity(hitName);
+        }
         dom.style.cursor = hitName ? 'pointer' : 'grab';
       }
     };
@@ -391,6 +397,9 @@ export function RouteMap3D({
     const resizeObserver = new ResizeObserver(() => {
       const nw = mount.clientWidth || 960;
       const nh = mount.clientHeight || 540;
+      if (Math.abs(nw - renderer.domElement.clientWidth) < 2 && Math.abs(nh - renderer.domElement.clientHeight) < 2) {
+        return;
+      }
       camera.aspect = nw / nh;
       camera.updateProjectionMatrix();
       renderer.setSize(nw, nh);
@@ -400,6 +409,7 @@ export function RouteMap3D({
     const projVec = new THREE.Vector3();
     const clock = new THREE.Clock();
     let rafId = 0;
+    let lastTrailKey = '';
 
     const animate = () => {
       const t = clock.getElapsedTime();
@@ -423,11 +433,37 @@ export function RouteMap3D({
         }
       });
 
-      // Animate guided tour active trail & express comet
-      if (activeTrailMesh) {
-        scene.remove(activeTrailMesh);
-        activeTrailMesh.geometry.dispose();
-        activeTrailMesh = null;
+      // Animate guided tour active trail & express comet (only rebuild geometry when quantized step changes)
+      const nextTrailKey =
+        tour?.playing && tour.segment !== null && routeCurves[tour.segment]
+          ? `${tour.segment}-${tour.back ? 1 : 0}-${Math.round(tour.progress * 60)}`
+          : '';
+
+      if (nextTrailKey !== lastTrailKey) {
+        if (activeTrailMesh) {
+          scene.remove(activeTrailMesh);
+          activeTrailMesh.geometry.dispose();
+          activeTrailMesh = null;
+        }
+        lastTrailKey = nextTrailKey;
+        if (nextTrailKey) {
+          const curve = routeCurves[tour.segment];
+          const sampleCount = 24;
+          const trailPts = [];
+          for (let i = 0; i <= sampleCount; i += 1) {
+            const frac = (i / sampleCount) * tour.progress;
+            const tu = tour.back ? 1 - frac : frac;
+            trailPts.push(curve.getPointAt(Math.max(0, Math.min(1, tu))));
+          }
+          if (trailPts.length >= 2) {
+            const subCurve = new THREE.CatmullRomCurve3(trailPts);
+            activeTrailMesh = new THREE.Mesh(
+              new THREE.TubeGeometry(subCurve, 32, 0.085, 8, false),
+              activeTrailMat
+            );
+            scene.add(activeTrailMesh);
+          }
+        }
       }
 
       if (tour?.playing && tour.segment !== null && routeCurves[tour.segment]) {
@@ -436,28 +472,11 @@ export function RouteMap3D({
         const pos = curve.getPointAt(Math.max(0, Math.min(1, u)));
         travelerGroup.position.copy(pos);
         travelerGroup.visible = true;
-
-        // Draw partial bright glowing trail behind comet
-        const sampleCount = 24;
-        const trailPts = [];
-        for (let i = 0; i <= sampleCount; i += 1) {
-          const frac = (i / sampleCount) * tour.progress;
-          const tu = tour.back ? 1 - frac : frac;
-          trailPts.push(curve.getPointAt(Math.max(0, Math.min(1, tu))));
-        }
-        if (trailPts.length >= 2) {
-          const subCurve = new THREE.CatmullRomCurve3(trailPts);
-          activeTrailMesh = new THREE.Mesh(
-            new THREE.TubeGeometry(subCurve, 32, 0.085, 8, false),
-            activeTrailMat
-          );
-          scene.add(activeTrailMesh);
-        }
       } else {
         travelerGroup.visible = false;
       }
 
-      // Project 8 city pills to crisp 2D screen coordinates
+      // Project 8 city pills to crisp integer-snapped 2D screen coordinates
       const w = mount.clientWidth || 960;
       const h = mount.clientHeight || 540;
       beaconMap.forEach((b, name) => {
@@ -466,9 +485,9 @@ export function RouteMap3D({
         projVec.copy(b.worldPos).project(camera);
         if (projVec.z < 1) {
           const off = b.place.labelOffset || [0, -20];
-          const sx = (projVec.x * 0.5 + 0.5) * w + off[0];
-          const sy = (-projVec.y * 0.5 + 0.5) * h + off[1];
-          el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+          const sx = Math.round((projVec.x * 0.5 + 0.5) * w + off[0]);
+          const sy = Math.round((-projVec.y * 0.5 + 0.5) * h + off[1]);
+          el.style.transform = `translate3d(${sx}px, ${sy}px, 0) translate(-50%, -50%)`;
           el.style.opacity = '1';
         } else {
           el.style.opacity = '0';
@@ -523,7 +542,7 @@ export function RouteMap3D({
       if (dom.parentNode === mount) mount.removeChild(dom);
       apiRef.current = null;
     };
-  }, [onWebGLFallback]);
+  }, []);
 
   useEffect(() => {
     if (initialCityMountRef.current) {

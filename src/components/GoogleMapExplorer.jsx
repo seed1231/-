@@ -38,8 +38,8 @@ import { DAYS } from '../data/tripData';
 
 const CATEGORY_KEYS = ['all', 'attraction', 'hotel', 'transport', 'meal'];
 const TILE_SIZE = 256;
-const MAP_HEIGHT = 470;
 const WACHAU_IDS = ['melk-abbey', 'melk-pier', 'duernstein', 'krems-station'];
+const TILE_PROVIDERS = ['google', 'osm', 'esri'];
 
 // Exact Web Mercator helpers aligned 1:1 with Google Maps zh-TW tiles
 function lngToWorldX(lng, zoom) {
@@ -141,10 +141,12 @@ export function GoogleMapExplorer({
   const [mapType, setMapType] = useState('m'); // 'm' roadmap | 'k' satellite
   const [iframeLoading, setIframeLoading] = useState(true);
   const [copiedId, setCopiedId] = useState(null);
-  const [tileProvider, setTileProvider] = useState('google'); // 'google' | 'osm'
+  const [tileProviderIdx, setTileProviderIdx] = useState(0);
+  const tileProvider = TILE_PROVIDERS[tileProviderIdx] || 'esri';
 
   const mapWrapRef = useRef(null);
   const [mapW, setMapW] = useState(680);
+  const mapHeight = mapW <= 560 ? 350 : 470;
   const [vp, setVp] = useState({ lat: 48.2085, lng: 16.3731, zoom: 13 });
   const dragRef = useRef(null);
 
@@ -184,12 +186,15 @@ export function GoogleMapExplorer({
     () => dayPlaces[0]?.id || cityPlaces[0]?.id || 'wien-hbf'
   );
 
-  // Measure multi-pin map viewport width cleanly
+  // Measure multi-pin map viewport width cleanly (ignore 1-3px scrollbar jitter)
   useEffect(() => {
     const el = mapWrapRef.current;
     if (!el) return undefined;
     const sync = () => {
-      if (el.clientWidth > 0) setMapW(el.clientWidth);
+      const nw = Math.round(el.clientWidth);
+      if (nw > 0) {
+        setMapW((prev) => (Math.abs(nw - prev) >= 4 ? nw : prev));
+      }
     };
     sync();
     const ro = new ResizeObserver(sync);
@@ -197,10 +202,15 @@ export function GoogleMapExplorer({
     return () => ro.disconnect();
   }, [panelTab]);
 
-  // Refit real Google Maps tile viewport whenever scope / filter / day / city changes
+  // Refit real Google Maps tile viewport ONLY when the actual set of shown places or container width meaningfully changes
+  const filteredIdsKey = useMemo(
+    () => filteredPlaces.map((p) => p.id).join(','),
+    [filteredPlaces]
+  );
+
   useEffect(() => {
-    setVp(fitBounds(filteredPlaces, mapW, MAP_HEIGHT));
-  }, [filteredPlaces, mapW]);
+    setVp(fitBounds(filteredPlaces, mapW, mapHeight));
+  }, [filteredIdsKey, mapW, mapHeight]);
 
   // Sync when user explicitly clicks a city on the bottom Atlas City Rail
   useEffect(() => {
@@ -279,12 +289,24 @@ export function GoogleMapExplorer({
     (place, nextView = 'pin', switchToLive = false) => {
       setSelectedPlaceId(place.id);
       setViewMode(nextView);
-      if (switchToLive) setPanelTab('live');
-      setIframeLoading(true);
-      setVp((prev) => ({ lat: place.lat, lng: place.lng, zoom: Math.max(prev.zoom, 14) }));
+      if (switchToLive) {
+        setPanelTab('live');
+        setIframeLoading(true);
+      } else {
+        // Keep current zoom level to avoid jarring tile reloads; smoothly pan only if pin is near/outside edge
+        setVp((prev) => {
+          const curWX = lngToWorldX(prev.lng, prev.zoom);
+          const curWY = latToWorldY(prev.lat, prev.zoom);
+          const px = lngToWorldX(place.lng, prev.zoom) - (curWX - mapW / 2);
+          const py = latToWorldY(place.lat, prev.zoom) - (curWY - mapHeight / 2);
+          const inSafeFrame = px > 70 && px < mapW - 70 && py > 56 && py < mapHeight - 56;
+          if (inSafeFrame) return prev;
+          return { ...prev, lat: place.lat, lng: place.lng };
+        });
+      }
       onAnnounce?.(`Google 地圖已聚焦 ${place.name}`);
     },
-    [onAnnounce]
+    [onAnnounce, mapW, mapHeight]
   );
 
   const handleCopyCoords = async () => {
@@ -306,8 +328,8 @@ export function GoogleMapExplorer({
   const tiles = useMemo(() => {
     const minWX = centerWX - mapW / 2;
     const maxWX = centerWX + mapW / 2;
-    const minWY = centerWY - MAP_HEIGHT / 2;
-    const maxWY = centerWY + MAP_HEIGHT / 2;
+    const minWY = centerWY - mapHeight / 2;
+    const maxWY = centerWY + mapHeight / 2;
     const maxTile = 2 ** vp.zoom;
     const tx0 = Math.floor(minWX / TILE_SIZE);
     const tx1 = Math.floor(maxWX / TILE_SIZE);
@@ -317,27 +339,29 @@ export function GoogleMapExplorer({
     for (let ty = ty0; ty <= ty1; ty += 1) {
       for (let tx = tx0; tx <= tx1; tx += 1) {
         const wrapX = ((tx % maxTile) + maxTile) % maxTile;
-        const left = tx * TILE_SIZE - minWX;
-        const top = ty * TILE_SIZE - minWY;
+        const left = Math.round(tx * TILE_SIZE - minWX);
+        const top = Math.round(ty * TILE_SIZE - minWY);
         const sub = Math.abs(wrapX + ty) % 4;
         const src =
           tileProvider === 'google'
             ? `https://mt${sub}.google.com/vt/lyrs=m&hl=zh-TW&scale=2&x=${wrapX}&y=${ty}&z=${vp.zoom}`
-            : `https://tile.openstreetmap.org/${vp.zoom}/${wrapX}/${ty}.png`;
+            : tileProvider === 'osm'
+              ? `https://tile.openstreetmap.org/${vp.zoom}/${wrapX}/${ty}.png`
+              : `https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${vp.zoom}/${ty}/${wrapX}`;
         out.push({ key: `${vp.zoom}-${tx}-${ty}-${tileProvider}`, left, top, src });
       }
     }
     return out;
-  }, [centerWX, centerWY, mapW, vp.zoom, tileProvider]);
+  }, [centerWX, centerWY, mapW, mapHeight, vp.zoom, tileProvider]);
 
   const projectedPins = useMemo(() => {
     const minWX = centerWX - mapW / 2;
-    const minWY = centerWY - MAP_HEIGHT / 2;
+    const minWY = centerWY - mapHeight / 2;
     const raw = filteredPlaces.map((p, idx) => ({
       place: p,
       order: scope === 'day' ? dayPlaces.findIndex((d) => d.id === p.id) + 1 : idx + 1,
-      x: lngToWorldX(p.lng, vp.zoom) - minWX,
-      y: latToWorldY(p.lat, vp.zoom) - minWY,
+      x: Math.round(lngToWorldX(p.lng, vp.zoom) - minWX),
+      y: Math.round(latToWorldY(p.lat, vp.zoom) - minWY),
     }));
 
     // Greedy 4-direction bounding-box collision resolver so adjacent Old Town labels never overlap
@@ -361,7 +385,7 @@ export function GoogleMapExplorer({
       let hasRoom = false;
       for (const c of candidates) {
         const box = { x1: c.bx, y1: c.by, x2: c.bx + lw, y2: c.by + lh };
-        if (box.x1 >= 6 && box.x2 <= mapW - 50 && box.y1 >= 6 && box.y2 <= MAP_HEIGHT - 6 && !overlaps(box)) {
+        if (box.x1 >= 6 && box.x2 <= mapW - 50 && box.y1 >= 6 && box.y2 <= mapHeight - 6 && !overlaps(box)) {
           chosen = c;
           placedBoxes.push(box);
           hasRoom = true;
@@ -374,7 +398,7 @@ export function GoogleMapExplorer({
         showLabel: item.place.id === selectedPlace.id || (hasRoom && (scope === 'day' || filteredPlaces.length <= 12)),
       };
     });
-  }, [filteredPlaces, dayPlaces, scope, centerWX, centerWY, mapW, vp.zoom, selectedPlace.id]);
+  }, [filteredPlaces, dayPlaces, scope, centerWX, centerWY, mapW, mapHeight, vp.zoom, selectedPlace.id]);
 
   // Transit polyline segments (when viewing a Day route)
   const routeLines = useMemo(() => {
@@ -603,13 +627,13 @@ export function GoogleMapExplorer({
             <div
               ref={mapWrapRef}
               className="gmap-multi-stage"
-              style={{ height: `${MAP_HEIGHT}px` }}
+              style={{ height: `${mapHeight}px` }}
               onPointerDown={handleMapPointerDown}
               onPointerMove={handleMapPointerMove}
               onPointerUp={handleMapPointerUp}
               onPointerLeave={handleMapPointerUp}
             >
-              {/* Real Google Maps zh-TW Tiles */}
+              {/* Real Google Maps zh-TW Tiles (with OSM & Esri 3-tier fallback) */}
               <div className="gmap-tiles-layer" aria-hidden="true">
                 {tiles.map((t) => (
                   <img
@@ -617,10 +641,13 @@ export function GoogleMapExplorer({
                     src={t.src}
                     alt=""
                     draggable="false"
+                    decoding="async"
                     className="gmap-tile-img"
-                    style={{ left: `${t.left}px`, top: `${t.top}px` }}
+                    style={{ transform: `translate3d(${t.left}px, ${t.top}px, 0)` }}
                     onError={() => {
-                      if (tileProvider === 'google') setTileProvider('osm');
+                      setTileProviderIdx((prev) =>
+                        prev < TILE_PROVIDERS.length - 1 ? prev + 1 : prev
+                      );
                     }}
                   />
                 ))}
@@ -628,7 +655,7 @@ export function GoogleMapExplorer({
 
               {/* Color-Coded Transit Route Polylines */}
               {routeLines.length > 0 && (
-                <svg className="gmap-routes-svg" width={mapW} height={MAP_HEIGHT} aria-hidden="true">
+                <svg className="gmap-routes-svg" width={mapW} height={mapHeight} aria-hidden="true">
                   {routeLines.map((s) => (
                     <g key={s.key}>
                       <line
@@ -659,7 +686,7 @@ export function GoogleMapExplorer({
               {/* Clickable Real GPS Numbered Markers (Zero-Overlap Collision Resolved) */}
               <div className="gmap-markers-layer">
                 {projectedPins.map(({ place, order, x, y, labelPos, showLabel }) => {
-                  if (x < -24 || x > mapW + 24 || y < -24 || y > MAP_HEIGHT + 24) return null;
+                  if (x < -24 || x > mapW + 24 || y < -24 || y > mapHeight + 24) return null;
                   const isSel = place.id === selectedPlace.id;
                   return (
                     <button
@@ -697,7 +724,7 @@ export function GoogleMapExplorer({
                   type="button"
                   aria-label="自動縮放至全部標記"
                   title="重設全覽視野"
-                  onClick={() => setVp(fitBounds(filteredPlaces, mapW, MAP_HEIGHT))}
+                  onClick={() => setVp(fitBounds(filteredPlaces, mapW, mapHeight))}
                 >
                   <Crosshair size={15} weight="bold" />
                 </button>

@@ -144,6 +144,10 @@ export function AtlasShowcase({
 
   useEffect(() => () => window.cancelAnimationFrame(tourRef.current.raf), []);
 
+  const handleWebGLFallback = useCallback(() => {
+    onMapModeChange('google');
+  }, [onMapModeChange]);
+
   const handleManualCity = useCallback(
     (city) => {
       if (tourRef.current.playing) stopTour();
@@ -290,7 +294,7 @@ export function AtlasShowcase({
                   tourState={tourState}
                   resetSignal={resetSignal}
                   reducedMotion={reducedMotion}
-                  onWebGLFallback={() => onMapModeChange('google')}
+                  onWebGLFallback={handleWebGLFallback}
                 />
 
                 {/* Floating Editorial Landmark Card */}

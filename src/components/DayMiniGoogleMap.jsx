@@ -260,7 +260,9 @@ export function DayMiniGoogleMap({
     if (!el || typeof ResizeObserver === 'undefined') return undefined;
     const ro = new ResizeObserver((entries) => {
       const w = Math.round(entries[0]?.contentRect?.width || 520);
-      if (w > 180) setContainerW(w);
+      if (w > 180) {
+        setContainerW((prev) => (Math.abs(w - prev) >= 4 ? w : prev));
+      }
     });
     ro.observe(el);
     return () => ro.disconnect();

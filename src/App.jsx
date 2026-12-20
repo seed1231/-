@@ -83,6 +83,8 @@ export default function App() {
     const onImgError = (e) => {
       const target = e.target;
       if (!(target instanceof HTMLImageElement)) return;
+      // Map tiles handle their own provider fallback; never mutate tile URLs with ?retry=
+      if (target.classList.contains('gmap-tile-img') || target.classList.contains('rmap-tile-img')) return;
       const src = target.getAttribute('src');
       if (!src || src.startsWith('data:')) return;
       const tries = Number(target.dataset.retryCount || 0);
