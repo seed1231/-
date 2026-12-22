@@ -17,6 +17,10 @@ export const SLOT_PHOTO_GUIDES = {
     tags: ['Vlog 必錄', '明信片機位'],
     tip: '站格拉本大街轉角用廣角仰拍彩瓦尖塔，錄教堂鐘聲當「抵達維也納」Vlog 開場轉場。',
   },
+  '2027-04-26|11:30': {
+    tags: ['Vlog 必錄'],
+    tip: '沿黃金 U 型精品街一路拍歐風櫥窗，走進 Polène Michaelerplatz 拍音樂廳皮革天花板與維也納藤編設計超有質感！',
+  },
   '2027-04-26|13:15': {
     tags: ['旅拍首選'],
     photo: './images/photospots/heldenplatz.jpg',
@@ -82,6 +86,10 @@ export const SLOT_PHOTO_GUIDES = {
   '2027-04-29|16:30': {
     tags: ['Vlog 必錄', '明信片機位'],
     tip: '世界最美電車路線！選復古黃色 2 號電車「靠河側窗位」，錄列車滑過多瑙河與鏈橋的電影感畫面。',
+  },
+  '2027-04-29|17:15': {
+    tags: ['Vlog 必錄'],
+    tip: '必錄 Pichler 現烤煙囪捲冒熱氣、擠滿濃郁開心果醬（Pistachio Cream）的療癒特寫鏡頭！',
   },
   '2027-04-29|20:00': {
     tags: ['藍調夜景', '旅拍首選'],

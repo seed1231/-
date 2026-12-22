@@ -40,7 +40,7 @@ export const CHECKLIST_GROUPS = [
       {
         id: 'book-restaurants',
         label: '線上訂位順路米其林＆人氣名店（皆好訂）',
-        hint: "4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆Marumba、5/2 94' Konyha、5/7 地窖 Šatlava、5/10 Kuchyň、5/11 Sugo Pasta Bar、5/12 帝國咖啡廳、5/13 Meixners",
+        hint: "4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆Két Szerecsen、5/2 Hungarikum（提前 3–4 週！）＆94' Konyha、5/7 地窖 Šatlava、5/10 Kuchyň、5/11 Sugo、5/12 帝國咖啡廳、5/13 Meixners",
       },
       { id: 'book-photoshoot', label: '預約 5/9（或 5/11）布拉格清晨 06:15 旅拍攝影師', hint: '查理大橋＋小城 2h 黃金空景；清晨 8–13°C 備風衣與平底鞋' },
     ],

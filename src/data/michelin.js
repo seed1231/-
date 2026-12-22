@@ -161,7 +161,7 @@ export const MICHELIN_RESTAURANTS = [
     bookingEase: '官網集團訂位頁即時預約（週日也營業）',
     hoursNote: '每日午晚餐皆營業（週日不休市好安排）',
     transitTip: '第七區 Holló utca 1，就在煙草街會堂與 Szimpla Kert 步行 3 分處',
-    dayHint: '推薦 5/2（週日）晚餐（多數名店公休日的最佳神援）',
+    dayHint: '布達佩斯彈性備案（5/1 勞動節若 Két Szerecsen 休店的最佳神援，週日亦營業）',
     dayNumber: 8,
     dishes: [
       { name: '煙燻紅椒鷹嘴豆泥＆現烤手工麵包', note: '香氣濃郁微辣開胃，共享必點｜約 3,200 HUF' },
