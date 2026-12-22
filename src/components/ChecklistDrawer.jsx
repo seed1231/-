@@ -28,7 +28,7 @@ export const CHECKLIST_GROUPS = [
       { id: 'train-vie-bud', label: 'ÖBB 早鳥：4/29 維也納 → 布達佩斯（09:40）', hint: '約 €15–29／人' },
       { id: 'train-bud-szg', label: 'ÖBB 早鳥：5/3 布達佩斯 → 薩爾茲堡（08:40）', hint: '約 €29–39／人' },
       { id: 'train-prg-vie', label: 'ČD 早鳥：5/13 布拉格 → 維也納（08:36）', hint: '約 €19–29／人' },
-      { id: 'ticket-musikverein', label: '2027/2 月搶 4/28 維也納金色大廳正規場坐票', hint: 'musikverein.at（€35–55／U30 €20；備案 20:15 卡爾教堂《四季》）' },
+      { id: 'ticket-musikverein', label: '2027/2 月搶 4/28 維也納金色大廳正規場坐票＆確認 ETIAS', hint: 'musikverein.at（€35–55／U30 €20）；並至歐盟官網確認 2027 Q2 ETIAS（€20）是否已開辦' },
     ],
   },
   {
@@ -50,7 +50,7 @@ export const CHECKLIST_GROUPS = [
     items: [
       { id: 'prep-apps', label: '下載 6 大必備 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID / Bolt；5/4 跨境德國務必帶護照正本！' },
       { id: 'prep-noodles', label: '5 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋摺疊碗＋10 包純粉包袋麵', hint: 'B&B 房內多無熱水壺；2 人 5 晚共 10 包袋麵最省行李空間，歐盟禁攜含真實肉塊泡麵！' },
-      { id: 'prep-2027-check', label: '出發前 2 週最終確認：dpp.cz 佩特任纜車＆5/6 聖沃夫岡假日公車表', hint: '同時留意 2027 維也納 S7 施工，往返機場一律搭 Railjet／REX7 直達 Wien Hbf' },
+      { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 瓦豪 DDSG 船票＆5/6 聖沃夫岡假日公車表', hint: '5/14–15 遇歐洲聖靈降臨節連假（Pfingsten），船票務必預購、5/15 提早 07:20 退房搭 07:45 Railjet 赴 T3' },
     ],
   },
 ];

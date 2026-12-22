@@ -385,7 +385,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Vienna Farewell',
     coords: '48.1984° N, 16.3718° E',
-    note: '5/15 08:15 搭 Railjet 直達機場 T3，從容辦理歐盟退稅搭機返台。',
+    note: '5/15 聖靈降臨節連假週六！07:20 退房搭 07:45 Railjet 直達機場 T3，08:25 前從容辦雙軌退稅返台。',
   },
   雲海返抵台灣: {
     photoIndex: 22,

@@ -201,7 +201,7 @@ export const GEO_PLACES = {
   lat: 48.2153,
   lng: 16.3586,
   zoom: 17,
-  note: '4/28 週三 15:05（週二至五開至 16:00）｜長年鷹架全拆！純白新哥德雙尖塔與 78 面震撼午後彩繪玻璃。',
+  note: '4/28 週三 14:55（週二至五開至 16:00）｜長年鷹架全拆！純白新哥德雙尖塔與 78 面震撼午後彩繪玻璃。',
   query: 'Votivkirche Rooseveltplatz Vienna',
  },
  'prater-vienna': {
@@ -225,7 +225,7 @@ export const GEO_PLACES = {
  lat: 48.2038,
  lng: 16.3618,
  zoom: 16,
- note: '5/13 週四 14:45–17:15｜善用週四延長開館至 21:00 清幽參觀主展廳與拍圓頂咖啡廳。',
+ note: '5/13 週四 14:00–16:15｜精華參觀主展廳與拍圓頂咖啡廳，16:15 出館空出完整 2h45m 買包＆Jellycat！',
  query: 'Kunsthistorisches Museum Vienna',
  },
  'meal-v1': {
@@ -273,7 +273,7 @@ export const GEO_PLACES = {
   lat: 48.1746,
   lng: 16.3738,
   zoom: 17,
-  note: '5/13 週四 19:45 晚餐｜買完包＆Jellycat 先回 B&B 放好戰利品，步行 10 分吃在地百年必比登老酒館！',
+  note: '5/13 週四 20:00 晚餐｜買完輕奢包＆Jellycat 先回 B&B 放好戰利品，步行 10 分吃在地百年必比登老酒館（開至 22:00）！',
   query: 'Meixners Gastwirtschaft Buchengasse 64 Vienna',
  },
  'meal-v3': {
@@ -1305,7 +1305,7 @@ export const GEO_PLACES = {
   lat: 48.2082,
   lng: 16.3665,
   zoom: 17,
-  note: '4/26 試揹看色號、5/13 17:30 回程結帳退稅｜Michaelerplatz 2（週一–五開至 19:00；步行 2–3 分串聯 Furla / Coccinelle / Longchamp）。',
+  note: '4/26 試揹看色號、5/13 16:30 回程結帳退稅｜Michaelerplatz 2（週一–五開至 19:00；預留 15–30 分排隊，步行 2–3 分串聯 Furla / Coccinelle / Longchamp）。',
   query: 'Polene Michaelerplatz 2 Vienna',
  },
  'steffl-jellycat': {
@@ -1317,7 +1317,7 @@ export const GEO_PLACES = {
   lat: 48.2067,
   lng: 16.3716,
   zoom: 17,
-  note: '4/26 順逛看款、5/13 18:30 集中入手｜Kärntner Straße 19（週一–五開至 20:00！1F Marketplace 有 Jellycat 官方專區，同棟可逛 Sandro / Maje / A.P.C. / Tory Burch / Furla 合併發票退稅）。',
+  note: '4/26 順逛看款、5/13 18:15 集中入手｜Kärntner Straße 19（週一–五開至 20:00！1F Marketplace 有 Jellycat 官方專區，同棟可逛 Sandro / Maje / A.P.C. / Tory Burch / Furla 合併發票退稅）。',
   query: 'STEFFL Department Store Karntner Strasse 19 Vienna',
  },
  'pichler-bp': {
@@ -1516,7 +1516,7 @@ export const DAY_BEGINNER_TIPS = {
  17: '慢遊提醒：週三漫步新世界童話秘境靜巷與老城採買（或點上方切換卡羅維瓦利溫泉小鎮，從飯店走 3 分即到 Florenc 巴士站！）。',
  18: '新手提醒：從 B&B Prague-City 搭 C 線僅 1 站即抵布拉格主站免叫車！抵維也納回住同間 B&B Wien-Hbf，善用週四藝術史博物館開至 21:00 清幽參觀。',
  19: '休市提醒：單買 ÖBB 火車＋DDSG 順流遊船暢遊瓦豪河谷與梅爾克花園！週五務必趁 Wien Hbf 商場（INTERSPAR pronto 開至 23:00）買齊伴手禮！',
- 20: '新手提醒：歐盟離境退稅週六常排隊 30–50 分！07:50 從 B&B Wien-Hbf 走 4 分搭 08:15 Railjet，09:00 前從容抵 T3 辦退稅！',
+ 20: '聖靈降臨節連假防雷：5/15 週六為歐洲三連休出境大高峰！07:20 從 B&B Wien-Hbf 走 4 分搭 07:45 Railjet，08:25 前從容抵 T3 辦雙軌退稅＆EES 出境！',
  21: '新手提醒：返抵桃園 T2 後依指示辦理入境與領取行李，結束 22 天中歐高 CP 值自由行！',
 };
 

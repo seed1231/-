@@ -36,7 +36,7 @@ export const MICHELIN_RESTAURANTS = [
     bookingEase: '官網 Email／Google 線上預約',
     hoursNote: '週一至週六 11:30–22:00（週日＆國定假日公休）',
     transitTip: '就在第 10 區！從 B&B Hotel Wien-Hbf 步行約 10 分或搭電車 2 站直達',
-    dayHint: '已排入 5/13（週四）19:45 維也納必比登晚餐（買完輕奢包與 Jellycat 放回房再走 10 分用餐）！',
+    dayHint: '已排入 5/13（週四）20:00 維也納必比登晚餐（買完輕奢包與 Jellycat 放回房再走 10 分用餐）！',
     dayNumber: 18,
     dishes: [
       { name: 'Zwiebelrostbraten（洋蔥烤牛排）', note: '焦糖洋蔥酥香軟嫩、經典必點｜約 €26' },
@@ -284,7 +284,7 @@ export const MICHELIN_RESTAURANTS = [
     award: '米其林指南推薦 Selected',
     rating: '4.6★',
     price: '約 600–850 CZK／人（NT$850–1,190）',
-    bookingEase: '官網即時線上預約（務必提前 1–2 週訂位）',
+    bookingEase: '官網即時線上預約（逢 5/12 布拉格之春開幕夜，務必提前 3–4 週訂位！）',
     hoursNote: '每日 07:00–23:00 營業（午晚餐全時段供應熱食）',
     transitTip: '就在 Na Poříčí 15！從 B&B Hotel Prague-City 步行僅 6 分鐘、市民會館走 3 分',
     dayHint: '已排入 5/12（週三）18:00 布拉格告別晚餐！',
