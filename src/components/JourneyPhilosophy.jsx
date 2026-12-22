@@ -12,7 +12,7 @@ const PILLARS = [
     en: 'ACCOMMODATION',
     title: '高分精選・連鎖旅宿',
     metric: '19 晚約 NT$50,450 · 8.4–9.6★',
-    desc: '精選 B&B Hotels 連鎖飯店與庫倫洛夫 9.6★ 民宿，雙人房每晚約 NT$2,100–3,200、全可免費取消，鄰近車站與電車樞紐，含機票總旅費約 NT$10.6 萬／人。',
+    desc: '精選 B&B Hotels 連鎖飯店與庫倫洛夫 9.6★ 民宿，雙人房每晚約 NT$2,100–3,200、全可免費取消，鄰近車站與電車樞紐，含機票與 19 日早餐總旅費約 NT$11.1 萬／人。',
     Icon: Bed,
     actionLabel: '查雙人房與訂房連結',
     target: 'dossier',

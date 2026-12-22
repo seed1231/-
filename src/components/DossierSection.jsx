@@ -142,7 +142,7 @@ export function DossierSection({
               住宿、餐桌與米其林檔案
             </h1>
             <p className="section-sub">
-              19 晚高分精選住宿估約 NT$50,450（平均約 NT$2,655／晚，評價 8.4–9.6★；含機票 NT$33,153 之 22 天總旅費約 NT$10.6 萬／人），搭配 16 間嚴選順路餐館、{MICHELIN_RESTAURANTS.length} 間千元級高分米其林推薦、{SOUVENIRS.length} 項四國必買伴手禮（含維也納 Jellycat 官方專區）與行前備註・攜帶物品清單。
+              19 晚高分精選住宿估約 NT$50,450（平均約 NT$2,655／晚，評價 8.4–9.6★；含機票 NT$33,153 與 19 日早餐之 22 天基本總旅費約 NT$11.1 萬／人），搭配 16 間嚴選順路餐館、{MICHELIN_RESTAURANTS.length} 間千元級高分米其林推薦、{SOUVENIRS.length} 項四國必買伴手禮（含維也納 Jellycat 官方專區）與行前備註・攜帶物品清單。
             </p>
           </div>
 
