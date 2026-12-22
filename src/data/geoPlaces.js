@@ -1317,7 +1317,7 @@ export const GEO_PLACES = {
   lat: 48.2067,
   lng: 16.3716,
   zoom: 17,
-  note: '4/26 順逛看款、5/13 18:30 集中入手｜Kärntner Straße 19（週一–五開至 20:00！1F Marketplace 有 Jellycat 官方專區，同棟可逛 Sandro / Maje / A.P.C. / Furla 合併發票退稅）。',
+  note: '4/26 順逛看款、5/13 18:30 集中入手｜Kärntner Straße 19（週一–五開至 20:00！1F Marketplace 有 Jellycat 官方專區，同棟可逛 Sandro / Maje / A.P.C. / Tory Burch / Furla 合併發票退稅）。',
   query: 'STEFFL Department Store Karntner Strasse 19 Vienna',
  },
  'pichler-bp': {
@@ -1580,7 +1580,7 @@ export const LEG_TRANSIT_LABELS = {
  'meal-k1->berchtesgaden-saltmine': '搭船返碼頭轉公車約 15 分抵百年鹽礦',
  'stay-v2->khm-vienna': '搭 U1 至 Karlsplatz 步行約 20 分（週四開至 21:00）',
  'khm-vienna->polene-vienna': '步行 10 分赴 Michaelerplatz 2 結帳 Polène / Furla / Coccinelle / Longchamp（19:00 打烊先逛！）',
- 'polene-vienna->steffl-jellycat': '步行 5 分轉進開至 20:00 的 STEFFL 百貨（1F Jellycat 官方專區＋Sandro / Maje / A.P.C. 同棟退稅）',
+ 'polene-vienna->steffl-jellycat': '步行 5 分轉進開至 20:00 的 STEFFL 百貨（1F Jellycat 官方專區＋Sandro / Maje / A.P.C. / Tory Burch 同棟退稅）',
  'steffl-jellycat->mich-meixners': 'Stephansplatz 搭 U1 僅 7 分回 B&B 放戰利品，輕裝步行 10 分吃百年必比登 Meixners！',
  'khm-vienna->stephansdom': '步行 10 分賞聖史蒂芬廣場＆格拉本大街傍晚夜色',
  'stephansdom->mich-meixners': '搭 U1 回 Wien Hbf 步行 10 分吃百年必比登 Meixners，餐後散步回房！',

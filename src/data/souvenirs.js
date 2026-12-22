@@ -270,7 +270,7 @@ export const SOUVENIRS = [
 export const LUXURY_BAG_NOTES = [
   {
     title: '買包＆Jellycat 黃金節奏：4/26 先看款，5/13 回程分時段結帳！',
-    text: '4/26 落地先逛 Polène、Furla、Coccinelle 與 STEFFL 百貨（1F Jellycat 專區＋Sandro／Maje／A.P.C.）試揹看色號，千萬別扛大袋搭 18 天火車！5/13（週四）17:30–18:30 先結帳 19:00 打烊的街邊獨立專櫃，18:30–19:10 再進開至 20:00 的 STEFFL 一次買包＋挑 Jellycat 合併退稅！',
+    text: '4/26 落地先逛 Polène、Longchamp、Furla、Coccinelle 與 STEFFL 百貨（1F Jellycat 專區＋Sandro／Maje／A.P.C.／Tory Burch）試揹看色號，千萬別扛大袋搭 18 天火車！5/13（週四）17:30–18:30 先結帳 19:00 打烊的街邊獨立專櫃，18:30–19:10 再進開至 20:00 的 STEFFL 一次買包＋挑 Jellycat 合併退稅！',
   },
   {
     title: '維也納機場 T3 精品包退稅分流口訣（超重要！）',
@@ -370,7 +370,7 @@ export const LUXURY_BAGS = [
       { name: 'M Bag Medium（經典手提斜背流蘇包）', eur: '€295–335', twdAfterTax: '退稅後約 NT$9,000–10,200', twdTaiwan: '台灣專櫃約 NT$14,200–16,200', diff: '價差約 NT$5,200–6,000' },
       { name: 'Miss M（人氣法式寬肩帶皮革包）', eur: '€315–355', twdAfterTax: '退稅後約 NT$9,600–10,800', twdTaiwan: '台灣專櫃約 NT$14,800–16,800', diff: '價差約 NT$5,200–6,000' },
     ],
-    tip: '跟 Sandro、A.P.C.、Jellycat 都在同一棟 STEFFL 百貨（開至 20:00）！可合併發票輕鬆跨過退稅門檻，退稅後直接約台灣 64 折！',
+    tip: '跟 Sandro、A.P.C.、Tory Burch、Jellycat 都在同一棟 STEFFL 百貨（開至 20:00）！可合併發票輕鬆跨過退稅門檻，退稅後直接約台灣 64 折！',
     mapQuery: 'STEFFL Department Store Karntner Strasse 19 Vienna',
   },
   {
@@ -402,6 +402,21 @@ export const LUXURY_BAGS = [
     ],
     tip: '5/13（週四）正好遇上開放日（14:00–18:00）！就在 KHM 藝術史博物館旁走 7 分鐘的文青街區，把維也納百年藤編椅子工藝融入小牛皮包，台灣完全不撞包！',
     mapQuery: 'SAGAN Vienna Gutenberggasse 1 Vienna',
+  },
+  {
+    id: 'bag-toryburch',
+    photo: './images/bags/bag-toryburch.jpg',
+    tier: '優雅通勤輕奢',
+    brand: 'Tory Burch（STEFFL 百貨專櫃）',
+    address: 'Kärntner Straße 19, 1010 Wien（與 Sandro / Maje / Jellycat 同棟）',
+    hours: '週一–五 10:00–20:00｜週六 10:00–18:00',
+    models: [
+      { name: 'Kira Chevron Small（經典人字紋斜背／相機包）', eur: '€350–520', twdAfterTax: '退稅後約 NT$10,700–15,900', twdTaiwan: '台灣專櫃約 NT$15,900–22,900', diff: '價差約 NT$5,200–7,000' },
+      { name: 'Fleming Soft Small（菱格小羊皮鍊條包）', eur: '€450–580', twdAfterTax: '退稅後約 NT$13,700–17,700', twdTaiwan: '台灣專櫃約 NT$19,900–25,900', diff: '價差約 NT$6,200–8,200' },
+      { name: 'Eleanor Small（立體金 T 扣肩背包）', eur: '€695', twdAfterTax: '退稅後約 NT$21,200', twdTaiwan: '台灣專櫃約 NT$29,900', diff: '價差約 NT$8,700' },
+    ],
+    tip: '上班與約會都極百搭的都會優雅感！同樣設櫃於開至 20:00 的 STEFFL 百貨，可與 Sandro、Maje、A.P.C.、Jellycat 同棟合併發票退稅！',
+    mapQuery: 'STEFFL Department Store Karntner Strasse 19 Vienna',
   },
 ];
 

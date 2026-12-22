@@ -48,7 +48,7 @@ export const DAYS = [
         ]
       },
       {
-        "text": "**10:30–14:30** 適應時差慢走維也納老城「黃金 U 型」步行街：**聖史蒂芬大教堂 → Kärntner Straße（STEFFL 百貨 1F Jellycat 官方專區＋Sandro / Maje / A.P.C. 先看款）→ Graben 格拉本大街（Longchamp / Coccinelle）→ Kohlmarkt 輕奢精品街（Furla / Polène Michaelerplatz 旗艦店先試揹看色號，回程 5/13 再買免扛 18 天！）** → 順路吃 **Trzesniewski（V-R1，百年一口三明治）** → 漫步霍夫堡皇宮外圍與英雄廣場（國家圖書館週一公休，已排在 4/28 週三）。**15:00 準時入住補眠 1.5 小時**，**17:30** 走 4 分到 Wien Hbf 站內 **INTERSPAR pronto 超市（開至 23:00）**採買現烤熱烤雞、水煮彩蛋、沙拉與草莓，**18:00** 回飯店配自備泡麵（泡麵夜 1/5）早點休息！",
+        "text": "**10:30–14:30** 適應時差慢走維也納老城「黃金 U 型」步行街：**聖史蒂芬大教堂 → Kärntner Straße（STEFFL 百貨 1F Jellycat 官方專區＋Sandro / Maje / A.P.C. / Tory Burch 先看款）→ Graben 格拉本大街（Longchamp / Coccinelle）→ Kohlmarkt 輕奢精品街（Furla / Polène Michaelerplatz 旗艦店先試揹看色號，回程 5/13 再買免扛 18 天！）** → 順路吃 **Trzesniewski（V-R1，百年一口三明治）** → 漫步霍夫堡皇宮外圍與英雄廣場（國家圖書館週一公休，已排在 4/28 週三）。**15:00 準時入住補眠 1.5 小時**，**17:30** 走 4 分到 Wien Hbf 站內 **INTERSPAR pronto 超市（開至 23:00）**採買現烤熱烤雞、水煮彩蛋、沙拉與草莓，**18:00** 回飯店配自備泡麵（泡麵夜 1/5）早點休息！",
         "sources": []
       }
     ],
@@ -673,7 +673,7 @@ export const DAYS = [
         "sources": []
       },
       {
-        "text": "【善用週四延長開放＋從容買包＆Jellycat 放回房！】**14:45–17:15** 搭 U1 訪**維也納藝術史博物館（KHM）**（2.5 小時清幽看主展廳；若想看在地小眾品牌 **SAGAN Vienna** 就在走 7 分的 Spittelberg 巷內，週四開至 18:00）。**17:30–18:30** 先逛 19:00 打烊的**街邊獨立輕奢專櫃（Polène / Furla / Coccinelle / Longchamp）**；**18:30–19:10** 轉進開至 20:00 的 **STEFFL 百貨（1F Marketplace Jellycat 官方專區＋Sandro / Maje / A.P.C. 同棟合併發票退稅！）**。**19:15** 搭 U1（7 分鐘）先回 B&B Wien-Hbf 放好戰利品，輕裝散步 10 分吃 **19:45** 百年必比登 **Meixners Gastwirtschaft**（週四開至 22:00）！",
+        "text": "【善用週四延長開放＋從容買包＆Jellycat 放回房！】**14:45–17:15** 搭 U1 訪**維也納藝術史博物館（KHM）**（2.5 小時清幽看主展廳；若想看在地小眾品牌 **SAGAN Vienna** 就在走 7 分的 Spittelberg 巷內，週四開至 18:00）。**17:30–18:30** 先逛 19:00 打烊的**街邊獨立輕奢專櫃（Polène / Furla / Coccinelle / Longchamp）**；**18:30–19:10** 轉進開至 20:00 的 **STEFFL 百貨（1F Marketplace Jellycat 官方專區＋Sandro / Maje / A.P.C. / Tory Burch 同棟合併發票退稅！）**。**19:15** 搭 U1（7 分鐘）先回 B&B Wien-Hbf 放好戰利品，輕裝散步 10 分吃 **19:45** 百年必比登 **Meixners Gastwirtschaft**（週四開至 22:00）！",
         "sources": [
           {
             "name": "2027 參考班表",
@@ -1435,7 +1435,7 @@ export const HOURLY = {
     {
       "time": "11:30",
       "title": "黃金 U 型輕奢步行圈：STEFFL（1F Jellycat）→ Graben → Kohlmarkt（Polène）",
-      "detail": "從聖史蒂芬大教堂沿 Kärntner Straße 先逛 STEFFL 百貨（1F Marketplace 有 Jellycat 官方授權專區，同棟可看 Sandro / Maje / A.P.C.），續走格拉本大街（Longchamp / Coccinelle）到 Kohlmarkt 的 Furla 與 Polène 旗艦店（建議今天先看款試揹，等 5/13 回維也納再一次結帳退稅，免扛大袋與玩偶搭 18 天火車！）。",
+      "detail": "從聖史蒂芬大教堂沿 Kärntner Straße 先逛 STEFFL 百貨（1F Marketplace 有 Jellycat 官方授權專區，同棟可看 Sandro / Maje / A.P.C. / Tory Burch），續走格拉本大街（Longchamp / Coccinelle）到 Kohlmarkt 的 Furla 與 Polène 旗艦店（建議今天先看款試揹，等 5/13 回維也納再一次結帳退稅，免扛大袋與玩偶搭 18 天火車！）。",
       "meals": []
     },
     {
@@ -2542,8 +2542,8 @@ export const HOURLY = {
     },
     {
       "time": "18:30",
-      "title": "STEFFL 百貨：1F Jellycat 官方專區＆Sandro / Maje / A.P.C.（開至 20:00）",
-      "detail": "步行 5 分轉進 Kärntner Straße 19 的 STEFFL 百貨（週一–五營業至 20:00 最充裕！）。直上 1 樓「STEFFL Marketplace」挑 Jellycat 官方授權玩偶，同棟還可逛 Sandro、Maje、A.P.C.、Furla、Longchamp 合併發票湊 €75.01 退稅門檻，回程買完全不佔 18 天火車行李空間！",
+      "title": "STEFFL 百貨：1F Jellycat 官方專區＆Sandro / Maje / A.P.C. / Tory Burch（開至 20:00）",
+      "detail": "步行 5 分轉進 Kärntner Straße 19 的 STEFFL 百貨（週一–五營業至 20:00 最充裕！）。直上 1 樓「STEFFL Marketplace」挑 Jellycat 官方授權玩偶，同棟還可逛 Sandro、Maje、A.P.C.、Tory Burch、Furla、Longchamp 合併發票湊 €75.01 退稅門檻，回程買完全不佔 18 天火車行李空間！",
       "meals": []
     },
     {
