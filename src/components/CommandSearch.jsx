@@ -161,6 +161,16 @@ export function CommandSearch({
       });
     });
 
+    items.push({
+      id: 'dossier-budget',
+      type: 'stay',
+      badge: '旅費結構分析',
+      title: '22 天總旅費互動結構分析（單人／雙人精算）',
+      sub: '機票、19 晚住宿、餐飲、跨國交通、門票與城市稅完整拆解',
+      haystack: '旅費 預算 總旅費 費用 花費 結構 分析 機票 budget cost'.toLowerCase(),
+      action: () => onOpenDossierTab('budget'),
+    });
+
     LUXURY_BAGS.forEach((b) => {
       const modelsStr = b.models.map((m) => `${m.name} ${m.eur} ${m.twdAfterTax}`).join(' ');
       items.push({

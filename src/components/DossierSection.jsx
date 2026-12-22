@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowSquareOut,
   Bed,
+  ChartPieSlice,
   ForkKnife,
   Footprints,
   Gift,
@@ -145,7 +146,7 @@ export function DossierSection({
             </p>
           </div>
 
-          <div className="dossier-tabs" role="tablist" aria-label="切換住宿、餐飲、米其林、伴手禮或攜帶清單">
+          <div className="dossier-tabs" role="tablist" aria-label="切換住宿、餐飲、米其林、伴手禮、旅費分析或攜帶清單">
             <button
               type="button"
               role="tab"
@@ -189,6 +190,16 @@ export function DossierSection({
             <button
               type="button"
               role="tab"
+              aria-selected={activeTab === 'budget'}
+              className={`dossier-tab ${activeTab === 'budget' ? 'is-active' : ''}`}
+              onClick={() => setActiveTab('budget')}
+            >
+              <ChartPieSlice size={16} weight="regular" aria-hidden="true" />
+              <span>總旅費分析</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
               aria-selected={activeTab === 'packing'}
               className={`dossier-tab ${activeTab === 'packing' ? 'is-active' : ''}`}
               onClick={() => setActiveTab('packing')}
@@ -198,8 +209,6 @@ export function DossierSection({
             </button>
           </div>
         </div>
-
-        <BudgetVisualizer reducedMotion={reducedMotion} />
 
         {activeTab === 'stays' ? (
           <div className="stays-ledger">
@@ -558,6 +567,10 @@ export function DossierSection({
                 </article>
               ))}
             </div>
+          </div>
+        ) : activeTab === 'budget' ? (
+          <div className="budget-tab-panel dossier-item">
+            <BudgetVisualizer reducedMotion={reducedMotion} />
           </div>
         ) : activeTab === 'packing' && packingState ? (
           <PackingPanel packingState={packingState} />
