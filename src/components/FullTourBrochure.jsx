@@ -181,8 +181,8 @@ export function FullTourBrochure({
               </div>
               <div className="brochure-date-divider" aria-hidden="true" />
               <div className="brochure-date-item">
-                <span>含機票 22 日總旅費估計</span>
-                <strong>約 NT$10.3 萬／人（雙人 $20.6 萬）</strong>
+                <span>含機票 22 日基本總旅費估計</span>
+                <strong>約 NT$11.1 萬／人（雙人 $22.3 萬）</strong>
               </div>
             </div>
 
@@ -228,7 +228,7 @@ export function FullTourBrochure({
             />
             <figcaption>
               <span>奧地利・匈牙利・德國・捷克</span>
-              <strong>100% 大眾運輸・32 間不重複美食・111 處座標</strong>
+              <strong>100% 大眾運輸・32 間不重複美食・112 處座標</strong>
             </figcaption>
           </figure>
         </div>

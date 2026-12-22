@@ -153,7 +153,7 @@ export const GEO_PLACES = {
  lat: 48.1984,
  lng: 16.3718,
  zoom: 16,
- note: '5/13 回到維也納午後搭 U1 至 Karlsplatz 輕鬆散步。',
+ note: '4/28 週三 16:05｜從沃蒂夫教堂搭 U2 僅 4 分直達 Karlsplatz，欣賞卡爾教堂倒影水池與金色大廳外觀。',
  query: 'Karlskirche Vienna',
  },
  'musikverein': {
@@ -213,7 +213,7 @@ export const GEO_PLACES = {
  lat: 48.2166,
  lng: 16.3959,
  zoom: 16,
- note: '4/28 19:00–21:00｜搭 U1 直達普拉特感受百年遊樂園摩天輪夜色，結束搭 U1 直回飯店。',
+ note: '維也納夜間彈性備案｜搭 U1 直達普拉特百年遊樂園摩天輪（4/28 已優先安排金色大廳古典音樂會）。',
  query: 'Wiener Riesenrad Vienna',
  },
  'khm-vienna': {
@@ -225,7 +225,7 @@ export const GEO_PLACES = {
  lat: 48.2038,
  lng: 16.3618,
  zoom: 16,
- note: '5/14 維也納最後一日上午主展區參觀。',
+ note: '5/13 週四 14:45–17:15｜善用週四延長開館至 21:00 清幽參觀主展廳與拍圓頂咖啡廳。',
  query: 'Kunsthistorisches Museum Vienna',
  },
  'meal-v1': {
@@ -285,7 +285,7 @@ export const GEO_PLACES = {
  lat: 48.1947,
  lng: 16.3805,
  zoom: 17,
- note: '4/28 午餐／5/13 晚餐｜4.3★ 超大木造啤酒廳，就在上美景宮旁走 3 分、回飯店走 12 分！',
+ note: '4/28 週三 12:00 午餐｜4.3★ 超大木造啤酒廳，就在上美景宮旁走 3 分、回飯店走 12 分！',
  query: 'Salm Bräu Vienna',
  },
  'meal-v4': {
@@ -311,7 +311,7 @@ export const GEO_PLACES = {
  lat: 47.5004,
  lng: 19.0839,
  zoom: 16,
- note: '4/29 維也納直達抵站；5/3 06:30 早班火車往薩爾茲堡。',
+ note: '4/29 維也納直達抵站；5/3 08:40 優化舒適班次火車往薩爾茲堡（07:30 叫 Bolt 赴東站）。',
  query: 'Budapest Keleti Railway Station',
  },
  'deak-ferenc-ter': {
@@ -347,7 +347,7 @@ export const GEO_PLACES = {
  lat: 47.5009,
  lng: 19.0540,
  zoom: 16,
- note: '4/29 午後佩斯老城散步首站。',
+ note: '5/2 週日 09:30｜搭 2 號電車抵聖史蒂芬聖殿廣場，步行 1 分順吃玫瑰花瓣冰淇淋。',
  query: "St. Stephen's Basilica Budapest",
  },
  'chain-bridge': {
@@ -371,7 +371,7 @@ export const GEO_PLACES = {
  lat: 47.4870,
  lng: 19.0585,
  zoom: 16,
- note: '4/30 上午逛市場吃 lángos，隨後搭多瑙河 2 號電車往國會。',
+ note: '4/29 週四 13:15–16:15｜抵布達佩斯午後逛市場二樓吃 lángos、一樓買香料（避開 5/1–5/2 休市）。',
  query: 'Central Market Hall Budapest',
  },
  'parliament-bp': {
@@ -395,7 +395,7 @@ export const GEO_PLACES = {
  lat: 47.5039,
  lng: 19.0448,
  zoom: 17,
- note: '4/30 從國會大廈沿河岸步行約 10 分鐘抵達。',
+ note: '5/2 週日 14:45｜從國會大廈沿多瑙河岸步行約 10 分鐘抵達。',
  query: 'Shoes on the Danube Bank Budapest',
  },
  'gelarto-rosa': {
@@ -467,7 +467,7 @@ export const GEO_PLACES = {
  lat: 47.5149,
  lng: 19.0778,
  zoom: 16,
- note: '5/2 午後沿城市公園湖畔漫步至沃伊達奇城堡與英雄廣場。',
+ note: '4/30 週五 11:30–13:15｜泡完塞切尼溫泉沿城市公園湖畔漫步至沃伊達奇城堡與英雄廣場。',
  query: "Heroes' Square Budapest",
  },
  'meal-b1': {
@@ -479,7 +479,7 @@ export const GEO_PLACES = {
  lat: 47.4984,
  lng: 19.0583,
  zoom: 17,
- note: '4/29 晚餐｜4.6★ 純櫃檯點餐零等待，老城逛完順路吃烤豬腳＆香腸再搭電車回飯店！',
+ note: '布達佩斯彈性備案｜4.6★ 純櫃檯點餐零等待，老城順路吃烤豬腳＆香腸（4/29 晚已排飯店泡麵夜）。',
  query: 'Belvárosi Disznótoros Király utca 1d Budapest',
  },
  'meal-b2': {
@@ -503,7 +503,7 @@ export const GEO_PLACES = {
  lat: 47.5028,
  lng: 19.0519,
  zoom: 17,
- note: '5/1 傍晚／5/2 午餐｜4.5★ 在地家庭小館，聖史蒂芬聖殿步行 3 分往國會必經！',
+ note: '布達佩斯平價備案｜4.5★ 在地家庭小館，聖史蒂芬聖殿步行 3 分往國會必經（5/2 午已優先訂 Hungarikum）。',
  query: 'Kisharang Étkezde Budapest',
  },
  'mich-stand25': {
@@ -601,7 +601,7 @@ export const GEO_PLACES = {
  lat: 47.7950,
  lng: 13.0475,
  zoom: 16,
- note: '5/6 下午從 Festungsgasse 搭纜車登頂，俯瞰阿爾卑斯與老城。',
+ note: '5/6 週四 09:00 早場｜升天節搶搭首班纜車登頂避團客，俯瞰阿爾卑斯與老城。',
  query: 'Hohensalzburg Fortress Salzburg',
  },
  'meal-s1': {
@@ -735,7 +735,7 @@ export const GEO_PLACES = {
  lat: 48.4106,
  lng: 15.6085,
  zoom: 16,
- note: '5/14 16:40 搭直達火車約 1 小時返抵維也納。',
+ note: '5/14 16:55 由杜倫施坦搭 WL1 公車抵 Krems，轉 REX4 列車約 1 小時返維也納。',
  query: 'Bahnhof Krems an der Donau',
  },
  'kv-mill-colonnade': {
@@ -1137,7 +1137,7 @@ export const GEO_PLACES = {
   lat: 50.0906,
   lng: 14.4258,
   zoom: 17,
-  note: '5/8・5/11・5/12｜4.6★ Ambiente 集團現煮正統捷克菜＋槽裝皮爾森，走 8 分回飯店！',
+  note: '5/8 週六 18:45 晚餐｜4.6★ Ambiente 集團現煮正統捷克菜＋槽裝皮爾森，走 8 分回飯店！',
   query: 'Lokal Dlouhaaa Dlouha 33 Prague',
  },
  'dohany-synagogue': {
@@ -1209,7 +1209,7 @@ export const GEO_PLACES = {
  lat: 50.0814,
  lng: 14.4290,
  zoom: 17,
- note: '5/9・5/11・5/12 晚餐｜4.6★ 現場直接候位，17:30 錯峰免排隊，走 7 分回飯店！',
+ note: '5/9 週日 17:30 晚餐｜4.6★ 現場直接候位，17:30 錯峰免排隊，走 7 分回飯店！',
  query: 'Kantýna Politických vězňů 5 Prague',
  },
  'meal-p3': {
@@ -1257,7 +1257,7 @@ export const GEO_PLACES = {
   lat: 50.0755,
   lng: 14.4488,
   zoom: 17,
-  note: '5/11 週二晚餐｜4.7★ 摩拉維亞職人手作新派捷克必比登，地鐵 A 線 10 分直達！',
+  note: '布拉格彈性備案｜4.7★ 摩拉維亞職人手作新派捷克必比登，地鐵 A 線 10 分直達（5/11 晚已排 Sugo）！',
   query: 'Vycep Korunni 1304/92 Prague',
  },
  'mich-pho100': {
@@ -1516,7 +1516,7 @@ export const DAY_BEGINNER_TIPS = {
  17: '慢遊提醒：週三漫步新世界童話秘境靜巷與老城採買（或點上方切換卡羅維瓦利溫泉小鎮，從飯店走 3 分即到 Florenc 巴士站！）。',
  18: '新手提醒：從 B&B Prague-City 搭 C 線僅 1 站即抵布拉格主站免叫車！抵維也納回住同間 B&B Wien-Hbf，善用週四藝術史博物館開至 21:00 清幽參觀。',
  19: '休市提醒：單買 ÖBB 火車＋DDSG 順流遊船暢遊瓦豪河谷與梅爾克花園！週五務必趁 Wien Hbf 商場（INTERSPAR pronto 開至 23:00）買齊伴手禮！',
- 20: '新手提醒：歐盟離境退稅週六常排隊 30–50 分！07:55 從 B&B Wien-Hbf 走 4 分搭 08:15 Railjet，09:00 前從容抵 T3 辦退稅！',
+ 20: '新手提醒：歐盟離境退稅週六常排隊 30–50 分！07:50 從 B&B Wien-Hbf 走 4 分搭 08:15 Railjet，09:00 前從容抵 T3 辦退稅！',
  21: '新手提醒：返抵桃園 T2 後依指示辦理入境與領取行李，結束 22 天中歐高 CP 值自由行！',
 };
 
@@ -1549,20 +1549,27 @@ export const LEG_TRANSIT_LABELS = {
  'deak-ferenc-ter->stay-b1': '搭 4/6 或 2 號電車約 10 分抵 B&B Budapest City',
  'stay-b1->central-market-bp': '走 3 分搭多瑙河 2 號電車僅 3 站直達中央市場！',
  'central-market-bp->chain-bridge': '搭多瑙河岸 2 號電車約 10 分',
+ 'chain-bridge->pichler-bp': '從佩斯河岸步行 6 分抵 Pichler 吃現烤開心果煙囪捲，再搭 2 號電車回飯店旁超市買泡麵配菜',
  'chain-bridge->stay-b1': '搭 2 號電車返飯店旁 ALDI / SPAR 買配菜回房吃泡麵',
  'stay-b1->deak-ferenc-ter': '搭 4/6 號電車或 M3 約 12 分至地鐵樞紐',
  'deak-ferenc-ter->szechenyi-bath': '直搭百年黃線 M1 免轉車約 15 分',
  'szechenyi-bath->heroes-square': '穿過城市公園步行約 12 分',
  'heroes-square->dohany-synagogue': '搭 M1 沿安德拉什大街看歌劇院至歐洲最大猶太會堂',
+ 'dohany-synagogue->budapest-opera': '步行 10 分抵布達佩斯國家歌劇院，參加 16:30 英文導覽含現場聲樂演唱',
+ 'budapest-opera->meal-b2': '導覽 17:30 結束步行 8 分直達 4.6★ Gettó Gulyás 正統燉肉晚餐',
  'dohany-synagogue->meal-b2': '步行 3 分即抵 4.6★ Gettó Gulyás 正統匈牙利燉肉',
  'meal-b2->szimpla-kert': '步行 7 分夜遊猶太區廢墟酒吧街 Szimpla Kert 至 21:00',
  'deak-ferenc-ter->fishermans-bastion': '直搭 16 號巴士上城堡山約 15 分',
  'fishermans-bastion->buda-castle': '沿城堡區街道步行約 15 分',
  'buda-castle->mich-stand25': '下城堡山步行 5 分即抵二星團隊必比登 Stand25 午餐',
+ 'mich-stand25->ket-szerecsen': '午後散步瑪格麗特島或回房充電，17:30 搭車赴歌劇院旁 4.6★ Két Szerecsen 吃嫩煎鴨胸',
+ 'ket-szerecsen->chain-bridge': '搭電車約 10 分抵多瑙河碼頭搭 20:00 夜景船或 2 號電車賞國會點燈',
  'mich-stand25->chain-bridge': '午後散步過鏈橋或逛瑪格麗特島，晚間搭多瑙河夜船／2 號電車',
  'meal-b3->chain-bridge': '步行 7 分抵遊船碼頭或 2 號夜景電車',
  'stay-b1->st-stephen-bp': '搭 2 號電車沿河景約 12 分抵聖史蒂芬聖殿',
  'st-stephen-bp->gelarto-rosa': '步行 1 分即抵 Gelarto Rosa 吃玫瑰花瓣冰淇淋！',
+ 'gelarto-rosa->hungarikum-bp': '步行 8 分抵國會旁 4.6★ Hungarikum Bisztró 吃三道式脆皮鴨腿午餐',
+ 'hungarikum-bp->parliament-bp': '餐後步行 4 分直達國會大廈 Kossuth 廣場正面',
  'gelarto-rosa->meal-b3': '步行 2 分即抵 Kisharang 午餐',
  'meal-b3->parliament-bp': '搭 2 號電車或步行 10 分抵國會廣場外觀',
  'parliament-bp->shoes-danube': '沿河岸南行步行約 10 分（可搭 M2 過河拍國會正面全景）',

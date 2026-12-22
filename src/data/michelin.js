@@ -37,7 +37,7 @@ export const MICHELIN_RESTAURANTS = [
     hoursNote: '週一至週六 11:30–22:00（週日＆國定假日公休）',
     transitTip: '就在第 10 區！從 B&B Hotel Wien-Hbf 步行約 10 分或搭電車 2 站直達',
     dayHint: '已排入 5/13（週四）19:45 維也納必比登晚餐（買完輕奢包與 Jellycat 放回房再走 10 分用餐）！',
-    dayNumber: 19,
+    dayNumber: 18,
     dishes: [
       { name: 'Zwiebelrostbraten（洋蔥烤牛排）', note: '焦糖洋蔥酥香軟嫩、經典必點｜約 €26' },
       { name: 'Fledermaus（酥炸秘製嫩豬排）', note: '奧地利老饕部位，外酥內嫩多汁｜約 €22' },
@@ -62,7 +62,7 @@ export const MICHELIN_RESTAURANTS = [
     hoursNote: '週一至週五午晚餐（週六日公休・只收歐元現金）',
     transitTip: '地鐵 U4 Pilgramgasse 站步行約 7 分，搭 U4 往返美泉宮超順路',
     dayHint: '已排入 4/27（週二）12:45 美泉宮 U4 回程必比登午間特餐！',
-    dayNumber: 3,
+    dayNumber: 2,
     dishes: [
       { name: 'Rindstatar mit Avocado（酪梨生牛肉塔塔）', note: '鎮店招牌前菜，鮮甜清爽｜約 €16' },
       { name: 'Tafelspitz（維也納清燉嫩牛肉）', note: '肉質細嫩配蘋果辣根醬，水準直逼名店｜約 €26' },
@@ -86,7 +86,7 @@ export const MICHELIN_RESTAURANTS = [
     hoursNote: '週三至週日晚餐營業（週一、二公休）',
     transitTip: '從 Wien Hbf 搭路面電車 D 線直達第 9 區 Porzellangasse，免轉車',
     dayHint: '推薦 4/28（週三）或 5/13（週四）維也納慶功晚餐',
-    dayNumber: 19,
+    dayNumber: 18,
     dishes: [
       { name: '季節發酵蔬菜＆酸種麵包盤', note: '綠星招牌小農直送風味｜約 €12' },
       { name: '當季嫩烤鴨胸／時令魚排主餐', note: '醬汁層次細膩，具星級水準｜約 €24–29' },
@@ -113,7 +113,7 @@ export const MICHELIN_RESTAURANTS = [
     hoursNote: '週一至週六 12:00–22:00（週日公休；5/1 勞動節先於官網確認）',
     transitTip: '就在布達城堡山腳 Attila út 10，逛完漁人堡與城堡區步行下山即達',
     dayHint: '已排入 5/1（週六）12:00 布達城堡下山必比登午餐（備案 4/30 N28）！',
-    dayNumber: 7,
+    dayNumber: 6,
     dishes: [
       { name: 'Gulyásleves（主廚版匈牙利燉牛肉湯）', note: '二星團隊黃金比例，湯頭濃郁深邃｜約 4,900 HUF' },
       { name: 'Brassói（嫩煎豬菲力配脆薯）', note: '布達佩斯名菜天花板，蒜香迷人｜約 8,500 HUF' },
@@ -162,7 +162,7 @@ export const MICHELIN_RESTAURANTS = [
     hoursNote: '每日午晚餐皆營業（週日不休市好安排）',
     transitTip: '第七區 Holló utca 1，就在煙草街會堂與 Szimpla Kert 步行 3 分處',
     dayHint: '布達佩斯彈性備案（5/1 勞動節若 Két Szerecsen 休店的最佳神援，週日亦營業）',
-    dayNumber: 8,
+    dayNumber: 6,
     dishes: [
       { name: '煙燻紅椒鷹嘴豆泥＆現烤手工麵包', note: '香氣濃郁微辣開胃，共享必點｜約 3,200 HUF' },
       { name: '香料炙烤蔬菜＆匈牙利風味慢燉料理', note: '調味層次豐富，吃膩大塊肉排時超解膩｜約 5,500–7,500 HUF' },
@@ -188,7 +188,7 @@ export const MICHELIN_RESTAURANTS = [
     hoursNote: '每日營業為主（建議出發前 1–2 週確認 5/6 升天節時段）',
     transitTip: '從薩爾茲堡中央車站搭市區公車 4 號／S-Bahn 約 12 分抵達 Liefering',
     dayHint: '推薦 5/3（週一）或 5/5（週三）哈修塔特返抵慶功晚餐',
-    dayNumber: 11,
+    dayNumber: 10,
     dishes: [
       { name: 'Salzburger Tafelspitz（薩爾茲堡清燉牛肉）', note: '湯清肉嫩，經典奧地利家傳手藝｜約 €26' },
       { name: '香煎阿爾卑斯湖區鱒魚排', note: '在地鮮魚配香草奶油馬鈴薯｜約 €27' },
@@ -239,7 +239,7 @@ export const MICHELIN_RESTAURANTS = [
     hoursNote: '每日 11:30–22:30 營業，午晚餐皆可輕鬆預訂',
     transitTip: '布拉格 6 區，逛完布拉格城堡從地鐵 A 線 Hradčanská 轉公車 131 約 10 分即達',
     dayHint: '推薦 5/10（週一）布拉格城堡結束後順路晚餐',
-    dayNumber: 16,
+    dayNumber: 15,
     dishes: [
       { name: '傳奇維也納炸小牛排配馬鈴薯沙拉', note: '主廚招牌名菜，金黃薄脆不油膩｜約 495 CZK' },
       { name: '油封脆皮鴨腿配白酒高麗菜＆手工麵疙瘩', note: '外皮酥脆骨肉分離，份量超大方｜約 435 CZK' },
@@ -288,7 +288,7 @@ export const MICHELIN_RESTAURANTS = [
     hoursNote: '每日 07:00–23:00 營業（午晚餐全時段供應熱食）',
     transitTip: '就在 Na Poříčí 15！從 B&B Hotel Prague-City 步行僅 6 分鐘、市民會館走 3 分',
     dayHint: '已排入 5/12（週三）18:00 布拉格告別晚餐！',
-    dayNumber: 18,
+    dayNumber: 17,
     dishes: [
       { name: 'Braised Veal Cheeks（紅酒慢燉小牛頰配馬鈴薯泥）', note: '全店必吃王牌主餐，入口即化｜約 545 CZK' },
       { name: 'Kulajda（南波希米亞蒔蘿菌菇水波蛋濃湯）', note: '捷克傳統名湯天花板｜約 185 CZK' },
@@ -313,7 +313,7 @@ export const MICHELIN_RESTAURANTS = [
     hoursNote: '週一至五 11:00–21:00｜週六日 12:00–21:00',
     transitTip: '位於 Smíchov / Anděl（Nádražní 300/100），搭地鐵 B 線 8 分直達市民會館與飯店 Florenc！',
     dayHint: '已排入 5/12（週三）12:30 布拉格解膩熱湯河粉午餐！',
-    dayNumber: 18,
+    dayNumber: 17,
     dishes: [
       { name: 'Phở Bò（隔夜慢熬牛骨高湯＋現磨鮮米河粉）', note: '河內製麵機現作滑嫩米河粉配嫩牛肉與醃蒜片｜約 245 CZK' },
       { name: 'Phở Gà（舒肥嫩雞清甜河粉）', note: '清爽鮮美、連吃多天歐餐後超解膩｜約 235 CZK' },
@@ -338,7 +338,7 @@ export const MICHELIN_RESTAURANTS = [
     hoursNote: '週二至週日 12:00–23:00（週一公休；5/2 週日照常營業！）',
     transitTip: '位於 Király utca 39！從布達佩斯西站搭 4/6 號電車 2 站走 5 分即達，餐後回飯店僅 10 分鐘',
     dayHint: '已排入 5/2（週日）18:30 布達佩斯告別解膩麵飯晚餐！',
-    dayNumber: 8,
+    dayNumber: 7,
     dishes: [
       { name: "94' Gohan（招牌 XO 醬嫩牛肉炒飯）", note: '米其林評審點名必吃！香氣爆棚超撫慰台灣胃｜約 4,400 HUF' },
       { name: 'Phở Bò（西貢秘方清甜牛肉河粉）', note: '香料濃郁熱湯配滑嫩河粉，連吃多日燉肉後超解膩｜約 3,900 HUF' },
@@ -363,7 +363,7 @@ export const MICHELIN_RESTAURANTS = [
     hoursNote: '週一至五 11:00–15:00 / 17:00–22:30｜週六 11:00–22:00（週日公休！）',
     transitTip: '就在 Karlín 區 Sokolovská 715/107！離 B&B Hotel Prague-City 搭電車 1 站（3 分）或步行 10 分！',
     dayHint: '已排入 5/11（週二）18:00 布拉格必比登手工義大利麵晚餐！',
-    dayNumber: 17,
+    dayNumber: 16,
     dishes: [
       { name: 'Rigatoni al Ragù（慢燉牛腱肉醬手工水管麵）', note: '每日現擀麵體彈牙掛醬，招牌必點｜約 325 CZK' },
       { name: 'Casarecce con Guanciale（義式風乾豬頰羊奶起司麵）', note: '鹹香濃郁、正統羅馬手法｜約 315 CZK' },

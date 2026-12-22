@@ -693,7 +693,7 @@ export const DAYS = [
     "summary": [
       "08:36–12:49",
       "Praha hl.n. → Wien Hbf｜藝術史博物館",
-      "直達 4h 13m｜善用週四博物館延長至 21:00 清幽參觀，空出明日瓦豪河谷",
+      "直達 4h 13m｜週四 KHM 藝術史博物館＋黃金 U 型買輕奢包＆STEFFL 1F Jellycat",
       "期間班表參考"
     ],
     "source": "https://www.cd.cz/en/",
@@ -777,7 +777,7 @@ export const DAYS = [
     "summary": [
       "12:30",
       "維也納 T3 → 桃園 T2",
-      "07:55 退房走 3 分搭 08:15 Railjet｜09:00 前抵 T3 充裕辦退稅",
+      "07:50 退房走 4 分搭 08:15 Railjet｜09:00 前抵 T3 充裕辦退稅",
       "航班截圖"
     ],
     "source": "https://fahrplan.oebb.at/",
@@ -1052,7 +1052,7 @@ export const MEALS = {
     "dishPhoto": "./images/food/spareribs.jpg",
     "venuePhoto": "./images/venues/salm_braeu.jpg",
     "url": "https://www.salmbraeu.com/en/",
-    "when": "4/28 午餐或 5/13 晚餐 · 約 NT$550–750",
+    "when": "4/28 週三午餐 · 約 NT$550–750",
     "info": "【4.3★ · 超大木造啤酒廳 · 零折返】就在上美景宮出口步行 3 分鐘！超大木造啤酒大廳留大量現場位，必點烤豬肋排配現釀修道院啤酒，走回 B&B Wien-Hbf 也只要 12 分鐘。",
     "dishes": [
       {
@@ -1510,8 +1510,8 @@ export const HOURLY = {
     },
     {
       "time": "14:15",
-      "title": "搭 U4 順逛納許市場（Naschmarkt）與瑪麗亞希爾夫大街",
-      "detail": "從 Schönbrunn 搭 U4 直達 Kettenbrückengasse 逛維也納百年露天市集，再漫步至最熱鬧的購物大道，與晚餐炸豬排零折返！",
+      "title": "順逛納許市場（Naschmarkt）與瑪麗亞希爾夫大街",
+      "detail": "餐後從 Pilgramgasse 散步約 10 分（或搭 1 站 U4 至 Kettenbrückengasse）逛維也納百年露天市集，再漫步至最熱鬧的購物大道，與晚餐炸豬排零折返！",
       "meals": []
     },
     {
@@ -1630,7 +1630,7 @@ export const HOURLY = {
     {
       "time": "13:15",
       "title": "寄放行李、順逛中央市場二樓吃午餐",
-      "detail": "搭 M2 轉 M3 至 Kálvin tér 步行 3 分放行李，直接去中央市場二樓現點起司酸奶炸餅 Lángos 配熱呼呼紅椒牛肉湯！",
+      "detail": "從 Keleti 搭 M4／公車轉 4/6 號電車約 20 分抵 B&B Hotel Budapest City 寄放行李，出門走 3 分搭多瑙河 2 號電車 3 站直達中央市場二樓，現點起司酸奶炸餅 Lángos 配紅椒牛肉湯！",
       "meals": [
         "EX-B1"
       ],
@@ -1721,7 +1721,7 @@ export const HOURLY = {
     {
       "time": "18:00",
       "title": "Gettó Gulyás 正統匈牙利燉肉晚餐",
-      "detail": "從煙草街猶太會堂步行 3 分即抵 4.6★ Gettó Gulyás，品嚐正統濃郁匈牙利燉牛肉湯與小牛紅椒燉肉！",
+      "detail": "歌劇院導覽 17:30 結束後步行 8 分即抵 4.6★ Gettó Gulyás，品嚐正統濃郁匈牙利燉牛肉湯與小牛紅椒燉肉！",
       "meals": [
         "B-R2"
       ],
@@ -2623,7 +2623,7 @@ export const HOURLY = {
   ],
   "2027-05-15": [
     {
-      "time": "07:55",
+      "time": "07:50",
       "title": "退房、步行 4 分前往 Wien Hbf",
       "detail": "【退稅充裕版】從 B&B Wien-Hbf 走 4 分鐘進站找往機場月台，拖大行李超輕鬆！",
       "meals": []

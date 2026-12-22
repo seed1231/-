@@ -313,7 +313,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Prunksaal Vienna',
     coords: '48.2052° N, 16.3685° E',
-    note: '4/26 抵達維也納午後走訪聖史蒂芬大教堂、格拉本大街與世界最美巴洛克圖書館。',
+    note: '4/26 落地先逛聖史蒂芬大教堂、STEFFL（1F Jellycat）與 Polène 精品街；國家圖書館大廳週一公休，排於 4/28 週三參觀。',
   },
   布達佩斯鏈橋: {
     photoIndex: 13,
@@ -329,7 +329,7 @@ export const LANDMARKS = {
     country: '匈牙利',
     en: "Fisherman's Bastion",
     coords: '47.5022° N, 19.0348° E',
-    note: '5/1 08:00 搶早場登布達城堡山拍無人漁人堡與馬加什教堂全景。',
+    note: '5/1 07:00 搶早場登布達城堡山拍無人漁人堡晨光大片與馬加什教堂全景（09:00 前免費）。',
   },
   米拉貝爾花園: {
     photoIndex: 15,

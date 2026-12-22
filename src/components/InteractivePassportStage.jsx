@@ -25,7 +25,7 @@ const STOPS = [
     dates: '4/26–4/28 · 3 晚',
     dayIndex: 1,
     leg: 'EC 143 跨國火車 2h 49m → 布達佩斯',
-    highlight: '聖史蒂芬大教堂・美泉宮花園・普拉特夜景',
+    highlight: '聖史蒂芬大教堂・美泉宮花園・金色大廳音樂會',
     photo: './images/vienna_spring.jpg',
   },
   {
