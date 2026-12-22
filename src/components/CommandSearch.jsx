@@ -13,6 +13,7 @@ import { EXTRA_MEALS } from '../data/extraMeals';
 import { ALL_GEO_PLACES } from '../data/geoPlaces';
 import { ALL_PACKING_ITEMS, PACKING_IMPORTANT_NOTES } from '../data/packing';
 import { SLOT_PHOTO_GUIDES } from '../data/photoSpots';
+import { LUXURY_BAGS } from '../data/souvenirs';
 
 const QUICK_TAGS = ['旅拍', 'Vlog', '鹽礦', '塞切尼溫泉', '必比登', '攜帶物品', '哈修塔特', '藍調夜景'];
 
@@ -157,6 +158,19 @@ export function CommandSearch({
         sub: guide.spot ? `機位：${guide.spot}` : guide.tip,
         haystack: `拍攝 攝影 旅拍 vlog 機位 打卡 拍照 ${guide.tags.join(' ')} ${d.day} ${d.city} ${slot.title} ${guide.spot || ''} ${guide.tip}`.toLowerCase(),
         action: () => onJumpToDay(dayIdx),
+      });
+    });
+
+    LUXURY_BAGS.forEach((b) => {
+      const modelsStr = b.models.map((m) => `${m.name} ${m.eur} ${m.twdAfterTax}`).join(' ');
+      items.push({
+        id: `bag-${b.id}`,
+        type: 'stay',
+        badge: `維也納買包 · ${b.tier}`,
+        title: b.brand,
+        sub: `${b.models[0].name}（${b.models[0].eur}｜${b.models[0].twdAfterTax}）`,
+        haystack: `精品 包 包款 買包 退稅 維也納 kohlmarkt graben ${b.tier} ${b.brand} ${b.address} ${modelsStr} ${b.tip}`.toLowerCase(),
+        action: () => onOpenDossierTab('souvenirs'),
       });
     });
 

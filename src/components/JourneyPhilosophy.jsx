@@ -36,7 +36,7 @@ const PILLARS = [
     metric: '火車・地鐵・跨境公車・遊船・纜車',
     desc: '全程免開車、免叫車。從機場 Railjet、百年黃線 M1、德國 840 跨境公車、DDSG 瓦豪遊船到布拉格全新玻璃車頂佩特任山纜車，每段皆附示意圖。',
     Icon: Train,
-    actionLabel: '看 110 處座標與 Google 地圖',
+    actionLabel: '看 111 處座標與 Google 地圖',
     target: 'map',
   },
   {

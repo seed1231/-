@@ -27,9 +27,9 @@ export const PACKING_IMPORTANT_NOTES = [
   },
   {
     id: 'note-taxfree',
-    tag: '歐盟退稅',
-    title: '5/15 維也納機場 T3 統一海關蓋章',
-    body: '維也納為歐盟最後離境點，四國退稅單（Global Blue / Planet）統一於 5/15 09:00 前抵 VIE T3 先辦理海關蓋章驗證，再託運裝有退稅品的行李。',
+    tag: '歐盟退稅分流',
+    title: '5/15 維也納 T3「託運 vs. 手提精品包」退稅分流口訣',
+    body: '① 放行李箱「託運」的伴手禮／包款：09:00 抵 T3 先在「大廳海關」蓋章再託運。② 「手提登機」的精品包（Polène / LV / Loewe 等）：先辦登機過安檢出境後，在「禁區內海關」出示未拆封包款蓋章領退稅！離境前切勿拆標揹出門。',
   },
   {
     id: 'note-hotel',

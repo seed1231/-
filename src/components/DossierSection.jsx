@@ -16,7 +16,13 @@ import {
   SuitcaseRolling,
 } from '@phosphor-icons/react';
 import { MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
-import { SOUVENIRS, SOUVENIR_COUNTRIES, SOUVENIR_GUIDES } from '../data/souvenirs';
+import {
+  LUXURY_BAGS,
+  LUXURY_BAG_NOTES,
+  SOUVENIRS,
+  SOUVENIR_COUNTRIES,
+  SOUVENIR_GUIDES,
+} from '../data/souvenirs';
 import { MICHELIN_CITIES, MICHELIN_GUIDES, MICHELIN_RESTAURANTS } from '../data/michelin';
 import { STAY_TO_PLACE_ID } from '../data/geoPlaces';
 import { buildWalkUrl } from './StayCard';
@@ -176,7 +182,7 @@ export function DossierSection({
               onClick={() => setActiveTab('souvenirs')}
             >
               <Gift size={16} weight="regular" aria-hidden="true" />
-              <span>必買伴手禮（{SOUVENIRS.length}）</span>
+              <span>伴手禮＆精品包（{SOUVENIRS.length + LUXURY_BAGS.length}）</span>
             </button>
             <button
               type="button"
@@ -627,6 +633,86 @@ export function DossierSection({
                 </article>
               ))}
             </div>
+
+            {/* Vienna Golden U-Walk Luxury & Accessible-Luxury Bag Recommendations + Tax-Free Notes */}
+            <section className="luxury-bags-section" aria-labelledby="luxury-bags-title">
+              <div className="luxury-bags-head">
+                <div>
+                  <span className="sp-en-kicker">VIENNA KOHLMARKT · GRABEN · GOLDEN QUARTIER</span>
+                  <h2 id="luxury-bags-title">維也納精品街包款推薦・歐元定價＆退稅備註</h2>
+                  <p>
+                    全部專櫃皆在 4/26 試揹＆5/13 回程結帳的「黃金 U 型精品圈」步行 1–3 分鐘內；以下歐元定價與退稅估算（以 1 EUR ≈ NT$35、奧地利實退約 11–13% 試算）供行前比價參考，實際依 2027 現場標價為準。
+                  </p>
+                </div>
+              </div>
+
+              <div className="souvenir-guide-grid">
+                {LUXURY_BAG_NOTES.map((n) => (
+                  <div key={n.title} className="souvenir-guide-box is-bag-note">
+                    <div className="sgb-head">
+                      <Info size={16} weight="bold" aria-hidden="true" />
+                      <strong>{n.title}</strong>
+                    </div>
+                    <p>{n.text}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="luxury-bags-grid">
+                {LUXURY_BAGS.map((b) => (
+                  <article key={b.id} className="luxury-bag-card dossier-item">
+                    <div className="souvenir-card-top">
+                      <span className="meal-city-badge">{b.tier}</span>
+                      <span className="bag-hours-pill">{b.hours.split('｜')[0]}</span>
+                    </div>
+
+                    <h3>{b.brand}</h3>
+                    <small className="bag-addr">{b.address}</small>
+
+                    <ul className="bag-models-list">
+                      {b.models.map((m) => (
+                        <li key={m.name}>
+                          <div className="bml-top">
+                            <strong>{m.name}</strong>
+                            <span className="bml-eur">{m.eur}</span>
+                          </div>
+                          <div className="bml-compare">
+                            <small className="bml-twd">{m.twdAfterTax}</small>
+                            {m.twdTaiwan && <small className="bml-tw-ref">{m.twdTaiwan}</small>}
+                          </div>
+                          {m.diff && <span className="bml-diff-pill">{m.diff}</span>}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <p className="souvenir-tip">{b.tip}</p>
+
+                    <div className="souvenir-card-foot">
+                      <a
+                        href={googleMapSearch(b.mapQuery)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-ext-link"
+                      >
+                        <MapPin size={13} weight="fill" aria-hidden="true" />
+                        <span>Google Maps 專櫃位置</span>
+                        <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
+                      </a>
+                      {onJumpToDay && (
+                        <button
+                          type="button"
+                          className="ledger-jump-btn"
+                          onClick={() => onJumpToDay(18)}
+                        >
+                          <span>5/13 採買日</span>
+                          <ArrowRight size={13} weight="regular" aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
           </div>
         )}
       </div>

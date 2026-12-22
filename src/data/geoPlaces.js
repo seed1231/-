@@ -1344,6 +1344,18 @@ export const GEO_PLACES = {
   note: '5/2 週日 12:00 午餐｜國會大廈走 4 分！招牌三道式：牛肉湯＋脆皮鴨腿＋肉桂蘋果派（務必提前 3–4 週訂位）。',
   query: 'Hungarikum Bisztro Steindl Imre utca 13 Budapest',
  },
+ 'budapest-opera': {
+  id: 'budapest-opera',
+  name: '布達佩斯國家歌劇院（OperaTour 導覽）',
+  en: 'Hungarian State Opera Budapest',
+  city: '布達佩斯',
+  category: 'attraction',
+  lat: 47.5027,
+  lng: 19.0583,
+  zoom: 17,
+  note: '4/30 週五 16:30 場｜60 分鐘英文導覽走進金碧輝煌大理石階梯＆皇家包廂，附現場聲樂家迷你演唱！',
+  query: 'Hungarian State Opera Andrassy ut 22 Budapest',
+ },
 };
 
 export const ALL_GEO_PLACES = Object.values(GEO_PLACES);
@@ -1355,7 +1367,7 @@ export const DAY_PLACE_IDS = {
  2: ['stay-v1', 'wien-hbf', 'schoenbrunn', 'gloriette', 'mich-woracziczky', 'naschmarkt', 'meal-v2', 'vienna-rathaus'],
  3: ['stay-v1', 'upper-belvedere', 'meal-v3', 'staatsoper', 'hofburg', 'votivkirche', 'karlskirche', 'musikverein'],
  4: ['stay-v1', 'wien-hbf', 'budapest-keleti', 'deak-ferenc-ter', 'stay-b1', 'central-market-bp', 'chain-bridge', 'pichler-bp'],
- 5: ['stay-b1', 'deak-ferenc-ter', 'szechenyi-bath', 'heroes-square', 'dohany-synagogue', 'meal-b2', 'szimpla-kert'],
+ 5: ['stay-b1', 'deak-ferenc-ter', 'szechenyi-bath', 'heroes-square', 'dohany-synagogue', 'budapest-opera', 'meal-b2', 'szimpla-kert'],
  6: ['stay-b1', 'deak-ferenc-ter', 'fishermans-bastion', 'buda-castle', 'mich-stand25', 'ket-szerecsen', 'chain-bridge'],
  7: ['stay-b1', 'st-stephen-bp', 'gelarto-rosa', 'hungarikum-bp', 'parliament-bp', 'shoes-danube', 'nyugati-mcdonalds', 'mich-94konyha'],
  8: ['stay-b1', 'budapest-keleti', 'salzburg-hbf', 'stay-s1', 'mirabell', 'meal-s1'],

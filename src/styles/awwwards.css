@@ -3738,3 +3738,180 @@ html.header-is-hidden .brochure-sticky-rail {
     margin-left: 0;
   }
 }
+
+
+/* =====================================================================
+   21. Vienna Luxury & Accessible-Luxury Bag Recommendations (Dossier)
+   ===================================================================== */
+.luxury-bags-section {
+  margin-top: 2.2rem;
+  padding-top: 1.8rem;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.luxury-bags-head {
+  margin-bottom: 1.15rem;
+}
+
+.luxury-bags-head h2 {
+  margin: 0.22rem 0 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--forest);
+}
+
+.luxury-bags-head p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.62;
+  color: var(--muted);
+  max-width: 78ch;
+}
+
+.souvenir-guide-box.is-bag-note {
+  border-left-color: var(--forest);
+  background: linear-gradient(180deg, #fcfaf4 0%, #f5efe2 100%);
+}
+
+.luxury-bags-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.05rem;
+  margin-top: 1.1rem;
+}
+
+.luxury-bag-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.2rem;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 10px 26px -20px rgba(16, 46, 40, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.luxury-bag-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--forest);
+}
+
+.luxury-bag-card h3 {
+  margin: 0 0 0.16rem;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  color: var(--forest);
+}
+
+.bag-addr {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.bag-hours-pill {
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(16, 46, 40, 0.08);
+  color: var(--forest);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bag-models-list {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0.65rem 0.78rem;
+  border-radius: 12px;
+  background: #faf6ed;
+  border: 1px solid rgba(16, 46, 40, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bag-models-list li {
+  padding-bottom: 0.44rem;
+  border-bottom: 1px dashed rgba(16, 46, 40, 0.12);
+}
+
+.bag-models-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.bml-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.bml-top strong {
+  font-size: 0.8rem;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.bml-eur {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+.bml-twd {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--copper);
+}
+
+.luxury-bag-card .souvenir-card-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+@media (max-width: 1020px) {
+  .luxury-bags-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .luxury-bags-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bml-compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.55rem;
+  margin-top: 0.14rem;
+}
+
+.bml-tw-ref {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.bml-diff-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.22rem;
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(16, 46, 40, 0.1);
+  color: var(--forest);
+  font-size: 0.69rem;
+  font-weight: 700;
+  white-space: nowrap;
+}

@@ -228,7 +228,7 @@ export function FullTourBrochure({
             />
             <figcaption>
               <span>奧地利・匈牙利・德國・捷克</span>
-              <strong>100% 大眾運輸・32 間不重複美食・110 處座標</strong>
+              <strong>100% 大眾運輸・32 間不重複美食・111 處座標</strong>
             </figcaption>
           </figure>
         </div>
@@ -787,7 +787,7 @@ export function FullTourBrochure({
               <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
               <h3>防假日人潮＆離境退稅提醒</h3>
               <p>
-                塞切尼溫泉已排 4/30 週五平日（兩人合買 1 Cabin＋1 Locker）、哈修塔特排 5/5 週三平日；5/15 維也納離境為歐盟最後一站，已安排 07:55 退房走 4 分搭 08:15 Railjet，09:00 前抵 T3 從容辦理海關退稅蓋章再託運。
+                塞切尼溫泉已排 4/30 週五平日（兩人合買 1 Cabin＋1 Locker）、哈修塔特排 5/5 週三平日；5/15 維也納 T3 離境退稅採分流辦理：<strong>託運退稅品</strong>先於大廳海關蓋章再託運，<strong>手提精品包（Polène / LV 等）</strong>切勿拆標，過安檢出境後於禁區內海關蓋章退稅！
               </p>
             </div>
             <div className="brochure-note-card">

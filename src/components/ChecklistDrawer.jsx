@@ -34,7 +34,7 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 3 · 出發前 2–4 週預訂場次、餐廳、旅拍與巴士',
     items: [
-      { id: 'ticket-saltmine', label: '5/4 貝希特斯加登百年鹽礦 15:00 場次門票', hint: '官網先訂免現場售罄（€24.5／人，14:45 報到最從容）' },
+      { id: 'ticket-saltmine', label: '5/4 鹽礦 15:00 門票＆4/30 布達佩斯歌劇院 16:30 導覽票', hint: '鹽礦 €24.5 官網先訂；布達佩斯歌劇院 OperaTour（opera.hu）16:30 英文導覽含現場演唱！' },
       { id: 'bus-ck-shuttle', label: '5/7 薩爾茲堡 → 庫倫洛夫 Bean Shuttle 接駁', hint: '填 B&B Salzburg-Nord 上車、Masná 134 下車' },
       { id: 'bus-ck-prg', label: '5/8 國定假日 CK → 布拉格 RegioJet 巴士座位', hint: '5/8 捷克解放日極熱門務必提早訂' },
       {

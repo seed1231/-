@@ -233,3 +233,108 @@ export const SOUVENIRS = [
     mapQuery: 'Bohemia Crystal Old Town Prague',
   },
 ];
+
+
+// 維也納黃金 U 型精品街（Kohlmarkt / Graben / Goldenes Quartier）包款推薦與退稅實買價備註
+// 奧地利退稅門檻 €75.01，實退約 11%–13.5%（依單筆級距與 Global Blue / Planet 手續費略有浮動）
+export const LUXURY_BAG_NOTES = [
+  {
+    title: '買包黃金時機：4/26 先試揹，5/13 回程再結帳！',
+    text: '4/26 落地先逛 Polène 與 Kohlmarkt 試揹看色號，千萬別扛著大精品盒搭 18 天火車！已排好 5/13（週四）17:30–18:45（打烊前 90 分）集中結帳並先放回飯店，5/15 離境直接退稅。',
+  },
+  {
+    title: '維也納機場 T3 精品包退稅分流口訣（超重要！）',
+    text: '① 放行李箱「託運」的伴手禮／包款：進航廈先在「報到大廳海關櫃檯」蓋章再託運。② 「手提登機」的高價精品包（Polène / LV / Loewe 等）：先辦登機過安檢出境後，在「禁區內海關櫃檯」出示全新未拆封包款蓋章領退稅！',
+  },
+  {
+    title: '結帳退稅防雷 3 件事',
+    text: '① 結帳務必帶護照正本索取 Tax-Free Form（Global Blue / Planet）。② 刷卡永遠選「歐元 EUR」結帳、拒選台幣 DCC。③ 離境蓋章前切勿拆標或揹出門使用，以免海關抽驗拒退。',
+  },
+];
+
+export const LUXURY_BAGS = [
+  {
+    id: 'bag-polene',
+    tier: '法國輕奢首選',
+    brand: 'Polène（維也納旗艦店）',
+    address: 'Michaelerplatz 2, 1010 Wien（Kohlmarkt 起點・週日休）',
+    hours: '週一–五 10:00–19:00｜週六 10:00–18:00',
+    models: [
+      { name: 'Cyme Mini / Numéro Neuf Mini', eur: '€390', twdAfterTax: '退稅後約 NT$11,900', twdTaiwan: '台灣代購約 NT$16,500–18,500', diff: '價差約 NT$4,600–6,600' },
+      { name: 'Numéro Neuf（經典雲朵包）', eur: '€440', twdAfterTax: '退稅後約 NT$13,400', twdTaiwan: '台灣代購約 NT$18,000–20,300', diff: '價差約 NT$4,600–6,900' },
+      { name: 'Numéro Dix（經典半月腋下包）', eur: '€480', twdAfterTax: '退稅後約 NT$14,600', twdTaiwan: '台灣代購約 NT$17,500–19,900', diff: '價差約 NT$2,900–5,300' },
+    ],
+    tip: '台灣無專櫃！維也納旗艦店就在霍夫堡對面，室內以音樂廳皮革聲學板設計超好拍，現場退稅入手比台灣代購划算一大截！',
+    mapQuery: 'Polene Michaelerplatz 2 Vienna',
+  },
+  {
+    id: 'bag-longchamp',
+    tier: '超高 CP 實用必買',
+    brand: 'Longchamp（維也納專櫃）',
+    address: 'Graben 15, 1010 Wien（距 Polène 走 3 分）',
+    hours: '週一–五 10:00–19:00｜週六 10:00–18:00',
+    models: [
+      { name: 'Le Pliage Original M / L（經典摺疊尼龍）', eur: '€115–140', twdAfterTax: '退稅後約 NT$3,500–4,300', twdTaiwan: '台灣專櫃約 NT$5,300–6,100', diff: '價差約 NT$1,800（約 68 折）' },
+      { name: 'Le Pliage Energy（再生帆布斜背款）', eur: '€230–260', twdAfterTax: '退稅後約 NT$7,000–7,900', twdTaiwan: '台灣專櫃約 NT$9,800–11,200', diff: '價差約 NT$2,800–3,300' },
+      { name: 'Le Roseau / Xtra（人氣真皮手提＆Hobo）', eur: '€490–650', twdAfterTax: '退稅後約 NT$14,900–19,800', twdTaiwan: '台灣專櫃約 NT$21,700–25,500', diff: '價差約 NT$5,700–6,800' },
+    ],
+    tip: '歐洲定價本身就比台灣專櫃甜 25–30%，滿 €75.01 還可再退稅！Le Pliage 輕巧耐裝又好折疊，自用送長輩零失誤。',
+    mapQuery: 'Longchamp Graben 15 Vienna',
+  },
+  {
+    id: 'bag-lv',
+    tier: '經典保值旗艦',
+    brand: 'Louis Vuitton（維也納旗艦店）',
+    address: 'Graben 20, 1010 Wien（Kohlmarkt 轉角 1 分）',
+    hours: '週一–五 10:00–19:00｜週六 10:00–18:00',
+    models: [
+      { name: 'Neverfull MM（經典老花／棋盤格）', eur: '€1,550–1,750', twdAfterTax: '退稅後約 NT$47,000–53,000', twdTaiwan: '台灣專櫃約 NT$67,500', diff: '價差約 NT$14,500–20,500' },
+      { name: 'Speedy Bandoulière 20（迷你枕頭包）', eur: '€1,750–1,900', twdAfterTax: '退稅後約 NT$53,000–57,500', twdTaiwan: '台灣專櫃約 NT$77,000', diff: '價差約 NT$19,500–24,000' },
+      { name: 'CarryAll PM（實背通勤子母托特）', eur: '€2,150–2,300', twdAfterTax: '退稅後約 NT$65,000–69,500', twdTaiwan: '台灣專櫃約 NT$101,000', diff: '價差約 NT$31,500–36,000' },
+    ],
+    tip: '歐洲定價＋奧地利退稅後價差最驚人（尤其 CarryAll PM 與 Speedy 20）！維也納店排隊比巴黎少、試揹更從容。',
+    mapQuery: 'Louis Vuitton Graben 20 Vienna',
+  },
+  {
+    id: 'bag-loewe',
+    tier: '低調頂級工藝',
+    brand: 'LOEWE（Kohlmarkt 精品街）',
+    address: 'Kohlmarkt 8–10, 1010 Wien（距 Polène 走 2 分）',
+    hours: '週一–五 10:00–18:30｜週六 10:00–18:00',
+    models: [
+      { name: 'Flamenco Clutch Mini / Med（抽繩雲朵包）', eur: '€2,100–2,600', twdAfterTax: '退稅後約 NT$63,500–78,500', twdTaiwan: '台灣專櫃約 NT$82,000–102,000', diff: '價差約 NT$18,500–23,500' },
+      { name: 'Puzzle Small / Edge（經典幾何拼圖包）', eur: '€2,800–3,200', twdAfterTax: '退稅後約 NT$84,500–96,500', twdTaiwan: '台灣專櫃約 NT$98,000–110,500', diff: '價差約 NT$13,500–18,000' },
+      { name: 'Hammock Compact（百變吊床包）', eur: '€2,500–2,800', twdAfterTax: '退稅後約 NT$75,500–84,500', twdTaiwan: '台灣專櫃約 NT$95,000–108,000', diff: '價差約 NT$19,500–23,500' },
+    ],
+    tip: '就在 Kohlmarkt 精品街正中！西班牙小牛皮觸感極致柔軟，歐洲退稅後直接比台灣專櫃便宜近兩萬元。',
+    mapQuery: 'LOEWE Kohlmarkt 8-10 Vienna',
+  },
+  {
+    id: 'bag-ysl',
+    tier: '時髦俐落百搭',
+    brand: 'Saint Laurent（Goldenes Quartier）',
+    address: 'Bognergasse 4, 1010 Wien（距 Graben 走 2 分）',
+    hours: '週一–五 10:00–18:30｜週六 10:00–18:00',
+    models: [
+      { name: 'Loulou Toy（人氣絎縫小方包）', eur: '€1,550–1,750', twdAfterTax: '退稅後約 NT$47,000–53,000', twdTaiwan: '台灣專櫃約 NT$62,000–68,000', diff: '價差約 NT$15,000' },
+      { name: 'Le 5 à 7（經典滑面／粒面腋下包）', eur: '€1,800–2,100', twdAfterTax: '退稅後約 NT$54,500–63,500', twdTaiwan: '台灣專櫃約 NT$75,000–78,800', diff: '價差約 NT$15,300–20,500' },
+      { name: 'Niki Baby（油蠟皮鍊條包）', eur: '€2,450–2,650', twdAfterTax: '退稅後約 NT$74,000–80,000', twdTaiwan: '台灣專櫃約 NT$96,000–104,000', diff: '價差約 NT$22,000–24,000' },
+    ],
+    tip: '位在維也納最美的金色精品區（Goldenes Quartier），同街還有 Prada、Bottega Veneta 與 Miu Miu 可一次逛齊！',
+    mapQuery: 'Saint Laurent Bognergasse 4 Vienna',
+  },
+  {
+    id: 'bag-dior',
+    tier: '法式優雅天花板',
+    brand: 'Dior（Goldenes Quartier 旗艦店）',
+    address: 'Tuchlauben 3–5, 1010 Wien（距 Graben 走 2 分）',
+    hours: '週一–五 10:00–19:00｜週六 10:00–18:00',
+    models: [
+      { name: '30 Montaigne / Caro 鍊條小包', eur: '€2,600–3,600', twdAfterTax: '退稅後約 NT$78,500–108,500', twdTaiwan: '台灣專櫃約 NT$98,000–132,000', diff: '價差約 NT$19,500–23,500' },
+      { name: 'Saddle Bag（經典馬鞍包）', eur: '€3,800–4,200', twdAfterTax: '退稅後約 NT$114,500–126,500', twdTaiwan: '台灣專櫃約 NT$120,000–145,000', diff: '價差約 NT$15,000–22,000' },
+      { name: 'Lady Dior Small（經典藤格紋黛妃包）', eur: '€5,500', twdAfterTax: '退稅後約 NT$165,500', twdTaiwan: '台灣專櫃約 NT$175,000–195,000', diff: '價差約 NT$15,000–29,500' },
+    ],
+    tip: '高單價經典款價差顯著；若偏好萬元上下義大利真皮輕奢，同步行圈也可順逛 Furla / Coccinelle（€250–400，退稅後約 NT$7,600–12,200，比台灣專櫃價差約 NT$4,000–6,000）！',
+    mapQuery: 'Dior Tuchlauben 3-5 Vienna',
+  },
+];
