@@ -19,7 +19,7 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-04-26|11:30': {
     tags: ['Vlog 必錄'],
-    tip: '沿黃金 U 型精品街一路拍歐風櫥窗，走進 Polène Michaelerplatz 拍音樂廳皮革天花板與維也納藤編設計超有質感！',
+    tip: '沿黃金 U 型精品街拍 STEFFL 1F Jellycat 可愛玩偶牆與歐風櫥窗，走進 Polène Michaelerplatz 拍音樂廳皮革天花板與維也納藤編設計超有質感！',
   },
   '2027-04-26|13:15': {
     tags: ['旅拍首選'],
@@ -347,6 +347,10 @@ export const SLOT_PHOTO_GUIDES = {
     spot: 'KHM 一樓中央大理石樓梯中段仰拍克林姆拱門＋二樓八角圓頂咖啡廳迴廊對稱俯拍',
     mapQuery: '48.2038,16.3618',
     tip: 'KHM 大理石中央大廳階梯＋二樓圓頂咖啡廳對稱構圖震撼全歐，週四延長開館避開白天人潮更好拍！',
+  },
+  '2027-05-13|18:30': {
+    tags: ['Vlog 必錄'],
+    tip: 'STEFFL 百貨 1F Marketplace 的 Jellycat 官方專區超療癒，適合拍「挑選維也納戰利品開箱前導」Vlog 片段！',
   },
 
   // === D20 5/14 瓦豪河谷 ===

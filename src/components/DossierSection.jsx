@@ -141,7 +141,7 @@ export function DossierSection({
               住宿、餐桌與米其林檔案
             </h1>
             <p className="section-sub">
-              19 晚高分精選住宿估約 NT$50,450（平均約 NT$2,655／晚，評價 8.4–9.6★；含機票 NT$33,153 之 22 天總旅費約 NT$10.6 萬／人），搭配 16 間嚴選順路餐館、{MICHELIN_RESTAURANTS.length} 間千元級高分米其林推薦、16 項四國必買伴手禮與行前備註・攜帶物品清單。
+              19 晚高分精選住宿估約 NT$50,450（平均約 NT$2,655／晚，評價 8.4–9.6★；含機票 NT$33,153 之 22 天總旅費約 NT$10.6 萬／人），搭配 16 間嚴選順路餐館、{MICHELIN_RESTAURANTS.length} 間千元級高分米其林推薦、{SOUVENIRS.length} 項四國必買伴手禮（含維也納 Jellycat 官方專區）與行前備註・攜帶物品清單。
             </p>
           </div>
 
@@ -652,10 +652,10 @@ export function DossierSection({
             <section className="luxury-bags-section" aria-labelledby="luxury-bags-title">
               <div className="luxury-bags-head">
                 <div>
-                  <span className="sp-en-kicker">VIENNA KOHLMARKT · GRABEN · GOLDEN QUARTIER</span>
-                  <h2 id="luxury-bags-title">維也納精品街包款推薦・歐元定價＆退稅備註</h2>
+                  <span className="sp-en-kicker">VIENNA KOHLMARKT · GRABEN · STEFFL · SPITTELBERG</span>
+                  <h2 id="luxury-bags-title">維也納輕奢包款推薦（{LUXURY_BAGS.length} 品牌）・歐元定價＆退稅備註</h2>
                   <p>
-                    全部專櫃皆在 4/26 試揹＆5/13 回程結帳的「黃金 U 型精品圈」步行 1–3 分鐘內；以下歐元定價與退稅估算（以 1 EUR ≈ NT$35、奧地利實退約 11–13% 試算）供行前比價參考，實際依 2027 現場標價為準。
+                    鎖定與 Polène、Longchamp 同價位帶（約 €115–650）的法義輕奢與維也納在地設計師品牌！街邊獨立專櫃與開至 20:00 的 STEFFL 百貨（含 1F Jellycat 專區）皆在 4/26 先試揹＆5/13 回程結帳的步行圈內；以下退稅估算以 1 EUR ≈ NT$35、奧地利實退約 11–13% 試算，實際依 2027 現場標價為準。
                   </p>
                 </div>
               </div>

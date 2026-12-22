@@ -48,7 +48,7 @@ export const DAYS = [
         ]
       },
       {
-        "text": "**10:30–14:30** 適應時差慢走維也納老城「黃金 U 型」步行街：**聖史蒂芬大教堂 → Kärntner Straße → Graben 格拉本大街 → Kohlmarkt 精品街（Polène Michaelerplatz 旗艦店先試揹看色號，回程 5/13 再買免扛 18 天！）** → 順路吃 **Trzesniewski（V-R1，百年一口三明治）** → 漫步霍夫堡皇宮外圍與英雄廣場（國家圖書館週一公休，已排在 4/28 週三）。**15:00 準時入住補眠 1.5 小時**，**17:30** 走 4 分到 Wien Hbf 站內 **INTERSPAR pronto 超市（開至 23:00）**採買現烤熱烤雞、水煮彩蛋、沙拉與草莓，**18:00** 回飯店配自備泡麵（泡麵夜 1/5）早點休息！",
+        "text": "**10:30–14:30** 適應時差慢走維也納老城「黃金 U 型」步行街：**聖史蒂芬大教堂 → Kärntner Straße（STEFFL 百貨 1F Jellycat 官方專區＋Sandro / Maje / A.P.C. 先看款）→ Graben 格拉本大街（Longchamp / Coccinelle）→ Kohlmarkt 輕奢精品街（Furla / Polène Michaelerplatz 旗艦店先試揹看色號，回程 5/13 再買免扛 18 天！）** → 順路吃 **Trzesniewski（V-R1，百年一口三明治）** → 漫步霍夫堡皇宮外圍與英雄廣場（國家圖書館週一公休，已排在 4/28 週三）。**15:00 準時入住補眠 1.5 小時**，**17:30** 走 4 分到 Wien Hbf 站內 **INTERSPAR pronto 超市（開至 23:00）**採買現烤熱烤雞、水煮彩蛋、沙拉與草莓，**18:00** 回飯店配自備泡麵（泡麵夜 1/5）早點休息！",
         "sources": []
       }
     ],
@@ -673,7 +673,7 @@ export const DAYS = [
         "sources": []
       },
       {
-        "text": "【善用週四延長開放＋從容買包放回房！】**14:45–17:15** 搭 U1 訪**維也納藝術史博物館（KHM）**（2.5 小時清幽看 1–2 主展廳）。**17:30–18:45** 走 10 分赴 **Kohlmarkt 精品街（Polène / LOEWE / LV / Longchamp / YSL / Dior 全在 3 分鐘步行圈，週四多開至 19:00，90 分鐘超從容結帳＋開退稅單！）**。**18:45** 先搭 U1 回 B&B Wien-Hbf 放好精品包、輕裝出門，**19:30** 散步 10 分吃百年必比登 **Meixners Gastwirtschaft**（週四開至 22:00）！",
+        "text": "【善用週四延長開放＋從容買包＆Jellycat 放回房！】**14:45–17:15** 搭 U1 訪**維也納藝術史博物館（KHM）**（2.5 小時清幽看主展廳；若想看在地小眾品牌 **SAGAN Vienna** 就在走 7 分的 Spittelberg 巷內，週四開至 18:00）。**17:30–18:30** 先逛 19:00 打烊的**街邊獨立輕奢專櫃（Polène / Furla / Coccinelle / Longchamp）**；**18:30–19:10** 轉進開至 20:00 的 **STEFFL 百貨（1F Marketplace Jellycat 官方專區＋Sandro / Maje / A.P.C. 同棟合併發票退稅！）**。**19:15** 搭 U1（7 分鐘）先回 B&B Wien-Hbf 放好戰利品，輕裝散步 10 分吃 **19:45** 百年必比登 **Meixners Gastwirtschaft**（週四開至 22:00）！",
         "sources": [
           {
             "name": "2027 參考班表",
@@ -761,7 +761,7 @@ export const DAYS = [
         "sources": []
       },
       {
-        "text": "**09:00 前** 抵達機場 T3 分流退稅：① **託運退稅品**先在大廳海關蓋章再報到託運；② **手提精品包（Polène / LV 等）**切勿拆標使用，辦完登機過安檢出境後，在**禁區內海關櫃檯**出示蓋章領退稅！**12:30** 起飛返台［航班截圖］。",
+        "text": "**09:00 前** 抵達機場 T3 分流退稅：① **託運退稅品**先在大廳海關蓋章再報到託運；② **手提輕奢包款（Polène / Longchamp / Furla / Sandro 等）**切勿拆標使用，辦完登機過安檢出境後，在**禁區內海關櫃檯**出示蓋章領退稅！**12:30** 起飛返台［航班截圖］。",
         "sources": [
           {
             "name": "機場鐵路",
@@ -1434,8 +1434,8 @@ export const HOURLY = {
     },
     {
       "time": "11:30",
-      "title": "黃金 U 型精品步行圈：Kärntner Straße → Graben → Kohlmarkt（Polène）",
-      "detail": "從聖史蒂芬大教堂順走 Kärntner Straße、格拉本大街（黑死病紀念柱）到 Kohlmarkt 精品街底端的 Polène Michaelerplatz 旗艦店（週一開至 19:00，建議今天先試揹看色號，等 5/13 回維也納再結帳退稅免扛 18 天！）。",
+      "title": "黃金 U 型輕奢步行圈：STEFFL（1F Jellycat）→ Graben → Kohlmarkt（Polène）",
+      "detail": "從聖史蒂芬大教堂沿 Kärntner Straße 先逛 STEFFL 百貨（1F Marketplace 有 Jellycat 官方授權專區，同棟可看 Sandro / Maje / A.P.C.），續走格拉本大街（Longchamp / Coccinelle）到 Kohlmarkt 的 Furla 與 Polène 旗艦店（建議今天先看款試揹，等 5/13 回維也納再一次結帳退稅，免扛大袋與玩偶搭 18 天火車！）。",
       "meals": []
     },
     {
@@ -2536,18 +2536,24 @@ export const HOURLY = {
     },
     {
       "time": "17:30",
-      "title": "Kohlmarkt（Polène / LV / Longchamp / LOEWE 買包退稅）",
-      "detail": "離 KHM 步行 10 分直赴 Michaelerplatz 2＆黃金 U 型精品圈！距 19:00 打烊有整整 90 分鐘超從容，現場備護照索取退稅單（刷卡選歐元 EUR，未離境切勿拆標使用！）。",
+      "title": "街邊輕奢包結帳：Polène / Furla / Coccinelle / Longchamp（19:00 打烊）",
+      "detail": "離 KHM 步行 10 分直赴 Michaelerplatz 2＆Kohlmarkt / Graben 黃金步行圈！這 4 間獨立專櫃皆於 19:00 打烊且彼此相距 1–3 分鐘，先從容結帳並備護照索取退稅單（刷卡永遠選歐元 EUR，未離境切勿拆標使用！）。",
       "meals": []
     },
     {
-      "time": "18:45",
-      "title": "先回 B&B 飯店放精品包・輕裝出門晚餐",
-      "detail": "搭 U1（7 分鐘）先回 Wien Hbf 飯店把精品大提袋安心鎖回房內，再輕鬆步行 10 分鐘去吃百年酒館，完全不用提著精品袋用餐！",
+      "time": "18:30",
+      "title": "STEFFL 百貨：1F Jellycat 官方專區＆Sandro / Maje / A.P.C.（開至 20:00）",
+      "detail": "步行 5 分轉進 Kärntner Straße 19 的 STEFFL 百貨（週一–五營業至 20:00 最充裕！）。直上 1 樓「STEFFL Marketplace」挑 Jellycat 官方授權玩偶，同棟還可逛 Sandro、Maje、A.P.C.、Furla、Longchamp 合併發票湊 €75.01 退稅門檻，回程買完全不佔 18 天火車行李空間！",
       "meals": []
     },
     {
-      "time": "19:30",
+      "time": "19:15",
+      "title": "先回 B&B 飯店放戰利品・輕裝出門晚餐",
+      "detail": "從 Stephansplatz 搭 U1 僅 7 分鐘回 Wien Hbf 飯店，把輕奢包與 Jellycat 戰利品安心鎖回房內，再輕鬆步行 10 分鐘去吃百年酒館，完全不用提大包小包用餐！",
+      "meals": []
+    },
+    {
+      "time": "19:45",
       "title": "米其林必比登晚餐：Meixners Gastwirtschaft（距飯店走 10 分）",
       "detail": "就在第 10 區（離 B&B Wien-Hbf 步行 10 分或電車 2 站）！幾乎全是在地維也納人用餐的百年必比登老酒館，必點洋蔥烤牛排 Zwiebelrostbraten（€26）與秘製嫩豬排 Fledermaus（€22），週四開至 22:00，吃飽散步回飯店超愜意！",
       "cost": "約 €22–30／人（約 NT$770–1,050）",
@@ -2638,7 +2644,7 @@ export const HOURLY = {
     {
       "time": "10:15",
       "title": "安檢出境 → 辦理「手提精品包」禁區海關退稅＋早午餐",
-      "detail": "歐盟離境退稅分流②：手提登機的高價精品包（Polène / LV / LOEWE 等）須過完安檢出境後，於禁區內海關櫃檯出示未拆封包款蓋章領退稅，再悠閒吃早午餐！",
+      "detail": "歐盟離境退稅分流②：手提登機的輕奢包款（Polène / Longchamp / Furla / Sandro 等）須過完安檢出境後，於禁區內海關櫃檯出示未拆封包款蓋章領退稅，再悠閒吃早午餐！",
       "meals": []
     },
     {

@@ -787,7 +787,7 @@ export function FullTourBrochure({
               <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
               <h3>防假日人潮＆離境退稅提醒</h3>
               <p>
-                塞切尼溫泉已排 4/30 週五平日（兩人合買 1 Cabin＋1 Locker）、哈修塔特排 5/5 週三平日；5/15 維也納 T3 離境退稅採分流辦理：<strong>託運退稅品</strong>先於大廳海關蓋章再託運，<strong>手提精品包（Polène / LV 等）</strong>切勿拆標，過安檢出境後於禁區內海關蓋章退稅！
+                塞切尼溫泉已排 4/30 週五平日（兩人合買 1 Cabin＋1 Locker）、哈修塔特排 5/5 週三平日；5/15 維也納 T3 離境退稅採分流辦理：<strong>託運退稅品</strong>先於大廳海關蓋章再託運，<strong>手提輕奢包款（Polène / Longchamp / Furla / Sandro 等）</strong>切勿拆標，過安檢出境後於禁區內海關蓋章退稅！
               </p>
             </div>
             <div className="brochure-note-card">

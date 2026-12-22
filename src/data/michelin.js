@@ -36,7 +36,7 @@ export const MICHELIN_RESTAURANTS = [
     bookingEase: '官網 Email／Google 線上預約',
     hoursNote: '週一至週六 11:30–22:00（週日＆國定假日公休）',
     transitTip: '就在第 10 區！從 B&B Hotel Wien-Hbf 步行約 10 分或搭電車 2 站直達',
-    dayHint: '已排入 5/13（週四）19:15 維也納必比登晚餐（離飯店走 10 分）！',
+    dayHint: '已排入 5/13（週四）19:45 維也納必比登晚餐（買完輕奢包與 Jellycat 放回房再走 10 分用餐）！',
     dayNumber: 19,
     dishes: [
       { name: 'Zwiebelrostbraten（洋蔥烤牛排）', note: '焦糖洋蔥酥香軟嫩、經典必點｜約 €26' },
