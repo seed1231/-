@@ -19,6 +19,8 @@ import { MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
 import {
   LUXURY_BAGS,
   LUXURY_BAG_NOTES,
+  MAGNET_TIPS,
+  SCENIC_MAGNETS,
   SOUVENIRS,
   SOUVENIR_COUNTRIES,
   SOUVENIR_GUIDES,
@@ -182,7 +184,7 @@ export function DossierSection({
               onClick={() => setActiveTab('souvenirs')}
             >
               <Gift size={16} weight="regular" aria-hidden="true" />
-              <span>伴手禮＆精品包（{SOUVENIRS.length + LUXURY_BAGS.length}）</span>
+              <span>伴手禮・買包・磁鐵（{SOUVENIRS.length + LUXURY_BAGS.length + SCENIC_MAGNETS.length}）</span>
             </button>
             <button
               type="button"
@@ -591,6 +593,18 @@ export function DossierSection({
             <div className="souvenirs-grid">
               {souvenirEntries.map((item) => (
                 <article key={item.id} className="souvenir-card dossier-item">
+                  {item.photo && (
+                    <figure className="dossier-card-media souvenir-photo">
+                      <img
+                        src={item.photo}
+                        alt={`${item.name} 參考實景`}
+                        width="640"
+                        height="380"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                  )}
                   <div className="souvenir-card-top">
                     <span className="meal-city-badge">
                       {item.country} · {item.city}
@@ -661,6 +675,18 @@ export function DossierSection({
               <div className="luxury-bags-grid">
                 {LUXURY_BAGS.map((b) => (
                   <article key={b.id} className="luxury-bag-card dossier-item">
+                    {b.photo && (
+                      <figure className="dossier-card-media bag-photo">
+                        <img
+                          src={b.photo}
+                          alt={`${b.brand} 包款與專櫃參考`}
+                          width="640"
+                          height="380"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </figure>
+                    )}
                     <div className="souvenir-card-top">
                       <span className="meal-city-badge">{b.tier}</span>
                       <span className="bag-hours-pill">{b.hours.split('｜')[0]}</span>
@@ -709,6 +735,79 @@ export function DossierSection({
                         </button>
                       )}
                     </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            {/* Scenic Fridge Magnets Collection Guide */}
+            <section className="luxury-bags-section" aria-labelledby="scenic-magnets-title">
+              <div className="luxury-bags-head">
+                <div>
+                  <span className="sp-en-kicker">SCENIC FRIDGE MAGNETS · 9 COLLECTIBLE STOPS</span>
+                  <h2 id="scenic-magnets-title">風景區必收冰箱磁鐵精選指南（{SCENIC_MAGNETS.length} 處）</h2>
+                  <p>
+                    嚴選中歐 22 日最具收藏價值的 9 大風景區代表磁鐵——跳過 €2 易斷廉價樹脂款，直接鎖定手工彩繪陶瓷、博物館金箔琺瑯與德國原木雷射多層雕刻款！
+                  </p>
+                </div>
+              </div>
+
+              <div className="souvenir-guide-grid">
+                {MAGNET_TIPS.map((t) => (
+                  <div key={t.title} className="souvenir-guide-box">
+                    <div className="sgb-head">
+                      <Info size={16} weight="bold" aria-hidden="true" />
+                      <strong>{t.title}</strong>
+                    </div>
+                    <p>{t.text}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="souvenirs-grid">
+                {SCENIC_MAGNETS.map((m) => (
+                  <article key={m.id} className="souvenir-card dossier-item">
+                    {m.photo && (
+                      <figure className="dossier-card-media magnet-photo">
+                        <img
+                          src={m.photo}
+                          alt={`${m.spot} 風景區磁鐵參考景致`}
+                          width="640"
+                          height="380"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </figure>
+                    )}
+                    <div className="souvenir-card-top">
+                      <span className="meal-city-badge">{m.spot}</span>
+                      <span className="bag-hours-pill">{m.material}</span>
+                    </div>
+
+                    <h3>{m.title}</h3>
+                    <p className="souvenir-price">{m.price}</p>
+
+                    <div className="souvenir-where-box">
+                      <div>
+                        <strong>最佳採買點：</strong>
+                        <span>{m.where}</span>
+                      </div>
+                    </div>
+
+                    <p className="souvenir-tip">{m.tip}</p>
+
+                    {m.dayNumber !== undefined && onJumpToDay && (
+                      <div className="souvenir-card-foot">
+                        <button
+                          type="button"
+                          className="ledger-jump-btn"
+                          onClick={() => onJumpToDay(m.dayNumber)}
+                        >
+                          <span>前往該日行程</span>
+                          <ArrowRight size={13} weight="regular" aria-hidden="true" />
+                        </button>
+                      </div>
+                    )}
                   </article>
                 ))}
               </div>

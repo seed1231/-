@@ -20,6 +20,7 @@ export const SOUVENIRS = [
   // === 奧地利 ===
   {
     id: 'at-manner',
+    photo: './images/souvenirs/at-manner.jpg',
     country: '奧地利',
     city: '維也納',
     name: 'Manner 維也納粉紅榛果威化餅',
@@ -33,6 +34,7 @@ export const SOUVENIRS = [
   },
   {
     id: 'at-mozart',
+    photo: './images/souvenirs/at-mozart.jpg',
     country: '奧地利',
     city: '薩爾茲堡',
     name: '正宗手工銀藍紙莫札特巧克力',
@@ -46,6 +48,7 @@ export const SOUVENIRS = [
   },
   {
     id: 'at-apricot',
+    photo: './images/souvenirs/at-apricot.jpg',
     country: '奧地利',
     city: '瓦豪河谷',
     name: '瓦豪河谷手工杏子果醬＆杏子白蘭地',
@@ -59,6 +62,7 @@ export const SOUVENIRS = [
   },
   {
     id: 'at-tea',
+    photo: './images/souvenirs/at-tea.jpg',
     country: '奧地利',
     city: '維也納',
     name: 'Sonnentor 奧地利有機花果茶＆小紅帽茶包',
@@ -72,6 +76,7 @@ export const SOUVENIRS = [
   },
   {
     id: 'at-dm',
+    photo: './images/souvenirs/at-dm.jpg',
     country: '奧地利',
     city: '維也納',
     name: 'DM 藥妝：Balea 玻尿酸安瓶＆發泡錠',
@@ -87,6 +92,7 @@ export const SOUVENIRS = [
   // === 匈牙利 ===
   {
     id: 'hu-paprika',
+    photo: './images/souvenirs/hu-paprika.jpg',
     country: '匈牙利',
     city: '布達佩斯',
     name: 'Szeged 百年甜紅椒粉＆匈牙利香料禮袋',
@@ -100,6 +106,7 @@ export const SOUVENIRS = [
   },
   {
     id: 'hu-tokaji',
+    photo: './images/souvenirs/hu-tokaji.jpg',
     country: '匈牙利',
     city: '布達佩斯',
     name: 'Tokaji Aszú 貴腐甜白酒（5–6 Puttonyos）',
@@ -113,6 +120,7 @@ export const SOUVENIRS = [
   },
   {
     id: 'hu-szamos',
+    photo: './images/souvenirs/hu-szamos.jpg',
     country: '匈牙利',
     city: '布達佩斯',
     name: 'Szamos 百年杏仁膏手工巧克力',
@@ -126,6 +134,7 @@ export const SOUVENIRS = [
   },
   {
     id: 'hu-unicum',
+    photo: './images/souvenirs/hu-unicum.jpg',
     country: '匈牙利',
     city: '布達佩斯',
     name: 'Zwack Unicum 匈牙利百年草本藥酒（迷你圓瓶）',
@@ -141,6 +150,7 @@ export const SOUVENIRS = [
   // === 德國 ===
   {
     id: 'de-salt',
+    photo: './images/souvenirs/de-salt.jpg',
     country: '德國',
     city: '貝希特斯加登',
     name: '貝希特斯加登百年岩鹽＆阿爾卑斯香草鹽',
@@ -154,6 +164,7 @@ export const SOUVENIRS = [
   },
   {
     id: 'de-haribo',
+    photo: './images/souvenirs/de-haribo.jpg',
     country: '德國',
     city: '巴伐利亞',
     name: '德國限定 Haribo 軟糖＆Ritter Sport 方形巧克力',
@@ -169,6 +180,7 @@ export const SOUVENIRS = [
   // === 捷克 ===
   {
     id: 'cz-botanicus',
+    photo: './images/souvenirs/cz-botanicus.jpg',
     country: '捷克',
     city: '布拉格',
     name: '菠丹妮 Botanicus 死海泥手工皂＆玫瑰精油',
@@ -182,6 +194,7 @@ export const SOUVENIRS = [
   },
   {
     id: 'cz-manufaktura',
+    photo: './images/souvenirs/cz-manufaktura.jpg',
     country: '捷克',
     city: '布拉格',
     name: '曼菲蘿 Manufaktura 啤酒花洗髮精＆護手霜',
@@ -195,6 +208,7 @@ export const SOUVENIRS = [
   },
   {
     id: 'cz-wafer',
+    photo: './images/souvenirs/cz-wafer.jpg',
     country: '捷克',
     city: '布拉格／卡羅維瓦利',
     name: '卡羅維瓦利百年溫泉餅（Kolonáda）',
@@ -208,6 +222,7 @@ export const SOUVENIRS = [
   },
   {
     id: 'cz-kohinoor',
+    photo: './images/souvenirs/cz-kohinoor.jpg',
     country: '捷克',
     city: '庫倫洛夫／布拉格',
     name: 'Koh-i-Noor 百年刺蝟色鉛筆＆魔術變色鉛筆',
@@ -221,6 +236,7 @@ export const SOUVENIRS = [
   },
   {
     id: 'cz-crystal',
+    photo: './images/souvenirs/cz-crystal.jpg',
     country: '捷克',
     city: '布拉格',
     name: '波希米亞水晶玻璃指甲銼＆水晶酒杯',
@@ -255,6 +271,7 @@ export const LUXURY_BAG_NOTES = [
 export const LUXURY_BAGS = [
   {
     id: 'bag-polene',
+    photo: './images/bags/bag-polene.jpg',
     tier: '法國輕奢首選',
     brand: 'Polène（維也納旗艦店）',
     address: 'Michaelerplatz 2, 1010 Wien（Kohlmarkt 起點・週日休）',
@@ -269,6 +286,7 @@ export const LUXURY_BAGS = [
   },
   {
     id: 'bag-longchamp',
+    photo: './images/bags/bag-longchamp.jpg',
     tier: '超高 CP 實用必買',
     brand: 'Longchamp（維也納專櫃）',
     address: 'Graben 15, 1010 Wien（距 Polène 走 3 分）',
@@ -283,6 +301,7 @@ export const LUXURY_BAGS = [
   },
   {
     id: 'bag-lv',
+    photo: './images/bags/bag-lv.jpg',
     tier: '經典保值旗艦',
     brand: 'Louis Vuitton（維也納旗艦店）',
     address: 'Graben 20, 1010 Wien（Kohlmarkt 轉角 1 分）',
@@ -297,6 +316,7 @@ export const LUXURY_BAGS = [
   },
   {
     id: 'bag-loewe',
+    photo: './images/bags/bag-loewe.jpg',
     tier: '低調頂級工藝',
     brand: 'LOEWE（Kohlmarkt 精品街）',
     address: 'Kohlmarkt 8–10, 1010 Wien（距 Polène 走 2 分）',
@@ -311,6 +331,7 @@ export const LUXURY_BAGS = [
   },
   {
     id: 'bag-ysl',
+    photo: './images/bags/bag-ysl.jpg',
     tier: '時髦俐落百搭',
     brand: 'Saint Laurent（Goldenes Quartier）',
     address: 'Bognergasse 4, 1010 Wien（距 Graben 走 2 分）',
@@ -325,6 +346,7 @@ export const LUXURY_BAGS = [
   },
   {
     id: 'bag-dior',
+    photo: './images/bags/bag-dior.jpg',
     tier: '法式優雅天花板',
     brand: 'Dior（Goldenes Quartier 旗艦店）',
     address: 'Tuchlauben 3–5, 1010 Wien（距 Graben 走 2 分）',
@@ -336,5 +358,124 @@ export const LUXURY_BAGS = [
     ],
     tip: '高單價經典款價差顯著；若偏好萬元上下義大利真皮輕奢，同步行圈也可順逛 Furla / Coccinelle（€250–400，退稅後約 NT$7,600–12,200，比台灣專櫃價差約 NT$4,000–6,000）！',
     mapQuery: 'Dior Tuchlauben 3-5 Vienna',
+  },
+];
+
+
+// 中歐 22 日風景區「必收集冰箱磁鐵」精選指南（依行程動線精選 9 大質感代表款）
+export const MAGNET_TIPS = [
+  {
+    title: '材質挑選秘訣：選陶瓷／金屬琺瑯／原木雷射',
+    text: '觀光大路口 €2 廉價樹脂款易斷角掉漆；強烈推薦優先挑博物館商店金屬琺瑯、捷克手捏彩繪陶瓷小屋與巴伐利亞原木多層雕刻款，質感像迷你藝術品！',
+  },
+  {
+    title: '收納防消磁＆防摔提醒',
+    text: '部分歐陸磁鐵使用強力釹磁鐵，切勿與信用卡、飯店磁卡放同一格口袋（避免消磁）；陶瓷磁鐵買完直接請店家用氣泡紙包好放衣物夾層最安全。',
+  },
+  {
+    title: '全趟 9 顆風景區磁鐵預算估算',
+    text: '沿途 9 大精華景點各收 1 顆質感款合計約 NT$1,600–2,400，幾乎不佔行李重量，回家貼滿冰箱就是一張專屬中歐 22 日旅行地圖！',
+  },
+];
+
+export const SCENIC_MAGNETS = [
+  {
+    id: 'mag-vienna',
+    photo: './images/belvedere.jpg',
+    spot: '維也納｜美景宮＆藝術史博物館',
+    title: '克林姆《吻》金箔琺瑯磁鐵／復古紅白電車磁鐵',
+    material: '金屬烤漆・金箔浮雕',
+    price: '約 €5–9（NT$175–315）',
+    where: '4/28 上美景宮商店／5/13 藝術史博物館商店',
+    tip: '博物館商店出品的克林姆金箔琺瑯磁鐵質感遠勝路邊攤，另有經典維也納紅白電車造型超可愛！',
+    dayNumber: 3,
+  },
+  {
+    id: 'mag-budapest',
+    photo: './images/budapest_danube.jpg',
+    spot: '布達佩斯｜中央市場＆國會區',
+    title: '亮燈國會大廈金屬浮雕／黃色 2 號電車立體磁鐵',
+    material: '立體壓鑄金屬・木雕多層',
+    price: '約 1,500–2,800 HUF（NT$140–260）',
+    where: '4/29 中央市場 2 樓工藝攤（比漁人堡便宜 20–30%）',
+    tip: '首推「復古黃色 2 號電車＋塞切尼鏈橋＋國會」立體金屬款，最具布達佩斯代表性！',
+    dayNumber: 4,
+  },
+  {
+    id: 'mag-salzburg',
+    photo: './images/days/day09_mirabell.jpg',
+    spot: '薩爾茲堡｜糧食街＆要塞',
+    title: '迷你鍛鐵看板造型／莫札特與要塞彩繪陶磁鐵',
+    material: '彩繪陶瓷・迷你鍛鐵',
+    price: '約 €4.5–7.5（NT$160–265）',
+    where: '5/3 或 5/6 糧食街工藝小店／霍亨薩爾茲堡要塞商店',
+    tip: '糧食街以百年鑄鐵招牌聞名，挑「迷你鑄鐵店招造型」或音符要塞彩繪陶最有在地靈魂。',
+    dayNumber: 11,
+  },
+  {
+    id: 'mag-koenigssee',
+    photo: './images/koenigssee.jpg',
+    spot: '德國國王湖｜紅蔥頭教堂半島',
+    title: '聖巴多羅買紅蔥頭教堂＆雪山多層木雕磁鐵',
+    material: '巴伐利亞原木雷射雕刻',
+    price: '約 €4.5–7（NT$160–245）',
+    where: '5/4 國王湖碼頭商店街／紅蔥頭教堂旁小店',
+    tip: '德國阿爾卑斯山區木雕工藝一流，多層立體原木呈現紅蔥頭教堂與翡翠湖面，輕巧耐摔！',
+    dayNumber: 9,
+  },
+  {
+    id: 'mag-hallstatt',
+    photo: './images/hallstatt.webp',
+    spot: '哈修塔特｜市集廣場（必收 Top 1）',
+    title: '經典 S 灣尖塔教堂＆天鵝手繪釉面陶瓷磁鐵',
+    material: '手繪釉面陶瓷磚',
+    price: '約 €5–8（NT$175–280）',
+    where: '5/5 哈修塔特 Marktplatz 周邊手工陶藝小店',
+    tip: '必收第一名！手繪彩陶完美重現木屋、尖塔與湖面天鵝，認明背面標示奧地利／歐盟製最精緻。',
+    dayNumber: 10,
+  },
+  {
+    id: 'mag-stwolfgang',
+    photo: './images/photospots/st_wolfgang.jpg',
+    spot: '聖沃夫岡｜白馬飯店湖畔',
+    title: '白馬標誌＆夏夫堡紅白復古登山火車磁鐵',
+    material: '復古鐵牌・彩繪木片',
+    price: '約 €4.5–6.5（NT$160–230）',
+    where: '5/6 聖沃夫岡白馬飯店對街小店／渡船碼頭',
+    tip: '台灣極少見的小眾阿爾卑斯湖區磁鐵！復古紅白齒軌火車配白馬飯店超有收藏辨識度。',
+    dayNumber: 11,
+  },
+  {
+    id: 'mag-ck',
+    photo: './images/krumlov.webp',
+    spot: '庫倫洛夫 CK｜拉特朗街（必收 Top 2）',
+    title: '捷克陶藝師手捏「彩繪塔與橘紅小屋」立體陶磁鐵',
+    material: '當地手工燒製彩繪陶',
+    price: '約 120–220 CZK（NT$170–310）',
+    where: '5/7 拉特朗街＆老城廣場波希米亞陶藝手作店',
+    tip: '全趟手工陶瓷磁鐵最美又平價的城市！每顆手捏彩繪塔小屋紋理都獨一無二，強烈建議入手！',
+    dayNumber: 12,
+  },
+  {
+    id: 'mag-prague',
+    photo: './images/prague_charles_bridge.jpg',
+    spot: '布拉格｜黃金巷＆老城廣場',
+    title: '可旋轉指針天文鐘金屬磁鐵／慕夏彩繪瓷磚磁鐵',
+    material: '互動金屬轉盤・慕夏瓷磚',
+    price: '約 130–260 CZK（NT$180–365）',
+    where: '5/10 黃金巷文創小屋／5/11–12 老城工藝店',
+    tip: '挑「指針真的能轉動的布拉格天文鐘金屬款」或「慕夏新藝術海報瓷磚」，紀念價值拉滿！',
+    dayNumber: 15,
+  },
+  {
+    id: 'mag-wachau',
+    photo: './images/wachau.jpg',
+    spot: '瓦豪河谷｜杜倫施坦藍塔小鎮',
+    title: '夢幻粉藍巴洛克鐘塔＆瓦豪葡萄園彩陶磁鐵',
+    material: '藍白釉面小瓷磚',
+    price: '約 €4.5–6.5（NT$160–230）',
+    where: '5/14 杜倫施坦主街手工藝與果醬小店',
+    tip: '清爽夢幻的粉藍白配色貼在冰箱上超亮眼，剛好替 22 天中歐收藏畫下完美句點！',
+    dayNumber: 19,
   },
 ];
