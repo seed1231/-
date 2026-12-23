@@ -814,14 +814,14 @@ export const STAYS = {
     "url": "https://www.booking.com/hotel/at/smartments-wien-hauptbahnhof.zh-tw.html",
     "dates": "4/26 → 4/29，3 晚",
     "address": "Gertrude-Fröhlich-Sandner-Straße 15, 1100 Wien",
-    "price": "已訂實付 €224.40（含稅，另現場城市稅 €9.98）· 約 NT$2,734／晚",
+    "price": "已訂實付 NT$8,065（3 晚・均 NT$2,688／晚，另現場城市稅 €9.98）",
     "info": "已透過 Agoda 鎖定！維也納中央車站 Sonnwendviertel 新區步行 4 分鐘，房內附完整小廚房（電磁爐／微波爐／冰箱／快煮壺／洗碗機）＋B1 洗烘衣房，4 月底氣候涼爽不怕無冷氣；15:00 全自助入住（4/26 抵達先寄 Wien Hbf 車站寄物櫃）。",
     "city": "維也納",
     "station": "Wien Hbf · 中央車站",
     "walk": "步行約 4 分鐘（350 公尺）",
     "origin": "Wien Hauptbahnhof",
     "destination": "smartments Wien Hauptbahnhof",
-    "bookingTip": "已確認訂房（Agoda 線上 €224.40＋到店城市稅 €9.98，3 晚全包 €234.38 ≈ NT$8,203）！出發前留意自助入住密碼信件／Hotelbird App 通知，4/26 早上抵站先用 Wien Hbf 寄物櫃。",
+    "bookingTip": "已確認訂房（3 晚實付 NT$8,065＋到店城市稅 €9.98）！出發前留意自助入住密碼信件／Hotelbird App 通知，4/26 早上抵站先用 Wien Hbf 寄物櫃。",
     "bookingLinks": [
       {
         "label": "Booking 飯店詳情",
@@ -838,12 +838,12 @@ export const STAYS = {
     ]
   },
   "B1": {
-    "name": "The Honest Budapest by chic&basic（已選定 ✅）",
+    "name": "The Honest Budapest by chic&basic（已訂 ✅）",
     "photo": "./images/hotels/bb_budapest.jpg",
     "url": "https://www.booking.com/hotel/hu/the-honest-budapest.zh-tw.html",
     "dates": "4/29 → 5/3，4 晚",
     "address": "Dohány utca 64, 1074 Budapest",
-    "price": "約 NT$2,100–2,700／晚 · 4 晚估約 NT$9,600（評價 8.5–8.7★）",
+    "price": "已訂實付 NT$12,560（4 晚・均 NT$3,140／晚｜評價 8.5–8.7★）",
     "info": "猶太區 4 星設計精品飯店（24h 櫃檯可免費寄行李、有電梯＆冷氣）！步行 3 分鐘即達 Blaha Lujza tér（M2 紅線＋24h 4/6 號電車），搭 M2 僅 1 站（2 分鐘）直達 Keleti 火車站、直達國會大廈與漁人堡轉乘站，吃 Gettó Gulyás 散步 7 分即回房！",
     "city": "布達佩斯",
     "station": "Blaha Lujza tér · M2 紅線＆4/6 號電車",

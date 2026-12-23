@@ -766,14 +766,14 @@ export function FullTourBrochure({
               <Compass size={18} weight="regular" aria-hidden="true" />
               <h3>高分精選住宿＆訂房提醒（2 人 1 房）</h3>
               <p>
-                全線安排 <strong>維也納 smartments（V1 已訂 ✅）＋ B&amp;B Hotels 連鎖（8.4–8.8★）＋ 庫倫洛夫 Pension Kristian（9.6★）</strong>，19 晚雙人合計約 <strong>NT$49,604（均 NT$2,611／晚）</strong>；其餘待訂飯店建議善用 Agoda／官網免費取消先鎖房，庫倫洛夫民宿全館僅 8 間房建議最優先預訂！
+                全線安排 <strong>維也納 smartments（V1 已訂 NT$8,065 ✅）＋ 布達佩斯 The Honest Budapest（B1 已訂 NT$12,560 ✅）＋ 連鎖旅宿＆庫倫洛夫 Pension Kristian（9.6★）</strong>，19 晚雙人合計約 <strong>NT$52,775（均 NT$2,778／晚）</strong>；其餘待訂飯店建議善用 Agoda／官網免費取消先鎖房，庫倫洛夫民宿全館僅 8 間房建議最優先預訂！
               </p>
             </div>
             <div className="brochure-note-card">
               <ForkKnife size={18} weight="regular" aria-hidden="true" />
               <h3>22 天總旅費精算（含已購機票 NT$33,153）</h3>
               <p>
-                單人基本總旅費逐項精算約 <strong>NT$111,280（約 NT$11.1 萬／人，雙人約 NT$22.3 萬）</strong>：機票 $33,153 ＋ 住宿分攤 $24,802 ＋ 20 日午晚餐＆19 日早餐（含 9 餐米其林＋5 晚泡麵）$24,980 ＋ 全線純大眾運輸＆遊船 $13,905 ＋ 門票＆金色大廳音樂會 $7,730 ＋ 保險網卡洗衣雜支 $4,500 ＋ 城市稅 $2,210（含薩爾茲堡 2027/5/1 起調升 €4.65／晚；布拉格旅拍、Jellycat 與維也納 9 品牌輕奢包另計）。
+                單人基本總旅費逐項精算約 <strong>NT$112,866（約 NT$11.3 萬／人，雙人約 NT$22.6 萬）</strong>：機票 $33,153 ＋ 住宿分攤 $26,388 ＋ 20 日午晚餐＆19 日早餐（含 9 餐米其林＋5 晚泡麵）$24,980 ＋ 全線純大眾運輸＆遊船 $13,905 ＋ 門票＆金色大廳音樂會 $7,730 ＋ 保險網卡洗衣雜支 $4,500 ＋ 城市稅 $2,210（含薩爾茲堡 2027/5/1 起調升 €4.65／晚；布拉格旅拍、Jellycat 與維也納 9 品牌輕奢包另計）。
               </p>
             </div>
             <div className="brochure-note-card">

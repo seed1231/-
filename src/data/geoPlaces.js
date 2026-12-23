@@ -57,7 +57,7 @@ export const GEO_PLACES = {
  lat: 48.1835,
  lng: 16.3795,
  zoom: 16,
- note: '4/26 → 4/29（3 晚已訂！）｜Gertrude-Fröhlich-Sandner-Straße 15，中央車站步行 4 分，附完整小廚房＋B1 洗衣房（Agoda 實付 €224.40＋現場稅 €9.98）。',
+ note: '4/26 → 4/29（3 晚已訂！）｜Gertrude-Fröhlich-Sandner-Straße 15，中央車站步行 4 分，附完整小廚房＋B1 洗衣房（實付 NT$8,065＋現場稅 €9.98）。',
  query: 'smartments Wien Hauptbahnhof',
  },
  'stay-v2': {
@@ -328,14 +328,14 @@ export const GEO_PLACES = {
  },
  'stay-b1': {
  id: 'stay-b1',
- name: 'The Honest Budapest（已選定 ✅）',
+ name: 'The Honest Budapest（已訂 ✅）',
  en: 'The Honest Budapest by chic&basic',
  city: '布達佩斯',
  category: 'hotel',
  lat: 47.4984,
  lng: 19.0689,
  zoom: 16,
- note: '4/29 → 5/3（4 晚）｜Dohány utca 64，步行 3 分搭 M2 紅線 Blaha Lujza tér（1 站 2 分直達 Keleti 火車站）＆ 4/6 號電車（評價 8.5–8.7★）。',
+ note: '4/29 → 5/3（4 晚已訂・實付 NT$12,560！）｜Dohány utca 64，步行 3 分搭 M2 紅線 Blaha Lujza tér（1 站 2 分直達 Keleti 火車站）＆ 4/6 號電車。',
  query: 'The Honest Budapest',
  },
  'st-stephen-bp': {

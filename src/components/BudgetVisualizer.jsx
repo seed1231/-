@@ -31,15 +31,15 @@ const RAW_BUDGET_CATEGORIES = [
       {
         tag: '4/26–4/29',
         name: '維也納 V1｜smartments Wien Hauptbahnhof（3 晚・已訂 ✅）',
-        fx: 'Agoda 實付 €224.40（約 NT$7,854，另現場城市稅 €9.98）',
-        single: 3927,
+        fx: '雙人實付 NT$8,065（均 NT$2,688／晚，另現場城市稅 €9.98）',
+        single: 4033,
         note: '中央車站步行 4 分｜附完整小廚房＋B1 洗烘衣房（城市稅已另計於稅金欄）',
       },
       {
         tag: '4/29–5/3',
-        name: '布達佩斯 B1｜The Honest Budapest（4 晚・已選定 ✅）',
-        fx: '雙人房估約 NT$9,600（均 NT$2,400／晚，待補實付）',
-        single: 4800,
+        name: '布達佩斯 B1｜The Honest Budapest（4 晚・已訂 ✅）',
+        fx: '雙人實付 NT$12,560（均 NT$3,140／晚）',
+        single: 6280,
         note: '猶太區 4 星精品飯店｜走 3 分搭 M2 紅線 1 站（2 分）直達 Keleti 火車站',
       },
       {
@@ -553,7 +553,7 @@ const OPTIONAL_BUDGETS = [
 
 /**
  * Interactive Kinetic SVG Radial Budget Sculptor + Full Itemized 22-Day Ledger
- * - Toggle Single (NT$111,280) <-> Couple (NT$222,560) with live GSAP count-up physics
+ * - Toggle Single (NT$112,866) <-> Couple (NT$225,732) with live GSAP count-up physics
  * - Click or hover any radial arc / legend row to inspect and filter detailed line items
  */
 export function BudgetVisualizer({ reducedMotion }) {
