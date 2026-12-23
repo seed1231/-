@@ -300,10 +300,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/9 跨國',
-        name: '庫倫洛夫 → 薩爾茲堡 Bean Shuttle / CK Shuttle 共乘接駁',
-        fx: '€35–42（估 €39）',
-        single: 1365,
-        note: '民宿旁點對點直達薩爾茲堡飯店門口，免轉車省力 2.5–3h',
+        name: '庫倫洛夫 → Linz（FlixBus）＋ Linz → 薩爾茲堡（ÖBB／Westbahn 方案 A）',
+        fx: '€12（FlixBus）+ €13（早鳥火車）',
+        single: 875,
+        note: '100% 純大眾運輸轉 1 次約 3h，比共乘接駁省 NT$490／人！',
       },
       {
         tag: '5/9–5/12',
@@ -553,7 +553,7 @@ const OPTIONAL_BUDGETS = [
 
 /**
  * Interactive Kinetic SVG Radial Budget Sculptor + Full Itemized 22-Day Ledger
- * - Toggle Single (NT$113,406) <-> Couple (NT$226,812) with live GSAP count-up physics
+ * - Toggle Single (NT$112,916) <-> Couple (NT$225,832) with live GSAP count-up physics
  * - Click or hover any radial arc / legend row to inspect and filter detailed line items
  */
 export function BudgetVisualizer({ reducedMotion }) {

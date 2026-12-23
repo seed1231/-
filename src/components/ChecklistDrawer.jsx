@@ -36,7 +36,7 @@ export const CHECKLIST_GROUPS = [
     items: [
       { id: 'ticket-saltmine', label: '5/10 鹽礦 15:00 門票＆4/30 布達佩斯歌劇院 16:30 導覽票', hint: '鹽礦 €24.5 官網先訂；布達佩斯歌劇院 OperaTour（opera.hu）16:30 英文導覽含現場演唱！' },
       { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK RegioJet 巴士座位（09:00）', hint: '5/8 捷克解放日極熱門務必提前 3–4 週訂座' },
-      { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → 薩爾茲堡 Bean Shuttle 接駁（09:00）', hint: '填 Masná 134 上車、薩爾茲堡飯店門口下車' },
+      { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → Linz FlixBus ＆ Linz → 薩爾茲堡火車（方案 A）', hint: '出發前 2–3 月查 FlixBus 赴 Linz Hbf 班次，再配 ÖBB／Westbahn 早鳥票（合計約 €20–30／人）' },
       {
         id: 'book-restaurants',
         label: '線上訂位順路米其林＆人氣名店（皆好訂）',

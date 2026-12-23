@@ -506,15 +506,15 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "【純平日薩爾茲堡起點｜完美避開 5/6 升天節！】**07:00–08:30** 趁團客抵達前獨享庫倫洛夫清晨無人童話街景。**09:00** 於民宿旁（Masná 134）搭共乘接駁小巴 **Bean Shuttle／CK Shuttle**（免開車直達約 **2.5–3 小時**），約 **12:00** 抵薩爾茲堡飯店辦理入住並領取 **免費 Guest Mobility Ticket 全邦交通卡**（市區公車＋150 號公車邦內段全免費！）。",
+        "text": "【100% 純大眾運輸・省錢方案 A！】**07:00–08:30** 趁團客抵達前獨享庫倫洛夫清晨無人童話街景。上午退房步行赴 **Český Krumlov, Špičák／AN** 搭 **FlixBus 直達 Linz Hbf（約 1 小時 10 分）**，於林茲中央車站轉乘 **ÖBB Railjet／Westbahn 直達 Salzburg Hbf（約 1 小時 10 分、每 15–30 分一班，全程含轉乘約 3 小時，每人僅 €20–30！）**。抵站步行 9 分（或免費公車 2 分）抵 **Hotel Modus** 並領取 **免費 Guest Mobility Ticket 全邦交通卡**！",
         "sources": [
           {
-            "name": "Bean Shuttle 官網",
-            "url": "https://www.beanshuttle.com/en/timetable/"
+            "name": "FlixBus（CK → Linz）",
+            "url": "https://www.flixbus.com/"
           },
           {
-            "name": "CK Shuttle 官網",
-            "url": "https://www.ckshuttle.cz/transports/transfer-from-cesky-krumlov-to-salzburg/"
+            "name": "ÖBB / Westbahn（Linz → Salzburg）",
+            "url": "https://fahrplan.oebb.at/"
           },
           {
             "name": "薩爾茲堡免費 Guest Mobility Ticket",
@@ -528,12 +528,12 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "09:00–12:00",
-      "庫倫洛夫 → 薩爾茲堡（點對點接駁）",
-      "07:00 獨享 CK 清晨空景｜搭 Bean Shuttle 直達薩爾茲堡＋修道院啤酒大廳",
-      "一般班表參考"
+      "約 3 小時",
+      "庫倫洛夫 → Linz Hbf → 薩爾茲堡（FlixBus＋火車）",
+      "07:00 獨享 CK 清晨空景｜FlixBus 赴 Linz 轉 ÖBB／Westbahn 省錢直達薩爾茲堡",
+      "待查班次"
     ],
-    "source": "https://www.beanshuttle.com/en/timetable/",
+    "source": "https://www.flixbus.com/",
     "meals": [
       "S-R1"
     ]
@@ -2189,9 +2189,9 @@ export const HOURLY = {
     },
     {
       "time": "09:00",
-      "title": "搭 Bean Shuttle／CK Shuttle 跨境接駁往薩爾茲堡",
-      "detail": "09:00 於 Pension Kristian 旁（Masná 134）上車，點對點直達薩爾茲堡飯店門口（約 2.5–3 小時，免搬行李轉車）。",
-      "cost": "共乘接駁約 €35–42／人（約 NT$1,225–1,470）",
+      "title": "搭 FlixBus 赴 Linz Hbf → 轉 ÖBB／Westbahn 抵薩爾茲堡（方案 A）",
+      "detail": "從 CK 搭 FlixBus 約 1h 10m 抵奧地利 Linz Hbf，同站轉 ÖBB Railjet 或 Westbahn（每 15–30 分一班，車程 1h 10m）直達 Salzburg Hbf，全程約 3 小時最省錢！（備案：若 FlixBus 班次時間不佳可改訂 Bean Shuttle）",
+      "cost": "FlixBus＋火車早鳥合計約 €20–30／人（約 NT$700–1,050）",
       "meals": []
     },
     {
