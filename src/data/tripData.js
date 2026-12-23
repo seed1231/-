@@ -152,7 +152,7 @@ export const DAYS = [
         "sources": []
       },
       {
-        "text": "**12:45–13:20** Keleti 搭 **M4／公車轉 4/6 號電車**約 20 分抵高評價平價飯店 **B&B Hotel Budapest City** 放行李（用 **BudapestGO App** 買 72h 交通卡，門口走 3 分即搭多瑙河 2 號電車！）。**14:45–16:15** 搭 2 號電車 3 站直達**布達佩斯中央市場**（週四平日開到 18:00，吃 lángos 並避開 5/1 假日與 5/2 公休！）。**16:30–17:45** 續搭多瑙河 **2 號電車**看鏈橋夕陽，順路散步至 **Pichler Chimney Cake & Gelato** 吃現烤開心果煙囪捲，再回飯店旁走 2 分的 **ALDI / SPAR 超市（開至 21:00）**買匈牙利烤雞腿與莓果，**18:15** 回房吃熱湯泡麵配超市熟食（泡麵夜 2/5），**20:00** 輕裝出門賞多瑙河岸黃金夜景！",
+        "text": "**12:45–13:05** 從 Keleti 搭 **M2 紅線 1 站（2 分鐘！）至 Blaha Lujza tér**，出站步行 3 分鐘即抵精品飯店 **The Honest Budapest** 寄放行李（用 **BudapestGO App** 買 72h 交通卡，24h 櫃檯免費寄放！）。**14:30–16:15** 搭電車約 12 分赴**布達佩斯中央市場**（週四平日開到 18:00，吃 lángos 並避開 5/1 假日與 5/2 公休！）。**16:30–17:45** 續搭多瑙河 **2 號電車**看鏈橋夕陽，順路散步至 **Pichler Chimney Cake & Gelato** 吃現烤開心果煙囪捲，再回 Blaha Lujza tér 旁 **SPAR / Lidl 超市（開至 21:00）**買匈牙利烤雞腿與莓果，**18:15** 回房吃熱湯泡麵配超市熟食（泡麵夜 2/5），**20:00** 輕裝出門賞多瑙河岸黃金夜景！",
         "sources": [
           {
             "name": "2027 有效期班表",
@@ -189,7 +189,7 @@ export const DAYS = [
     "stay": "B1",
     "blocks": [
       {
-        "text": "【週五平日場】**08:30** 從 B&B Budapest City 搭 4/6 號電車轉百年黃線 **M1 至 Széchenyi fürdő**（約 25 分）。**09:00–11:30** 平日清晨泡塞切尼溫泉，雙人購買 **1 張含獨立更衣室 Cabin（共用更衣放包）＋ 1 張置物櫃 Locker 票**；自備泳衣、拖鞋、毛巾。",
+        "text": "【週五平日場】**08:30** 從 The Honest Budapest 走 3 分搭 4/6 號電車 2 站到 Oktogon 轉百年黃線 **M1 至 Széchenyi fürdő**（僅約 18 分！）。**09:00–11:30** 平日清晨泡塞切尼溫泉，雙人購買 **1 張含獨立更衣室 Cabin（共用更衣放包）＋ 1 張置物櫃 Locker 票**；自備泳衣、拖鞋、毛巾。",
         "sources": []
       },
       {
@@ -223,7 +223,7 @@ export const DAYS = [
     "stay": "B1",
     "blocks": [
       {
-        "text": "【漁人堡清晨旅拍黃金場＋勞動節避人潮】**5/1 為週六＋勞動節**，提早於 **06:30** 搭大眾運輸（2 號電車轉 **16 號巴士**，或從 M2 紅線搭至 Széll Kálmán tér 轉 **16A 公車 4 分鐘**直達），**07:00–08:30** 獨享漁人堡純白拱廊大順光拍情侶寫真／旅拍大片（09:00 前連上層觀景台皆未驗票且無團客！）。**09:00** 續逛馬加什教堂與靜謐布達城堡後巷，中午下山順路可吃山腳必比登 **Stand25 Bisztró**！",
+        "text": "【漁人堡清晨旅拍黃金場＋勞動節避人潮】**5/1 為週六＋勞動節**，提早於 **06:30** 從 The Honest Budapest 走 3 分到 Blaha Lujza tér 搭 **M2 紅線至 Széll Kálmán tér 轉 16A 公車（4 分鐘）**直達（全程約 22 分、100% 純大眾運輸！），**07:00–08:30** 獨享漁人堡純白拱廊大順光拍情侶寫真／旅拍大片（09:00 前連上層觀景台皆未驗票且無團客！）。**09:00** 續逛馬加什教堂與靜謐布達城堡後巷，中午下山順路可吃山腳必比登 **Stand25 Bisztró**！",
         "sources": []
       },
       {
@@ -295,7 +295,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "【導遊優化班次｜100% 純大眾運輸】避開 05:30 疲勞早起，**07:30** 退房搭大眾運輸赴布達佩斯東站（若住 M2 紅線 Blaha Lujza tér／Astoria 搭 M2 僅 **2–4 分鐘直達 Keleti**；若住 9 區則搭 **23 號公車／24 電車**約 25–30 分，目標 **08:05** 抵 Budapest-Keleti）。搭 **08:40 → 14:03** 往 Salzburg Hbf（約 **5 小時 23 分**）。",
+        "text": "【導遊優化班次｜M2 一站直達超輕鬆】避開 05:30 疲勞早起，**07:50** 從 The Honest Budapest 退房，走 3 分到 Blaha Lujza tér 搭 **M2 紅線僅 1 站（2 分鐘！）直達 Budapest-Keleti 火車站**（約 **08:05** 從容進站！）。搭 **08:40 → 14:03** 往 Salzburg Hbf（約 **5 小時 23 分**）。",
         "sources": []
       },
       {
@@ -838,31 +838,31 @@ export const STAYS = {
     ]
   },
   "B1": {
-    "name": "B&B Hotel Budapest City",
+    "name": "The Honest Budapest by chic&basic（已選定 ✅）",
     "photo": "./images/hotels/bb_budapest.jpg",
-    "url": "https://www.hotel-bb.com/en/hotel/budapest-city",
+    "url": "https://www.booking.com/hotel/hu/the-honest-budapest.zh-tw.html",
     "dates": "4/29 → 5/3，4 晚",
-    "address": "Angyal utca 1-3, 1094 Budapest",
-    "price": "約 NT$2,100–2,700／晚 · 4 晚約 NT$9,600（評價 8.5★）",
-    "info": "可免費取消（選不含早餐純住宿最省！）。緊鄰多瑙河畔，步行 3 分鐘即達 2 號多瑙河景觀電車與 4/6 號電車站，去中央市場僅 3 站、晚間搭 2 號電車賞國會夜景超方便！",
+    "address": "Dohány utca 64, 1074 Budapest",
+    "price": "約 NT$2,100–2,700／晚 · 4 晚估約 NT$9,600（評價 8.5–8.7★）",
+    "info": "猶太區 4 星設計精品飯店（24h 櫃檯可免費寄行李、有電梯＆冷氣）！步行 3 分鐘即達 Blaha Lujza tér（M2 紅線＋24h 4/6 號電車），搭 M2 僅 1 站（2 分鐘）直達 Keleti 火車站、直達國會大廈與漁人堡轉乘站，吃 Gettó Gulyás 散步 7 分即回房！",
     "city": "布達佩斯",
-    "station": "Haller utca / Boráros tér · 2 號＆4/6 號電車",
-    "walk": "步行約 3 分鐘（250 公尺）",
-    "origin": "Boráros tér Budapest",
-    "destination": "B&B Hotel Budapest City",
-    "bookingTip": "最便宜秘訣：比對 B&B 官網 B&me 會員價與 Google Hotels（5/1 勞動節連假請提早鎖定可取消房型）。",
+    "station": "Blaha Lujza tér · M2 紅線＆4/6 號電車",
+    "walk": "步行約 3 分鐘（350 公尺）",
+    "origin": "Blaha Lujza tér Budapest",
+    "destination": "The Honest Budapest",
+    "bookingTip": "已選定此間！離 M2 紅線 Blaha Lujza tér 僅 3 分鐘，往返 Keleti 火車站完全免計程車；入住時另現場支付布達佩斯城市稅（約 4%）。",
     "bookingLinks": [
       {
-        "label": "B&B 官網直訂",
-        "url": "https://www.hotel-bb.com/en/hotel/budapest-city"
+        "label": "Booking 飯店頁面",
+        "url": "https://www.booking.com/hotel/hu/the-honest-budapest.zh-tw.html"
       },
       {
         "label": "Google Hotels 比價",
-        "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Budapest+City&checkin=2027-04-29&checkout=2027-05-03&adults=2&hl=zh-TW&gl=TW"
+        "url": "https://www.google.com/travel/hotels?q=The+Honest+Budapest&checkin=2027-04-29&checkout=2027-05-03&adults=2&hl=zh-TW&gl=TW"
       },
       {
-        "label": "Booking 查房",
-        "url": "https://www.booking.com/searchresults.zh-tw.html?ss=B%26B+Hotel+Budapest+City&checkin=2027-04-29&checkout=2027-05-03&group_adults=2&no_rooms=1"
+        "label": "Google 地圖導航",
+        "url": "https://www.google.com/maps/search/?api=1&query=The+Honest+Budapest+Dohany+utca+64"
       }
     ]
   },
@@ -1630,7 +1630,7 @@ export const HOURLY = {
     {
       "time": "13:15",
       "title": "寄放行李、順逛中央市場二樓吃午餐",
-      "detail": "從 Keleti 搭 M4／公車轉 4/6 號電車約 20 分抵 B&B Hotel Budapest City 寄放行李，出門走 3 分搭多瑙河 2 號電車 3 站直達中央市場二樓，現點起司酸奶炸餅 Lángos 配紅椒牛肉湯！",
+      "detail": "從 Keleti 搭 M2 紅線僅 1 站（2 分鐘）至 Blaha Lujza tér 走 3 分抵 The Honest Budapest 寄放行李，再搭電車約 12 分抵中央市場二樓，現點起司酸奶炸餅 Lángos 配紅椒牛肉湯！",
       "meals": [
         "EX-B1"
       ],
@@ -1657,8 +1657,8 @@ export const HOURLY = {
     },
     {
       "time": "17:45",
-      "title": "飯店旁超市採買配菜：ALDI / SPAR（走 2 分）",
-      "detail": "搭 2 號電車回 B&B Hotel Budapest City 門口走 2 分鐘即達（開至 21:00）！必買匈牙利紅椒烤雞腿、熟食煙燻香腸切片、水煮蛋、便宜新鮮莓果與 Dreher 啤酒（若想改吃外食，備案為佩斯老城 Belvárosi 肉舖）。",
+      "title": "飯店旁超市採買配菜：Blaha Lujza tér SPAR / Lidl（走 3 分）",
+      "detail": "搭 M2 回 Blaha Lujza tér 步行 3 分鐘即達（開至 21:00）！必買匈牙利紅椒烤雞腿、熟食煙燻香腸切片、水煮蛋、便宜新鮮莓果與 Dreher 啤酒（若想改吃外食，備案為佩斯老城 Belvárosi 肉舖）。",
       "meals": [],
       "cost": "超市熟食＋水果飲品 約 1,600–2,600 HUF／人（約 NT$145–240）"
     },
@@ -1680,7 +1680,7 @@ export const HOURLY = {
     {
       "time": "08:30",
       "title": "搭 4/6 號電車轉 M1 百年黃線直達溫泉",
-      "detail": "【週五平日場】從 B&B Budapest City 搭 4/6 號電車至 Oktogon 轉 M1 百年黃線赴 Széchenyi fürdő（約 25 分）。",
+      "detail": "【週五平日場】從 The Honest Budapest 走 3 分搭 4/6 號電車 2 站至 Oktogon 轉 M1 百年黃線赴 Széchenyi fürdő（僅約 18 分！）。",
       "meals": []
     },
     {
@@ -1738,7 +1738,7 @@ export const HOURLY = {
     {
       "time": "06:30",
       "title": "搶早場上布達城堡山（漁人堡黃金順光）",
-      "detail": "100% 純大眾運輸：搭 2 號電車至鏈橋轉 16 號巴士（若住 M2 紅線則搭 M2 至 Széll Kálmán tér 轉 16A 公車僅 4 分直抵漁人堡，全程約 22 分！）。",
+      "detail": "100% 純大眾運輸：從 The Honest Budapest 走 3 分到 Blaha Lujza tér 搭 M2 紅線至 Széll Kálmán tér 轉 16A 公車（4 分鐘）直抵漁人堡，全程約 22 分穩搶 07:00 空景！",
       "meals": []
     },
     {
@@ -1850,9 +1850,9 @@ export const HOURLY = {
   ],
   "2027-05-03": [
     {
-      "time": "07:30",
-      "title": "從容退房搭大眾運輸赴布達佩斯東站",
-      "detail": "100% 純大眾運輸：若住 M2 紅線（Blaha Lujza tér／Astoria）搭 M2 僅 2–4 分鐘直達 Keleti；若住 9 區則 07:30 搭 23 公車／24 電車（約 25–30 分），08:05 從容抵 Keleti！",
+      "time": "07:50",
+      "title": "從容退房搭 M2 紅線 1 站直達布達佩斯東站",
+      "detail": "100% 純大眾運輸超輕鬆：從 The Honest Budapest 走 3 分到 Blaha Lujza tér 搭 M2 紅線僅 1 站（2 分鐘！）直達 Budapest-Keleti，08:05 從容進站免趕車！",
       "meals": []
     },
     {

@@ -37,10 +37,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '4/29–5/3',
-        name: '布達佩斯 B1｜B&B Hotel Budapest City（4 晚）',
-        fx: '雙人房 NT$9,600（均 NT$2,400／晚）',
+        name: '布達佩斯 B1｜The Honest Budapest（4 晚・已選定 ✅）',
+        fx: '雙人房估約 NT$9,600（均 NT$2,400／晚，待補實付）',
         single: 4800,
-        note: '純住宿不含早｜走 3 分搭多瑙河 2 號電車（含 5/1 勞動節早鎖房）',
+        note: '猶太區 4 星精品飯店｜走 3 分搭 M2 紅線 1 站（2 分）直達 Keleti 火車站',
       },
       {
         tag: '5/3–5/7',
@@ -477,7 +477,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '布達佩斯觀光稅（房價約 4%｜4/29–5/3）',
         fx: '約 4,200 HUF／人',
         single: 390,
-        note: 'B&B Budapest City 現場收繳',
+        note: 'The Honest Budapest 現場收繳',
       },
       {
         tag: '薩爾茲堡 4 晚',

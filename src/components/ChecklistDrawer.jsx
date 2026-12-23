@@ -16,7 +16,7 @@ export const CHECKLIST_GROUPS = [
     stage: '階段 1 · 即早鎖定住宿（可免費取消）',
     items: [
       { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 ✅）＆ V2 B&B Wien-Hbf（5/13–15）', hint: 'V1 已訂（€224.40＋現場稅 €9.98），出發前確認自助入住密碼／Hotelbird App；V2 待訂' },
-      { id: 'stay-budapest', label: '布達佩斯 B&B Hotel Budapest City（4/29–5/3 共 4 晚）', hint: '含 5/1 勞動節連假建議早訂' },
+      { id: 'stay-budapest', label: '布達佩斯 The Honest Budapest（4/29–5/3 共 4 晚・已選定 ✅）', hint: 'Dohány utca 64｜走 3 分搭 M2 紅線 1 站直達 Keleti 火車站（含 5/1 勞動節）' },
       { id: 'stay-salzburg', label: '薩爾茲堡 B&B Hotel Salzburg-Nord（5/3–7 共 4 晚）', hint: '含 5/6 升天節連假建議早訂' },
       { id: 'stay-ck', label: '庫倫洛夫 Pension Kristian（5/7–8 共 1 晚）', hint: '全館僅 8 間雙人房，最優先鎖定！' },
       { id: 'stay-prague', label: '布拉格 B&B Hotel Prague-City（5/8–13 共 5 晚）', hint: '近 Florenc B/C 交會站' },

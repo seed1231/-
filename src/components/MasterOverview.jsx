@@ -39,7 +39,7 @@ const INTERCITY_LEGS = [
     mode: 'train',
     route: 'Budapest-Keleti → Salzburg Hbf',
     time: '08:40 → 14:03（5h 23m）',
-    detail: '【導遊優化・純大眾運輸】07:30 退房搭 M2 地鐵或市區公車赴東站免摸黑早起，抵達直接入住無須苦等寄放行李',
+    detail: '【導遊優化・M2 直達】07:50 從 The Honest Budapest 退房搭 M2 僅 1 站（2 分）直達東站，抵達直接入住無須苦等寄放行李',
     status: '期間班表參考',
     source: 'https://fahrplan.oebb.at/',
     placeId: 'budapest-keleti',
