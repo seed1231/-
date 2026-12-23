@@ -15,7 +15,7 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 1 · 即早鎖定住宿（可免費取消）',
     items: [
-      { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 NT$8,065 ✅）＆ V2 B&B Wien-Hbf（5/13–15）', hint: 'V1 已訂（實付 NT$8,065＋現場稅 €9.98），出發前確認自助入住密碼／Hotelbird App；V2 待訂' },
+      { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 ✅）＆ V2 B&B Wien-Hbf（5/13–15 已訂 ✅）', hint: '兩段皆已訂房！V1 出發前確認自助入住密碼／Hotelbird App；V2 有 24h 櫃檯可免費寄行李' },
       { id: 'stay-budapest', label: '布達佩斯 The Honest Budapest（4/29–5/3 已訂 NT$12,560 ✅）', hint: 'Dohány utca 64｜走 3 分搭 M2 紅線 1 站直達 Keleti 火車站（含 5/1 勞動節）' },
       { id: 'stay-prague', label: '布拉格 B&B Hotel Prague-City（5/3–8 共 5 晚平日）', hint: '近 Florenc B/C 交會站，週一～週五平日房價更甜' },
       { id: 'stay-ck', label: '庫倫洛夫 Pension Faber（5/8–9 已訂 €85.92 ≈ NT$3,007 ✅）', hint: 'Latrán 38｜RegioJet 選 Špičák 下車走 5 分即達；抵達前 30–60 分用 Booking 訊息通知屋主！' },

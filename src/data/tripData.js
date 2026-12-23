@@ -968,7 +968,7 @@ export const STAYS = {
     }
   },
   "V2": {
-    "name": "B&B Hotel Wien-Hbf",
+    "name": "B&B Hotel Wien-Hbf（已訂 ✅）",
     "photo": "./images/hotels/bb_vienna.jpg",
     "url": "https://www.hotel-bb.com/en/hotel/wien-hbf",
     "dates": "5/13 → 5/15，2 晚",

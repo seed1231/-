@@ -65,7 +65,7 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/13–5/15',
-        name: '維也納 V2｜B&B Hotel Wien-Hbf（2 晚回程）',
+        name: '維也納 V2｜B&B Hotel Wien-Hbf（2 晚回程・已訂 ✅）',
         fx: '雙人房 NT$5,800（均 NT$2,900／晚）',
         single: 2900,
         note: '24h 櫃檯可免費寄行李｜5/15 拖大行李走 4 分搭機場 Railjet',

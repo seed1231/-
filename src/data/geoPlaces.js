@@ -62,7 +62,7 @@ export const GEO_PLACES = {
  },
  'stay-v2': {
  id: 'stay-v2',
- name: 'B&B Hotel Wien-Hbf（回程住宿）',
+ name: 'B&B Hotel Wien-Hbf（已訂 ✅）',
  en: 'B&B Hotel Wien-Hbf',
  city: '維也納',
  category: 'hotel',
