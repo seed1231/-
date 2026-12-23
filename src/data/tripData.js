@@ -468,7 +468,7 @@ export const DAYS = [
     "stay": "C1",
     "blocks": [
       {
-        "text": "**5/8 為週六＋捷克國定解放日（Den vítězství）**，假日巴士極熱門請**提前 3–4 週訂 RegioJet 座位**！**08:15** 從 B&B Prague-City 退房，走 3 分至 Florenc 搭 **地鐵 B 線免轉車（12 分鐘）至 Anděl / Na Knížecí**，搭 **09:00 → 11:45** RegioJet 直達 **Český Krumlov, AN**（約 **2 小時 45 分**）。",
+        "text": "**5/8 為週六＋捷克國定解放日（Den vítězství）**，假日巴士極熱門請**提前 3–4 週訂 RegioJet 座位**！**08:15** 從 B&B Prague-City 退房，走 3 分至 Florenc 搭 **地鐵 B 線免轉車（12 分鐘）至 Anděl / Na Knížecí**，搭 **09:00 → 11:40** RegioJet 於前一站 **`Český Krumlov, Špičák` 下車**（約 **2 小時 40 分**，比 AN 站更近 Pension Faber，順下坡走 **5 分鐘**即達！抵達前 30–60 分記得用 Booking 訊息通知屋主交鑰匙）。",
         "sources": [
           {
             "name": "RegioJet 訂票",
@@ -481,14 +481,14 @@ export const DAYS = [
         ]
       },
       {
-        "text": "**12:10** 抵 Google 4.9★ 高分民宿 **Pension Kristian** 寄放行李並於老城午餐。**14:00–17:00** 上城堡探訪百年**護城熊坑**、彩繪塔外景、城堡庭院、斗篷橋與老城廣場（可順手兩人合吃一支熱騰騰煙囪捲 Trdelník），石板路步行抓 10–25 分鐘一段。**18:15** 下山順路於超寬敞釀酒廠餐館 **Restaurace Depo（C-R1）**吃捷克燉牛頰配槽裝生啤，餐後散步 5 分鐘回民宿。",
+        "text": "**11:50** 抵 15 世紀古蹟老宅民宿 **Pension Faber（Latrán 38，9.2★）**寄放行李並於老城午餐。**14:00–17:00** 推門步行 1 分鐘即達城堡正門，探訪百年**護城熊坑**、彩繪塔外景、城堡庭院、斗篷橋與老城廣場（可順手兩人合吃一支熱騰騰煙囪捲 Trdelník）。**18:15** 步行 3 分於超寬敞舊釀酒廠餐廳 **Restaurace Depo（C-R1）**吃捷克燉牛頰配槽裝生啤，餐後散步 3 分鐘回民宿。",
         "sources": []
       }
     ],
     "summary": [
-      "09:00–11:45",
-      "Praha, Na Knížecí → Český Krumlov, AN",
-      "RegioJet 2h 45m（5/8 國定假日務必提早訂座）｜午後逛城堡護城熊＆斗篷橋",
+      "09:00–11:40",
+      "Praha, Na Knížecí → Český Krumlov, Špičák",
+      "RegioJet 2h 40m（於 Špičák 下車順下坡走 5 分即抵 Pension Faber！）｜午後逛城堡＆斗篷橋",
       "期間班表參考"
     ],
     "source": "https://regiojet.com/",
@@ -908,31 +908,27 @@ export const STAYS = {
     ]
   },
   "C1": {
-    "name": "Pension Kristian",
+    "name": "Pension Faber（已訂 ✅）",
     "photo": "./images/hotels/pension_kristian.jpg",
-    "url": "https://pensionkristian.cz/",
+    "url": "https://www.booking.com/hotel/cz/pension-faber.html",
     "dates": "5/8 → 5/9，1 晚",
-    "address": "Masná 134, 381 01 Český Krumlov",
-    "price": "約 NT$2,600–3,100／晚 · 1 晚約 NT$2,900（Google 4.9★ / 9.6★）",
-    "info": "超高評價平價民宿，可免費取消！老城廣場步行 2 分鐘，房間乾淨溫馨且屋主親切。5/8 搭 RegioJet 抵 AN 站步行入住，5/9 早上 Bean Shuttle 直接於 Masná 134 旁接往薩爾茲堡！",
+    "address": "Latrán 38, 381 01 Český Krumlov",
+    "price": "已訂實付 €85.92（約 NT$3,007｜評價 9.2★）",
+    "info": "已透過 Booking 鎖定！15 世紀古蹟老宅翻新（全部獨立衛浴、可寄放行李），就在拉特朗老街核心、步行 1 分鐘即達庫倫洛夫城堡正門！5/8 搭 RegioJet 於 Špičák 站下車順下坡走 5 分鐘即抵，5/9 早上走 5 分赴 Špičák 搭 FlixBus 往 Linz！",
     "city": "庫倫洛夫",
-    "station": "Český Krumlov, AN · 客運站",
-    "walk": "老城廣場步行 2 分｜往客運站步行約 10 分",
-    "origin": "Český Krumlov autobusové nádraží",
-    "destination": "Pension Kristian, Masná 134, Český Krumlov",
-    "bookingTip": "最便宜秘訣：全館僅 8 間雙人房！官網直訂免平台抽成常最划算，同步對照 Google Hotels 與 Booking 盡早鎖房。",
+    "station": "Český Krumlov, Špičák · 巴士站",
+    "walk": "Špičák 站步行 5 分（450m）｜城堡正門 1 分",
+    "origin": "Český Krumlov, Špičák",
+    "destination": "Pension Faber, Latrán 38, Český Krumlov",
+    "bookingTip": "已確認訂房（€85.92 ≈ NT$3,007，現場另付城市稅 50 CZK／人）！無 24h 櫃檯，5/8 巴士抵達前 30–60 分鐘務必用 Booking 訊息通知屋主交鑰匙；老宅無電梯，可先備 1 袋輕裝過夜包。",
     "bookingLinks": [
       {
-        "label": "民宿官網直訂",
-        "url": "https://pensionkristian.cz/"
+        "label": "Booking 民宿頁面",
+        "url": "https://www.booking.com/hotel/cz/pension-faber.html"
       },
       {
-        "label": "Google Hotels 比價",
-        "url": "https://www.google.com/travel/hotels?q=Pension+Kristian+Cesky+Krumlov&checkin=2027-05-09&checkout=2027-05-09&adults=2&hl=zh-TW&gl=TW"
-      },
-      {
-        "label": "Booking 查房",
-        "url": "https://www.booking.com/searchresults.zh-tw.html?ss=Pension+Kristian+Cesky+Krumlov&checkin=2027-05-09&checkout=2027-05-09&group_adults=2&no_rooms=1"
+        "label": "Google 地圖導航",
+        "url": "https://www.google.com/maps/search/?api=1&query=Pension+Faber+Latran+38+Cesky+Krumlov"
       }
     ]
   },
@@ -2144,15 +2140,15 @@ export const HOURLY = {
     },
     {
       "time": "09:00",
-      "title": "搭 RegioJet 巴士往庫倫洛夫（2h 45m）",
-      "detail": "09:00 → 11:45 直達 Český Krumlov, AN 客運站，沿途欣賞波希米亞田園風光。",
+      "title": "搭 RegioJet 巴士往庫倫洛夫 Špičák 站（2h 40m）",
+      "detail": "09:00 → 11:40 於前一站 Český Krumlov, Špičák 下車（離 Pension Faber 只要順下坡走 5 分鐘！抵站前 30–60 分用 Booking 傳訊通知屋主交鑰匙）。",
       "cost": "RegioJet 巴士約 €9–12／人（約 NT$315–420）",
       "meals": []
     },
     {
-      "time": "12:15",
-      "title": "抵民宿寄放行李、老城午餐",
-      "detail": "步行約 10–12 分抵 Pension Kristian（Masná 134）寄放行李，老城廣場周邊輕鬆吃捷克風味簡餐。",
+      "time": "11:50",
+      "title": "抵 Pension Faber（Latrán 38）寄放行李、老城午餐",
+      "detail": "從 Špičák 站順下坡步行 5 分鐘即抵 Pension Faber（9.2★）寄放行李，老城廣場／地窖 Šatlava 輕鬆吃捷克風味午餐。",
       "meals": [
         "EX-C1"
       ],

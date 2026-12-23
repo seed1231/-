@@ -51,10 +51,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/8–5/9',
-        name: '庫倫洛夫 C1｜Pension Kristian（1 晚）',
-        fx: '雙人房 NT$2,900（Google 4.9★ / 9.6★）',
-        single: 1450,
-        note: '老城廣場步行 2 分｜全館僅 8 間雙人房，最優先訂房！',
+        name: '庫倫洛夫 C1｜Pension Faber（1 晚・已訂 ✅）',
+        fx: 'Booking 實付 €85.92（約 NT$3,007｜評價 9.2★）',
+        single: 1504,
+        note: '拉特朗街城堡正門 1 分｜Špičák 巴士站順下坡步行 5 分即達',
       },
       {
         tag: '5/9–5/13',
@@ -491,7 +491,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '庫倫洛夫城市稅（50 CZK／人／晚｜5/8–5/9）',
         fx: '50 CZK／人',
         single: 70,
-        note: 'Pension Kristian 現場收取',
+        note: 'Pension Faber 現場收取',
       },
       {
         tag: '布拉格 5 晚',
@@ -553,7 +553,7 @@ const OPTIONAL_BUDGETS = [
 
 /**
  * Interactive Kinetic SVG Radial Budget Sculptor + Full Itemized 22-Day Ledger
- * - Toggle Single (NT$112,916) <-> Couple (NT$225,832) with live GSAP count-up physics
+ * - Toggle Single (NT$112,970) <-> Couple (NT$225,940) with live GSAP count-up physics
  * - Click or hover any radial arc / legend row to inspect and filter detailed line items
  */
 export function BudgetVisualizer({ reducedMotion }) {
