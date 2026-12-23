@@ -142,7 +142,7 @@ export function DossierSection({
               住宿、美食、採買與旅費檔案
             </h1>
             <p className="section-sub">
-              19 晚住宿 100% 訂房完成 ✅！合計 €1,620.94（約 NT$56,664，均 NT$2,982／晚；含機票 NT$33,153 與 19 日早餐之 22 天基本總旅費約 NT$11.3 萬／人），搭配 16 間嚴選順路餐館、{MICHELIN_RESTAURANTS.length} 間千元級高分米其林推薦、{SOUVENIRS.length} 項四國必買伴手禮（含維也納 Jellycat 官方專區）與行前備註・攜帶物品清單。
+              19 晚住宿 100% 訂房完成 ✅！房價 €1,620.94＋現場城市稅約 €91.5＝全包約 NT$59,869（均 NT$3,151／晚；含機票 NT$33,153 與 19 日早餐之 22 天基本總旅費約 NT$11.3 萬／人），搭配 16 間嚴選順路餐館、{MICHELIN_RESTAURANTS.length} 間千元級高分米其林推薦、{SOUVENIRS.length} 項四國必買伴手禮與行前備註清單。
             </p>
           </div>
 

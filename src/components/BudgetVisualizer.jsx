@@ -467,45 +467,45 @@ const RAW_BUDGET_CATEGORIES = [
     items: [
       {
         tag: '維也納 5 晚',
-        name: '維也納城市稅（4/26–29 已確認 €9.98 ＋ 5/13–15 估算）',
-        fx: '約 €10.5／人',
-        single: 370,
-        note: 'V1 smartments 現場 €9.98（雙人）＋ V2（2 晚）合計',
+        name: '維也納城市稅（V1 確認 €9.98 ＋ V2 3.2% 約 €6.50）',
+        fx: '雙人 €16.48（€8.24／人）',
+        single: 290,
+        note: 'V1 smartments €9.98 ＋ V2 B&B Wien-Hbf 約 €6.50 現場支付',
       },
       {
         tag: '布達佩斯 4 晚',
-        name: '布達佩斯觀光稅（房價約 4%｜4/29–5/3）',
-        fx: '約 4,200 HUF／人',
-        single: 390,
-        note: 'The Honest Budapest 現場收繳',
-      },
-      {
-        tag: '薩爾茲堡 4 晚',
-        name: '薩爾茲堡過夜稅（2027/5/1 起調漲 €4.65／人／晚｜5/9–5/13）',
-        fx: '€18.60／人',
-        single: 650,
-        note: '含全邦免費 Guest Mobility Ticket 交通卡！（現場支付）',
-      },
-      {
-        tag: '庫倫洛夫 1 晚',
-        name: '庫倫洛夫城市稅（50 CZK／人／晚｜5/8–5/9）',
-        fx: '50 CZK／人',
-        single: 70,
-        note: 'Pension Faber 現場收取',
+        name: '布達佩斯觀光稅（房價 4%｜4/29–5/3）',
+        fx: '雙人約 €13.8（€6.9／人）',
+        single: 245,
+        note: 'Honest Budapest（€344 × 4%）現場收繳',
       },
       {
         tag: '布拉格 5 晚',
         name: '布拉格城市稅（50 CZK／人／晚｜5/3–5/8）',
-        fx: '250 CZK／人',
+        fx: '250 CZK／人（雙人 500 CZK）',
         single: 350,
         note: 'Hotel Legie 現場收繳',
       },
       {
-        tag: '匯率緩衝',
-        name: '2027 稅率調整與匯差預留緩衝',
-        fx: '約 €11',
+        tag: '庫倫洛夫 1 晚',
+        name: '庫倫洛夫城市稅（50 CZK／人／晚｜5/8–5/9）',
+        fx: '50 CZK／人（雙人 100 CZK）',
+        single: 70,
+        note: 'Pension Faber 現場收取',
+      },
+      {
+        tag: '薩爾茲堡 4 晚',
+        name: '薩爾茲堡過夜稅（2027/5/1 起 €4.65／人／晚｜5/9–5/13）',
+        fx: '€18.60／人（雙人 €37.20）',
+        single: 650,
+        note: 'Hotel Modus 現場支付（含免費全邦 Guest Mobility Ticket 交通卡！）',
+      },
+      {
+        tag: '匯差與手續費',
+        name: '2027 稅率微調、歐元匯差與 1.5% 海外刷卡預留',
+        fx: '約 €11／人',
         single: 380,
-        note: '預留 2027 年各城市小幅調稅空間',
+        note: '預留 2027 年匯率波動與海外刷卡手續費（若用高回饋卡可抵銷）',
       },
     ],
   },
@@ -553,7 +553,7 @@ const OPTIONAL_BUDGETS = [
 
 /**
  * Interactive Kinetic SVG Radial Budget Sculptor + Full Itemized 22-Day Ledger
- * - Toggle Single (NT$113,361) <-> Couple (NT$226,722) with live GSAP count-up physics
+ * - Toggle Single (NT$113,136) <-> Couple (NT$226,272) with live GSAP count-up physics
  * - Click or hover any radial arc / legend row to inspect and filter detailed line items
  */
 export function BudgetVisualizer({ reducedMotion }) {
