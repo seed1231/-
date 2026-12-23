@@ -15,7 +15,7 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 1 · 即早鎖定住宿（可免費取消）',
     items: [
-      { id: 'stay-vienna', label: '維也納 B&B Hotel Wien-Hbf（4/26–29 & 5/13–15 共 5 晚）', hint: '免費加入官網 B&me 會員享會員價' },
+      { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 ✅）＆ V2 B&B Wien-Hbf（5/13–15）', hint: 'V1 已訂（€224.40＋現場稅 €9.98），出發前確認自助入住密碼／Hotelbird App；V2 待訂' },
       { id: 'stay-budapest', label: '布達佩斯 B&B Hotel Budapest City（4/29–5/3 共 4 晚）', hint: '含 5/1 勞動節連假建議早訂' },
       { id: 'stay-salzburg', label: '薩爾茲堡 B&B Hotel Salzburg-Nord（5/3–7 共 4 晚）', hint: '含 5/6 升天節連假建議早訂' },
       { id: 'stay-ck', label: '庫倫洛夫 Pension Kristian（5/7–8 共 1 晚）', hint: '全館僅 8 間雙人房，最優先鎖定！' },
@@ -48,7 +48,7 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 4 · 出發前 1 週必備 App、交通確認與隨身清單',
     items: [
-      { id: 'prep-apps', label: '下載 6 大必備 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID / Bolt；5/4 跨境德國務必帶護照正本！' },
+      { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（100% 純大眾運輸免 Bolt）；5/4 跨境德國務必帶護照正本！' },
       { id: 'prep-noodles', label: '5 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋摺疊碗＋10 包純粉包袋麵', hint: 'B&B 房內多無熱水壺；2 人 5 晚共 10 包袋麵最省行李空間，歐盟禁攜含真實肉塊泡麵！' },
       { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 瓦豪 DDSG 船票＆5/6 聖沃夫岡假日公車表', hint: '5/14–15 遇歐洲聖靈降臨節連假（Pfingsten），船票務必預購、5/15 提早 07:20 退房搭 07:45 Railjet 赴 T3' },
     ],

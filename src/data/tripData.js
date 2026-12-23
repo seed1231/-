@@ -35,7 +35,7 @@ export const DAYS = [
     "stay": "V1",
     "blocks": [
       {
-        "text": "**07:05** 抵達維也納 T3［航班截圖］。2027 年歐盟 **EES 生物辨識通關（指紋＋臉部掃描）**已全面啟用，預留 **75–105 分鐘**通關領行李（出發前 2–3 月務必於歐盟官網確認 **ETIAS €20** 是否已上線）。**08:30–09:15** 現場用 ÖBB App 買當班 **Railjet 直達 Wien Hbf**（免事先綁死班次，約 15 分鐘），出站**步行 4 分鐘即抵 B&B Hotel Wien-Hbf** 寄放行李（完全免轉地鐵！）。",
+        "text": "**07:05** 抵達維也納 T3［航班截圖］。2027 年歐盟 **EES 生物辨識通關（指紋＋臉部掃描）**已全面啟用，預留 **75–105 分鐘**通關領行李（出發前 2–3 月務必於歐盟官網確認 **ETIAS €20** 是否已上線）。**08:30–09:15** 現場用 ÖBB App 買當班 **Railjet 直達 Wien Hbf**（免事先綁死班次，約 15 分鐘）；因 **smartments Wien Hauptbahnhof** 採全自助入住（15:00 進房、現場無寄放行李室），抵達 Wien Hbf 先將兩咖大行李寄放車站寄物櫃（約 €10／2 格）即輕裝搭 U1 進老城！",
         "sources": [
           {
             "name": "維也納機場交通施工資訊",
@@ -48,14 +48,14 @@ export const DAYS = [
         ]
       },
       {
-        "text": "**10:30–14:30** 適應時差慢走維也納老城「黃金 U 型」步行街：**聖史蒂芬大教堂 → Kärntner Straße（STEFFL 百貨 1F Jellycat 官方專區＋Sandro / Maje / A.P.C. / Tory Burch 先看款）→ Graben 格拉本大街（Longchamp / Coccinelle）→ Kohlmarkt 輕奢精品街（Furla / Polène Michaelerplatz 旗艦店先試揹看色號，回程 5/13 再買免扛 18 天！）** → 順路吃 **Trzesniewski（V-R1，百年一口三明治）** → 漫步霍夫堡皇宮外圍與英雄廣場（國家圖書館週一公休，已排在 4/28 週三）。**15:00 準時入住補眠 1.5 小時**，**17:30** 走 4 分到 Wien Hbf 站內 **INTERSPAR pronto 超市（開至 23:00）**採買現烤熱烤雞、水煮彩蛋、沙拉與草莓，**18:00** 回飯店配自備泡麵（泡麵夜 1/5）早點休息！",
+        "text": "**10:30–14:30** 適應時差慢走維也納老城「黃金 U 型」步行街：**聖史蒂芬大教堂 → Kärntner Straße（STEFFL 百貨 1F Jellycat 官方專區＋Sandro / Maje / A.P.C. / Tory Burch 先看款）→ Graben 格拉本大街（Longchamp / Coccinelle）→ Kohlmarkt 輕奢精品街（Furla / Polène Michaelerplatz 旗艦店先試揹看色號，回程 5/13 再買免扛 18 天！）** → 順路吃 **Trzesniewski（V-R1，百年一口三明治）** → 漫步霍夫堡皇宮外圍與英雄廣場（國家圖書館週一公休，已排在 4/28 週三）。**15:00** 回 Wien Hbf 領寄物櫃行李、步行 4 分鐘自助入住 **smartments Wien Hauptbahnhof** 補眠 1.5 小時，**17:30** 走 4 分到 Wien Hbf 站內 **INTERSPAR pronto 超市（開至 23:00）**採買現烤熱烤雞、水煮彩蛋、沙拉與草莓，**18:00** 回公寓用房內完整小廚房煮熱湯泡麵（泡麵夜 1/5）早點休息！",
         "sources": []
       }
     ],
     "summary": [
       "07:05",
       "抵達維也納機場 T3",
-      "搭 Railjet 直達 Wien Hbf 走 4 分到飯店｜15:00 補眠調時差",
+      "搭 Railjet 直達 Wien Hbf 先寄車站寄物櫃｜15:00 走 4 分自助入住 smartments",
       "航班截圖"
     ],
     "source": "https://www.wien.info/de/reiseinfos/anreise/flughafen-zentrum/wichtige-infos-fuer-flughafenreisende-2026-2027-1108794",
@@ -110,7 +110,7 @@ export const DAYS = [
     "stay": "V1",
     "blocks": [
       {
-        "text": "**09:30** 從 B&B Hotel Wien-Hbf **步行 10 分鐘直達上美景宮**（免搭車），漫步對稱巴洛克鏡面水池倒影與階梯大花園。**12:00** 走 3 分鐘到旁邊超大啤酒大廳 **Salm Bräu（V-R3）**吃豬肋排午餐。",
+        "text": "**09:30** 從 smartments Wien Hauptbahnhof **步行 10 分鐘直達上美景宮**（免搭車），漫步對稱巴洛克鏡面水池倒影與階梯大花園。**12:00** 走 3 分鐘到旁邊超大啤酒大廳 **Salm Bräu（V-R3）**吃豬肋排午餐。",
         "sources": []
       },
       {
@@ -129,7 +129,7 @@ export const DAYS = [
     ],
     "summary": [
       "09:30",
-      "B&B Wien-Hbf 步行 10 分 → 上美景宮鏡面花園",
+      "smartments 步行 10 分 → 上美景宮鏡面花園",
       "美景宮花園＋沃蒂夫教堂＋19:30 金色大廳（或卡爾教堂）古典音樂會",
       "規劃時間"
     ],
@@ -223,7 +223,7 @@ export const DAYS = [
     "stay": "B1",
     "blocks": [
       {
-        "text": "【漁人堡清晨旅拍黃金場＋勞動節避人潮】**5/1 為週六＋勞動節**，提早於 **06:30** 搭 2 號電車轉 **16 號巴士**（或 Bolt 10 分直達），**07:00–08:30** 獨享漁人堡純白拱廊大順光拍情侶寫真／旅拍大片（09:00 前連上層觀景台皆未驗票且無團客！）。**09:00** 續逛馬加什教堂與靜謐布達城堡後巷，中午下山順路可吃山腳必比登 **Stand25 Bisztró**！",
+        "text": "【漁人堡清晨旅拍黃金場＋勞動節避人潮】**5/1 為週六＋勞動節**，提早於 **06:30** 搭大眾運輸（2 號電車轉 **16 號巴士**，或從 M2 紅線搭至 Széll Kálmán tér 轉 **16A 公車 4 分鐘**直達），**07:00–08:30** 獨享漁人堡純白拱廊大順光拍情侶寫真／旅拍大片（09:00 前連上層觀景台皆未驗票且無團客！）。**09:00** 續逛馬加什教堂與靜謐布達城堡後巷，中午下山順路可吃山腳必比登 **Stand25 Bisztró**！",
         "sources": []
       },
       {
@@ -295,7 +295,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "【導遊優化班次】避開 05:30 疲勞早起，**07:30** 從 B&B Budapest City 退房！提醒：飯店位在 9 區非 M2 沿線，拖大行李搭電車轉地鐵需 30–35 分，最推薦直接叫 **Bolt 計程車（12 分直達、僅約 €7–9）** 或搭 **23 號公車／24 電車**（目標 **08:00** 抵 Budapest-Keleti）。搭 **08:40 → 14:03** 往 Salzburg Hbf（約 **5 小時 23 分**）。",
+        "text": "【導遊優化班次｜100% 純大眾運輸】避開 05:30 疲勞早起，**07:30** 退房搭大眾運輸赴布達佩斯東站（若住 M2 紅線 Blaha Lujza tér／Astoria 搭 M2 僅 **2–4 分鐘直達 Keleti**；若住 9 區則搭 **23 號公車／24 電車**約 25–30 分，目標 **08:05** 抵 Budapest-Keleti）。搭 **08:40 → 14:03** 往 Salzburg Hbf（約 **5 小時 23 分**）。",
         "sources": []
       },
       {
@@ -495,7 +495,7 @@ export const DAYS = [
     "stay": "P1",
     "blocks": [
       {
-        "text": "**5/8 為週六＋捷克國定解放日（Den vítězství）**，假日巴士極熱門請**提前 3–4 週訂 RegioJet 座位**（優先選 **Český Krumlov, AN** 上車）。**07:30–10:00** 趁團客抵達前獨享庫倫洛夫清晨空景，退房寄放行李後 **11:30 請 Pension Kristian 民宿代叫計程車 3 分鐘直達巴士站**（約 150–200 CZK，免拖 28 吋大行李爬百年石板斜坡！），中午搭車至 **Praha, Na Knížecí**（約 **2 小時 45 分**）。",
+        "text": "**5/8 為週六＋捷克國定解放日（Den vítězství）**，假日巴士極熱門請**提前 3–4 週訂 RegioJet 座位**（優先選 **Český Krumlov, AN** 上車）。**07:30–10:00** 趁團客抵達前獨享庫倫洛夫清晨空景，退房寄放行李後 **11:15** 預留充裕時間拉行李慢步約 **12–15 分鐘**前往 **Český Krumlov, AN** 客運站（100% 純步行免搭計程車），中午搭車至 **Praha, Na Knížecí**（約 **2 小時 45 分**）。",
         "sources": []
       },
       {
@@ -809,31 +809,31 @@ export const DAYS = [
 
 export const STAYS = {
   "V1": {
-    "name": "B&B Hotel Wien-Hbf",
+    "name": "smartments Wien Hauptbahnhof - Serviced Apartments（已訂 ✅）",
     "photo": "./images/hotels/bb_vienna.jpg",
-    "url": "https://www.hotel-bb.com/en/hotel/wien-hbf",
+    "url": "https://www.booking.com/hotel/at/smartments-wien-hauptbahnhof.zh-tw.html",
     "dates": "4/26 → 4/29，3 晚",
-    "address": "Bloch-Bauer-Promenade 5, 1100 Wien",
-    "price": "約 NT$2,600–3,200／晚 · 3 晚約 NT$8,700（評價 8.8★）",
-    "info": "可免費取消！高分 8.8★，維也納中央車站步行 4 分鐘直達，隔音窗＋冷氣＋獨立衛浴，步行 10 分可達美景宮花園，與回程 V2 續住同間零適應成本。",
+    "address": "Gertrude-Fröhlich-Sandner-Straße 15, 1100 Wien",
+    "price": "已訂實付 €224.40（含稅，另現場城市稅 €9.98）· 約 NT$2,734／晚",
+    "info": "已透過 Agoda 鎖定！維也納中央車站 Sonnwendviertel 新區步行 4 分鐘，房內附完整小廚房（電磁爐／微波爐／冰箱／快煮壺／洗碗機）＋B1 洗烘衣房，4 月底氣候涼爽不怕無冷氣；15:00 全自助入住（4/26 抵達先寄 Wien Hbf 車站寄物櫃）。",
     "city": "維也納",
     "station": "Wien Hbf · 中央車站",
-    "walk": "步行約 4 分鐘（320 公尺）",
+    "walk": "步行約 4 分鐘（350 公尺）",
     "origin": "Wien Hauptbahnhof",
-    "destination": "B&B Hotel Wien-Hbf",
-    "bookingTip": "最便宜秘訣：先加入 B&B Hotels 官網 B&me 會員直訂，並同步比對 Google Hotels 與 Booking 雙人房價。",
+    "destination": "smartments Wien Hauptbahnhof",
+    "bookingTip": "已確認訂房（Agoda 線上 €224.40＋到店城市稅 €9.98，3 晚全包 €234.38 ≈ NT$8,203）！出發前留意自助入住密碼信件／Hotelbird App 通知，4/26 早上抵站先用 Wien Hbf 寄物櫃。",
     "bookingLinks": [
       {
-        "label": "B&B 官網直訂",
-        "url": "https://www.hotel-bb.com/en/hotel/wien-hbf"
+        "label": "Booking 飯店詳情",
+        "url": "https://www.booking.com/hotel/at/smartments-wien-hauptbahnhof.zh-tw.html"
       },
       {
-        "label": "Google Hotels 比價",
-        "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Wien-Hbf&checkin=2027-04-26&checkout=2027-04-29&adults=2&hl=zh-TW&gl=TW"
+        "label": "Agoda 頁面",
+        "url": "https://www.agoda.com/zh-tw/smartments-business-wien-hauptbahnhof/hotel/vienna-at.html"
       },
       {
-        "label": "Booking 查房",
-        "url": "https://www.booking.com/searchresults.zh-tw.html?ss=B%26B+Hotel+Wien-Hbf&checkin=2027-04-26&checkout=2027-04-29&group_adults=2&no_rooms=1"
+        "label": "Google 地圖導航",
+        "url": "https://www.google.com/maps/search/?api=1&query=smartments+Wien+Hauptbahnhof+Gertrude-Fr%C3%B6hlich-Sandner-Stra%C3%9Fe+15"
       }
     ]
   },
@@ -966,7 +966,7 @@ export const STAYS = {
     "dates": "5/13 → 5/15，2 晚",
     "address": "Bloch-Bauer-Promenade 5, 1100 Wien",
     "price": "約 NT$2,600–3,200／晚 · 2 晚約 NT$5,800（評價 8.8★）",
-    "info": "可免費取消，與首段 V1 同間零適應成本！5/13 布拉格火車抵站走 4 分直達、5/14 瓦豪河谷一日遊搭車就在樓下、5/15 拖大行李去機場搭 Railjet 最安心！",
+    "info": "可免費取消，緊鄰 Wien Hbf 中央車站！5/13 布拉格火車抵站走 4 分直達（有 24h 櫃檯可免費寄行李）、5/14 瓦豪河谷一日遊搭車就在樓下、5/15 拖大行李去機場搭 Railjet 最安心！",
     "city": "維也納",
     "station": "Wien Hbf · 中央車站",
     "walk": "步行約 4 分鐘（320 公尺）",
@@ -1053,7 +1053,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/salm_braeu.jpg",
     "url": "https://www.salmbraeu.com/en/",
     "when": "4/28 週三午餐 · 約 NT$550–750",
-    "info": "【4.3★ · 超大木造啤酒廳 · 零折返】就在上美景宮出口步行 3 分鐘！超大木造啤酒大廳留大量現場位，必點烤豬肋排配現釀修道院啤酒，走回 B&B Wien-Hbf 也只要 12 分鐘。",
+    "info": "【4.3★ · 超大木造啤酒廳 · 零折返】就在上美景宮出口步行 3 分鐘！超大木造啤酒大廳留大量現場位，必點烤豬肋排配現釀修道院啤酒，走回 smartments Wien Hauptbahnhof 也只要 12 分鐘。",
     "dishes": [
       {
         "name": "Spareribs（招牌炭烤豬肋排）",
@@ -1421,9 +1421,9 @@ export const HOURLY = {
     },
     {
       "time": "09:15",
-      "title": "抵達飯店寄放行李、輕裝出門",
-      "detail": "出站步行 4 分鐘即抵 B&B Hotel Wien-Hbf 寄放行李並稍作整理，直接搭 U1 進老城。",
-      "cost": "維也納 72h 交通卡 €17.1／人（約 NT$600）",
+      "title": "Wien Hbf 車站寄放行李、輕裝搭 U1 進老城",
+      "detail": "因 smartments Wien Hauptbahnhof 15:00 起全自助入住且無現場行李房，抵達 Wien Hbf 直接將兩咖大行李存入車站 XL 寄物櫃（約 €10／2 格），直接搭 U1 進老城最順！",
+      "cost": "維也納 72h 交通卡 €17.1／人＋寄物櫃 €5／人",
       "meals": []
     },
     {
@@ -1455,8 +1455,8 @@ export const HOURLY = {
     },
     {
       "time": "15:00",
-      "title": "回飯店入住、休息",
-      "detail": "入住時間以飯店回覆為準。若體力充足，可去 Prater 一帶散步。",
+      "title": "Wien Hbf 取行李、步行 4 分自助入住 smartments 補眠",
+      "detail": "返回 Wien Hbf 取回寄物櫃行李，步行 4 分鐘抵 Gertrude-Fröhlich-Sandner-Straße 15 自助入住（出發前確認信箱入住密碼／Hotelbird App），小睡充電調時差。",
       "meals": []
     },
     {
@@ -1469,7 +1469,7 @@ export const HOURLY = {
     {
       "time": "18:00",
       "title": "飯店泡麵＋超市烤雞加菜晚餐（泡麵夜 1/5）",
-      "detail": "剛下長途機調時差最省力！回 B&B 用自備雙電壓摺疊快煮壺煮熱水，台味熱湯泡麵配超市熱烤雞、水煮蛋與莓果吃超滿足，早點洗洗睡。",
+      "detail": "剛下長途機調時差最省力！回 smartments 用房內完整小廚房快煮壺＆電磁爐煮熱湯泡麵，配超市熱烤雞、水煮蛋與莓果吃超滿足，早點洗洗睡。",
       "meals": [],
       "cost": "自備泡麵＋超市配菜 合計約 NT$140–245／人"
     }
@@ -1534,7 +1534,7 @@ export const HOURLY = {
     {
       "time": "09:30",
       "title": "步行直達上美景宮",
-      "detail": "從 B&B Wien-Hbf 步行 10 分鐘直接到宮殿花園入口，免搭車超輕鬆！",
+      "detail": "從 smartments Wien Hauptbahnhof 步行 10 分鐘直接到宮殿花園入口，免搭車超輕鬆！",
       "meals": []
     },
     {
@@ -1738,7 +1738,7 @@ export const HOURLY = {
     {
       "time": "06:30",
       "title": "搶早場上布達城堡山（漁人堡黃金順光）",
-      "detail": "搭 2 號電車至鏈橋轉 16 號巴士（若約旅拍攝影師可直接叫 Bolt 10 分直抵漁人堡，省時保暖！）。",
+      "detail": "100% 純大眾運輸：搭 2 號電車至鏈橋轉 16 號巴士（若住 M2 紅線則搭 M2 至 Széll Kálmán tér 轉 16A 公車僅 4 分直抵漁人堡，全程約 22 分！）。",
       "meals": []
     },
     {
@@ -1851,8 +1851,8 @@ export const HOURLY = {
   "2027-05-03": [
     {
       "time": "07:30",
-      "title": "從容退房赴布達佩斯東站（防轉車太趕）",
-      "detail": "防爆雷提醒：B&B Budapest City 在 9 區無直達 M2！拖大行李搭 4/6 電車轉 M2 實抓 30–35 分；最省力是 07:30 直接叫 Bolt 計程車（12 分直達、約 NT$280）或搭 23 公車，08:00 從容抵 Keleti！",
+      "title": "從容退房搭大眾運輸赴布達佩斯東站",
+      "detail": "100% 純大眾運輸：若住 M2 紅線（Blaha Lujza tér／Astoria）搭 M2 僅 2–4 分鐘直達 Keleti；若住 9 區則 07:30 搭 23 公車／24 電車（約 25–30 分），08:05 從容抵 Keleti！",
       "meals": []
     },
     {
@@ -1944,7 +1944,7 @@ export const HOURLY = {
     {
       "time": "11:45",
       "title": "百年漁屋現燻湖魚午餐",
-      "detail": "品嚐招牌現燻國王湖紅點鮭魚配黑麥麵包。【防誤點關鍵】12:30 就先去碼頭排 12:45／13:00 返程船（不搭去上湖 Obersee）；回碼頭若公車班距超過 25 分，直接叫計程車 10 分直奔鹽礦（約 €20），保住兩人 €49 鹽礦預約票！",
+      "detail": "品嚐招牌現燻國王湖紅點鮭魚配黑麥麵包。【純公車防誤點關鍵】12:30 就先去碼頭排 12:45 返程船（13:20 回碼頭、不搭去上湖 Obersee），從容搭 841／842 公車至 Berchtesgaden Hbf 轉 840 公車（10 分）直達鹽礦，穩接 15:00 預約場次！",
       "meals": [
         "K-R1"
       ],
@@ -2195,9 +2195,9 @@ export const HOURLY = {
     },
     {
       "time": "11:00",
-      "title": "簡餐、11:30 請民宿叫計程車 3 分直達巴士站",
-      "detail": "導遊省力秘訣：請 Pension Kristian 民宿代叫計程車 3 分鐘直送 Český Krumlov AN／Špičák 巴士站（約 150–200 CZK ≈ NT$210–280），免拖 28 吋大行李爬百年石板斜坡！",
-      "cost": "計程車分攤約 75–100 CZK／人（約 NT$105–140）",
+      "title": "簡餐、11:15 步行前往 AN 客運站（純步行）",
+      "detail": "100% 純步行：退房取行李後預留充裕時間，11:15 從民宿緩步拉行李約 12–15 分鐘抵 Český Krumlov AN 客運站候車（若住老城外圍靠車站民宿則僅需 5–7 分平路）。",
+      "cost": "純步行 NT$0",
       "meals": []
     },
     {

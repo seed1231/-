@@ -30,10 +30,10 @@ const RAW_BUDGET_CATEGORIES = [
     items: [
       {
         tag: '4/26–4/29',
-        name: '維也納 V1｜B&B Hotel Wien-Hbf（3 晚）',
-        fx: '雙人房 NT$8,700（均 NT$2,900／晚）',
-        single: 4350,
-        note: '中央車站步行 4 分｜加入官網 B&me 會員直訂最省',
+        name: '維也納 V1｜smartments Wien Hauptbahnhof（3 晚・已訂 ✅）',
+        fx: 'Agoda 實付 €224.40（約 NT$7,854，另現場城市稅 €9.98）',
+        single: 3927,
+        note: '中央車站步行 4 分｜附完整小廚房＋B1 洗烘衣房（城市稅已另計於稅金欄）',
       },
       {
         tag: '4/29–5/3',
@@ -65,10 +65,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/13–5/15',
-        name: '維也納 V2｜B&B Hotel Wien-Hbf（2 晚回程續住）',
+        name: '維也納 V2｜B&B Hotel Wien-Hbf（2 晚回程）',
         fx: '雙人房 NT$5,800（均 NT$2,900／晚）',
         single: 2900,
-        note: '與 V1 同間零適應成本｜5/15 拖大行李走 4 分搭機場 Railjet',
+        note: '24h 櫃檯可免費寄行李｜5/15 拖大行李走 4 分搭機場 Railjet',
       },
     ],
   },
@@ -243,6 +243,13 @@ const RAW_BUDGET_CATEGORIES = [
         note: 'ÖBB App 購票，15 分直達車站走 4 分到飯店',
       },
       {
+        tag: '4/26 寄物',
+        name: 'Wien Hbf 車站 XL 行李寄物櫃（smartments 15:00 入住前）',
+        fx: '約 €5／人（€10 雙人 2 格分攤）',
+        single: 175,
+        note: 'smartments 無現場行李房，09:15 抵站先寄物輕裝逛老城',
+      },
+      {
         tag: '4/26–4/28',
         name: '維也納 72 小時市區交通卡（地鐵／電車／公車無限搭）',
         fx: '€17.1（WienMobil App）',
@@ -272,10 +279,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/3 跨國',
-        name: '布達佩斯 Bolt 赴東站（分攤）＋ ÖBB 早鳥列車往薩爾茲堡',
-        fx: '€4（Bolt 分攤）+ €34（早鳥）',
-        single: 1330,
-        note: '08:40 舒適班次（5h 23m），叫 Bolt 12 分直達東站免拖行李轉車',
+        name: 'ÖBB 早鳥列車：布達佩斯東站 → 薩爾茲堡（100% 純大眾運輸）',
+        fx: '€34（早鳥；市區段已含 24h 交通卡）',
+        single: 1190,
+        note: '08:40 舒適班次（5h 23m），搭 M2 地鐵或市區公車赴東站免搭計程車',
       },
       {
         tag: '5/3–5/6',
@@ -460,10 +467,10 @@ const RAW_BUDGET_CATEGORIES = [
     items: [
       {
         tag: '維也納 5 晚',
-        name: '維也納城市稅（房價約 3.2%｜4/26–29 & 5/13–15）',
-        fx: '約 €13.5／人',
-        single: 480,
-        note: 'V1（3 晚）＋ V2（2 晚）合計估算',
+        name: '維也納城市稅（4/26–29 已確認 €9.98 ＋ 5/13–15 估算）',
+        fx: '約 €10.5／人',
+        single: 370,
+        note: 'V1 smartments 現場 €9.98（雙人）＋ V2（2 晚）合計',
       },
       {
         tag: '布達佩斯 4 晚',
@@ -474,10 +481,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '薩爾茲堡 4 晚',
-        name: '薩爾茲堡過夜稅（約 €2.35／人／晚｜5/3–5/7）',
-        fx: '約 €9.4／人',
-        single: 330,
-        note: '含 2025 起調升之奧地利地區行動交通稅附加費估算',
+        name: '薩爾茲堡過夜稅（2027/5/1 起調漲 €4.65／人／晚｜5/3–5/7）',
+        fx: '€18.60／人',
+        single: 650,
+        note: '2027 年 5 月 1 日起適用最新費率 €4.65／人／晚（現場支付）',
       },
       {
         tag: '庫倫洛夫 1 晚',
@@ -546,7 +553,7 @@ const OPTIONAL_BUDGETS = [
 
 /**
  * Interactive Kinetic SVG Radial Budget Sculptor + Full Itemized 22-Day Ledger
- * - Toggle Single (NT$111,458) <-> Couple (NT$222,916) with live GSAP count-up physics
+ * - Toggle Single (NT$111,280) <-> Couple (NT$222,560) with live GSAP count-up physics
  * - Click or hover any radial arc / legend row to inspect and filter detailed line items
  */
 export function BudgetVisualizer({ reducedMotion }) {
