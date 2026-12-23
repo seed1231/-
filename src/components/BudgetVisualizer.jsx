@@ -31,43 +31,43 @@ const RAW_BUDGET_CATEGORIES = [
       {
         tag: '4/26–4/29',
         name: '維也納 V1｜smartments Wien Hauptbahnhof（3 晚・已訂 ✅）',
-        fx: '雙人實付 NT$8,065（均 NT$2,688／晚，另現場城市稅 €9.98）',
+        fx: 'Booking 實付 €228.52（約 NT$8,065｜均 NT$2,688／晚）',
         single: 4033,
-        note: '中央車站步行 4 分｜附完整小廚房＋B1 洗烘衣房（城市稅已另計於稅金欄）',
+        note: '中央車站步行 4 分｜附完整小廚房＋B1 洗烘衣房',
       },
       {
         tag: '4/29–5/3',
-        name: '布達佩斯 B1｜The Honest Budapest（4 晚・已訂 ✅）',
-        fx: '雙人實付 NT$12,560（均 NT$3,140／晚）',
+        name: '布達佩斯 B1｜Honest Budapest by chic&basic（4 晚・已訂 ✅）',
+        fx: 'Booking 實付 €344（約 NT$12,560｜均 NT$3,140／晚）',
         single: 6280,
         note: '猶太區 4 星精品飯店｜走 3 分搭 M2 紅線 1 站（2 分）直達 Keleti 火車站',
       },
       {
         tag: '5/3–5/8',
-        name: '布拉格 P1｜B&B Hotel Prague-City（5 晚平日）',
-        fx: '雙人房 NT$12,250（均 NT$2,450／晚）',
-        single: 6125,
-        note: 'Florenc 地鐵 B/C 交會站＆巴士總站步行 3 分，週一～週五平日房價更甜',
+        name: '布拉格 P1｜Hotel Legie（5 晚平日・已訂 ✅）',
+        fx: 'Booking 實付 €338.75（約 NT$11,856｜均 NT$2,371／晚）',
+        single: 5928,
+        note: 'I. P. Pavlova 地鐵 C 線＆22 號觀光電車門口 1 分鐘！全線直達免轉車',
       },
       {
         tag: '5/8–5/9',
         name: '庫倫洛夫 C1｜Pension Faber（1 晚・已訂 ✅）',
-        fx: 'Booking 實付 €85.92（約 NT$3,007｜評價 9.2★）',
-        single: 1504,
+        fx: 'Booking 實付 €82.25（約 NT$2,879｜評價 9.2★）',
+        single: 1440,
         note: '拉特朗街城堡正門 1 分｜Špičák 巴士站順下坡步行 5 分即達',
       },
       {
         tag: '5/9–5/13',
         name: '薩爾茲堡 S1｜Hotel Modus（4 晚純平日・已訂 ✅）',
-        fx: '雙人實付 NT$14,200（均 NT$3,550／晚）',
+        fx: 'Booking 實付 €424.45（約 NT$14,200｜均 NT$3,550／晚）',
         single: 7100,
         note: '步行 9 分抵車站、5 分到米拉貝爾花園｜免費附贈 Guest Mobility Ticket 全邦交通卡',
       },
       {
         tag: '5/13–5/15',
         name: '維也納 V2｜B&B Hotel Wien-Hbf（2 晚回程・已訂 ✅）',
-        fx: '雙人房 NT$5,800（均 NT$2,900／晚）',
-        single: 2900,
+        fx: 'Booking 實付 €202.97（約 NT$7,104｜均 NT$3,552／晚・免費取消）',
+        single: 3552,
         note: '24h 櫃檯可免費寄行李｜5/15 拖大行李走 4 分搭機場 Railjet',
       },
     ],
@@ -498,7 +498,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '布拉格城市稅（50 CZK／人／晚｜5/3–5/8）',
         fx: '250 CZK／人',
         single: 350,
-        note: 'B&B Prague-City 現場收繳',
+        note: 'Hotel Legie 現場收繳',
       },
       {
         tag: '匯率緩衝',
@@ -553,7 +553,7 @@ const OPTIONAL_BUDGETS = [
 
 /**
  * Interactive Kinetic SVG Radial Budget Sculptor + Full Itemized 22-Day Ledger
- * - Toggle Single (NT$112,970) <-> Couple (NT$225,940) with live GSAP count-up physics
+ * - Toggle Single (NT$113,361) <-> Couple (NT$226,722) with live GSAP count-up physics
  * - Click or hover any radial arc / legend row to inspect and filter detailed line items
  */
 export function BudgetVisualizer({ reducedMotion }) {

@@ -311,7 +311,7 @@ export const DAYS = [
         ]
       },
       {
-        "text": "抵 Praha hl.n. 以 **PID Lítačka App** 買 72h 交通票，搭 **地鐵 C 線 1 站（3 分鐘）至 Florenc 站**，步行 3 分鐘抵 **B&B Hotel Prague-City** 放行李！**17:15** 搭電車赴開闊的**萊特納公園（Letná Park）**俯瞰五橋金色夕陽全景。**18:45** 下山進老城吃 4.6★ 現煮正統捷克餐酒館 **Lokál Dlouhááá（P-R1）**，飯後步行 8 分鐘回飯店！",
+        "text": "抵 Praha hl.n. 以 **PID Lítačka App** 買 72h 交通票，搭 **地鐵 C 線 2 站（4 分鐘！）至 I. P. Pavlova 站**，出站步行 **1 分鐘**即抵 **Hotel Legie** 放行李！**17:15** 搭電車赴開闊的**萊特納公園（Letná Park）**俯瞰五橋金色夕陽全景。**18:45** 下山進老城吃 4.6★ 現煮正統捷克餐酒館 **Lokál Dlouhááá（P-R1）**，飯後搭地鐵／電車輕鬆回飯店！",
         "sources": []
       }
     ],
@@ -364,7 +364,7 @@ export const DAYS = [
     "stay": "P1",
     "blocks": [
       {
-        "text": "**08:30** 從飯店周邊搭電車或地鐵至 Malostranská 轉 **22 號電車**直達 **Pražský hrad**（含步行約 **25–35 分鐘**），下車步行 5 分鐘進城堡入口。",
+        "text": "**08:30** 從 Hotel Legie 門口走 1 分鐘搭 **22 號觀光電車一車直達布拉格城堡（Pražský hrad，免轉車約 25 分鐘！）**，下車步行 5 分鐘進城堡入口。",
         "sources": []
       },
       {
@@ -401,7 +401,7 @@ export const DAYS = [
     "stay": "P1",
     "blocks": [
       {
-        "text": "**09:30** 從飯店步行 3 分鐘至 **Florenc 地鐵站，搭 C 線直達 Vyšehrad（免轉車！）**，出站走 10 分鐘即達高堡（全程僅約 **20–25 分鐘**）。**10:15–12:30** 漫步高堡城牆與河景。",
+        "text": "**09:30** 從 Hotel Legie 步行 1 分鐘至 **I. P. Pavlova 地鐵站，搭 C 線僅 1 站（2 分鐘！）直達 Vyšehrad**，出站走 10 分鐘即達高堡（全程僅約 **15 分鐘**！）。**10:15–12:30** 漫步高堡城牆與河景。",
         "sources": []
       },
       {
@@ -421,7 +421,7 @@ export const DAYS = [
     "summary": [
       "09:30",
       "布拉格市中心 → 高堡",
-      "Florenc 搭 C 線直達免轉車，約 20–25 分",
+      "I. P. Pavlova 搭 C 線僅 1 站（2 分）直達高堡！",
       "規劃時間"
     ],
     "source": null,
@@ -449,7 +449,7 @@ export const DAYS = [
     ],
     "summary": [
       "09:30",
-      "B&B Prague-City → 新世界秘境巷（或一鍵切卡羅維瓦利）",
+      "Hotel Legie → 門口 22 號電車直達新世界秘境巷（或一鍵切卡羅維瓦利）",
       "新世界秘境巷＋火藥塔採買＋18:00 帝國咖啡廳告別晚餐（走 6 分回飯店）",
       "規劃時間"
     ],
@@ -468,7 +468,7 @@ export const DAYS = [
     "stay": "C1",
     "blocks": [
       {
-        "text": "**5/8 為週六＋捷克國定解放日（Den vítězství）**，假日巴士極熱門請**提前 3–4 週訂 RegioJet 座位**！**08:15** 從 B&B Prague-City 退房，走 3 分至 Florenc 搭 **地鐵 B 線免轉車（12 分鐘）至 Anděl / Na Knížecí**，搭 **09:00 → 11:40** RegioJet 於前一站 **`Český Krumlov, Špičák` 下車**（約 **2 小時 40 分**，比 AN 站更近 Pension Faber，順下坡走 **5 分鐘**即達！抵達前 30–60 分記得用 Booking 訊息通知屋主交鑰匙）。",
+        "text": "**5/8 為週六＋捷克國定解放日（Den vítězství）**，假日巴士極熱門請**提前 3–4 週訂 RegioJet 座位**！**08:15** 從 Hotel Legie 退房，門口搭 **10／16 號電車免轉車（約 10 分鐘！）直達 Anděl / Na Knížecí**，搭 **09:00 → 11:40** RegioJet 於前一站 **`Český Krumlov, Špičák` 下車**（約 **2 小時 40 分**，比 AN 站更近 Pension Faber，順下坡走 **5 分鐘**即達！抵達前 30–60 分記得用 Booking 訊息通知屋主交鑰匙）。",
         "sources": [
           {
             "name": "RegioJet 訂票",
@@ -879,31 +879,27 @@ export const STAYS = {
     ]
   },
   "P1": {
-    "name": "B&B Hotel Prague-City",
-    "photo": "./images/hotels/bb_prague.jpg",
-    "url": "https://www.hotel-bb.com/en/hotel/prague-city",
-    "dates": "5/3 → 5/8，5 晚",
-    "address": "Prvního pluku 29, 186 00 Praha 8",
-    "price": "約 NT$2,100–2,800／晚 · 5 晚約 NT$12,250（評價 8.4★）",
-    "info": "可免費取消！地點跟貴 30% 的鄰居飯店一樣無敵：步行 3 分鐘到 Florenc 地鐵 B/C 交會站與巴士總站（CK 搭 B 線免轉車直達、去高堡搭 C 線免轉車、5/12 去卡羅維瓦利走 3 分上車、5/13 搭 C 線 1 站抵主站！）。",
+    "name": "Hotel Legie（已訂 ✅）",
+    "photo": "./images/hotels/hotel_legie.jpg",
+    "url": "https://www.booking.com/hotel/cz/legie.zh-tw.html",
+    "dates": "5/3 → 5/8，5 晚（純平日！）",
+    "address": "Sokolská 33, 120 00 Praha 2",
+    "price": "已訂實付 €338.75（約 NT$11,856｜均 NT$2,371／晚）",
+    "info": "已透過 Booking 鎖定！門口步行 1 分鐘即達地鐵 C 線 I. P. Pavlova 與 22 號觀光電車樞紐（5/3 主站 C 線 2 站 4 分直達、5/4–5/7 門口 22 號電車一車直達查理大橋／城堡／新世界、5/6 C 線 1 站 2 分直達高堡、5/8 門口 10/16 電車 10 分直達 CK 巴士站！），24h 櫃檯可免費寄行李＋有電梯。",
     "city": "布拉格",
-    "station": "Florenc（B/C 線地鐵＆巴士總站）",
-    "walk": "步行約 3 分鐘（260 公尺）",
-    "origin": "Florenc Metro Station, Prague",
-    "destination": "B&B Hotel Prague-City",
-    "bookingTip": "訂房建議：加入 B&B 官網 B&me 會員直訂，並同步比對 Google Hotels 與 Booking。",
+    "station": "I. P. Pavlova（C 線地鐵＆22 號觀光電車）",
+    "walk": "步行約 1 分鐘（80 公尺）",
+    "origin": "I. P. Pavlova Metro Station, Prague",
+    "destination": "Hotel Legie, Sokolská 33, Prague",
+    "bookingTip": "已確認訂房（5 晚 €338.75 ≈ NT$11,856，現場另付城市稅 50 CZK／人／晚）！出發前已備註面中庭安靜房（away from Sokolská street）。",
     "bookingLinks": [
       {
-        "label": "B&B 官網直訂",
-        "url": "https://www.hotel-bb.com/en/hotel/prague-city"
+        "label": "Booking 飯店頁面",
+        "url": "https://www.booking.com/hotel/cz/legie.zh-tw.html"
       },
       {
-        "label": "Google Hotels 比價",
-        "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Prague-City&checkin=2027-05-03&checkout=2027-05-08&adults=2&hl=zh-TW&gl=TW"
-      },
-      {
-        "label": "Booking 查房",
-        "url": "https://www.booking.com/searchresults.zh-tw.html?ss=B%26B+Hotel+Prague-City&checkin=2027-05-03&checkout=2027-05-08&group_adults=2&no_rooms=1"
+        "label": "Google 地圖導航",
+        "url": "https://www.google.com/maps/search/?api=1&query=Hotel+Legie+Sokolska+33+Prague"
       }
     ]
   },
@@ -913,7 +909,7 @@ export const STAYS = {
     "url": "https://www.booking.com/hotel/cz/pension-faber.html",
     "dates": "5/8 → 5/9，1 晚",
     "address": "Latrán 38, 381 01 Český Krumlov",
-    "price": "已訂實付 €85.92（約 NT$3,007｜評價 9.2★）",
+    "price": "已訂實付 €82.25（約 NT$2,879｜評價 9.2★）",
     "info": "已透過 Booking 鎖定！15 世紀古蹟老宅翻新（全部獨立衛浴、可寄放行李），就在拉特朗老街核心、步行 1 分鐘即達庫倫洛夫城堡正門！5/8 搭 RegioJet 於 Špičák 站下車順下坡走 5 分鐘即抵，5/9 早上走 5 分赴 Špičák 搭 FlixBus 往 Linz！",
     "city": "庫倫洛夫",
     "station": "Český Krumlov, Špičák · 巴士站",
@@ -973,8 +969,8 @@ export const STAYS = {
     "url": "https://www.hotel-bb.com/en/hotel/wien-hbf",
     "dates": "5/13 → 5/15，2 晚",
     "address": "Bloch-Bauer-Promenade 5, 1100 Wien",
-    "price": "約 NT$2,600–3,200／晚 · 2 晚約 NT$5,800（評價 8.8★）",
-    "info": "可免費取消，緊鄰 Wien Hbf 中央車站！5/13 布拉格火車抵站走 4 分直達（有 24h 櫃檯可免費寄行李）、5/14 瓦豪河谷一日遊搭車就在樓下、5/15 拖大行李去機場搭 Railjet 最安心！",
+    "price": "已訂實付 €202.97（約 NT$7,104｜均 NT$3,552／晚・免費取消）",
+    "info": "已透過 Booking 鎖定（可免費取消）！緊鄰 Wien Hbf 中央車站步行 4 分鐘，5/13 薩爾茲堡火車抵站免費寄行李、5/14 瓦豪河谷一日遊搭車就在樓下、5/15 拖大行李去機場搭 Railjet 最安心！",
     "city": "維也納",
     "station": "Wien Hbf · 中央車站",
     "walk": "步行約 4 分鐘（320 公尺）",
@@ -1872,8 +1868,8 @@ export const HOURLY = {
     },
     {
       "time": "16:23",
-      "title": "抵達布拉格主站、C 線 1 站（3 分）抵飯店放行李",
-      "detail": "於 PID Lítačka App 啟用 72h 交通卡（330 CZK），搭地鐵 C 線僅 1 站（3 分）至 Florenc 走 3 分抵 B&B Hotel Prague-City 辦理入住！",
+      "title": "抵達布拉格主站、C 線 2 站（4 分）抵 Hotel Legie 放行李",
+      "detail": "於 PID Lítačka App 啟用 72h 交通卡（330 CZK），搭地鐵 C 線僅 2 站（4 分鐘！）至 I. P. Pavlova 走 1 分鐘抵 Hotel Legie 辦理入住！",
       "cost": "布拉格 72h 交通卡 330 CZK（約 NT$460）",
       "meals": []
     },
@@ -2017,8 +2013,8 @@ export const HOURLY = {
     },
     {
       "time": "17:45",
-      "title": "飯店旁超市補貨：BILLA / Albert（Florenc 走 2–3 分）",
-      "detail": "兩間大超市就在飯店旁 Sokolovská 街與 Florenc 站口（開至 21:00）！必買捷克煙燻／切達起司片（放進熱泡麵變濃郁起司麵！）、熟食烤雞腿、小番茄藍莓，以及一罐不到 NT$45 的 Pilsner Urquell 或國民可樂 Kofola。",
+      "title": "飯店旁超市補貨：I. P. Pavlova BILLA / Albert（走 2 分）",
+      "detail": "大超市就在 I. P. Pavlova 站口步行 2 分鐘（開至 21:00）！必買捷克煙燻／切達起司片（放進熱泡麵變濃郁起司麵！）、熟食烤雞腿、小番茄藍莓，以及一罐不到 NT$45 的 Pilsner Urquell 或國民可樂 Kofola。",
       "meals": [],
       "cost": "超市配菜＋水果啤酒 約 100–170 CZK／人（約 NT$140–240）"
     },
@@ -2040,7 +2036,7 @@ export const HOURLY = {
     {
       "time": "09:30",
       "title": "搭 C 線直達高堡（免轉車！）",
-      "detail": "從 B&B Prague-City 步行 3 分至 Florenc 站直接搭 C 線至 Vyšehrad，免換線全程約 20–25 分鐘！",
+      "detail": "從 Hotel Legie 步行 1 分鐘至 I. P. Pavlova 站搭 C 線僅 1 站（2 分鐘！）直達 Vyšehrad，全程約 15 分鐘！",
       "meals": []
     },
     {
@@ -2135,7 +2131,7 @@ export const HOURLY = {
     {
       "time": "08:15",
       "title": "退房、搭 B 線直達 Na Knížecí 巴士站",
-      "detail": "走 3 分至 Florenc 搭地鐵 B 線 12 分直達 Anděl（出口即 Na Knížecí 巴士站），5/8 國定假日務必提前 3–4 週預訂 RegioJet 座位！",
+      "detail": "從 Hotel Legie 門口走 1 分鐘搭 10／16 號電車約 10 分鐘免轉車直達 Anděl（出口即 Na Knížecí 巴士站），5/8 國定假日務必提前 3–4 週預訂 RegioJet 座位！",
       "meals": []
     },
     {

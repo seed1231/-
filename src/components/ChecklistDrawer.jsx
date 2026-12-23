@@ -17,8 +17,8 @@ export const CHECKLIST_GROUPS = [
     items: [
       { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 ✅）＆ V2 B&B Wien-Hbf（5/13–15 已訂 ✅）', hint: '兩段皆已訂房！V1 出發前確認自助入住密碼／Hotelbird App；V2 有 24h 櫃檯可免費寄行李' },
       { id: 'stay-budapest', label: '布達佩斯 The Honest Budapest（4/29–5/3 已訂 NT$12,560 ✅）', hint: 'Dohány utca 64｜走 3 分搭 M2 紅線 1 站直達 Keleti 火車站（含 5/1 勞動節）' },
-      { id: 'stay-prague', label: '布拉格 B&B Hotel Prague-City（5/3–8 共 5 晚平日）', hint: '近 Florenc B/C 交會站，週一～週五平日房價更甜' },
-      { id: 'stay-ck', label: '庫倫洛夫 Pension Faber（5/8–9 已訂 €85.92 ≈ NT$3,007 ✅）', hint: 'Latrán 38｜RegioJet 選 Špičák 下車走 5 分即達；抵達前 30–60 分用 Booking 訊息通知屋主！' },
+      { id: 'stay-prague', label: '布拉格 Hotel Legie（5/3–8 已訂 €338.75 ≈ NT$11,856 ✅）', hint: 'Sokolská 33｜I. P. Pavlova 地鐵 C 線＆22 號電車門口 1 分鐘！' },
+      { id: 'stay-ck', label: '庫倫洛夫 Pension Faber（5/8–9 已訂 €82.25 ≈ NT$2,879 ✅）', hint: 'Latrán 38｜RegioJet 選 Špičák 下車走 5 分即達；抵達前 30–60 分用 Booking 訊息通知屋主！' },
       { id: 'stay-salzburg', label: '薩爾茲堡 Hotel Modus（5/9–13 已訂 NT$14,200 ✅）', hint: 'Paracelsusstraße 12a｜步行 9 分抵車站＋免費送 Guest Mobility Ticket 全邦交通卡' },
     ],
   },
