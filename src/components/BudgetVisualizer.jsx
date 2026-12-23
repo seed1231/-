@@ -58,10 +58,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/9–5/13',
-        name: '薩爾茲堡 S1｜B&B Hotel Salzburg-Nord（4 晚純平日）',
-        fx: '雙人房 NT$11,200（均 NT$2,800／晚）',
+        name: '薩爾茲堡 S1｜Hotel Modus（4 晚純平日・已選定 ✅）',
+        fx: '雙人房估約 NT$11,200（均 NT$2,800／晚，待補實付）',
         single: 5600,
-        note: '閃過 5/6 升天節大降價！住宿再送免費 Guest Mobility Ticket 全邦交通卡',
+        note: '步行 9 分抵車站、5 分到米拉貝爾花園｜免費附贈 Guest Mobility Ticket 全邦交通卡',
       },
       {
         tag: '5/13–5/15',

@@ -937,31 +937,31 @@ export const STAYS = {
     ]
   },
   "S1": {
-    "name": "B&B Hotel Salzburg-Nord",
+    "name": "Hotel Modus（已選定 ✅）",
     "photo": "./images/hotels/bb_salzburg.jpg",
-    "url": "https://www.hotel-bb.com/en/hotel/salzburg-nord",
+    "url": "https://www.booking.com/hotel/at/modus.zh-tw.html?checkin=2027-05-09&checkout=2027-05-13&group_adults=2&no_rooms=1",
     "dates": "5/9 → 5/13，4 晚（純平日！）",
-    "address": "Carl-Zuckmayer-Straße 1, 5020 Salzburg",
-    "price": "約 NT$2,500–3,100／晚 · 4 晚約 NT$11,200（評價 8.5★）",
-    "info": "【反轉路線完美閃過 5/6 升天節連假！】5/9–5/13 為純平日房價大幅回落！且薩爾茲堡合法住宿皆免費附贈 Guest Mobility Ticket（全邦市區公車＋150 號公車邦內段免費無限搭！），搭 21 號公車 12 分直達車站，亦可比價車站步行區（Evido Rooms / Adlerhof）。",
+    "address": "Paracelsusstraße 12a, 5020 Salzburg",
+    "price": "4 晚估約 NT$11,200（評價 8.0–8.2★｜待補實付）",
+    "info": "【閃過 5/6 升天節＋車站步行區！】步行 8–10 分鐘直達 Salzburg Hbf、步行 5 分鐘到米拉貝爾花園，且住宿免費附贈 Guest Mobility Ticket（全邦市區公車＋150 號公車邦內段全免費！）。⚠️ 注意無電梯，建議選 Comfort Double Room 1st floor（台灣 2 樓），採光通風佳且只需爬 1 層樓梯。",
     "city": "薩爾茲堡",
-    "station": "Salzburg Hbf · 搭 21 號公車直達",
-    "walk": "公車約 12 分鐘（下車步行 2 分）",
+    "station": "Salzburg Hbf · 步行 8–10 分鐘",
+    "walk": "步行約 9 分鐘（650 公尺）／公車 2 分",
     "origin": "Salzburg Hauptbahnhof",
-    "destination": "B&B Hotel Salzburg-Nord",
-    "bookingTip": "最便宜秘訣：B&B 官網 B&me 會員價同步比對 Google Hotels（5/6 基督升天節連假請提早鎖房）。",
+    "destination": "Hotel Modus Salzburg",
+    "bookingTip": "務必選 Comfort Double Room 1st floor（台灣 2 樓，避開 Souterrain 半地下室）並確認入住日為 2027/5/9–5/13！出發前留意自助入住密碼信件。",
     "bookingLinks": [
       {
-        "label": "B&B 官網直訂",
-        "url": "https://www.hotel-bb.com/en/hotel/salzburg-nord"
+        "label": "Booking 5/9–5/13 訂房頁",
+        "url": "https://www.booking.com/hotel/at/modus.zh-tw.html?checkin=2027-05-09&checkout=2027-05-13&group_adults=2&no_rooms=1"
       },
       {
         "label": "Google Hotels 比價",
-        "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Salzburg-Nord&checkin=2027-05-09&checkout=2027-05-13&adults=2&hl=zh-TW&gl=TW"
+        "url": "https://www.google.com/travel/hotels?q=Hotel+Modus+Salzburg&checkin=2027-05-09&checkout=2027-05-13&adults=2&hl=zh-TW&gl=TW"
       },
       {
-        "label": "Booking 查房",
-        "url": "https://www.booking.com/searchresults.zh-tw.html?ss=B%26B+Hotel+Salzburg-Nord&checkin=2027-05-09&checkout=2027-05-13&group_adults=2&no_rooms=1"
+        "label": "Google 地圖導航",
+        "url": "https://www.google.com/maps/search/?api=1&query=Hotel+Modus+Paracelsusstrasse+12a+Salzburg"
       }
     ],
     "backup": {
@@ -2219,8 +2219,8 @@ export const HOURLY = {
   "2027-05-10": [
     {
       "time": "07:40",
-      "title": "搭 21／22 號公車赴 Salzburg Hbf 巴士總站",
-      "detail": "從 B&B Hotel Salzburg-Nord 提前 07:40 搭公車（車程 10–12 分）充裕抵車站 840 月台；備現金向司機買 RVO 一日券，務必隨身帶護照正本過德奧邊境！",
+      "title": "步行 9 分鐘抵 Salzburg Hbf 巴士總站",
+      "detail": "從 Hotel Modus 07:50 悠閒步行 8–10 分鐘即抵車站 840 月台（免等市區公車！）；備現金向司機買 RVO 一日券，務必隨身帶護照正本過德奧邊境！",
       "cost": "RVO 840 公車一日券 €12.8／人（約 NT$450，現金）",
       "meals": []
     },
@@ -2285,7 +2285,7 @@ export const HOURLY = {
     {
       "time": "07:45",
       "title": "搭公車到 Salzburg Hbf（無縫接早班車）",
-      "detail": "從 B&B Hotel Salzburg-Nord 07:45 搭 21／22 號公車（約 12 分）抵車站，無縫銜接 08:12 奧鐵或 08:15 搭 150 號公車，不必在月台白等 1 小時！",
+      "detail": "從 Hotel Modus 07:55 步行 8–10 分鐘即抵車站，無縫銜接 08:12 奧鐵或 08:15 搭 150 號公車，不必在月台白等！",
       "cost": "火車來回＋湖面站渡約 €28–35／人（約 NT$980–1,225）",
       "meals": []
     },
