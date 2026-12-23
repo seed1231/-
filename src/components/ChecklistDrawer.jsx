@@ -19,7 +19,7 @@ export const CHECKLIST_GROUPS = [
       { id: 'stay-budapest', label: '布達佩斯 The Honest Budapest（4/29–5/3 已訂 NT$12,560 ✅）', hint: 'Dohány utca 64｜走 3 分搭 M2 紅線 1 站直達 Keleti 火車站（含 5/1 勞動節）' },
       { id: 'stay-prague', label: '布拉格 B&B Hotel Prague-City（5/3–8 共 5 晚平日）', hint: '近 Florenc B/C 交會站，週一～週五平日房價更甜' },
       { id: 'stay-ck', label: '庫倫洛夫 Pension Kristian（5/8–9 共 1 晚）', hint: '全館僅 8 間雙人房，最優先鎖定！' },
-      { id: 'stay-salzburg', label: '薩爾茲堡 Hotel Modus（5/9–13 共 4 晚純平日・已選定 ✅）', hint: '選 Comfort 1st floor（台灣 2 樓）並確認日期 5/9–5/13！步行 9 分抵車站＋免費送全邦交通卡' },
+      { id: 'stay-salzburg', label: '薩爾茲堡 Hotel Modus（5/9–13 已訂 NT$14,200 ✅）', hint: 'Paracelsusstraße 12a｜步行 9 分抵車站＋免費送 Guest Mobility Ticket 全邦交通卡' },
     ],
   },
   {

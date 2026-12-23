@@ -534,14 +534,14 @@ export const GEO_PLACES = {
  },
  'stay-s1': {
  id: 'stay-s1',
- name: 'Hotel Modus（已選定 ✅）',
+ name: 'Hotel Modus（已訂 ✅）',
  en: 'Hotel Modus Salzburg',
  city: '薩爾茲堡',
  category: 'hotel',
  lat: 47.8075,
  lng: 13.0472,
  zoom: 16,
- note: '5/9 → 5/13（4 晚純平日）｜Paracelsusstraße 12a，步行 9 分抵 Salzburg Hbf、5 分到米拉貝爾花園，住宿免費送 Guest Mobility Ticket 全邦交通卡！',
+ note: '5/9 → 5/13（4 晚已訂・實付 NT$14,200！）｜Paracelsusstraße 12a，步行 9 分抵 Salzburg Hbf、5 分到米拉貝爾花園，免費送 Guest Mobility Ticket 全邦交通卡！',
  query: 'Hotel Modus Paracelsusstrasse 12a Salzburg',
  },
  'stay-s1-backup': {

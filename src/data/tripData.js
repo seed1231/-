@@ -937,12 +937,12 @@ export const STAYS = {
     ]
   },
   "S1": {
-    "name": "Hotel Modus（已選定 ✅）",
+    "name": "Hotel Modus（已訂 ✅）",
     "photo": "./images/hotels/bb_salzburg.jpg",
     "url": "https://www.booking.com/hotel/at/modus.zh-tw.html?checkin=2027-05-09&checkout=2027-05-13&group_adults=2&no_rooms=1",
     "dates": "5/9 → 5/13，4 晚（純平日！）",
     "address": "Paracelsusstraße 12a, 5020 Salzburg",
-    "price": "4 晚估約 NT$11,200（評價 8.0–8.2★｜待補實付）",
+    "price": "已訂實付 NT$14,200（4 晚・均 NT$3,550／晚｜評價 8.0–8.2★）",
     "info": "【閃過 5/6 升天節＋車站步行區！】步行 8–10 分鐘直達 Salzburg Hbf、步行 5 分鐘到米拉貝爾花園，且住宿免費附贈 Guest Mobility Ticket（全邦市區公車＋150 號公車邦內段全免費！）。⚠️ 注意無電梯，建議選 Comfort Double Room 1st floor（台灣 2 樓），採光通風佳且只需爬 1 層樓梯。",
     "city": "薩爾茲堡",
     "station": "Salzburg Hbf · 步行 8–10 分鐘",

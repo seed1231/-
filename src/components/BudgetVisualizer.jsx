@@ -58,9 +58,9 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/9–5/13',
-        name: '薩爾茲堡 S1｜Hotel Modus（4 晚純平日・已選定 ✅）',
-        fx: '雙人房估約 NT$11,200（均 NT$2,800／晚，待補實付）',
-        single: 5600,
+        name: '薩爾茲堡 S1｜Hotel Modus（4 晚純平日・已訂 ✅）',
+        fx: '雙人實付 NT$14,200（均 NT$3,550／晚）',
+        single: 7100,
         note: '步行 9 分抵車站、5 分到米拉貝爾花園｜免費附贈 Guest Mobility Ticket 全邦交通卡',
       },
       {
@@ -553,7 +553,7 @@ const OPTIONAL_BUDGETS = [
 
 /**
  * Interactive Kinetic SVG Radial Budget Sculptor + Full Itemized 22-Day Ledger
- * - Toggle Single (NT$111,906) <-> Couple (NT$223,812) with live GSAP count-up physics
+ * - Toggle Single (NT$113,406) <-> Couple (NT$226,812) with live GSAP count-up physics
  * - Click or hover any radial arc / legend row to inspect and filter detailed line items
  */
 export function BudgetVisualizer({ reducedMotion }) {
