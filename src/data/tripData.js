@@ -822,7 +822,7 @@ export const DAYS = [
 export const STAYS = {
   "V1": {
     "name": "smartments Wien Hauptbahnhof - Serviced Apartments（已訂 ✅）",
-    "photo": "./images/hotels/bb_vienna.jpg",
+    "photo": "./images/hotels/smartments_vienna.jpg",
     "url": "https://www.booking.com/hotel/at/smartments-wien-hauptbahnhof.zh-tw.html",
     "dates": "4/26 → 4/29，3 晚",
     "address": "Gertrude-Fröhlich-Sandner-Straße 15, 1100 Wien",
@@ -851,7 +851,7 @@ export const STAYS = {
   },
   "B1": {
     "name": "The Honest Budapest by chic&basic（已訂 ✅）",
-    "photo": "./images/hotels/bb_budapest.jpg",
+    "photo": "./images/hotels/honest_budapest.jpg",
     "url": "https://www.booking.com/hotel/hu/the-honest-budapest.zh-tw.html",
     "dates": "4/29 → 5/3，4 晚",
     "address": "Dohány utca 64, 1074 Budapest",
@@ -909,7 +909,7 @@ export const STAYS = {
   },
   "C1": {
     "name": "Pension Faber（已訂 ✅）",
-    "photo": "./images/hotels/pension_kristian.jpg",
+    "photo": "./images/hotels/pension_faber.jpg",
     "url": "https://www.booking.com/hotel/cz/pension-faber.html",
     "dates": "5/8 → 5/9，1 晚",
     "address": "Latrán 38, 381 01 Český Krumlov",
@@ -934,7 +934,7 @@ export const STAYS = {
   },
   "S1": {
     "name": "Hotel Modus（已訂 ✅）",
-    "photo": "./images/hotels/bb_salzburg.jpg",
+    "photo": "./images/hotels/hotel_modus.jpg",
     "url": "https://www.booking.com/hotel/at/modus.zh-tw.html?checkin=2027-05-09&checkout=2027-05-13&group_adults=2&no_rooms=1",
     "dates": "5/9 → 5/13，4 晚（純平日！）",
     "address": "Paracelsusstraße 12a, 5020 Salzburg",
@@ -1268,7 +1268,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/krumlov_depo.jpg",
     "url": "https://www.depokrumlov.cz/en/",
     "when": "5/8 週六晚餐 · 約 NT$630–910",
-    "info": "【4.3★ · 寬敞釀酒廠餐館 · 下城堡順路】從城堡與斗篷橋下山走回 Pension Kristian 的必經路上！前身是釀酒廠倉庫、空間寬敞少排隊，新鮮槽裝皮爾森生啤配燉牛頰超讚，飯後走 5 分鐘回民宿。",
+    "info": "【4.3★ · 寬敞釀酒廠餐館 · 離民宿走 3 分】從城堡與斗篷橋下山走回 Pension Faber（Latrán 38）只要 3 分鐘！前身是釀酒廠倉庫、空間寬敞少排隊，新鮮槽裝皮爾森生啤配燉牛頰超讚。",
     "dishes": [
       {
         "name": "Hovězí líčka（紅酒慢燉嫩牛頰）",

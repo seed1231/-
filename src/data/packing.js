@@ -299,7 +299,7 @@ export const ALL_PACKING_ITEMS = PACKING_GROUPS.flatMap((g) =>
 export const PACKING_MEMO_TEMPLATES = [
   {
     label: '＋ 訂房與航班代號',
-    text: '【航班＆住宿備忘】\n・長榮去程 BR65 訂位代號：\n・維也納 B&B 確認號：\n・布達佩斯 B&B 確認號：\n・薩爾茲堡 B&B 確認號：\n・CK Pension Kristian 確認號：\n・布拉格 B&B 確認號：',
+    text: '【航班＆住宿備忘】\n・長榮去程 BR65 訂位代號：\n・維也納 V1 smartments（4/26–29）確認號：\n・布達佩斯 B1 The Honest（4/29–5/3）確認號：\n・布拉格 P1（5/3–5/8）確認號：\n・CK C1 Pension Faber（5/8–5/9）確認號：\n・薩爾茲堡 S1 Hotel Modus（5/9–5/13）確認號：\n・維也納 V2（5/13–5/15）確認號：',
   },
   {
     label: '＋ 親友代買清單',
