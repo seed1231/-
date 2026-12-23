@@ -17,40 +17,40 @@ export const CHECKLIST_GROUPS = [
     items: [
       { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 NT$8,065 ✅）＆ V2 B&B Wien-Hbf（5/13–15）', hint: 'V1 已訂（實付 NT$8,065＋現場稅 €9.98），出發前確認自助入住密碼／Hotelbird App；V2 待訂' },
       { id: 'stay-budapest', label: '布達佩斯 The Honest Budapest（4/29–5/3 已訂 NT$12,560 ✅）', hint: 'Dohány utca 64｜走 3 分搭 M2 紅線 1 站直達 Keleti 火車站（含 5/1 勞動節）' },
-      { id: 'stay-salzburg', label: '薩爾茲堡 B&B Hotel Salzburg-Nord（5/3–7 共 4 晚）', hint: '含 5/6 升天節連假建議早訂' },
-      { id: 'stay-ck', label: '庫倫洛夫 Pension Kristian（5/7–8 共 1 晚）', hint: '全館僅 8 間雙人房，最優先鎖定！' },
-      { id: 'stay-prague', label: '布拉格 B&B Hotel Prague-City（5/8–13 共 5 晚）', hint: '近 Florenc B/C 交會站' },
+      { id: 'stay-prague', label: '布拉格 B&B Hotel Prague-City（5/3–8 共 5 晚平日）', hint: '近 Florenc B/C 交會站，週一～週五平日房價更甜' },
+      { id: 'stay-ck', label: '庫倫洛夫 Pension Kristian（5/8–9 共 1 晚）', hint: '全館僅 8 間雙人房，最優先鎖定！' },
+      { id: 'stay-salzburg', label: '薩爾茲堡 B&B Salzburg-Nord 或車站旁（5/9–13 共 4 晚純平日！）', hint: '完美閃過 5/6 升天節大降價！住宿再送免費 Guest Mobility Ticket 全邦交通卡' },
     ],
   },
   {
     stage: '階段 2 · 出發前 60–90 天搶跨國早鳥火車＆音樂會',
     items: [
       { id: 'train-vie-bud', label: 'ÖBB 早鳥：4/29 維也納 → 布達佩斯（09:40）', hint: '約 €15–29／人' },
-      { id: 'train-bud-szg', label: 'ÖBB 早鳥：5/3 布達佩斯 → 薩爾茲堡（08:40）', hint: '約 €29–39／人' },
-      { id: 'train-prg-vie', label: 'ČD 早鳥：5/13 布拉格 → 維也納（08:36）', hint: '約 €19–29／人' },
+      { id: 'train-bud-szg', label: 'ČD / MÁV 早鳥：5/3 布達佩斯西站 → 布拉格（09:30 直達）', hint: 'EC 278 免轉車，約 €20–32／人' },
+      { id: 'train-prg-vie', label: 'ÖBB / Westbahn 早鳥：5/13 薩爾茲堡 → 維也納（09:07 直達）', hint: '僅 2h 25m，約 €19–29／人' },
       { id: 'ticket-musikverein', label: '2027/2 月搶 4/28 維也納金色大廳正規場坐票＆確認 ETIAS', hint: 'musikverein.at（€35–55／U30 €20）；並至歐盟官網確認 2027 Q2 ETIAS（€20）是否已開辦' },
     ],
   },
   {
     stage: '階段 3 · 出發前 2–4 週預訂場次、餐廳、旅拍與巴士',
     items: [
-      { id: 'ticket-saltmine', label: '5/4 鹽礦 15:00 門票＆4/30 布達佩斯歌劇院 16:30 導覽票', hint: '鹽礦 €24.5 官網先訂；布達佩斯歌劇院 OperaTour（opera.hu）16:30 英文導覽含現場演唱！' },
-      { id: 'bus-ck-shuttle', label: '5/7 薩爾茲堡 → 庫倫洛夫 Bean Shuttle 接駁', hint: '填 B&B Salzburg-Nord 上車、Masná 134 下車' },
-      { id: 'bus-ck-prg', label: '5/8 國定假日 CK → 布拉格 RegioJet 巴士座位', hint: '5/8 捷克解放日極熱門務必提早訂' },
+      { id: 'ticket-saltmine', label: '5/10 鹽礦 15:00 門票＆4/30 布達佩斯歌劇院 16:30 導覽票', hint: '鹽礦 €24.5 官網先訂；布達佩斯歌劇院 OperaTour（opera.hu）16:30 英文導覽含現場演唱！' },
+      { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK RegioJet 巴士座位（09:00）', hint: '5/8 捷克解放日極熱門務必提前 3–4 週訂座' },
+      { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → 薩爾茲堡 Bean Shuttle 接駁（09:00）', hint: '填 Masná 134 上車、薩爾茲堡飯店門口下車' },
       {
         id: 'book-restaurants',
         label: '線上訂位順路米其林＆人氣名店（皆好訂）',
-        hint: "4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆Két Szerecsen、5/2 Hungarikum（提前 3–4 週！）＆94' Konyha、5/7 地窖 Šatlava、5/10 Kuchyň、5/11 Sugo、5/12 帝國咖啡廳、5/13 Meixners",
+        hint: "4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆Két Szerecsen、5/2 Hungarikum（提前 3–4 週！）＆94' Konyha、5/5 Kuchyň、5/6 Sugo、5/7 帝國咖啡廳、5/8 Depo／Šatlava、5/13 Meixners",
       },
-      { id: 'book-photoshoot', label: '預約 5/9（或 5/11）布拉格清晨 06:15 旅拍攝影師', hint: '查理大橋＋小城 2h 黃金空景；清晨 8–13°C 備風衣與平底鞋' },
+      { id: 'book-photoshoot', label: '預約 5/4（週二純平日）布拉格清晨 06:15 旅拍攝影師', hint: '查理大橋＋小城 2h 黃金空景（平日人更少）；清晨 8–13°C 備風衣與平底鞋' },
     ],
   },
   {
     stage: '階段 4 · 出發前 1 週必備 App、交通確認與隨身清單',
     items: [
-      { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（100% 純大眾運輸免 Bolt）；5/4 跨境德國務必帶護照正本！' },
-      { id: 'prep-noodles', label: '5 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋摺疊碗＋10 包純粉包袋麵', hint: 'B&B 房內多無熱水壺；2 人 5 晚共 10 包袋麵最省行李空間，歐盟禁攜含真實肉塊泡麵！' },
-      { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 瓦豪 DDSG 船票＆5/6 聖沃夫岡假日公車表', hint: '5/14–15 遇歐洲聖靈降臨節連假（Pfingsten），船票務必預購、5/15 提早 07:20 退房搭 07:45 Railjet 赴 T3' },
+      { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（100% 純大眾運輸免 Bolt）；5/10 跨境德國務必帶護照正本！' },
+      { id: 'prep-noodles', label: '5 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋摺疊碗＋10 包純粉包袋麵', hint: 'V1 smartments 房內有廚房，其餘多無熱水壺；2 人 5 晚共 10 包袋麵最省行李空間，歐盟禁攜含真實肉塊泡麵！' },
+      { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 瓦豪 DDSG 船票＆5/9 領薩爾茲堡免費交通卡', hint: '5/14–15 遇歐洲聖靈降臨節連假（Pfingsten），船票務必預購、5/15 提早 07:20 退房搭 07:45 Railjet 赴 T3' },
     ],
   },
 ];

@@ -199,7 +199,7 @@ export const PACKING_GROUPS = [
       },
       {
         id: 'pack-photoshoot',
-        name: '5/9 布拉格清晨旅拍造型穿搭＋好脫穿保暖披肩',
+        name: '5/4 布拉格清晨旅拍造型穿搭＋好脫穿保暖披肩',
         carry: '託運',
         priority: '行程專屬',
         note: '搭配查理大橋晨光色調，拍攝空檔披上保暖不著涼。',
@@ -251,7 +251,7 @@ export const PACKING_GROUPS = [
         name: '常備藥（感冒退燒、止痛、腸胃藥、暈船藥、OK 繃、休足時間）',
         carry: '隨身',
         priority: '必帶',
-        note: '涵蓋 5/4 國王湖船、5/6 聖沃夫岡船、5/14 瓦豪船防暈與每天舒緩雙腳。',
+        note: '涵蓋 5/10 國王湖船、5/12 聖沃夫岡船、5/14 瓦豪船防暈與每天舒緩雙腳。',
       },
       {
         id: 'pack-laundry',

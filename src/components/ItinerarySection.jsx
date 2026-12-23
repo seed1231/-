@@ -121,8 +121,8 @@ export function ItinerarySection({
     }
   );
 
-  const isAltSalzburg = tripState.alternate && activeBodyIndex === 9;
-  const isKarlovyVary = Boolean(tripState.karlovyVary) && activeBodyIndex === 17;
+  const isAltSalzburg = tripState.alternate && activeBodyIndex === 15;
+  const isKarlovyVary = Boolean(tripState.karlovyVary) && activeBodyIndex === 12;
 
   const dayMapPlaces = useMemo(() => {
     const ids = isAltSalzburg
@@ -174,12 +174,12 @@ export function ItinerarySection({
     : isKarlovyVary
       ? KARLOVY_VARY_BLOCKS
       : activeDay.blocks;
-  if (tripState.swapped && (dayIndex === 10 || dayIndex === 11)) {
+  if (tripState.swapped && (dayIndex === 16 || dayIndex === 17)) {
     refBlocks = refBlocks.map((b) => ({
       ...b,
       text: b.text.replace(
-        '5/5 較差、5/6 較晴時，按網頁「交換 5/5、5/6」。交換前核對 5/6 假日的火車、船班及營業時間，餐廳訂位另外調整。',
-        '已交換 5/5 與 5/6；請再確認餐廳訂位日期。'
+        '5/11 較差、5/12 較晴時，按網頁「交換 5/11、5/12」。',
+        '已交換 5/11 與 5/12；請再確認餐廳訂位日期。'
       ),
     }));
   }
@@ -295,8 +295,8 @@ export function ItinerarySection({
             </p>
           </section>
 
-          {/* Weather Swap Callout on 5/5 & 5/6 */}
-          {(dayIndex === 10 || dayIndex === 11) && (
+          {/* Weather Swap Callout on 5/11 & 5/12 */}
+          {(dayIndex === 16 || dayIndex === 17) && (
             <div className="weather-notice day-animate" role="region" aria-label="哈修塔特天氣換日設定">
               <div className="weather-notice-copy">
                 <strong>
@@ -304,25 +304,25 @@ export function ItinerarySection({
                 </strong>
                 <p>
                   {tripState.swapped
-                    ? '已互換 5/5 與 5/6；新日期的船班與火車仍需核對。'
-                    : '若 5/5 天氣較差、5/6 較晴，可一鍵互換兩日行程。'}
+                    ? '已互換 5/11 與 5/12；新日期的船班與火車仍需核對。'
+                    : '若 5/11 天氣較差、5/12 較晴，可一鍵互換兩日行程（兩日皆純平日！）。'}
                 </p>
               </div>
               <button type="button" className="btn-secondary" onClick={onToggleSwap}>
                 <ArrowsLeftRight size={15} weight="regular" aria-hidden="true" />
-                <span>{tripState.swapped ? '復原換日' : '交換 5/5 與 5/6'}</span>
+                <span>{tripState.swapped ? '復原換日' : '交換 5/11 與 5/12'}</span>
               </button>
             </div>
           )}
 
-          {/* Optional 5/12 Karlovy Vary Spa Town Switcher */}
-          {activeBodyIndex === 17 && (
-            <div className="weather-notice day-animate" role="region" aria-label="5/12 行程方案切換">
+          {/* Optional 5/7 Karlovy Vary Spa Town Switcher */}
+          {activeBodyIndex === 12 && (
+            <div className="weather-notice day-animate" role="region" aria-label="5/7 行程方案切換">
               <div className="weather-notice-copy">
                 <strong>
                   {isKarlovyVary
                     ? '目前選擇：卡羅維瓦利溫泉小鎮一日遊'
-                    : '5/12 可選加碼：卡羅維瓦利溫泉小鎮一日遊'}
+                    : '5/7 可選加碼：卡羅維瓦利溫泉小鎮一日遊'}
                 </strong>
                 <p>
                   {isKarlovyVary

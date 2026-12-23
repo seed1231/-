@@ -1,4 +1,3 @@
-// Complete 22-day Central Europe 2027 itinerary dataset
 export const DAYS = [
   {
     "id": "2027-04-25",
@@ -290,44 +289,260 @@ export const DAYS = [
     "id": "2027-05-03",
     "day": "5/3",
     "weekday": "一",
-    "title": "布達佩斯 → 薩爾茲堡（優化舒適出發）",
-    "city": "薩爾茲堡",
-    "stay": "S1",
+    "title": "布達佩斯 → 布拉格（EC 直達免轉車）、萊特納公園五橋夕陽",
+    "city": "布拉格",
+    "stay": "P1",
     "blocks": [
       {
-        "text": "【導遊優化班次｜M2 一站直達超輕鬆】避開 05:30 疲勞早起，**07:50** 從 The Honest Budapest 退房，走 3 分到 Blaha Lujza tér 搭 **M2 紅線僅 1 站（2 分鐘！）直達 Budapest-Keleti 火車站**（約 **08:05** 從容進站！）。搭 **08:40 → 14:03** 往 Salzburg Hbf（約 **5 小時 23 分**）。",
-        "sources": []
-      },
-      {
-        "text": "**14:15** 從 Salzburg Hbf 搭 **21 號公車約 12 分**直達超值高分飯店 **B&B Hotel Salzburg-Nord** 辦理入住放行李！**15:30–17:30** 搭車回市區漫步米拉貝爾花園與薩爾察赫河岸，**18:00** 沿河步行 10 分抵 2,400 席的百年修道院啤酒大廳 **Augustiner Bräustübl（S-R1）**吃烤豬腳配木桶生啤！",
+        "text": "【反轉神路線｜完美閃過 5/6 奧地利升天節！】**08:40** 從 The Honest Budapest 從容退房，門口搭 **4/6 號電車 4 站（8 分鐘直達）**抵 **Budapest-Nyugati（布達佩斯西站）**。搭 **09:30 → 16:23** 跨國直達列車 **EC 278 Metropolitan** 直抵 **Praha hl.n.（布拉格主站）**（6h 53m 一車到底免轉車；亦可視體力選 07:30 班次）。",
         "sources": [
           {
-            "name": "布達佩斯往薩爾茲堡班表",
-            "url": "https://www.seat61.com/international-trains/trains-from-Budapest.htm#Budapest_to_Salzburg"
+            "name": "布達佩斯往布拉格直達列車",
+            "url": "https://www.seat61.com/trains-and-routes/prague-to-budapest-by-train.htm"
           },
           {
-            "name": "ÖBB 奧地利國鐵",
-            "url": "https://fahrplan.oebb.at/"
+            "name": "捷克國鐵 ČD 早鳥購票",
+            "url": "https://www.cd.cz/en/"
+          },
+          {
+            "name": "布拉格 PID 交通",
+            "url": "https://pid.cz/en/"
           }
         ]
+      },
+      {
+        "text": "抵 Praha hl.n. 以 **PID Lítačka App** 買 72h 交通票，搭 **地鐵 C 線 1 站（3 分鐘）至 Florenc 站**，步行 3 分鐘抵 **B&B Hotel Prague-City** 放行李！**17:15** 搭電車赴開闊的**萊特納公園（Letná Park）**俯瞰五橋金色夕陽全景。**18:45** 下山進老城吃 4.6★ 現煮正統捷克餐酒館 **Lokál Dlouhááá（P-R1）**，飯後步行 8 分鐘回飯店！",
+        "sources": []
       }
     ],
     "summary": [
-      "08:40–14:03",
-      "Budapest-Keleti → Salzburg Hbf",
-      "優化舒適出發 5h 23m｜抵達剛好直接入住，免 05:30 早起",
+      "09:30–16:23",
+      "Budapest-Nyugati → Praha hl.n.",
+      "直達 6h 53m 免轉車｜週一抵布拉格看萊特納五橋夕陽＆Lokál 晚餐",
       "期間班表參考"
     ],
-    "source": "https://fahrplan.oebb.at/",
+    "source": "https://www.cd.cz/en/",
     "meals": [
-      "S-R1"
+      "P-R1"
     ]
   },
   {
     "id": "2027-05-04",
     "day": "5/4",
     "weekday": "二",
-    "title": "德國國王湖＆貝希特斯加登百年鹽礦",
+    "title": "布拉格清晨旅拍（查理大橋）、華倫斯坦花園",
+    "city": "布拉格",
+    "stay": "P1",
+    "blocks": [
+      {
+        "text": "【⭐ 主力布拉格清晨旅拍黃金場】**06:15–08:15** 與攝影師會合（週二純平日清晨人潮比週末更少！），2 小時連拍 **無人查理大橋＋晨霧伏爾塔瓦河＋小城橋塔＋坎帕島巴洛克巷弄**（提醒：5 月清晨 8–13°C 帶好穿脫風衣，石板路先穿平底鞋到點再換鞋）！拍完輕鬆換裝續逛小城與華倫斯坦花園！",
+        "sources": []
+      },
+      {
+        "text": "**10:30–16:30** 逛完清幽的**華倫斯坦花園（賞白孔雀與鐘乳石牆）**與小城午餐後，午後持 72h 交通卡免費搭**已於 2026/9 全新重開的玻璃車頂佩特任山纜車**直上**佩特任山山坡公園與玫瑰園俯瞰全城紅瓦全景**。**17:30** 下山錯峰直奔傳奇肉舖食堂 **Kantýna（P-R2）**大口吃肉！",
+        "sources": []
+      }
+    ],
+    "summary": [
+      "06:15",
+      "布拉格清晨黃金旅拍（查理大橋＆小城）",
+      "06:15–08:15 查理大橋旅拍＋華倫斯坦花園＋佩特任山全景＋Kantýna 晚餐",
+      "規劃時間"
+    ],
+    "source": null,
+    "meals": [
+      "EX-P1",
+      "P-R2"
+    ]
+  },
+  {
+    "id": "2027-05-05",
+    "day": "5/5",
+    "weekday": "三",
+    "title": "布拉格城堡",
+    "city": "布拉格",
+    "stay": "P1",
+    "blocks": [
+      {
+        "text": "**08:30** 從飯店周邊搭電車或地鐵至 Malostranská 轉 **22 號電車**直達 **Pražský hrad**（含步行約 **25–35 分鐘**），下車步行 5 分鐘進城堡入口。",
+        "sources": []
+      },
+      {
+        "text": "**09:30–12:45** 聖維特大教堂、舊皇宮、黃金巷，按開放與排隊微調。**13:00** 步行 3 分鐘至城堡大門廣場旁 4.6★ 景觀名店 **Kuchyň（P-R3，米其林指南入選）**，在俯瞰紅屋頂海的露台享現煮宮廷捷克熱菜；餐後步行 2 分鐘順訪「世界最美星巴克之一」**布拉格城堡星巴克**（點杯果茶／熱可可／抹茶於百年石牆露台拍百塔全景）。**14:45–16:30** 由小城區慢慢下山散步回飯店休息，**17:45** 走路 2–3 分到飯店旁 **BILLA / Albert 超市（Florenc，開至 21:00）**採買捷克切達／煙燻起司、熟食烤雞腿、藍莓小番茄與冰涼 Pilsner／Kofola，**18:30** 回飯店吃泡麵加菜大餐（泡麵夜 3/5），充電後輕鬆賞跳舞的房子河岸夜景！",
+        "sources": [
+          {
+            "name": "城堡交通與入場",
+            "url": "https://www.hrad.cz/en/prague-castle-for-visitors/how-to-get-to-castle"
+          },
+          {
+            "name": "春季開放時間",
+            "url": "https://www.hrad.cz/en/prague-castle-for-visitors/opening-hours"
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "08:30",
+      "布拉格市中心 → 布拉格城堡",
+      "搭 22 號電車約 25–35 分｜中午吃城堡露台名店 Kuchyň・晚間飯店泡麵",
+      "規劃時間"
+    ],
+    "source": null,
+    "meals": [
+      "P-R3"
+    ]
+  },
+  {
+    "id": "2027-05-06",
+    "day": "5/6",
+    "weekday": "四",
+    "title": "高堡、布拉格街拍",
+    "city": "布拉格",
+    "stay": "P1",
+    "blocks": [
+      {
+        "text": "**09:30** 從飯店步行 3 分鐘至 **Florenc 地鐵站，搭 C 線直達 Vyšehrad（免轉車！）**，出站走 10 分鐘即達高堡（全程僅約 **20–25 分鐘**）。**10:15–12:30** 漫步高堡城牆與河景。",
+        "sources": []
+      },
+      {
+        "text": "**13:00–17:15** 搭 C 線回市中心，順路吃老城平價米其林必比登 **Alma Prague（P-R4，週四午間主餐約 NT$450–630、吧台現場位）**！午後欣賞**國家博物館外觀與瓦茨拉夫廣場**，再趁週四平日（捷克不放升天節，商店餐廳全開！）悠閒逛**老城廣場、整點看天文鐘**與猶太區街景。**18:00** 搭電車 7 分赴 Karlín 區（離飯店僅 1 站！）吃 4.7★ 米其林必比登 **Sugo Pasta Bar** 義大利主廚現擀手工鮮義大利麵，餐後散步 10 分回飯店！",
+        "sources": [
+          {
+            "name": "PID",
+            "url": "https://pid.cz/en/"
+          },
+          {
+            "name": "捷克國家博物館",
+            "url": "https://www.nm.cz/en"
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "09:30",
+      "布拉格市中心 → 高堡",
+      "Florenc 搭 C 線直達免轉車，約 20–25 分",
+      "規劃時間"
+    ],
+    "source": null,
+    "meals": [
+      "P-R4",
+      "mich-p-sugo"
+    ]
+  },
+  {
+    "id": "2027-05-07",
+    "day": "5/7",
+    "weekday": "五",
+    "title": "新世界秘境巷、火藥塔＆帝國咖啡廳告別晚餐",
+    "city": "布拉格",
+    "stay": "P1",
+    "blocks": [
+      {
+        "text": "**09:30** 搭 22 號電車上山，漫步幾乎零團客的彩色童話秘境巷**新世界（Nový Svět）**與城堡北側鹿護城河步道。**12:30** 搭電車 12 分赴 Smíchov 吃米其林必比登 **PHO 100** 現磨鮮米牛肉河粉（連吃多日歐餐後超解膩！亦可點上方按鈕切換成**卡羅維瓦利溫泉小鎮一日遊**，從 B&B 走 3 分即到 Florenc 巴士站超方便！）。",
+        "sources": []
+      },
+      {
+        "text": "**14:00–17:00** 欣賞**火藥塔與市民會館**新藝術外觀，從容於老城買齊伴手禮（菠丹妮、曼菲蘿、溫泉餅與水晶）。**18:00** 步行 3 分鐘抵百年馬賽克殿堂 **帝國咖啡廳（Café Imperial，米其林推薦，週五晚熱門務必提前 2–3 週官網訂位！）** 吃慢燉小牛頰＆蒔蘿濃湯告別晚餐，餐後走 **6 分鐘** 就回飯店收行李迎明早 09:00 RegioJet 巴士往庫倫洛夫！",
+        "sources": []
+      }
+    ],
+    "summary": [
+      "09:30",
+      "B&B Prague-City → 新世界秘境巷（或一鍵切卡羅維瓦利）",
+      "新世界秘境巷＋火藥塔採買＋18:00 帝國咖啡廳告別晚餐（走 6 分回飯店）",
+      "規劃時間"
+    ],
+    "source": null,
+    "meals": [
+      "mich-p-pho100",
+      "mich-p-imperial"
+    ]
+  },
+  {
+    "id": "2027-05-08",
+    "day": "5/8",
+    "weekday": "六",
+    "title": "布拉格 → 庫倫洛夫（RegioJet 2h 45m）、童話城堡＆護城熊",
+    "city": "庫倫洛夫",
+    "stay": "C1",
+    "blocks": [
+      {
+        "text": "**5/8 為週六＋捷克國定解放日（Den vítězství）**，假日巴士極熱門請**提前 3–4 週訂 RegioJet 座位**！**08:15** 從 B&B Prague-City 退房，走 3 分至 Florenc 搭 **地鐵 B 線免轉車（12 分鐘）至 Anděl / Na Knížecí**，搭 **09:00 → 11:45** RegioJet 直達 **Český Krumlov, AN**（約 **2 小時 45 分**）。",
+        "sources": [
+          {
+            "name": "RegioJet 訂票",
+            "url": "https://regiojet.com/"
+          },
+          {
+            "name": "庫倫洛夫城堡",
+            "url": "https://www.zamek-ceskykrumlov.cz/en/plan-your-visit/opening-hours"
+          }
+        ]
+      },
+      {
+        "text": "**12:10** 抵 Google 4.9★ 高分民宿 **Pension Kristian** 寄放行李並於老城午餐。**14:00–17:00** 上城堡探訪百年**護城熊坑**、彩繪塔外景、城堡庭院、斗篷橋與老城廣場（可順手兩人合吃一支熱騰騰煙囪捲 Trdelník），石板路步行抓 10–25 分鐘一段。**18:15** 下山順路於超寬敞釀酒廠餐館 **Restaurace Depo（C-R1）**吃捷克燉牛頰配槽裝生啤，餐後散步 5 分鐘回民宿。",
+        "sources": []
+      }
+    ],
+    "summary": [
+      "09:00–11:45",
+      "Praha, Na Knížecí → Český Krumlov, AN",
+      "RegioJet 2h 45m（5/8 國定假日務必提早訂座）｜午後逛城堡護城熊＆斗篷橋",
+      "期間班表參考"
+    ],
+    "source": "https://regiojet.com/",
+    "meals": [
+      "EX-C1",
+      "C-R1"
+    ]
+  },
+  {
+    "id": "2027-05-09",
+    "day": "5/9",
+    "weekday": "日",
+    "title": "庫倫洛夫清晨空景 → 薩爾茲堡、米拉貝爾花園＆修道院啤酒廳",
+    "city": "薩爾茲堡",
+    "stay": "S1",
+    "blocks": [
+      {
+        "text": "【純平日薩爾茲堡起點｜完美避開 5/6 升天節！】**07:00–08:30** 趁團客抵達前獨享庫倫洛夫清晨無人童話街景。**09:00** 於民宿旁（Masná 134）搭共乘接駁小巴 **Bean Shuttle／CK Shuttle**（免開車直達約 **2.5–3 小時**），約 **12:00** 抵薩爾茲堡飯店辦理入住並領取 **免費 Guest Mobility Ticket 全邦交通卡**（市區公車＋150 號公車邦內段全免費！）。",
+        "sources": [
+          {
+            "name": "Bean Shuttle 官網",
+            "url": "https://www.beanshuttle.com/en/timetable/"
+          },
+          {
+            "name": "CK Shuttle 官網",
+            "url": "https://www.ckshuttle.cz/transports/transfer-from-cesky-krumlov-to-salzburg/"
+          },
+          {
+            "name": "薩爾茲堡免費 Guest Mobility Ticket",
+            "url": "https://www.guestmobilityticket.at/en/"
+          }
+        ]
+      },
+      {
+        "text": "**14:30–17:30** 週日午後悠閒漫步**米拉貝爾花園**與薩爾察赫河岸（註：週日奧地利一般商店休市，購物已排在 5/12 週三平日全開！如需補水可去 Salzburg Hbf 站內 SPAR 超市照常營業至 23:00）。**17:45** 沿河步行 10 分抵 2,400 席百年修道院啤酒大廳 **Augustiner Bräustübl（S-R1，週日 15:00 起營業）**大啖脆皮烤豬腳配木桶生啤！",
+        "sources": []
+      }
+    ],
+    "summary": [
+      "09:00–12:00",
+      "庫倫洛夫 → 薩爾茲堡（點對點接駁）",
+      "07:00 獨享 CK 清晨空景｜搭 Bean Shuttle 直達薩爾茲堡＋修道院啤酒大廳",
+      "一般班表參考"
+    ],
+    "source": "https://www.beanshuttle.com/en/timetable/",
+    "meals": [
+      "S-R1"
+    ]
+  },
+  {
+    "id": "2027-05-10",
+    "day": "5/10",
+    "weekday": "一",
+    "title": "德國國王湖＆貝希特斯加登百年鹽礦（週一純平日）",
     "city": "國王湖",
     "stay": "S1",
     "blocks": [
@@ -366,15 +581,15 @@ export const DAYS = [
     ]
   },
   {
-    "id": "2027-05-05",
-    "day": "5/5",
-    "weekday": "三",
-    "title": "哈修塔特往返（平日優先）",
+    "id": "2027-05-11",
+    "day": "5/11",
+    "weekday": "二",
+    "title": "哈修塔特往返（週二純平日・Zauner 湖魚開門）",
     "city": "哈修塔特",
     "stay": "S1",
     "blocks": [
       {
-        "text": "【平日避人潮建議】隔天 5/6 為奧地利基督升天節國定假日，**強烈建議維持 5/5 平日走訪哈修塔特**！**07:30–08:30** 從 **Salzburg Hbf** 選其一：① **火車＋站渡**：經 Attnang-Puchheim 轉 Salzkammergutbahn 至 Hallstatt Bahnhof 再搭渡船（單程 2.5–3.25 小時，轉乘留 20 分以上）；② **新手最順風景線**：搭 **150 號公車**經湖區至 Bad Ischl 轉火車或 542／543 公車直達村口 Lahn。",
+        "text": "【週二純平日黃金日】避開週末人海，且百年湖魚名店 **Gasthof Zauner 逢週日一公休、週二起正常營業**，安排在 5/11 週二剛剛好！**07:30–08:30** 從 **Salzburg Hbf** 選其一：① **火車＋站渡**：經 Attnang-Puchheim 轉 Salzkammergutbahn 至 Hallstatt Bahnhof 再搭渡船（單程 2.5–3.25 小時，轉乘留 20 分以上）；② **新手最順風景線**：搭 **150 號公車**經湖區至 Bad Ischl 轉火車或 542／543 公車直達村口 Lahn。",
         "sources": []
       },
       {
@@ -382,7 +597,7 @@ export const DAYS = [
         "sources": []
       },
       {
-        "text": "**16:00–17:00** 離村返程，鎖定「回船＋火車」或「Hallstatt Lahn 公車經 Bad Ischl」完整班次，回船務必早於火車發車至少 15 分鐘靠岸，目標 **19:15** 返抵 Salzburg Hbf，直接在站內 **SPAR 超市（開至 23:00）**採買熟食烤豬肉片、彩色水煮蛋、煙燻起司沙拉與當地 Stiegl 啤酒，**19:45** 回飯店配熱湯泡麵（泡麵夜 3/5）最省事！",
+        "text": "**16:00–17:00** 離村返程，鎖定「回船＋火車」或「Hallstatt Lahn 公車經 Bad Ischl」完整班次，回船務必早於火車發車至少 15 分鐘靠岸，目標 **19:15** 返抵 Salzburg Hbf，直接在站內 **SPAR 超市（開至 23:00）**採買熟食烤豬肉片、彩色水煮蛋、煙燻起司沙拉與當地 Stiegl 啤酒，**19:45** 回飯店配熱湯泡麵（泡麵夜 4/5）最省事！",
         "sources": [
           {
             "name": "哈修塔特湖渡船時刻",
@@ -402,7 +617,7 @@ export const DAYS = [
     "summary": [
       "07:30–08:30",
       "薩爾茲堡 ↔ 哈修塔特",
-      "平日優先避開 5/6 假日人潮｜火車＋渡船或 150 號公車轉乘",
+      "週二純平日避開人潮＆完美銜接 Zauner 開門｜火車＋渡船或 150 號公車轉乘",
       "待查班次"
     ],
     "source": "https://hallstattschifffahrt.at/",
@@ -411,19 +626,19 @@ export const DAYS = [
     ]
   },
   {
-    "id": "2027-05-06",
-    "day": "5/6",
-    "weekday": "四",
-    "title": "薩爾茲堡要塞早場＆聖沃夫岡湖畔半日遊（升天節）",
+    "id": "2027-05-12",
+    "day": "5/12",
+    "weekday": "三",
+    "title": "薩爾茲堡要塞早場、糧食街採買全開＆聖沃夫岡湖畔",
     "city": "薩爾茲堡",
     "stay": "S1",
     "blocks": [
       {
-        "text": "【國定假日避人潮＆德語區休市提醒】**5/6 為奧地利基督升天節（比照週日）**，依德語區法規，糧食街百貨、藥妝與一般超市**全面休市**！伴手禮務必趁 5/4–5/5 平日買齊；若當天需買水或日用品，可於 **Salzburg Hbf 站內 SPAR 超市（國定假日照常開 06:00–23:00）**補貨。**08:30** 出門搶搭 **09:00 首班要塞纜車**避開團客！",
+        "text": "【純平日商店全開！零休市雷點】反轉路線改在 **5/12（週三平日）**，糧食街百貨、莫札特巧克力總店（Fürst）與伴手禮店**100% 正常營業**，公車也跑班次最密的平日班表！**08:30** 持飯店附贈的 **Guest Mobility Ticket** 免費搭車搶搭 **09:00 首班要塞纜車**避開團客！",
         "sources": []
       },
       {
-        "text": "**11:15** 下山順逛薩爾茲堡大教堂、聖彼得墓園與糧食街，**11:45** 吃 4.9★ 百年 **Balkan Grill Walter（S-R2）**Bosna 烤腸堡（只收歐元現金）。**13:00** 避開假日老城休市，改從 Mirabellplatz／Salzburg Hbf 搭 **150 號公車至 St. Gilgen 轉沃夫岡湖渡船**前進童話湖畔小鎮 **聖沃夫岡（St. Wolfgang）**！午後漫步紅色**白馬飯店（Im Weißen Rössl）**湖岸、聖沃夫岡朝聖教堂與木屋花街（若要搭夏夫堡登山火車請提前官網訂位）。**【假日防卡關】升天節公車跑假日減班表，務必提早於 16:45–17:00 搭 546 轉 150 返薩爾茲堡**晚餐＆收行李！",
+        "text": "**11:15** 下山順逛薩爾茲堡大教堂、聖彼得墓園與**糧食街採買莫札特巧克力**，**11:45** 吃 4.9★ 百年 **Balkan Grill Walter（S-R2）**Bosna 烤腸堡（只收歐元現金）。**13:00** 從 Mirabellplatz／Salzburg Hbf 持免費交通卡搭 **150 號公車至 St. Gilgen 轉沃夫岡湖渡船**前進童話湖畔小鎮 **聖沃夫岡（St. Wolfgang）**！午後漫步紅色**白馬飯店（Im Weißen Rössl）**湖岸、聖沃夫岡朝聖教堂與木屋花街（平日班表充裕，約 17:30 搭 546 轉 150 返薩爾茲堡晚餐＆收行李！）。",
         "sources": [
           {
             "name": "要塞開放時間",
@@ -435,7 +650,7 @@ export const DAYS = [
     "summary": [
       "08:45",
       "飯店 → 09:00 首班纜車上要塞",
-      "早場逛要塞＋Bosna 烤腸＋午後搭 150 公車＆渡船遊聖沃夫岡湖畔",
+      "週三商店全開！早場要塞＋Bosna 烤腸＋糧食街採買＋聖沃夫岡湖畔",
       "規劃時間"
     ],
     "source": null,
@@ -445,232 +660,29 @@ export const DAYS = [
     ]
   },
   {
-    "id": "2027-05-07",
-    "day": "5/7",
-    "weekday": "五",
-    "title": "薩爾茲堡 → 庫倫洛夫",
-    "city": "庫倫洛夫",
-    "stay": "C1",
-    "blocks": [
-      {
-        "text": "**08:30** 退房，車到前 15–20 分鐘在約定點等候。**09:00** 搭共乘接駁巴士 **Bean Shuttle／CK Shuttle**（免開車直達約 **2.5–3 小時**，於 **B&B Hotel Salzburg-Nord** 或 Salzburg Hbf 接人送至 **Pension Kristian** 旁；亦可選 **FlixBus** 或 ÖBB 火車經 Linz 轉乘）。",
-        "sources": []
-      },
-      {
-        "text": "**12:30** 至 Google 4.9★ 高分民宿 **Pension Kristian** 寄放行李並於老城午餐。**14:00–17:00** 上城堡探訪百年**護城熊坑**、彩繪塔外景、城堡庭院、斗篷橋與老城廣場（可順手兩人合吃一支熱騰騰煙囪捲 Trdelník），石板路步行抓 10–25 分鐘一段。**18:15** 下山順路於超寬敞釀酒廠餐館的舊釀酒廠餐廳 **Restaurace Depo（C-R1）**吃捷克燉牛頰配槽裝生啤，餐後散步 5 分鐘回民宿。",
-        "sources": [
-          {
-            "name": "Bean Shuttle",
-            "url": "https://www.beanshuttle.com/en/timetable/"
-          },
-          {
-            "name": "CK Shuttle",
-            "url": "https://www.ckshuttle.cz/transports/transfer-from-salzburg-to-cesky-krumlov/"
-          },
-          {
-            "name": "庫倫洛夫城堡",
-            "url": "https://www.zamek-ceskykrumlov.cz/en/plan-your-visit/opening-hours"
-          }
-        ]
-      }
-    ],
-    "summary": [
-      "09:00",
-      "薩爾茲堡 → 庫倫洛夫",
-      "接駁約 2.5–3 小時｜確認飯店上下車點",
-      "一般班表參考"
-    ],
-    "source": "https://www.beanshuttle.com/en/timetable/",
-    "meals": [
-      "EX-C1",
-      "C-R1"
-    ]
-  },
-  {
-    "id": "2027-05-08",
-    "day": "5/8",
-    "weekday": "六",
-    "title": "庫倫洛夫 → 布拉格、萊特納公園五橋全景",
-    "city": "布拉格",
-    "stay": "P1",
-    "blocks": [
-      {
-        "text": "**5/8 為週六＋捷克國定解放日（Den vítězství）**，假日巴士極熱門請**提前 3–4 週訂 RegioJet 座位**（優先選 **Český Krumlov, AN** 上車）。**07:30–10:00** 趁團客抵達前獨享庫倫洛夫清晨空景，退房寄放行李後 **11:15** 預留充裕時間拉行李慢步約 **12–15 分鐘**前往 **Český Krumlov, AN** 客運站（100% 純步行免搭計程車），中午搭車至 **Praha, Na Knížecí**（約 **2 小時 45 分**）。",
-        "sources": []
-      },
-      {
-        "text": "【假日反人潮＋直達地鐵】抵 Na Knížecí 以 **PID Lítačka App** 買 72h 交通票，從 Anděl 搭 **地鐵 B 線免轉車（12 分鐘）至 Florenc 站**，步行 3 分鐘抵 **B&B Hotel Prague-City** 放行李！週六下午避開老城廣場人海，搭電車赴開闊的**萊特納公園（Letná Park）**俯瞰五橋午後全景。**18:45** 下山進老城吃 4.6★ 現煮正統捷克餐酒館 **Lokál Dlouhááá（P-R1）**，飯後步行 8 分鐘回飯店！",
-        "sources": [
-          {
-            "name": "RegioJet 訂票",
-            "url": "https://regiojet.com/"
-          },
-          {
-            "name": "車程樣本",
-            "url": "https://schedules.czech-transport.com/en/4?cf=CESKY_KRUMLOV&ct=PRAGUE&st=PRAHA_NA_KNIZECI&t=BUS"
-          },
-          {
-            "name": "布拉格 PID 交通",
-            "url": "https://pid.cz/en/"
-          }
-        ]
-      }
-    ],
-    "summary": [
-      "中午",
-      "庫倫洛夫 → Praha, Na Knížecí",
-      "5/8 清晨獨享 CK 童話空景｜午後搭巴士赴布拉格＆萊特納公園五橋全景",
-      "待查班次"
-    ],
-    "source": "https://regiojet.com/",
-    "meals": [
-      "P-R1"
-    ]
-  },
-  {
-    "id": "2027-05-09",
-    "day": "5/9",
-    "weekday": "日",
-    "title": "布拉格清晨旅拍（查理大橋）、華倫斯坦花園",
-    "city": "布拉格",
-    "stay": "P1",
-    "blocks": [
-      {
-        "text": "【⭐ 主力布拉格清晨旅拍黃金場】**06:15–08:15** 與攝影師會合（若偏好平日可微調至 **5/11 週二 06:30–08:30**），2 小時連拍 **無人查理大橋＋晨霧伏爾塔瓦河＋小城橋塔＋坎帕島巴洛克巷弄**（提醒：5 月清晨 8–13°C 帶好穿脫風衣，石板路先穿平底鞋到點再換鞋）！拍完輕鬆換裝續逛小城與華倫斯坦花園！",
-        "sources": []
-      },
-      {
-        "text": "**10:30–16:30** 逛完清幽的**華倫斯坦花園（賞白孔雀與鐘乳石牆）**與小城午餐後，午後持 72h 交通卡免費搭**已於 2026/9 全新重開的玻璃車頂佩特任山纜車**直上**佩特任山山坡公園與玫瑰園俯瞰全城紅瓦全景**。**17:30** 下山錯峰直奔傳奇肉舖食堂 **Kantýna（P-R2）**大口吃肉！",
-        "sources": []
-      }
-    ],
-    "summary": [
-      "06:15",
-      "布拉格清晨黃金旅拍（查理大橋＆小城）",
-      "06:15–08:15 查理大橋旅拍＋華倫斯坦花園＋佩特任山全景＋Kantýna 晚餐",
-      "規劃時間"
-    ],
-    "source": null,
-    "meals": [
-      "EX-P1",
-      "P-R2"
-    ]
-  },
-  {
-    "id": "2027-05-10",
-    "day": "5/10",
-    "weekday": "一",
-    "title": "布拉格城堡",
-    "city": "布拉格",
-    "stay": "P1",
-    "blocks": [
-      {
-        "text": "**08:30** 從飯店周邊搭電車或地鐵至 Malostranská 轉 **22 號電車**直達 **Pražský hrad**（含步行約 **25–35 分鐘**），下車步行 5 分鐘進城堡入口。",
-        "sources": []
-      },
-      {
-        "text": "**09:30–12:45** 聖維特大教堂、舊皇宮、黃金巷，按開放與排隊微調。**13:00** 步行 3 分鐘至城堡大門廣場旁 4.6★ 景觀名店 **Kuchyň（P-R3，米其林指南入選）**，在俯瞰紅屋頂海的露台享現煮宮廷捷克熱菜；餐後步行 2 分鐘順訪「世界最美星巴克之一」**布拉格城堡星巴克**（點杯果茶／熱可可／抹茶於百年石牆露台拍百塔全景）。**14:45–16:30** 由小城區慢慢下山散步回飯店休息，**17:45** 走路 2–3 分到飯店旁 **BILLA / Albert 超市（Florenc，開至 21:00）**採買捷克切達／煙燻起司、熟食烤雞腿、藍莓小番茄與冰涼 Pilsner／Kofola，**18:30** 回飯店吃泡麵加菜大餐（泡麵夜 4/5），充電後輕鬆賞跳舞的房子河岸夜景！",
-        "sources": [
-          {
-            "name": "城堡交通與入場",
-            "url": "https://www.hrad.cz/en/prague-castle-for-visitors/how-to-get-to-castle"
-          },
-          {
-            "name": "春季開放時間",
-            "url": "https://www.hrad.cz/en/prague-castle-for-visitors/opening-hours"
-          }
-        ]
-      }
-    ],
-    "summary": [
-      "08:30",
-      "布拉格市中心 → 布拉格城堡",
-      "搭 22 號電車約 25–35 分｜中午吃城堡露台名店 Kuchyň・晚間飯店泡麵",
-      "規劃時間"
-    ],
-    "source": null,
-    "meals": [
-      "P-R3"
-    ]
-  },
-  {
-    "id": "2027-05-11",
-    "day": "5/11",
-    "weekday": "二",
-    "title": "高堡、布拉格街拍",
-    "city": "布拉格",
-    "stay": "P1",
-    "blocks": [
-      {
-        "text": "**09:30** 從飯店步行 3 分鐘至 **Florenc 地鐵站，搭 C 線直達 Vyšehrad（免轉車！）**，出站走 10 分鐘即達高堡（全程僅約 **20–25 分鐘**）。**10:15–12:30** 漫步高堡城牆與河景。",
-        "sources": []
-      },
-      {
-        "text": "**13:00–17:15** 搭 C 線回市中心，順路吃老城平價米其林必比登 **Alma Prague（P-R4，週二午間主餐約 NT$450–630、吧台現場位）**！午後欣賞**國家博物館外觀與瓦茨拉夫廣場**，再趁週二平日少人潮悠閒逛**老城廣場、整點看天文鐘**與猶太區街景。**18:00** 搭電車 7 分赴 Karlín 區（離飯店僅 1 站！）吃 4.7★ 米其林必比登 **Sugo Pasta Bar** 義大利主廚現擀手工鮮義大利麵，餐後散步 10 分回飯店！",
-        "sources": [
-          {
-            "name": "PID",
-            "url": "https://pid.cz/en/"
-          },
-          {
-            "name": "捷克國家博物館",
-            "url": "https://www.nm.cz/en"
-          }
-        ]
-      }
-    ],
-    "summary": [
-      "09:30",
-      "布拉格市中心 → 高堡",
-      "Florenc 搭 C 線直達免轉車，約 20–25 分",
-      "規劃時間"
-    ],
-    "source": null,
-    "meals": [
-      "P-R4",
-      "mich-p-sugo"
-    ]
-  },
-  {
-    "id": "2027-05-12",
-    "day": "5/12",
-    "weekday": "三",
-    "title": "新世界秘境巷、火藥塔＆帝國咖啡廳告別晚餐",
-    "city": "布拉格",
-    "stay": "P1",
-    "blocks": [
-      {
-        "text": "**09:30** 搭 22 號電車上山，漫步幾乎零團客的彩色童話秘境巷**新世界（Nový Svět）**與城堡北側鹿護城河步道。**12:30** 搭電車 12 分赴 Smíchov 吃米其林必比登 **PHO 100** 現磨鮮米牛肉河粉（連吃多日歐餐後超解膩！亦可點上方按鈕切換成**卡羅維瓦利溫泉小鎮一日遊**，從 B&B 走 3 分即到 Florenc 巴士站超方便！）。",
-        "sources": []
-      },
-      {
-        "text": "**14:00–17:00** 欣賞**火藥塔與市民會館**新藝術外觀，趁 17:00 布拉格之春開幕交管前買齊伴手禮（菠丹妮、曼菲蘿、溫泉餅與水晶）。**18:00** 步行 3 分鐘抵百年馬賽克殿堂 **帝國咖啡廳（Café Imperial，米其林推薦，逢開幕夜極搶手務必提前 3–4 週官網訂位！）** 吃慢燉小牛頰＆蒔蘿濃湯告別晚餐，餐後走 **6 分鐘** 就回飯店收行李迎明早 08:36 火車！",
-        "sources": []
-      }
-    ],
-    "summary": [
-      "09:30",
-      "B&B Prague-City → 新世界秘境巷（或一鍵切卡羅維瓦利）",
-      "新世界秘境巷＋火藥塔採買＋18:00 帝國咖啡廳告別晚餐（走 6 分回飯店）",
-      "規劃時間"
-    ],
-    "source": null,
-    "meals": [
-      "mich-p-pho100",
-      "mich-p-imperial"
-    ]
-  },
-  {
     "id": "2027-05-13",
     "day": "5/13",
     "weekday": "四",
-    "title": "布拉格 → 維也納、藝術史博物館（週四夜場）",
+    "title": "薩爾茲堡 → 維也納（直達僅 2h 25m！）、藝術史博物館＆買包",
     "city": "維也納",
     "stay": "V2",
     "blocks": [
       {
-        "text": "**07:45** 從 B&B Prague-City 退房，走 3 分至 Florenc 搭 **地鐵 C 線 1 站（3 分鐘）直達 Praha hlavní nádraží**（免叫車！目標 **08:05** 到站）。**08:36 → 12:49** Wien Hbf（約 **4 小時 13 分**［期間班表參考］，提前 60–90 天訂 ČD／ÖBB 早鳥票）。抵站**步行 4 分鐘回到熟悉的 B&B Hotel Wien-Hbf** 放行李並午餐。",
-        "sources": []
+        "text": "【反轉路線大加分！車程省近 2 小時】**08:30** 從容退房搭免費公車（或步行）赴 Salzburg Hbf，搭 **09:07 → 11:32** 奧地利國鐵 **Railjet / Westbahn 直達 Wien Hbf**（僅 **2 小時 25 分**［期間班表參考］，提前 60–90 天訂早鳥票約 €19–29！）。**11:45** 出站步行 4 分抵 **B&B Hotel Wien-Hbf** 寄放行李，站內從容午餐後還有滿滿下午可逛！",
+        "sources": [
+          {
+            "name": "ÖBB 奧地利國鐵",
+            "url": "https://fahrplan.oebb.at/"
+          },
+          {
+            "name": "Westbahn 民間快車",
+            "url": "https://westbahn.at/en/"
+          },
+          {
+            "name": "藝術史博物館（週四開至 21:00）",
+            "url": "https://www.khm.at/en/visit/"
+          }
+        ]
       },
       {
         "text": "【導遊實務解壓版｜不趕排隊從容買包＆Jellycat！】**14:00–16:15** 搭 U1 訪**維也納藝術史博物館（KHM）**（2h15m 精華看主展廳＆圓頂咖啡廳）。**16:30–18:15** 先逛 18:00 關的在地設計師店 **SAGAN Vienna（距 KHM 走 7 分）**，再赴 19:00 打烊的**街邊獨立輕奢專櫃（Polène［預留 15–30 分排隊！］/ Furla / Coccinelle / Longchamp）**；**18:15–19:10** 轉進開至 20:00 的 **STEFFL 百貨（1F Marketplace Jellycat 官方專區＋Sandro / Maje / A.P.C. / Tory Burch 同棟合併發票退稅！）**。**19:20** 搭 U1（7 分鐘）回 B&B Wien-Hbf 放戰利品，輕裝步行 10 分吃 **20:00** 百年必比登 **Meixners Gastwirtschaft**（週四開至 22:00）！",
@@ -691,12 +703,12 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "08:36–12:49",
-      "Praha hl.n. → Wien Hbf｜藝術史博物館",
-      "直達 4h 13m｜週四 KHM 藝術史博物館＋黃金 U 型買輕奢包＆STEFFL 1F Jellycat",
+      "09:07–11:32",
+      "Salzburg Hbf → Wien Hbf｜藝術史博物館",
+      "直達僅 2h 25m！提早抵維也納從容逛 KHM＋黃金 U 型買輕奢包＆STEFFL 1F Jellycat",
       "期間班表參考"
     ],
-    "source": "https://www.cd.cz/en/",
+    "source": "https://fahrplan.oebb.at/",
     "meals": [
       "EX-V2",
       "mich-v-meixner"
@@ -866,75 +878,11 @@ export const STAYS = {
       }
     ]
   },
-  "S1": {
-    "name": "B&B Hotel Salzburg-Nord",
-    "photo": "./images/hotels/bb_salzburg.jpg",
-    "url": "https://www.hotel-bb.com/en/hotel/salzburg-nord",
-    "dates": "5/3 → 5/7，4 晚",
-    "address": "Carl-Zuckmayer-Straße 1, 5020 Salzburg",
-    "price": "約 NT$2,500–3,100／晚 · 4 晚約 NT$11,200（評價 8.5★）",
-    "info": "可免費取消！薩爾茲堡高分現代旅宿（評價 8.5★），隔音佳、冷氣獨立衛浴，搭 21 號公車約 12 分鐘直達 Salzburg Hbf（5/4 國王湖、5/5 哈修塔特早班請多留 15 分公車時間）。",
-    "city": "薩爾茲堡",
-    "station": "Salzburg Hbf · 搭 21 號公車直達",
-    "walk": "公車約 12 分鐘（下車步行 2 分）",
-    "origin": "Salzburg Hauptbahnhof",
-    "destination": "B&B Hotel Salzburg-Nord",
-    "bookingTip": "最便宜秘訣：B&B 官網 B&me 會員價同步比對 Google Hotels（5/6 基督升天節連假請提早鎖房）。",
-    "bookingLinks": [
-      {
-        "label": "B&B 官網直訂",
-        "url": "https://www.hotel-bb.com/en/hotel/salzburg-nord"
-      },
-      {
-        "label": "Google Hotels 比價",
-        "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Salzburg-Nord&checkin=2027-05-03&checkout=2027-05-07&adults=2&hl=zh-TW&gl=TW"
-      },
-      {
-        "label": "Booking 查房",
-        "url": "https://www.booking.com/searchresults.zh-tw.html?ss=B%26B+Hotel+Salzburg-Nord&checkin=2027-05-03&checkout=2027-05-07&group_adults=2&no_rooms=1"
-      }
-    ],
-    "backup": {
-      "name": "Hotel Adlerhof（車站步行 4 分免公車備案）",
-      "price": "約 NT$3,200–4,000／晚 · 4 晚約 NT$14,400（評價 8.6★）",
-      "info": "若想省去 12 分鐘公車、直接走 4 分鐘到車站搭 840 公車，可選這間近車站高分家族飯店。",
-      "url": "https://www.gosalzburg.com/"
-    }
-  },
-  "C1": {
-    "name": "Pension Kristian",
-    "photo": "./images/hotels/pension_kristian.jpg",
-    "url": "https://pensionkristian.cz/",
-    "dates": "5/7 → 5/8，1 晚",
-    "address": "Masná 134, 381 01 Český Krumlov",
-    "price": "約 NT$2,600–3,100／晚 · 1 晚約 NT$2,900（Google 4.9★ / 9.6★）",
-    "info": "超高評價平價民宿，可免費取消！老城廣場步行 2 分鐘，房間乾淨溫馨且屋主親切。確認接駁車最近合法下車點，隔日步行往 Český Krumlov, AN 客運站搭 RegioJet 往布拉格。",
-    "city": "庫倫洛夫",
-    "station": "Český Krumlov, AN · 客運站",
-    "walk": "老城廣場步行 2 分｜往客運站步行約 10 分",
-    "origin": "Český Krumlov autobusové nádraží",
-    "destination": "Pension Kristian, Masná 134, Český Krumlov",
-    "bookingTip": "最便宜秘訣：全館僅 8 間雙人房！官網直訂免平台抽成常最划算，同步對照 Google Hotels 與 Booking 盡早鎖房。",
-    "bookingLinks": [
-      {
-        "label": "民宿官網直訂",
-        "url": "https://pensionkristian.cz/"
-      },
-      {
-        "label": "Google Hotels 比價",
-        "url": "https://www.google.com/travel/hotels?q=Pension+Kristian+Cesky+Krumlov&checkin=2027-05-07&checkout=2027-05-08&adults=2&hl=zh-TW&gl=TW"
-      },
-      {
-        "label": "Booking 查房",
-        "url": "https://www.booking.com/searchresults.zh-tw.html?ss=Pension+Kristian+Cesky+Krumlov&checkin=2027-05-07&checkout=2027-05-08&group_adults=2&no_rooms=1"
-      }
-    ]
-  },
   "P1": {
     "name": "B&B Hotel Prague-City",
     "photo": "./images/hotels/bb_prague.jpg",
     "url": "https://www.hotel-bb.com/en/hotel/prague-city",
-    "dates": "5/8 → 5/13，5 晚",
+    "dates": "5/3 → 5/8，5 晚",
     "address": "Prvního pluku 29, 186 00 Praha 8",
     "price": "約 NT$2,100–2,800／晚 · 5 晚約 NT$12,250（評價 8.4★）",
     "info": "可免費取消！地點跟貴 30% 的鄰居飯店一樣無敵：步行 3 分鐘到 Florenc 地鐵 B/C 交會站與巴士總站（CK 搭 B 線免轉車直達、去高堡搭 C 線免轉車、5/12 去卡羅維瓦利走 3 分上車、5/13 搭 C 線 1 站抵主站！）。",
@@ -951,13 +899,77 @@ export const STAYS = {
       },
       {
         "label": "Google Hotels 比價",
-        "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Prague-City&checkin=2027-05-08&checkout=2027-05-13&adults=2&hl=zh-TW&gl=TW"
+        "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Prague-City&checkin=2027-05-03&checkout=2027-05-08&adults=2&hl=zh-TW&gl=TW"
       },
       {
         "label": "Booking 查房",
-        "url": "https://www.booking.com/searchresults.zh-tw.html?ss=B%26B+Hotel+Prague-City&checkin=2027-05-08&checkout=2027-05-13&group_adults=2&no_rooms=1"
+        "url": "https://www.booking.com/searchresults.zh-tw.html?ss=B%26B+Hotel+Prague-City&checkin=2027-05-03&checkout=2027-05-08&group_adults=2&no_rooms=1"
       }
     ]
+  },
+  "C1": {
+    "name": "Pension Kristian",
+    "photo": "./images/hotels/pension_kristian.jpg",
+    "url": "https://pensionkristian.cz/",
+    "dates": "5/8 → 5/9，1 晚",
+    "address": "Masná 134, 381 01 Český Krumlov",
+    "price": "約 NT$2,600–3,100／晚 · 1 晚約 NT$2,900（Google 4.9★ / 9.6★）",
+    "info": "超高評價平價民宿，可免費取消！老城廣場步行 2 分鐘，房間乾淨溫馨且屋主親切。5/8 搭 RegioJet 抵 AN 站步行入住，5/9 早上 Bean Shuttle 直接於 Masná 134 旁接往薩爾茲堡！",
+    "city": "庫倫洛夫",
+    "station": "Český Krumlov, AN · 客運站",
+    "walk": "老城廣場步行 2 分｜往客運站步行約 10 分",
+    "origin": "Český Krumlov autobusové nádraží",
+    "destination": "Pension Kristian, Masná 134, Český Krumlov",
+    "bookingTip": "最便宜秘訣：全館僅 8 間雙人房！官網直訂免平台抽成常最划算，同步對照 Google Hotels 與 Booking 盡早鎖房。",
+    "bookingLinks": [
+      {
+        "label": "民宿官網直訂",
+        "url": "https://pensionkristian.cz/"
+      },
+      {
+        "label": "Google Hotels 比價",
+        "url": "https://www.google.com/travel/hotels?q=Pension+Kristian+Cesky+Krumlov&checkin=2027-05-09&checkout=2027-05-09&adults=2&hl=zh-TW&gl=TW"
+      },
+      {
+        "label": "Booking 查房",
+        "url": "https://www.booking.com/searchresults.zh-tw.html?ss=Pension+Kristian+Cesky+Krumlov&checkin=2027-05-09&checkout=2027-05-09&group_adults=2&no_rooms=1"
+      }
+    ]
+  },
+  "S1": {
+    "name": "B&B Hotel Salzburg-Nord",
+    "photo": "./images/hotels/bb_salzburg.jpg",
+    "url": "https://www.hotel-bb.com/en/hotel/salzburg-nord",
+    "dates": "5/9 → 5/13，4 晚（純平日！）",
+    "address": "Carl-Zuckmayer-Straße 1, 5020 Salzburg",
+    "price": "約 NT$2,500–3,100／晚 · 4 晚約 NT$11,200（評價 8.5★）",
+    "info": "【反轉路線完美閃過 5/6 升天節連假！】5/9–5/13 為純平日房價大幅回落！且薩爾茲堡合法住宿皆免費附贈 Guest Mobility Ticket（全邦市區公車＋150 號公車邦內段免費無限搭！），搭 21 號公車 12 分直達車站，亦可比價車站步行區（Evido Rooms / Adlerhof）。",
+    "city": "薩爾茲堡",
+    "station": "Salzburg Hbf · 搭 21 號公車直達",
+    "walk": "公車約 12 分鐘（下車步行 2 分）",
+    "origin": "Salzburg Hauptbahnhof",
+    "destination": "B&B Hotel Salzburg-Nord",
+    "bookingTip": "最便宜秘訣：B&B 官網 B&me 會員價同步比對 Google Hotels（5/6 基督升天節連假請提早鎖房）。",
+    "bookingLinks": [
+      {
+        "label": "B&B 官網直訂",
+        "url": "https://www.hotel-bb.com/en/hotel/salzburg-nord"
+      },
+      {
+        "label": "Google Hotels 比價",
+        "url": "https://www.google.com/travel/hotels?q=B%26B+Hotel+Salzburg-Nord&checkin=2027-05-09&checkout=2027-05-13&adults=2&hl=zh-TW&gl=TW"
+      },
+      {
+        "label": "Booking 查房",
+        "url": "https://www.booking.com/searchresults.zh-tw.html?ss=B%26B+Hotel+Salzburg-Nord&checkin=2027-05-09&checkout=2027-05-13&group_adults=2&no_rooms=1"
+      }
+    ],
+    "backup": {
+      "name": "Hotel Adlerhof（車站步行 4 分免公車備案）",
+      "price": "約 NT$3,200–4,000／晚 · 4 晚約 NT$14,400（評價 8.6★）",
+      "info": "若想省去 12 分鐘公車、直接走 4 分鐘到車站搭 840 公車，可選這間近車站高分家族飯店。",
+      "url": "https://www.gosalzburg.com/"
+    }
   },
   "V2": {
     "name": "B&B Hotel Wien-Hbf",
@@ -1167,7 +1179,7 @@ export const MEALS = {
     "dishPhoto": "./images/food/augustiner.jpg",
     "venuePhoto": "./images/venues/augustiner_hall.jpg",
     "url": "https://www.augustinerbier.at/en/",
-    "when": "5/3 晚餐 · 約 NT$350–550",
+    "when": "5/9 週日晚餐 · 約 NT$630–910",
     "info": "【4.6★ · 2,400 席超大花園 · 河岸順路】從米拉貝爾花園過河漫步 10 分鐘即達！室內 900＋戶外 1,500 席永遠有位，自己挑美食街烤豬腳、烤雞、蝴蝶餅配木桶現拉啤酒，高 CP 值又好玩！",
     "dishes": [
       {
@@ -1190,7 +1202,7 @@ export const MEALS = {
     "dishPhoto": "./images/food/bosna.jpg",
     "venuePhoto": "./images/salzburg.webp",
     "url": "https://www.salzburg.info/en/dining-shopping/restaurants/balkan-grill-walter_az_16468",
-    "when": "5/6 午餐小吃 · 約 NT$150–250",
+    "when": "5/12 週三午餐 · 約 NT$250–350",
     "info": "【4.9★ · 在地排隊人氣店 · 老城必經】糧食街 33 號拱廊小巷內，從大教堂往僧侶山步道正順路！外酥內嫩咖哩香料烤腸堡只賣 €4–5，排隊前進極快，想坐下用餐可順逛旁邊 Sternbräu 自助花園。",
     "dishes": [
       {
@@ -1213,7 +1225,7 @@ export const MEALS = {
     "dishPhoto": "./images/food/koenigssee_fish.jpg",
     "venuePhoto": "./images/venues/koenigssee_hut.jpg",
     "url": "https://www.fischerei-koenigssee.com/",
-    "when": "5/4 午餐 · 約 NT$400–550",
+    "when": "5/10 週一午餐 · 約 NT$400–550",
     "info": "【4.5★ · 純現場櫃檯買 · 教堂旁 2 分】聖巴多羅買紅蔥頭教堂旁百年漁屋，櫃檯直接取餐坐湖邊木桌，現燻國王湖紅點鮭配黑麥麵包超鮮美。",
     "dishes": [
       {
@@ -1236,7 +1248,7 @@ export const MEALS = {
     "dishPhoto": "./images/food/hallstatt_trout.jpg",
     "venuePhoto": "./images/venues/zauner_hallstatt.jpg",
     "url": "https://www.seewirt-zauner.at/",
-    "when": "5/5 週三午餐 · 約 NT$550–800",
+    "when": "5/11 週二午餐 · 約 NT$750–1,050",
     "info": "【4.4★ · 百年湖魚正宗老館 · 廣場中心】避開 4.1★ 服務急躁的觀光大店！家族經營逾 130 年，就在哈修塔特市集廣場正中，專烹在地現捕哈修塔特湖魚（Reinanke）與鹽湖區傳統菜，週三照常營業。",
     "dishes": [
       {
@@ -1259,7 +1271,7 @@ export const MEALS = {
     "dishPhoto": "./images/food/krumlov_depo.jpg",
     "venuePhoto": "./images/venues/krumlov_depo.jpg",
     "url": "https://www.depokrumlov.cz/en/",
-    "when": "5/7 晚餐 · 約 NT$350–550",
+    "when": "5/8 週六晚餐 · 約 NT$630–910",
     "info": "【4.3★ · 寬敞釀酒廠餐館 · 下城堡順路】從城堡與斗篷橋下山走回 Pension Kristian 的必經路上！前身是釀酒廠倉庫、空間寬敞少排隊，新鮮槽裝皮爾森生啤配燉牛頰超讚，飯後走 5 分鐘回民宿。",
     "dishes": [
       {
@@ -1282,7 +1294,7 @@ export const MEALS = {
     "dishPhoto": "./images/food/svickova.jpg",
     "venuePhoto": "./images/venues/lokal_dlouha.jpg",
     "url": "https://lokal-dlouha.ambi.cz/en/",
-    "when": "5/8 週六晚餐 · 約 NT$350–500",
+    "when": "5/3 週一晚餐 · 約 NT$530–730",
     "info": "【4.6★ · 與 Kantýna 同集團 · 飯店走 8 分】告別保溫燈自助餐！堅持當日小農食材現點現煮、絕不用半成品，奶油燉牛肉 Svíčková 清爽帶有蔬菜自然甜味，配精準現拉槽裝皮爾森生啤零失誤！",
     "dishes": [
       {
@@ -1305,7 +1317,7 @@ export const MEALS = {
     "dishPhoto": "./images/food/kantyna.jpg",
     "venuePhoto": "./images/venues/kantyna_hall.jpg",
     "url": "https://www.kantyna.ambi.cz/en/",
-    "when": "5/9 週日傍晚 · 約 NT$400–650",
+    "when": "5/4 週二晚餐 · 約 NT$560–840",
     "info": "【4.6★ · 現場直接候位 · 飯店走 7 分】百年銀行改建的捷克肉舖大食堂！拿紙卡現點現切烤豬肉、嫩牛排與湯品，14:00–16:30 錯峰幾乎免排隊，大口吃肉超爽快！",
     "dishes": [
       {
@@ -1328,7 +1340,7 @@ export const MEALS = {
     "dishPhoto": "./images/food/kuchyn_prague.jpg",
     "venuePhoto": "./images/days/day16_prague_castle.jpg",
     "url": "https://kuchyn.ambi.cz/en/",
-    "when": "5/10 城堡午餐 · 約 NT$550–850",
+    "when": "5/5 週三午餐 · 約 NT$550–800",
     "info": "【4.6★ · 米其林指南入選 · 城堡廣場絕景露台】升級取代只賣冷下酒菜的啤酒屋！位在布拉格城堡大門旁 Salm 宮，由名店團隊 Ambiente 打造，開放廚房掀鍋選熱菜，坐擁俯瞰紅屋頂海的最強視野。",
     "dishes": [
       {
@@ -1351,7 +1363,7 @@ export const MEALS = {
     "dishPhoto": "./images/food/alma_bib.jpg",
     "venuePhoto": "./images/venues/alma_prague.jpg",
     "url": "https://www.almaprague.cz/en/",
-    "when": "5/11 週二午餐 · 約 NT$440–580",
+    "when": "5/6 週四午餐 · 約 NT$450–630",
     "info": "【米其林必比登 · 吧台現場位 · 老城順路】週一～週六 11:30–15:00 午間菜單主餐僅 315–415 CZK（約 NT$440–580），吧台區歡迎現場入座！5/11 逛完高堡回市中心順吃，輕鬆解鎖歐洲必比登。",
     "dishes": [
       {
@@ -1850,399 +1862,42 @@ export const HOURLY = {
   ],
   "2027-05-03": [
     {
-      "time": "07:50",
-      "title": "從容退房搭 M2 紅線 1 站直達布達佩斯東站",
-      "detail": "100% 純大眾運輸超輕鬆：從 The Honest Budapest 走 3 分到 Blaha Lujza tér 搭 M2 紅線僅 1 站（2 分鐘！）直達 Budapest-Keleti，08:05 從容進站免趕車！",
-      "meals": []
-    },
-    {
       "time": "08:40",
-      "title": "搭跨國火車往薩爾茲堡",
-      "detail": "優化舒適班次 08:40–14:03（約 5h 23m，直達或於 Wien Hbf 同站轉乘；提前 60–90 天搶 ÖBB 早鳥票）。",
-      "cost": "ÖBB 早鳥火車票約 €29–39／人（約 NT$1,015–1,365）",
+      "title": "從容退房搭 4/6 號電車赴布達佩斯西站（Nyugati）",
+      "detail": "從 The Honest Budapest 走 3 分搭 4/6 號電車僅 4 站（8 分鐘）直達 Budapest-Nyugati 火車站，100% 純大眾運輸免轉車！",
       "meals": []
     },
     {
-      "time": "10:30",
-      "title": "列車上休息、賞奧匈風光",
-      "detail": "欣賞奧匈沿途風景，B&B Hotel Salzburg-Nord 新穎安靜、交通順暢。",
+      "time": "09:30",
+      "title": "搭 EC 278 Metropolitan 直達列車往布拉格",
+      "detail": "09:30–16:23 一車直達 Praha hlavní nádraží（約 6h 53m，提前 60–90 天於 ČD／MÁV 官網搶早鳥票約 €20–32），車上備點零食追劇休息超愜意。",
+      "cost": "ČD 早鳥直達火車約 €20–32／人（約 NT$700–1,120）",
       "meals": []
     },
     {
-      "time": "14:03",
-      "title": "抵達 Salzburg Hbf",
-      "detail": "出站搭 21／22 號公車約 10 分直達 B&B Hotel Salzburg-Nord（或步行 4 分入住備案 Hotel Adlerhof）。",
+      "time": "16:23",
+      "title": "抵達布拉格主站、C 線 1 站（3 分）抵飯店放行李",
+      "detail": "於 PID Lítačka App 啟用 72h 交通卡（330 CZK），搭地鐵 C 線僅 1 站（3 分）至 Florenc 走 3 分抵 B&B Hotel Prague-City 辦理入住！",
+      "cost": "布拉格 72h 交通卡 330 CZK（約 NT$460）",
       "meals": []
     },
     {
-      "time": "14:20",
-      "title": "直接辦理入住、整理休息",
-      "detail": "抵達時間剛好接上入住時段，無須拖大行李苦等寄放！",
-      "meals": []
-    },
-    {
-      "time": "15:30",
-      "title": "米拉貝爾花園",
-      "detail": "從飯店搭公車約 12 分抵達巴洛克花園，拍遠處山丘上的霍亨薩爾茲堡要塞。",
-      "meals": []
-    },
-    {
-      "time": "16:45",
-      "title": "馬卡特橋與薩爾察赫河岸",
-      "detail": "過馬卡特鎖橋順進糧食街總店 Café Fürst 先買正宗銀藍莫札特巧克力（週一開至 19:00，避開 5/4 傍晚太趕與 5/6 升天節商店休市！）與老城藥妝！",
-      "meals": []
-    },
-    {
-      "time": "18:00",
-      "title": "百年修道院啤酒大廳晚餐（2,400 席）",
-      "detail": "沿河步行 10 分鐘抵 Augustiner Bräustübl Mülln，自由挑美食攤位烤豬腳配木桶現拉修道院生啤！",
-      "meals": [
-        "S-R1"
-      ],
-      "cost": "約 €10–16／人（約 NT$350–550）"
-    },
-    {
-      "time": "20:00",
-      "title": "薩爾察赫河岸藍調夜景散步（至 21:00）",
-      "detail": "日落時分沿河散步拍點燈後的霍亨薩爾茲堡要塞倒影，約 21:00 搭公車回飯店。",
-      "meals": []
-    }
-  ],
-  "2027-05-04": [
-    {
-      "time": "07:40",
-      "title": "搭 21／22 號公車赴 Salzburg Hbf 巴士總站",
-      "detail": "從 B&B Hotel Salzburg-Nord 提前 07:40 搭公車（車程 10–12 分）充裕抵車站 840 月台；備現金向司機買 RVO 一日券，務必隨身帶護照正本過德奧邊境！",
-      "cost": "RVO 840 公車一日券 €12.8／人（約 NT$450，現金）",
-      "meals": []
-    },
-    {
-      "time": "08:15",
-      "title": "搭 840 號跨境公車往 Berchtesgaden",
-      "detail": "Watzmann-Express 直達約 45–50 分鐘，一路穿越阿爾卑斯山谷。",
-      "meals": []
-    },
-    {
-      "time": "09:10",
-      "title": "轉 841／842 公車抵國王湖碼頭",
-      "detail": "同站轉乘僅約 10 分鐘抵達 Königssee 碼頭，購買往返電動遊船票。",
-      "meals": []
-    },
-    {
-      "time": "09:45",
-      "title": "國王湖電動遊船＆回音壁小號",
-      "detail": "無噪音電動船穿梭碧綠冰河湖，船長於回音壁吹奏小號回音。",
-      "cost": "電動船來回 €22.8–29／人（約 NT$800–1,015）",
-      "meals": []
-    },
-    {
-      "time": "10:30",
-      "title": "聖巴多羅買紅蔥頭教堂半島",
-      "detail": "漫步阿爾卑斯群山環抱的紅白雙洋蔥頂教堂與湖畔步道（若專攻上湖 Salet 亦可續搭船延伸）。",
-      "meals": []
-    },
-    {
-      "time": "11:45",
-      "title": "百年漁屋現燻湖魚午餐",
-      "detail": "品嚐招牌現燻國王湖紅點鮭魚配黑麥麵包。【純公車防誤點關鍵】12:30 就先去碼頭排 12:45 返程船（13:20 回碼頭、不搭去上湖 Obersee），從容搭 841／842 公車至 Berchtesgaden Hbf 轉 840 公車（10 分）直達鹽礦，穩接 15:00 預約場次！",
-      "meals": [
-        "K-R1"
-      ],
-      "cost": "約 €12–16／人（約 NT$400–550）"
-    },
-    {
-      "time": "14:45",
-      "title": "貝希特斯加登百年鹽礦（預約 15:00 場次）",
-      "detail": "13:00 搭船 35 分返碼頭，轉 840／841 公車約 20 分抵鹽礦（務必官網預訂 15:00 場次，14:45 報到充裕不趕）！換礦工服、搭地底小火車、溜木滑梯與鏡湖木筏（全程約 1.5h，全室內不怕雨）。",
-      "cost": "門票 €24.5／人（約 NT$860）",
-      "meals": []
-    },
-    {
-      "time": "16:50",
-      "title": "鹽礦門口直搭 840 公車回薩爾茲堡",
-      "detail": "Salzbergwerk 站牌直達 Salzburg Hbf 免轉車（約 45–50 分，可搭 16:50 或 17:15 班次）。",
-      "meals": []
-    },
-    {
-      "time": "17:45",
-      "title": "返抵薩爾茲堡晚餐：1663 百年烤雞名館 Bärenwirt",
-      "detail": "從國王湖返抵薩爾茲堡後，直奔 360 年老店 Bärenwirt 吃全城最強史泰爾酥脆炸烤雞 Backhendl 配南瓜籽油洋芋沙拉！",
-      "meals": [
-        "EX-S1"
-      ],
-      "cost": "約 €17–24／人（約 NT$595–840）"
-    }
-  ],
-  "2027-05-05": [
-    {
-      "time": "07:45",
-      "title": "搭公車到 Salzburg Hbf（無縫接早班車）",
-      "detail": "從 B&B Hotel Salzburg-Nord 07:45 搭 21／22 號公車（約 12 分）抵車站，無縫銜接 08:12 奧鐵或 08:15 搭 150 號公車，不必在月台白等 1 小時！",
-      "cost": "火車來回＋湖面站渡約 €28–35／人（約 NT$980–1,225）",
-      "meals": []
-    },
-    {
-      "time": "08:15",
-      "title": "第一段火車（經 Attnang-Puchheim）或 150 公車",
-      "detail": "搭 08:12 奧鐵經 Attnang-Puchheim 轉 Salzkammergutbahn（或 08:15 搭 150 景觀公車赴 Bad Ischl 轉火車），規劃轉乘至少 15–20 分鐘。",
-      "meals": []
-    },
-    {
-      "time": "10:30",
-      "title": "從 Hallstatt Bahnhof 搭站渡",
-      "detail": "抵達時間待查。車站在湖對岸，搭船到 Hallstatt Markt。",
-      "meals": []
-    },
-    {
-      "time": "11:30",
-      "title": "湖岸觀景點、村內巷弄",
-      "detail": "先走北側經典觀景點，沿湖岸回老城。",
-      "meals": []
-    },
-    {
-      "time": "12:15",
-      "title": "Gasthof Zauner 百年湖魚午餐（熱廚至 14:30）",
-      "detail": "防爆雷提醒：Gasthof Zauner 熱食廚房僅供餐至 14:30（出發前 2 週核對週三淡旺季營業）；備案為在地好評家庭小館 Zum Bader 或湖畔現做外帶攤！",
-      "meals": [
-        "H-R1"
-      ],
-      "cost": "約 €18–25／人（約 NT$630–875）"
-    },
-    {
-      "time": "13:45",
-      "title": "哈修塔特湖岸秘境散步",
-      "detail": "沿湖岸木屋巷弄漫步拍照！【2026/8 已重開】全新水平車廂 Salzbergbahn 纜車＆Skywalk 已全面完工開放（來回 €29），不想走 45 分陡坡可直接搭纜車輕鬆俯瞰湖區全景！",
-      "meals": []
-    },
-    {
-      "time": "15:00",
-      "title": "回到村內、確認回船",
-      "detail": "看碼頭公告，至少留 15 分鐘從站側碼頭接上火車。",
-      "meals": []
-    },
-    {
-      "time": "16:00",
-      "title": "離村搭回程船",
-      "detail": "建議 16:00–17:00 離村，兩段時刻待查。也可改查 Hallstatt Lahn 公車方案。",
-      "meals": []
-    },
-    {
-      "time": "17:00",
-      "title": "回程火車或公車接續",
-      "detail": "火車經 Attnang-Puchheim 轉乘。公車方案查 Bad Ischl，再依實際運具回薩爾茲堡。",
-      "meals": []
-    },
-    {
-      "time": "19:15",
-      "title": "車站超市買配菜：Salzburg Hbf SPAR（轉公車前順買）",
-      "detail": "哈修塔特返抵火車站時直接逛站內 SPAR（每日 06:00–23:00 不怕關門）！推薦買熟食櫃奧地利烤豬肉片（Schweinsbraten）、彩色水煮蛋、煙燻火腿起司、優格與當地 Stiegl 啤酒。",
-      "meals": [],
-      "cost": "超市熟食＋飲品 約 €4–7／人（約 NT$140–245）"
-    },
-    {
-      "time": "19:45",
-      "title": "回飯店吃泡麵＋超市熟食暖胃（泡麵夜 3/5）",
-      "detail": "哈修塔特一日來回車程長且飯店周邊夜間餐廳少，搭公車回 B&B 直接熱水泡麵配剛買的水煮蛋、烤肉片與沙拉，喝熱湯瞬間回血！",
-      "meals": [],
-      "cost": "自備泡麵＋超市配菜 合計約 NT$140–245／人"
-    }
-  ],
-  "2027-05-06": [
-    {
-      "time": "08:45",
-      "title": "提早出門搶首班要塞纜車",
-      "detail": "5/6 為奧地利基督升天節假日，趁 10:30 團客湧入前先搭 09:00 第一批纜車登頂！",
-      "meals": []
-    },
-    {
-      "time": "09:15",
-      "title": "霍亨薩爾茲堡要塞（清晨清幽場）",
-      "detail": "獨享開闊城牆俯瞰薩爾察赫河與阿爾卑斯群山，完全免排長隊。",
-      "cost": "纜車＋要塞全票 €18／人（約 NT$630）",
-      "meals": []
-    },
-    {
-      "time": "11:15",
-      "title": "薩爾茲堡大教堂、聖彼得墓園＆糧食街",
-      "detail": "漫步 Domplatz、《真善美》聖彼得修道院墓園與糧食街鐵藝招牌（伴手禮已在 5/4 買齊免擔心假日休市）。",
-      "meals": []
-    },
-    {
-      "time": "11:45",
-      "title": "順路吃 4.9★ 百年 Bosna 烤腸堡",
-      "detail": "已核實 Balkan Grill Walter 國定假日照開（11:00–18:30，只收現金）！11:45 提早買完吃飽，從容銜接 13:00 湖區公車。",
-      "meals": [
-        "S-R2"
-      ],
-      "cost": "約 €5–7／人（約 NT$175–245）"
-    },
-    {
-      "time": "13:00",
-      "title": "搭 150 號公車＋沃夫岡湖渡船赴聖沃夫岡",
-      "detail": "從 Mirabellplatz 或 Salzburg Hbf 搭 150 號湖區公車（約 45 分抵 St. Gilgen），轉沃夫岡湖渡船 25 分直接開到聖沃夫岡碼頭最美！（若船班距長也可續搭 150 至 Strobl 轉 546 公車 10 分直達）。",
-      "cost": "公車＋單程渡船約 €18–22／人（約 NT$630–770）",
-      "meals": []
-    },
-    {
-      "time": "14:30",
-      "title": "聖沃夫岡湖畔漫遊（白馬飯店＆朝聖教堂）",
-      "detail": "漫步湖畔地標紅色「白馬飯店（Im Weißen Rössl）」、聖沃夫岡朝聖教堂湖景露台與木屋彩繪老街！若想加搭《真善美》夏夫堡百年齒軌登山火車（SchafbergBahn，來回約 €52／人），務必提前於官網預訂 14:30／15:00 班次。",
-      "meals": []
-    },
-    {
-      "time": "17:00",
-      "title": "提早搭 546 轉 150 公車返薩爾茲堡（防假日減班）",
-      "detail": "新手實務防雷：5/6 升天節 546／150 跑假日減班表，千萬別拖到 17:45 壓底線！建議 16:45–17:00 就搭 546→Strobl→150（用 Salzburg Verkehr App 鎖定轉乘並留 15 分緩衝），約 18:30 從容返抵薩爾茲堡！",
-      "meals": []
-    },
-    {
-      "time": "19:30",
-      "title": "薩爾茲堡老城晚餐：Zwettler’s Wirtshaus＆點燈要塞散步（至 21:00）",
-      "detail": "自聖沃夫岡返抵後於老城心臟 4.6★ 奧地利傳統酒館吃焦糖洋蔥牛排與鐵鍋起司麵疙瘩，飯後散步 3 分即賞河岸點燈要塞夜景！",
-      "meals": [
-        "EX-S2"
-      ],
-      "cost": "約 €18–25／人（約 NT$630–875）"
-    }
-  ],
-  "2027-05-07": [
-    {
-      "time": "08:30",
-      "title": "退房、到接駁集合點",
-      "detail": "比預約時間早 15–20 分鐘到場，確認行李尺寸。",
-      "meals": []
-    },
-    {
-      "time": "09:00",
-      "title": "跨境接駁往庫倫洛夫",
-      "detail": "一般班表時段參考。約定 B&B Hotel Salzburg-Nord 門口接人及 Pension Kristian（Masná 134）最近合法下車點。",
-      "cost": "共乘接駁約 €35–42／人（約 NT$1,225–1,470）",
-      "meals": []
-    },
-    {
-      "time": "10:00",
-      "title": "接駁車上",
-      "detail": "車程約 2.5–3 小時。後續時段依實際下車時間順延。",
-      "meals": []
-    },
-    {
-      "time": "12:30",
-      "title": "寄放行李、百年石砌地窖餐廳 Krčma Šatlava 午餐",
-      "detail": "放完行李走 4 分即達旅伴最期待的 14 世紀古地窖明火炭烤老館！品嚐原木炭烤蜂蜜豬肋排與麵包盅大蒜湯（務必提前 2–3 週 Email 訂位）。",
-      "meals": [
-        "EX-C1"
-      ],
-      "cost": "約 380–550 CZK／人（約 NT$530–770）"
-    },
-    {
-      "time": "14:00",
-      "title": "護城熊坑、彩繪塔與城堡庭院",
-      "detail": "從民宿上城堡坡！經第一與第二中庭之間的百年護城河記得低頭看可愛「護城熊」，續拍彩繪塔與城堡彩繪牆。",
-      "meals": []
-    },
-    {
-      "time": "15:00",
-      "title": "斗篷橋",
-      "detail": "沿城堡庭院走到橋與觀景處，留時間拍伏爾塔瓦河。",
-      "meals": []
-    },
-    {
-      "time": "16:00",
-      "title": "老城廣場、伏爾塔瓦河岸＆煙囪捲小點",
-      "detail": "下坡走向老城與伏爾塔瓦河畔，石板路慢行拍照，逛累了可兩人分食一支現烤煙囪捲冰淇淋。",
-      "meals": []
-    },
-    {
-      "time": "17:00",
-      "title": "回房休息",
-      "detail": "整理隔天搭巴士的行李，確認車票上車站。",
-      "meals": []
-    },
-    {
-      "time": "18:15",
-      "title": "舊釀酒廠寬敞餐館晚餐",
-      "detail": "下城堡順路抵超大空間的 Restaurace Depo 吃燉牛頰配槽裝生啤。",
-      "meals": [
-        "C-R1"
-      ],
-      "cost": "約 260–400 CZK／人（約 NT$360–560）"
-    },
-    {
-      "time": "20:00",
-      "title": "伏爾塔瓦河彎＆亮燈城堡塔夜景漫步（至 21:00）",
-      "detail": "一日遊團客散去後的童話小鎮最迷人！在河橋與觀景台靜賞點燈彩繪塔倒影，約 21:00 走 5 分回民宿。",
-      "meals": []
-    }
-  ],
-  "2027-05-08": [
-    {
-      "time": "07:30",
-      "title": "庫倫洛夫童話空景清晨自拍（團客進城前！）",
-      "detail": "住老城裡的最大福利！07:30–09:00 一日遊團客尚未進城，帶支輕便腳架就能在彩繪塔、拉特朗街與伏爾塔瓦河彎拍出電影劇照級空景。",
-      "meals": []
-    },
-    {
-      "time": "09:00",
-      "title": "老城拉特朗街＆河岸最後漫步",
-      "detail": "活動以靠近飯店為主，保留退房時間。",
-      "meals": []
-    },
-    {
-      "time": "10:00",
-      "title": "退房、確認巴士站",
-      "detail": "優先查從 Český Krumlov, AN 上車的班次，預留坡道、候車及行李托運時間。",
-      "meals": []
-    },
-    {
-      "time": "11:00",
-      "title": "簡餐、11:15 步行前往 AN 客運站（純步行）",
-      "detail": "100% 純步行：退房取行李後預留充裕時間，11:15 從民宿緩步拉行李約 12–15 分鐘抵 Český Krumlov AN 客運站候車（若住老城外圍靠車站民宿則僅需 5–7 分平路）。",
-      "cost": "純步行 NT$0",
-      "meals": []
-    },
-    {
-      "time": "12:00",
-      "title": "往布拉格方向",
-      "detail": "查中午附近班次，車程約 2 小時 45 分。5/8 實際出發與抵達待確認。",
-      "cost": "RegioJet 巴士約 €9–12／人（約 NT$315–420）",
-      "meals": []
-    },
-    {
-      "time": "15:00",
-      "title": "從 Na Knížecí 搭地鐵 B 線直達飯店",
-      "detail": "走到 Anděl 搭地鐵 B 線免轉車（12 分鐘）至 Náměstí Republiky／Florenc！",
-      "cost": "布拉格 72h 交通卡 330 CZK（約 NT$460，含佩特任纜車）",
-      "meals": []
-    },
-    {
-      "time": "15:30",
-      "title": "抵達 B&B Prague-City、放行李",
-      "detail": "出站步行 3 分鐘抵 B&B Hotel Prague-City，放好行李輕鬆出發。",
-      "meals": []
-    },
-    {
-      "time": "17:00",
-      "title": "萊特納公園五橋午後全景（5/8 解放日避人海）",
-      "detail": "5 月布拉格約 20:30 日落，17:00 陽光柔和超好拍五橋全景！提醒：5/8 解放日捷克 200㎡ 以上大型超市依法休市，買水請在 Florenc 車站小超商或 Žabka 便利店購買。",
+      "time": "17:15",
+      "title": "萊特納公園（Letná Park）五橋金色夕陽",
+      "detail": "搭電車上萊特納公園，一次收下伏爾塔瓦河五座橋樑的經典明信片夕陽視角！",
       "meals": []
     },
     {
       "time": "18:45",
-      "title": "Lokál Dlouhááá 現煮捷克餐酒館晚餐",
-      "detail": "進老城吃 4.6★ 現煮正統捷克餐酒館 Lokál Dlouhááá，奶油燉牛肉與槽裝生啤零失誤，飯後走 8 分回飯店！",
+      "title": "老城正統捷克餐酒館：Lokál Dlouhááá（P-R1）",
+      "detail": "4.6★ 當地人最愛現拉槽裝皮爾森生啤配炸起司＆燉牛肉，吃飽步行 8 分鐘就回飯店！",
       "meals": [
         "P-R1"
       ],
-      "cost": "約 260–380 CZK／人（約 NT$360–530）"
-    },
-    {
-      "time": "20:15",
-      "title": "老城廣場藍調點燈＆泰恩教堂夜景（至 21:00）",
-      "detail": "欣賞 20:30 亮燈後的魔幻哥德雙尖塔與整點天文鐘夜色，約 21:00 搭地鐵回飯店。",
-      "meals": []
+      "cost": "約 380–520 CZK／人（約 NT$530–730）"
     }
   ],
-  "2027-05-09": [
+  "2027-05-04": [
     {
       "time": "06:15",
       "title": "⭐ 布拉格黃金清晨旅拍（查理大橋→小城橋塔→坎帕島）",
@@ -2311,7 +1966,7 @@ export const HOURLY = {
       "meals": []
     }
   ],
-  "2027-05-10": [
+  "2027-05-05": [
     {
       "time": "08:30",
       "title": "搭電車上布拉格城堡",
@@ -2373,7 +2028,7 @@ export const HOURLY = {
     },
     {
       "time": "18:30",
-      "title": "飯店泡麵＋起司熟食加菜晚餐（泡麵夜 4/5）",
+      "title": "飯店泡麵＋起司熟食加菜晚餐（泡麵夜 3/5）",
       "detail": "中午在城堡 Kuchyň 吃很豐盛，傍晚回飯店吃加滿起司、烤雞腿與水果的升級版泡麵大餐，抬腿充電後再輕鬆出門賞跳舞的房子夜景。",
       "meals": [],
       "cost": "自備泡麵＋超市配菜 合計約 NT$140–240／人"
@@ -2385,7 +2040,7 @@ export const HOURLY = {
       "meals": []
     }
   ],
-  "2027-05-11": [
+  "2027-05-06": [
     {
       "time": "09:30",
       "title": "搭 C 線直達高堡（免轉車！）",
@@ -2407,7 +2062,7 @@ export const HOURLY = {
     {
       "time": "12:45",
       "title": "米其林必比登午間菜單 Alma Prague（吧台現場位）",
-      "detail": "週二平日老城順吃布拉格必比登午間主餐（約 NT$440–580），吧台區歡迎 Walk-in，平價解鎖米其林！",
+      "detail": "週四平日老城順吃布拉格必比登午間主餐（約 NT$440–580），吧台區歡迎 Walk-in，平價解鎖米其林！",
       "meals": [
         "P-R4"
       ],
@@ -2422,14 +2077,14 @@ export const HOURLY = {
     {
       "time": "15:30",
       "title": "老城廣場、整點天文鐘＆猶太區街景",
-      "detail": "週二平日人潮較少，悠閒逛老城廣場並準點欣賞天文鐘報時（5/8 啟用的 72h 卡 15:00 到期，於 PID App 續購 24h 票涵蓋至明日移動）。",
+      "detail": "週四平日人潮較少，悠閒逛老城廣場並準點欣賞天文鐘報時（5/8 啟用的 72h 卡 15:00 到期，於 PID App 續購 24h 票涵蓋至明日移動）。",
       "cost": "布拉格 24h 交通卡 120 CZK（約 NT$170）",
       "meals": []
     },
     {
       "time": "18:00",
       "title": "米其林必比登晚餐：Sugo Pasta Bar（Karlín 手工義大利麵吧）",
-      "detail": "從老城搭電車 7 分即達 Karlín 區（離飯店僅 1 站電車／步行 10 分）！義大利主廚每日現擀手工鮮義大利麵，必點慢燉牛腱肉醬水管麵與招牌 Tiramisugo 提拉米蘇（週二 17:00–22:30 營業，官網可先訂位）。",
+      "detail": "從老城搭電車 7 分即達 Karlín 區（離飯店僅 1 站電車／步行 10 分）！義大利主廚每日現擀手工鮮義大利麵，必點慢燉牛腱肉醬水管麵與招牌 Tiramisugo 提拉米蘇（週四 17:00–22:30 營業，官網可先訂位）。",
       "meals": [
         "mich-p-sugo"
       ],
@@ -2442,7 +2097,7 @@ export const HOURLY = {
       "meals": []
     }
   ],
-  "2027-05-12": [
+  "2027-05-07": [
     {
       "time": "09:30",
       "title": "新世界童話秘境小巷（Nový Svět）＆鹿護城河步道",
@@ -2461,13 +2116,13 @@ export const HOURLY = {
     {
       "time": "14:15",
       "title": "火藥塔＆市民會館外觀與伴手禮採買",
-      "detail": "2027/5/12 晚間正好是第 82 屆「布拉格之春音樂節」於市民會館盛大開幕！建議 17:00 前拍完市民會館＆火藥塔並買齊菠丹妮／曼菲蘿／溫泉餅，既能感受音樂節氣氛又避開 18:00 後開幕交管人潮。",
+      "detail": "2027/5/7 晚間正好是第 82 屆「布拉格之春音樂節」於市民會館盛大開幕！建議 17:00 前拍完市民會館＆火藥塔並買齊菠丹妮／曼菲蘿／溫泉餅，既能感受音樂節氣氛又避開 18:00 後開幕交管人潮。",
       "meals": []
     },
     {
       "time": "18:00",
       "title": "布拉格告別晚餐：帝國咖啡廳 Café Imperial（米其林推薦）",
-      "detail": "從市民會館步行 3 分即達、距飯店僅 6 分！在 1914 絕美馬賽克磁磚大廳吃名廚慢燉小牛頰（約 545 CZK）與南波希米亞蒔蘿濃湯（逢布拉格之春開幕夜極搶手，務必提前 3–4 週於 cafeimperial.cz 訂位！無位備案 U Matěje 或 Na Kopci）。",
+      "detail": "從市民會館步行 3 分即達、距飯店僅 6 分！在 1914 絕美馬賽克磁磚大廳吃名廚慢燉小牛頰（約 545 CZK）與南波希米亞蒔蘿濃湯（逢週五夜晚夜極搶手，務必提前 3–4 週於 cafeimperial.cz 訂位！無位備案 U Matěje 或 Na Kopci）。",
       "cost": "約 600–850 CZK／人（約 NT$850–1,190）",
       "meals": [
         "mich-p-imperial"
@@ -2476,56 +2131,316 @@ export const HOURLY = {
     {
       "time": "19:45",
       "title": "火藥塔與共和國廣場夜色散步・整理行李（至 21:00）",
-      "detail": "欣賞點燈後的火藥塔與市民會館新藝術立面，約 21:00 回 B&B 收行李迎明早 08:36 火車。",
+      "detail": "欣賞點燈後的火藥塔與市民會館新藝術立面，約 21:00 回 B&B 收行李迎明早 09:00 RegioJet 巴士。",
       "meals": []
+    }
+  ],
+  "2027-05-08": [
+    {
+      "time": "08:15",
+      "title": "退房、搭 B 線直達 Na Knížecí 巴士站",
+      "detail": "走 3 分至 Florenc 搭地鐵 B 線 12 分直達 Anděl（出口即 Na Knížecí 巴士站），5/8 國定假日務必提前 3–4 週預訂 RegioJet 座位！",
+      "meals": []
+    },
+    {
+      "time": "09:00",
+      "title": "搭 RegioJet 巴士往庫倫洛夫（2h 45m）",
+      "detail": "09:00 → 11:45 直達 Český Krumlov, AN 客運站，沿途欣賞波希米亞田園風光。",
+      "cost": "RegioJet 巴士約 €9–12／人（約 NT$315–420）",
+      "meals": []
+    },
+    {
+      "time": "12:15",
+      "title": "抵民宿寄放行李、老城午餐",
+      "detail": "步行約 10–12 分抵 Pension Kristian（Masná 134）寄放行李，老城廣場周邊輕鬆吃捷克風味簡餐。",
+      "meals": [
+        "EX-C1"
+      ],
+      "cost": "約 280–400 CZK／人（約 NT$390–560）"
+    },
+    {
+      "time": "14:00",
+      "title": "庫倫洛夫城堡、護城熊坑與彩繪塔",
+      "detail": "探訪百年護城河熊坑、穿梭城堡彩繪庭院，拍俯瞰伏爾塔瓦河彎的絕美紅屋頂全景！",
+      "meals": []
+    },
+    {
+      "time": "15:30",
+      "title": "斗篷橋（Cloak Bridge）與老城廣場漫步",
+      "detail": "沿石板小巷拍多層石拱斗篷橋與河畔倒影，可合買一支熱騰騰現烤煙囪捲 Trdelník。",
+      "meals": []
+    },
+    {
+      "time": "18:15",
+      "title": "舊釀酒廠餐廳晚餐：Restaurace Depo（C-R1）",
+      "detail": "空間寬敞的百年釀酒廠餐館，必點紅酒燉牛頰配現拉生啤，飯後散步 5 分鐘回民宿賞河岸夜景！",
+      "meals": [
+        "C-R1"
+      ],
+      "cost": "約 450–650 CZK／人（約 NT$630–910）"
+    }
+  ],
+  "2027-05-09": [
+    {
+      "time": "07:00",
+      "title": "庫倫洛夫清晨無人童話空景散步",
+      "detail": "趁一日遊團客還沒來，在晨光中獨享斗篷橋、河岸與彩繪塔倒影！",
+      "meals": []
+    },
+    {
+      "time": "09:00",
+      "title": "搭 Bean Shuttle／CK Shuttle 跨境接駁往薩爾茲堡",
+      "detail": "09:00 於 Pension Kristian 旁（Masná 134）上車，點對點直達薩爾茲堡飯店門口（約 2.5–3 小時，免搬行李轉車）。",
+      "cost": "共乘接駁約 €35–42／人（約 NT$1,225–1,470）",
+      "meals": []
+    },
+    {
+      "time": "12:00",
+      "title": "抵薩爾茲堡飯店寄放行李＆領免費全邦交通卡",
+      "detail": "辦理入住或先寄放行李，向櫃檯領取住宿附贈的「Guest Mobility Ticket」，接下來 4 天薩爾茲堡市區公車、S-Bahn 與 150 號公車（邦內段）全部免費無限搭！",
+      "meals": []
+    },
+    {
+      "time": "14:30",
+      "title": "米拉貝爾花園與薩爾察赫河岸慢步",
+      "detail": "週日午後賞巴洛克對稱花園、遠眺要塞山景，輕鬆漫步過愛情鎖橋。",
+      "meals": []
+    },
+    {
+      "time": "17:45",
+      "title": "百年修道院啤酒大廳：Augustiner Bräustübl（S-R1）",
+      "detail": "週日 15:00–22:00 營業！自取陶杯裝木桶現拉修道院生啤，美食長廊自由挑選脆皮烤豬腳、烤雞與酸菜，氣氛超棒！",
+      "meals": [
+        "S-R1"
+      ],
+      "cost": "約 €18–26／人（約 NT$630–910）"
+    }
+  ],
+  "2027-05-10": [
+    {
+      "time": "07:40",
+      "title": "搭 21／22 號公車赴 Salzburg Hbf 巴士總站",
+      "detail": "從 B&B Hotel Salzburg-Nord 提前 07:40 搭公車（車程 10–12 分）充裕抵車站 840 月台；備現金向司機買 RVO 一日券，務必隨身帶護照正本過德奧邊境！",
+      "cost": "RVO 840 公車一日券 €12.8／人（約 NT$450，現金）",
+      "meals": []
+    },
+    {
+      "time": "08:15",
+      "title": "搭 840 號跨境公車往 Berchtesgaden",
+      "detail": "Watzmann-Express 直達約 45–50 分鐘，一路穿越阿爾卑斯山谷。",
+      "meals": []
+    },
+    {
+      "time": "09:10",
+      "title": "轉 841／842 公車抵國王湖碼頭",
+      "detail": "同站轉乘僅約 10 分鐘抵達 Königssee 碼頭，購買往返電動遊船票。",
+      "meals": []
+    },
+    {
+      "time": "09:45",
+      "title": "國王湖電動遊船＆回音壁小號",
+      "detail": "無噪音電動船穿梭碧綠冰河湖，船長於回音壁吹奏小號回音。",
+      "cost": "電動船來回 €22.8–29／人（約 NT$800–1,015）",
+      "meals": []
+    },
+    {
+      "time": "10:30",
+      "title": "聖巴多羅買紅蔥頭教堂半島",
+      "detail": "漫步阿爾卑斯群山環抱的紅白雙洋蔥頂教堂與湖畔步道（若專攻上湖 Salet 亦可續搭船延伸）。",
+      "meals": []
+    },
+    {
+      "time": "11:45",
+      "title": "百年漁屋現燻湖魚午餐",
+      "detail": "品嚐招牌現燻國王湖紅點鮭魚配黑麥麵包。【純公車防誤點關鍵】12:30 就先去碼頭排 12:45 返程船（13:20 回碼頭、不搭去上湖 Obersee），從容搭 841／842 公車至 Berchtesgaden Hbf 轉 840 公車（10 分）直達鹽礦，穩接 15:00 預約場次！",
+      "meals": [
+        "K-R1"
+      ],
+      "cost": "約 €12–16／人（約 NT$400–550）"
+    },
+    {
+      "time": "14:45",
+      "title": "貝希特斯加登百年鹽礦（預約 15:00 場次）",
+      "detail": "13:00 搭船 35 分返碼頭，轉 840／841 公車約 20 分抵鹽礦（務必官網預訂 15:00 場次，14:45 報到充裕不趕）！換礦工服、搭地底小火車、溜木滑梯與鏡湖木筏（全程約 1.5h，全室內不怕雨）。",
+      "cost": "門票 €24.5／人（約 NT$860）",
+      "meals": []
+    },
+    {
+      "time": "16:50",
+      "title": "鹽礦門口直搭 840 公車回薩爾茲堡",
+      "detail": "Salzbergwerk 站牌直達 Salzburg Hbf 免轉車（約 45–50 分，可搭 16:50 或 17:15 班次）。",
+      "meals": []
+    },
+    {
+      "time": "17:45",
+      "title": "返抵薩爾茲堡晚餐：1663 百年烤雞名館 Bärenwirt",
+      "detail": "從國王湖返抵薩爾茲堡後，直奔 360 年老店 Bärenwirt 吃全城最強史泰爾酥脆炸烤雞 Backhendl 配南瓜籽油洋芋沙拉！",
+      "meals": [
+        "EX-S1"
+      ],
+      "cost": "約 €17–24／人（約 NT$595–840）"
+    }
+  ],
+  "2027-05-11": [
+    {
+      "time": "07:45",
+      "title": "搭公車到 Salzburg Hbf（無縫接早班車）",
+      "detail": "從 B&B Hotel Salzburg-Nord 07:45 搭 21／22 號公車（約 12 分）抵車站，無縫銜接 08:12 奧鐵或 08:15 搭 150 號公車，不必在月台白等 1 小時！",
+      "cost": "火車來回＋湖面站渡約 €28–35／人（約 NT$980–1,225）",
+      "meals": []
+    },
+    {
+      "time": "08:15",
+      "title": "第一段火車（經 Attnang-Puchheim）或 150 公車",
+      "detail": "搭 08:12 奧鐵經 Attnang-Puchheim 轉 Salzkammergutbahn（或 08:15 搭 150 景觀公車赴 Bad Ischl 轉火車），規劃轉乘至少 15–20 分鐘。",
+      "meals": []
+    },
+    {
+      "time": "10:30",
+      "title": "從 Hallstatt Bahnhof 搭站渡",
+      "detail": "抵達時間待查。車站在湖對岸，搭船到 Hallstatt Markt。",
+      "meals": []
+    },
+    {
+      "time": "11:30",
+      "title": "湖岸觀景點、村內巷弄",
+      "detail": "先走北側經典觀景點，沿湖岸回老城。",
+      "meals": []
+    },
+    {
+      "time": "12:15",
+      "title": "Gasthof Zauner 百年湖魚午餐（熱廚至 14:30）",
+      "detail": "防爆雷提醒：Gasthof Zauner 熱食廚房僅供餐至 14:30（出發前 2 週核對週三淡旺季營業）；備案為在地好評家庭小館 Zum Bader 或湖畔現做外帶攤！",
+      "meals": [
+        "H-R1"
+      ],
+      "cost": "約 €18–25／人（約 NT$630–875）"
+    },
+    {
+      "time": "13:45",
+      "title": "哈修塔特湖岸秘境散步",
+      "detail": "沿湖岸木屋巷弄漫步拍照！【2026/8 已重開】全新水平車廂 Salzbergbahn 纜車＆Skywalk 已全面完工開放（來回 €29），不想走 45 分陡坡可直接搭纜車輕鬆俯瞰湖區全景！",
+      "meals": []
+    },
+    {
+      "time": "15:00",
+      "title": "回到村內、確認回船",
+      "detail": "看碼頭公告，至少留 15 分鐘從站側碼頭接上火車。",
+      "meals": []
+    },
+    {
+      "time": "16:00",
+      "title": "離村搭回程船",
+      "detail": "建議 16:00–17:00 離村，兩段時刻待查。也可改查 Hallstatt Lahn 公車方案。",
+      "meals": []
+    },
+    {
+      "time": "17:00",
+      "title": "回程火車或公車接續",
+      "detail": "火車經 Attnang-Puchheim 轉乘。公車方案查 Bad Ischl，再依實際運具回薩爾茲堡。",
+      "meals": []
+    },
+    {
+      "time": "19:15",
+      "title": "車站超市買配菜：Salzburg Hbf SPAR（轉公車前順買）",
+      "detail": "哈修塔特返抵火車站時直接逛站內 SPAR（每日 06:00–23:00 不怕關門）！推薦買熟食櫃奧地利烤豬肉片（Schweinsbraten）、彩色水煮蛋、煙燻火腿起司、優格與當地 Stiegl 啤酒。",
+      "meals": [],
+      "cost": "超市熟食＋飲品 約 €4–7／人（約 NT$140–245）"
+    },
+    {
+      "time": "19:45",
+      "title": "回飯店吃泡麵＋超市熟食暖胃（泡麵夜 4/5）",
+      "detail": "哈修塔特一日來回車程長且飯店周邊夜間餐廳少，搭公車回 B&B 直接熱水泡麵配剛買的水煮蛋、烤肉片與沙拉，喝熱湯瞬間回血！",
+      "meals": [],
+      "cost": "自備泡麵＋超市配菜 合計約 NT$140–245／人"
+    }
+  ],
+  "2027-05-12": [
+    {
+      "time": "08:45",
+      "title": "提早出門搶首班要塞纜車",
+      "detail": "5/12 週三純平日商店全開假日，趁 10:30 團客湧入前先搭 09:00 第一批纜車登頂！",
+      "meals": []
+    },
+    {
+      "time": "09:15",
+      "title": "霍亨薩爾茲堡要塞（清晨清幽場）",
+      "detail": "獨享開闊城牆俯瞰薩爾察赫河與阿爾卑斯群山，完全免排長隊。",
+      "cost": "纜車＋要塞全票 €18／人（約 NT$630）",
+      "meals": []
+    },
+    {
+      "time": "11:15",
+      "title": "薩爾茲堡大教堂、聖彼得墓園＆糧食街",
+      "detail": "漫步 Domplatz、《真善美》聖彼得修道院墓園與糧食街鐵藝招牌（伴手禮已在 5/4 買齊免擔心假日休市）。",
+      "meals": []
+    },
+    {
+      "time": "11:45",
+      "title": "順路吃 4.9★ 百年 Bosna 烤腸堡",
+      "detail": "已核實 Balkan Grill Walter 國定假日照開（11:00–18:30，只收現金）！11:45 提早買完吃飽，從容銜接 13:00 湖區公車。",
+      "meals": [
+        "S-R2"
+      ],
+      "cost": "約 €5–7／人（約 NT$175–245）"
+    },
+    {
+      "time": "13:00",
+      "title": "搭 150 號公車＋沃夫岡湖渡船赴聖沃夫岡",
+      "detail": "從 Mirabellplatz 或 Salzburg Hbf 搭 150 號湖區公車（約 45 分抵 St. Gilgen），轉沃夫岡湖渡船 25 分直接開到聖沃夫岡碼頭最美！（若船班距長也可續搭 150 至 Strobl 轉 546 公車 10 分直達）。",
+      "cost": "公車＋單程渡船約 €18–22／人（約 NT$630–770）",
+      "meals": []
+    },
+    {
+      "time": "14:30",
+      "title": "聖沃夫岡湖畔漫遊（白馬飯店＆朝聖教堂）",
+      "detail": "漫步湖畔地標紅色「白馬飯店（Im Weißen Rössl）」、聖沃夫岡朝聖教堂湖景露台與木屋彩繪老街！若想加搭《真善美》夏夫堡百年齒軌登山火車（SchafbergBahn，來回約 €52／人），務必提前於官網預訂 14:30／15:00 班次。",
+      "meals": []
+    },
+    {
+      "time": "17:00",
+      "title": "提早搭 546 轉 150 公車返薩爾茲堡（防假日減班）",
+      "detail": "新手實務防雷：5/6 週三平日 546／150 跑平日密集班表，千萬別拖到 17:45 壓底線！建議 16:45–17:00 就搭 546→Strobl→150（用 Salzburg Verkehr App 鎖定轉乘並留 15 分緩衝），約 18:30 從容返抵薩爾茲堡！",
+      "meals": []
+    },
+    {
+      "time": "19:30",
+      "title": "薩爾茲堡老城晚餐：Zwettler’s Wirtshaus＆點燈要塞散步（至 21:00）",
+      "detail": "自聖沃夫岡返抵後於老城心臟 4.6★ 奧地利傳統酒館吃焦糖洋蔥牛排與鐵鍋起司麵疙瘩，飯後散步 3 分即賞河岸點燈要塞夜景！",
+      "meals": [
+        "EX-S2"
+      ],
+      "cost": "約 €18–25／人（約 NT$630–875）"
     }
   ],
   "2027-05-13": [
     {
-      "time": "07:45",
-      "title": "退房、搭地鐵 1 站直達布拉格主站",
-      "detail": "從 B&B Prague-City 走 3 分到 Florenc 搭 C 線 1 站（3 分鐘）即抵 Praha hlavní nádraží，完全免叫車！",
+      "time": "08:30",
+      "title": "薩爾茲堡從容退房赴 Salzburg Hbf",
+      "detail": "退房後持飯店免費 Guest Mobility Ticket 搭公車（或步行）抵 Salzburg Hbf，完全免趕早班車！",
       "meals": []
     },
     {
-      "time": "08:36",
-      "title": "搭火車往維也納",
-      "detail": "期間班表參考 08:36–12:49。買票時核對出發站，部分班次走其他車站。",
-      "cost": "ČD 早鳥火車票約 €19–29／人（約 NT$665–1,015）",
+      "time": "09:07",
+      "title": "搭 Railjet / Westbahn 直達列車返維也納（僅 2h 25m！）",
+      "detail": "09:07 → 11:32 直達 Wien Hbf（比從布拉格省下 1 小時 48 分！提前 60–90 天搶 ÖBB／Westbahn 早鳥票約 €19–29）。",
+      "cost": "ÖBB / Westbahn 早鳥約 €19–29／人（約 NT$665–1,015）",
       "meals": []
     },
     {
-      "time": "09:30",
-      "title": "列車上休息、欣賞波希米亞風光",
-      "detail": "保留車票與座位資訊在手機可離線位置。",
-      "meals": []
+      "time": "11:32",
+      "title": "提早抵達 Wien Hbf、步行 4 分寄放行李＆輕鬆午餐",
+      "detail": "比原路線早 1 小時多抵維也納！先到 B&B Hotel Wien-Hbf 寄放行李，在 Wien Hbf 商場吃 Nordsee 現煎鮭魚午餐、於 WienMobil App 啟用 48h 交通卡，下午逛 KHM 與精品街完全不趕！",
+      "cost": "午餐約 €10–14（NT$350–490）｜48h 卡 €14.1（NT$495）",
+      "meals": [
+        "EX-V2"
+      ]
     },
     {
       "time": "10:30",
       "title": "列車上",
       "detail": "可用時間整理回程行李、確認維也納飯店地址。",
       "meals": []
-    },
-    {
-      "time": "11:30",
-      "title": "抵達前簡餐",
-      "detail": "若較餓可吃自備餐盒，抵達後仍有車站午餐時間。",
-      "meals": []
-    },
-    {
-      "time": "12:49",
-      "title": "抵達 Wien Hbf",
-      "detail": "班表參考。出站步行 4 分鐘回到熟悉的 B&B Hotel Wien-Hbf！",
-      "meals": []
-    },
-    {
-      "time": "13:15",
-      "title": "寄放行李、Wien Hbf 車站現煎海鮮 Nordsee 午餐",
-      "detail": "放完行李在中央車站商場快吃現煎鮭魚排與酥炸魚排塔塔堡，並於 WienMobil App 啟用 48h 交通卡（€14.1），準時出發去 15:00 藝術史博物館！",
-      "cost": "午餐約 €10–14（NT$350–490）｜48h 卡 €14.1（NT$495）",
-      "meals": [
-        "EX-V2"
-      ]
     },
     {
       "time": "14:00",
@@ -2789,7 +2704,7 @@ export const HOURLY_KARLOVY_VARY = [
 
 export const KARLOVY_VARY_BLOCKS = [
   {
-    "text": "【雄獅奧捷經典選配・週三平日】**08:30** 自布拉格 **Florenc** 搭 **RegioJet** 直達巴士約 **2 小時 15 分**抵**卡羅維瓦利（Karlovy Vary）**。沿特普拉河彩色建築走訪**磨坊溫泉迴廊、瓦傑迪洛間歇泉與普普大飯店**，買可愛陶瓷溫泉杯現喝天然礦泉與現烤溫泉餅。",
+    "text": "【雄獅奧捷經典選配・週五平日（5/7）】**08:30** 自布拉格 **Florenc** 搭 **RegioJet** 直達巴士約 **2 小時 15 分**抵**卡羅維瓦利（Karlovy Vary）**。沿特普拉河彩色建築走訪**磨坊溫泉迴廊、瓦傑迪洛間歇泉與普普大飯店**，買可愛陶瓷溫泉杯現喝天然礦泉與現烤溫泉餅。",
     "sources": [
       {
         "name": "RegioJet 巴士訂票",

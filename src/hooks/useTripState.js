@@ -71,8 +71,8 @@ export function useTripState() {
   const getCurrentDay = useCallback(
     (position) => {
       const date = DAYS[position];
-      if (!tripState.swapped || (position !== 10 && position !== 11)) return date;
-      const body = DAYS[position === 10 ? 11 : 10];
+      if (!tripState.swapped || (position !== 16 && position !== 17)) return date;
+      const body = DAYS[position === 16 ? 17 : 16];
       return { ...body, id: date.id, day: date.day, weekday: date.weekday };
     },
     [tripState.swapped]
@@ -81,8 +81,8 @@ export function useTripState() {
   const getLandmarkDay = useCallback(
     (city) => {
       const position = LANDMARKS[city].at;
-      return tripState.swapped && (position === 10 || position === 11)
-        ? 21 - position
+      return tripState.swapped && (position === 16 || position === 17)
+        ? 33 - position
         : position;
     },
     [tripState.swapped]
@@ -91,7 +91,7 @@ export function useTripState() {
   const getLandmarkNote = useCallback(
     (city) => {
       if (city === '國王湖' && tripState.alternate) {
-        return '5/4 已選薩爾茲堡雨天備案。此景點保留作為德國國王湖行程參考。';
+        return '5/10 已選薩爾茲堡雨天備案。此景點保留作為德國國王湖行程參考。';
       }
       const note = LANDMARKS[city].note;
       if (city === '薩爾茲堡' || city === '哈修塔特') {

@@ -37,9 +37,9 @@ gsap.registerPlugin(useGSAP);
 const STAY_CHECKIN_DAY = {
   V1: 1,
   B1: 4,
-  S1: 8,
-  C1: 12,
-  P1: 13,
+  P1: 8,
+  C1: 13,
+  S1: 14,
   V2: 18,
 };
 
@@ -142,7 +142,7 @@ export function DossierSection({
               住宿、美食、採買與旅費檔案
             </h1>
             <p className="section-sub">
-              19 晚高分精選住宿合計約 NT$52,775（平均約 NT$2,778／晚，V1・B1 已訂；含機票 NT$33,153 與 19 日早餐之 22 天基本總旅費約 NT$11.3 萬／人），搭配 16 間嚴選順路餐館、{MICHELIN_RESTAURANTS.length} 間千元級高分米其林推薦、{SOUVENIRS.length} 項四國必買伴手禮（含維也納 Jellycat 官方專區）與行前備註・攜帶物品清單。
+              19 晚高分精選住宿合計約 NT$52,775（平均約 NT$2,778／晚，V1・B1 已訂；含機票 NT$33,153 與 19 日早餐之 22 天基本總旅費約 NT$11.2 萬／人），搭配 16 間嚴選順路餐館、{MICHELIN_RESTAURANTS.length} 間千元級高分米其林推薦、{SOUVENIRS.length} 項四國必買伴手禮（含維也納 Jellycat 官方專區）與行前備註・攜帶物品清單。
             </p>
           </div>
 

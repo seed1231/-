@@ -12,7 +12,7 @@ const PILLARS = [
     en: 'ACCOMMODATION',
     title: '高分精選・連鎖旅宿',
     metric: '19 晚約 NT$52,775 · 8.4–9.6★',
-    desc: '維也納 smartments（NT$8,065）與布達佩斯 The Honest Budapest（NT$12,560）皆已鎖定，搭配高評分連鎖旅宿與庫倫洛夫 9.6★ 民宿，含機票與 19 日早餐總旅費約 NT$11.3 萬／人。',
+    desc: '維也納 smartments（NT$8,065）與布達佩斯 The Honest Budapest（NT$12,560）皆已鎖定，反轉路線完美閃過 5/6 升天節，含機票與 19 日早餐總旅費約 NT$11.2 萬／人。',
     Icon: Bed,
     actionLabel: '查雙人房與訂房連結',
     target: 'dossier',

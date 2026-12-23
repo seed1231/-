@@ -248,8 +248,8 @@ export default function App() {
     navigateTo('map');
   }, [navigateTo]);
 
-  const isAltSalzburg = tripState.alternate && activeBodyIndex === 9;
-  const isKarlovyVary = Boolean(tripState.karlovyVary) && activeBodyIndex === 17;
+  const isAltSalzburg = tripState.alternate && activeBodyIndex === 15;
+  const isKarlovyVary = Boolean(tripState.karlovyVary) && activeBodyIndex === 12;
 
   return (
     <div className="page-shell">

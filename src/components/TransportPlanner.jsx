@@ -13,7 +13,7 @@ export function TransportPlanner({
   onTimeChange,
   onToggleAlternate,
 }) {
-  if (bodyIndex === 9) {
+  if (bodyIndex === 15) {
     const start = parseClock(times.koenigsseeArrive);
     const end = parseClock(times.koenigsseeLeave);
     const span = start === null || end === null ? null : end - start;
@@ -80,7 +80,7 @@ export function TransportPlanner({
     );
   }
 
-  if (bodyIndex === 10) {
+  if (bodyIndex === 16) {
     const arrive = parseClock(times.ferryArrive);
     const train = parseClock(times.hallstattTrain);
     const diff = arrive === null || train === null ? null : train - arrive;
