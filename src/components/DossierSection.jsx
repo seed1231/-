@@ -213,6 +213,7 @@ export function DossierSection({
         {activeTab === 'stays' ? (
           <div className="stays-ledger">
             {stayEntries.map(([code, stay], idx) => {
+              const isBooked = stay.name.includes('已訂');
               const isNonRefundable = stay.info.includes('不可退款');
               const placeId = STAY_TO_PLACE_ID[code];
               return (
@@ -231,7 +232,7 @@ export function DossierSection({
                   <div className="ledger-top">
                     <span className="ledger-index">0{idx + 1} · {stay.city}</span>
                     <span className={`cancel-pill ${isNonRefundable ? 'is-strict' : ''}`}>
-                      {isNonRefundable ? '不可退款方案' : '可免費取消'}
+                      {isBooked ? '已確認訂房 ✅' : isNonRefundable ? '不可退款方案' : '可免費取消'}
                     </span>
                   </div>
 

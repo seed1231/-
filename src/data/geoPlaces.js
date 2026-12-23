@@ -541,7 +541,7 @@ export const GEO_PLACES = {
  lat: 47.8082,
  lng: 13.0656,
  zoom: 15,
- note: '5/3 → 5/7（4 晚）｜Carl-Zuckmayer-Straße 1，門口公車 10 分直達車站與老城（評價 8.5★、約 NT$2,500–3,100／晚）。',
+ note: '5/9 → 5/13（4 晚純平日）｜Carl-Zuckmayer-Straße 1，住宿免費送 Guest Mobility Ticket，門口公車 12 分免費直達車站與老城（評價 8.5★）。',
  query: 'B&B Hotel Salzburg-Nord',
  },
  'stay-s1-backup': {
@@ -859,7 +859,7 @@ export const GEO_PLACES = {
  lat: 48.8111,
  lng: 14.3159,
  zoom: 16,
- note: '5/7 → 5/8（1 晚）｜Masná 134，老城廣場步行 2 分、Google 4.9★ / 9.6★！',
+ note: '5/8 → 5/9（1 晚）｜Masná 134，老城廣場步行 2 分、Google 4.9★ / 9.6★！',
  query: 'Pension Kristian Český Krumlov',
  },
  'ck-castle': {
@@ -957,7 +957,7 @@ export const GEO_PLACES = {
  lat: 50.0925,
  lng: 14.4416,
  zoom: 16,
- note: '5/8 → 5/13（5 晚）｜Prvního pluku 29，Florenc 地鐵 B/C 交會站步行 3 分（評價 8.4★、約 NT$2,100–2,800／晚）。',
+ note: '5/3 → 5/8（5 晚平日）｜Prvního pluku 29，Florenc 地鐵 B/C 交會站步行 3 分（評價 8.4★、約 NT$2,100–2,800／晚）。',
  query: 'B&B Hotel Prague-City',
  },
  'letna-park': {

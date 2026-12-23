@@ -87,7 +87,7 @@ export const EXTRA_MEALS = {
     dishPhoto: './images/food/sbg_baerenwirt.jpg',
     venuePhoto: './images/venues/baerenwirt.jpg',
     url: 'https://www.baerenwirt-salzburg.at/',
-    when: '5/4 週二 17:45 晚餐 · 約 €17–24（NT$595–840）',
+    when: '5/10 週一 17:45 晚餐 · 約 €17–24（NT$595–840）',
     info: '【4.6★ · 逾 360 年歷史 · 河岸老館】從國王湖搭 840 公車返抵薩爾茲堡後的完美慰勞餐！在地人公認全城最強的酥脆奧地利炸烤雞（Backhendl），份量足又不油膩。',
     dishes: [
       { name: 'Steirisches Backhendl（史泰爾黃金酥炸嫩雞）', note: '鎮店傳奇！現炸多汁配南瓜籽油洋芋沙拉｜約 €18.5' },
@@ -103,14 +103,14 @@ export const EXTRA_MEALS = {
     dishPhoto: './images/food/sbg_zwettlers.jpg',
     venuePhoto: './images/venues/zwettlers.jpg',
     url: 'https://www.zwettlers.com/',
-    when: '5/6 週四 19:30 晚餐 · 約 €18–25（NT$630–875）',
+    when: '5/12 週三 19:30 晚餐 · 約 €18–25（NT$630–875）',
     info: '【4.6★ · 老城心臟 Kaigasse · 賞要塞夜景零折返】從聖沃夫岡湖區返抵薩爾茲堡後，直接在老城溫馨木質酒館吃正統奧地利熱菜，餐後散步 3 分鐘即抵薩爾察赫河岸拍點燈要塞！',
     dishes: [
       { name: 'Zwiebelrostbraten（焦糖洋蔥嫩烤牛排）', note: '鋪滿酥脆洋蔥絲配香煎馬鈴薯｜約 €24.5' },
       { name: 'Kasnocken（阿爾卑斯鐵鍋牽絲起司麵疙瘩）', note: '濃郁山地起司配酥洋蔥，暖心必點｜約 €16.5' },
       { name: 'Apfelstrudel（溫熱手工蘋果派配香草醬）', note: '薄酥外皮配微酸蘋果餡｜約 €7.5' },
     ],
-    orderTip: '5/6 為奧地利升天節，建議出發前 1 週於官網線上預訂 19:30 桌位最安心。',
+    orderTip: '5/12 為週三純平日正常營業，建議出發前 1 週於官網線上預訂 19:30 桌位最安心。',
     mapQuery: 'Zwettlers Wirtshaus Kaigasse 3 Salzburg',
   },
   'EX-C1': {
@@ -119,14 +119,14 @@ export const EXTRA_MEALS = {
     dishPhoto: './images/food/ck_satlava.jpg',
     venuePhoto: './images/venues/ck_satlava.jpg',
     url: 'https://www.satlava.cz/en/',
-    when: '5/7 週五 12:30 午餐 · 約 380–550 CZK（NT$530–770）',
+    when: '5/8 週六 12:30 午餐 · 約 380–550 CZK（NT$530–770）',
     info: '【4.6★ · 旅伴指定地窖餐廳 · 老城廣場 2 分】深藏在 14 世紀古石地窖裡的超人氣明火炭烤餐館！開放式烤爐原木直火炙烤豬肋排與豬腳，香氣撲鼻、氛圍滿分。',
     dishes: [
       { name: 'Vepřová žebra na medu（明火蜂蜜炭烤豬肋排）', note: '外焦香微甜、肉質軟嫩脫骨必吃｜約 425 CZK' },
       { name: 'Grilovaná vepřová krkovice（原木炭烤豬梅花排）', note: '附烤馬鈴薯與大蒜醬超涮嘴｜約 365 CZK' },
       { name: 'Česnečka v chlebu（現烤麵包盅大蒜濃湯）', note: '湯香濃郁、麵包碗可直接剝著吃｜約 135 CZK' },
     ],
-    orderTip: '極受歡迎！務必提前 2–3 週透過官網 Email 預訂 5/7 12:30 地窖座位，午餐比晚餐更好訂！',
+    orderTip: '極受歡迎！務必提前 2–3 週透過官網 Email 預訂 5/8 12:30 地窖座位，午餐比晚餐更好訂！',
     mapQuery: 'Krcma v Satlavske ulici Cesky Krumlov',
   },
   'EX-P1': {
@@ -135,7 +135,7 @@ export const EXTRA_MEALS = {
     dishPhoto: './images/food/prg_uglaubicu_dish.jpg',
     venuePhoto: './images/food/prg_uglaubicu.jpg',
     url: 'https://www.uglaubicu.com/en/',
-    when: '5/9 週日 12:00 午餐 · 約 320–480 CZK（NT$450–670）',
+    when: '5/4 週二 12:00 午餐 · 約 320–480 CZK（NT$450–670）',
     info: '【4.6★ · 小城廣場聖尼古拉教堂旁 2 分】逛完華倫斯坦花園正順路的百年石砌拱頂酒館！觀光核心區少見的親民良心價，現烤油封鴨與全城最平價的新鮮槽裝皮爾森生啤。',
     dishes: [
       { name: 'Pečená kachna（波希米亞脆皮烤鴨配雙色酸菜）', note: '鴨皮金黃香脆、附馬鈴薯丸與麵包丸｜約 369 CZK' },
@@ -151,7 +151,7 @@ export const EXTRA_MEALS = {
     dishPhoto: './images/food/wien_nordsee.jpg',
     venuePhoto: './images/venues/nordsee_wien.jpg',
     url: 'https://www.nordsee.com/at/',
-    when: '5/13 週四 13:15 午餐 · 約 €10–14（NT$350–490）',
+    when: '5/13 週四 12:00 午餐 · 約 €10–14（NT$350–490）',
     info: '【4.3★ · Wien Hbf 站內美食街 · 快速零折返】搭跨國火車抵維也納寄放完行李後，直接在中央車站換換口味吃德奧超人氣海鮮速食！現煎鮭魚與酥炸魚排清爽無負擔，準時接 15:00 藝術史博物館。',
     dishes: [
       { name: 'Bremer / Backfisch Baguette（酥炸鮮魚排塔塔醬堡）', note: '外脆內嫩、德奧車站必買人氣王｜約 €5.5' },
