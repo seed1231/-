@@ -506,7 +506,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "【100% 純大眾運輸・省錢方案 A！】**07:00–08:30** 趁團客抵達前獨享庫倫洛夫清晨無人童話街景。上午退房步行赴 **Český Krumlov, Špičák／AN** 搭 **FlixBus 直達 Linz Hbf（約 1 小時 10 分）**，於林茲中央車站轉乘 **ÖBB Railjet／Westbahn 直達 Salzburg Hbf（約 1 小時 10 分、每 15–30 分一班，全程含轉乘約 3 小時，每人僅 €20–30！）**。抵站步行 9 分（或免費公車 2 分）抵 **Hotel Modus** 並領取 **免費 Guest Mobility Ticket 全邦交通卡**！",
+        "text": "【100% 純大眾運輸・省錢方案 A！】**07:00–08:30** 趁團客抵達前獨享庫倫洛夫清晨無人童話街景。**09:15** 步行赴 **Český Krumlov, Špičák／AN** 搭 **FlixBus 直達 Linz（主力班次 `09:35 → 10:55`，備選 `11:45 → 13:05`／`13:35 → 14:55`，車程約 1h 15–20m；⚠️ 買票務必選停 `Linz Wissensturm` 中央車站旁，避開工業區 `Industriezeile`！）**。預留 35–45 分緩衝，於 Linz Hbf 轉乘 **ÖBB Railjet／Westbahn（每 15–30 分一班，如 `11:30 → 12:40` 或 `11:46 → 12:56`，車程 1h 10m）**直達 **Salzburg Hbf**（全程約 3 小時、每人僅 €20–30！）。抵站步行 9 分（或免費公車 2 分）抵 **Hotel Modus** 並領取 **免費 Guest Mobility Ticket 全邦交通卡**！",
         "sources": [
           {
             "name": "FlixBus（CK → Linz）",
@@ -528,10 +528,10 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "約 3 小時",
-      "庫倫洛夫 → Linz Hbf → 薩爾茲堡（FlixBus＋火車）",
-      "07:00 獨享 CK 清晨空景｜FlixBus 赴 Linz 轉 ÖBB／Westbahn 省錢直達薩爾茲堡",
-      "待查班次"
+      "09:35–12:50",
+      "庫倫洛夫 → Linz → 薩爾茲堡（FlixBus＋火車）",
+      "FlixBus 09:35（備選 11:45／13:35）停 Linz Wissensturm 轉火車（每 15–30 分一班）",
+      "一般班表參考"
     ],
     "source": "https://www.flixbus.com/",
     "meals": [
@@ -2188,15 +2188,15 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "09:00",
-      "title": "搭 FlixBus 赴 Linz Hbf → 轉 ÖBB／Westbahn 抵薩爾茲堡（方案 A）",
-      "detail": "從 CK 搭 FlixBus 約 1h 10m 抵奧地利 Linz Hbf，同站轉 ÖBB Railjet 或 Westbahn（每 15–30 分一班，車程 1h 10m）直達 Salzburg Hbf，全程約 3 小時最省錢！（備案：若 FlixBus 班次時間不佳可改訂 Bean Shuttle）",
+      "time": "09:35",
+      "title": "搭 FlixBus（09:35→10:55）赴 Linz → 轉火車（11:30→12:40）抵薩爾茲堡",
+      "detail": "【FlixBus 標準時刻表】CK（Špičák／AN）發車參考：主力 09:35（→10:55）、備選 11:45（→13:05）、13:35（→14:55），車程約 1h 15–20m。⚠️ 買票務必選停「Linz Wissensturm（火車站旁走 2 分）」，避開工業區 Industriezeile！抵 Linz Hbf 留 35–45 分緩衝轉 ÖBB／Westbahn（每 15–30 分一班，1h 10m）約 12:40–13:00 抵 Salzburg Hbf（出發前 2–3 月於 FlixBus App 確認最終班次）。",
       "cost": "FlixBus＋火車早鳥合計約 €20–30／人（約 NT$700–1,050）",
       "meals": []
     },
     {
-      "time": "12:00",
-      "title": "抵薩爾茲堡飯店寄放行李＆領免費全邦交通卡",
+      "time": "12:50",
+      "title": "抵薩爾茲堡步行 9 分赴 Hotel Modus＆領免費全邦交通卡",
       "detail": "辦理入住或先寄放行李，向櫃檯領取住宿附贈的「Guest Mobility Ticket」，接下來 4 天薩爾茲堡市區公車、S-Bahn 與 150 號公車（邦內段）全部免費無限搭！",
       "meals": []
     },
