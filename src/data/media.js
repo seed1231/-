@@ -233,7 +233,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Salzburg',
     coords: '47.80° N, 13.05° E',
-    note: '5/12 週三商店全開！搭纜車上霍亨薩爾茲堡要塞，從山頂看老城、河岸與遠山。',
+    note: "搭要塞纜車俯瞰老城，下午從總站搭 150 轉 546，回程待確認。",
   },
   庫倫洛夫: {
     photoIndex: 6,
@@ -257,7 +257,7 @@ export const LANDMARKS = {
     country: '德國',
     en: 'Königssee',
     coords: '47.5892° N, 12.9890° E',
-    note: '5/10 週一純平日搭 840 號跨境公車約 1 小時直達，乘電動船訪紅蔥頭教堂與百年鹽礦。',
+    note: "5/10 搭 840 直達國王湖，回船待確認。13:10 回站，轉往鹽礦。",
   },
   哈修塔特: {
     photoIndex: 0,
@@ -265,7 +265,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Hallstatt',
     coords: '47.56° N, 13.65° E',
-    note: '5/11 週二純平日搭站渡進村（Zauner 湖魚開門！），沿平路湖岸拍最經典明信片湖景。',
+    note: "經 Bad Ischl 進村，湖岸散步，15:45 從 Markt 搭回船。",
   },
   瓦豪河谷: {
     photoIndex: 7,
@@ -289,7 +289,7 @@ export const LANDMARKS = {
     country: '匈牙利',
     en: 'Széchenyi Bath',
     coords: '47.5186° N, 19.0824° E',
-    note: '4/30 週五平日清晨搭 M1 百年黃線免轉車直達，避開週末人潮與假日加價。',
+    note: "4/30 出發前查 M1 施工及替代路線。",
   },
   上美景宮: {
     photoIndex: 10,
@@ -297,7 +297,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Upper Belvedere',
     coords: '48.1915° N, 16.3809° E',
-    note: '4/28 從 smartments 步行 10 分直達，漫步對稱巴洛克鏡面水池與宮殿倒影。',
+    note: "4/28 從 smartments 走約 15 分至上美景宮。",
   },
   桃園啟程: {
     photoIndex: 11,
@@ -313,7 +313,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Prunksaal Vienna',
     coords: '48.2052° N, 16.3685° E',
-    note: '4/26 落地先逛聖史蒂芬大教堂、STEFFL（1F Jellycat）與 Polène 精品街；國家圖書館大廳週一公休，排於 4/28 週三參觀。',
+    note: "4/26 先在中央車站寄物，逛聖史蒂芬大教堂及 STEFFL，圖書館排 4/28。",
   },
   布達佩斯鏈橋: {
     photoIndex: 13,
@@ -329,7 +329,7 @@ export const LANDMARKS = {
     country: '匈牙利',
     en: "Fisherman's Bastion",
     coords: '47.5022° N, 19.0348° E',
-    note: '5/1 07:00 搶早場登布達城堡山拍無人漁人堡晨光大片與馬加什教堂全景（09:00 前免費）。',
+    note: "5/1 06:05 離店，07:00 拍漁人堡晨光。",
   },
   米拉貝爾花園: {
     photoIndex: 15,
@@ -345,7 +345,7 @@ export const LANDMARKS = {
     country: '捷克',
     en: 'Letná Park Bridges',
     coords: '50.0942° N, 14.4158° E',
-    note: '5/3 抵達布拉格傍晚登上開闊萊特納山坡，俯瞰伏爾塔瓦河五橋夕陽。',
+    note: "5/3 17:50 視列車抵達時間選去萊特納公園，晚餐 19:15。",
   },
   布拉格城堡: {
     photoIndex: 17,
@@ -377,7 +377,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Kunsthistorisches Museum',
     coords: '48.2038° N, 16.3618° E',
-    note: '5/13 返抵維也納，善用週四夜間延長開放清幽細賞皇室藝術珍藏。',
+    note: "5/13 14:00–16:00 藝術史博物館，下午購物。",
   },
   維也納告別啟程: {
     photoIndex: 21,
@@ -385,7 +385,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Vienna Farewell',
     coords: '48.1984° N, 16.3718° E',
-    note: '5/15 聖靈降臨節連假週六！07:20 退房搭 07:45 Railjet 直達機場 T3，08:25 前從容辦雙軌退稅返台。',
+    note: "5/15 06:50 退房，機場車次待確認。最晚 08:25 抵達，核對航廈與 DEV。",
   },
   雲海返抵台灣: {
     photoIndex: 22,

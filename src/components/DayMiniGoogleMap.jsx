@@ -15,12 +15,11 @@ import {
 } from '@phosphor-icons/react';
 import {
   ALTERNATE_SALZBURG_PLACE_IDS,
-  DAY_BEGINNER_TIPS,
   DAY_PLACE_IDS,
   GEO_PLACES,
   KARLOVY_VARY_PLACE_IDS,
   PLACE_CATEGORIES,
-  buildFullDayGoogleMapsUrl,
+  buildFirstLegUrl,
   classifyTransitLeg,
   getLegTransitHint,
 } from '../data/geoPlaces';
@@ -68,11 +67,13 @@ function cleanName(name = '') {
 
 function shortRouteTag(hint = '', mode = 'walk') {
   const t = String(hint);
+  if (/待確認/.test(t)) return '待確認';
+  if (/大眾運輸/.test(t)) return t.split('／')[0].replace('大眾運輸約 ', '搭車 ');
+  if (/840/.test(t)) return '840 公車';
+  if (/纜車/.test(t)) return '纜車';
   const minMatch = t.match(/(\d+(?:–\d+)?\s*(?:分|小時|h\s*\d*m?))/i);
   const dur = minMatch ? minMatch[1].replace(/\s+/g, '') : '';
   if (/Railjet/i.test(t)) return `Railjet ${dur}`.trim();
-  if (/840/.test(t)) return `840公車 ${dur}`.trim();
-  if (/841|842/.test(t)) return `841公車 ${dur}`.trim();
   if (/16\s*號/.test(t)) return `16號公車 ${dur}`.trim();
   if (/22\s*號/.test(t)) return `22號電車 ${dur}`.trim();
   if (/2\s*號/.test(t)) return `2號電車 ${dur}`.trim();
@@ -517,7 +518,7 @@ export function DayMiniGoogleMap({
   const currentPlace = places[stepIdx] || places[0];
   const prevPlace = stepIdx > 0 ? places[stepIdx - 1] : null;
   const legHint = prevPlace ? getLegTransitHint(prevPlace.id, currentPlace.id) : null;
-  const fullDayUrl = useMemo(() => buildFullDayGoogleMapsUrl(places, 'transit'), [places]);
+  const fullDayUrl = useMemo(() => buildFirstLegUrl(places), [places]);
 
   // Build official live Google Maps directions embed URL for the active leg (zero external tab!)
   const liveDirectionsEmbedUrl = useMemo(() => {
@@ -532,8 +533,8 @@ export function DayMiniGoogleMap({
     const transit = classifyTransitLeg(hint);
     const dirflg = transit.mode === 'walk' ? 'w' : 'r';
     const params = new URLSearchParams({
-      saddr: `${fromP.lat},${fromP.lng}`,
-      daddr: `${toP.lat},${toP.lng}`,
+      saddr: fromP.query || `${fromP.lat},${fromP.lng}`,
+      daddr: toP.query || `${toP.lat},${toP.lng}`,
       dirflg,
       hl: 'zh-TW',
       output: 'embed',
@@ -541,11 +542,7 @@ export function DayMiniGoogleMap({
     return `https://maps.google.com/maps?${params.toString()}`;
   }, [places, activeLegIdx]);
 
-  const beginnerTip = isAltSalzburg
-    ? '新手提醒：薩爾茲堡備案景點皆在步行 10–20 分鐘圈內，不必搭長途車。'
-    : isKarlovyVary
-      ? '新手提醒：RegioJet 巴士從布拉格 Florenc 直達約 2h15m，沿特普拉河散步即可串連全部迴廊。'
-      : DAY_BEGINNER_TIPS[activeBodyIndex];
+  const beginnerTip = activeDay.summary.slice(2).join(" · ") + "。地圖為位置示意，分鐘數是查核當下估時，實際站點依票面。";
 
   if (!currentPlace) return null;
 
@@ -973,7 +970,7 @@ export function DayMiniGoogleMap({
             className="day-fullday-btn"
           >
             <NavigationArrow size={13} weight="fill" aria-hidden="true" />
-            <span>手機開 Google Maps 導航</span>
+            <span>Google Maps 首段導航</span>
           </a>
         )}
       </div>

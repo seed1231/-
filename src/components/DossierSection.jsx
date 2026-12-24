@@ -1,3 +1,4 @@
+import { EXTRA_MEALS, OTHER_VENUES } from '../data/extraMeals';
 import { useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -89,7 +90,7 @@ export function DossierSection({
 
   const stayEntries = useMemo(() => Object.entries(STAYS), []);
   const mealEntries = useMemo(() => {
-    return Object.entries(MEALS)
+    return Object.entries({ ...MEALS, ...EXTRA_MEALS })
       .map(([code, meal]) => ({
         code,
         city: MEAL_CITIES[code[0]] || '',
@@ -142,7 +143,7 @@ export function DossierSection({
               住宿、美食、採買與旅費檔案
             </h1>
             <p className="section-sub">
-              19 晚住宿 100% 訂房完成 ✅！房價 €1,620.94＋現場城市稅約 €91.5＝全包約 NT$59,869（均 NT$3,151／晚；含機票 NT$33,153 與 19 日早餐之 22 天基本總旅費約 NT$11.3 萬／人），搭配 16 間嚴選順路餐館、{MICHELIN_RESTAURANTS.length} 間千元級高分米其林推薦、{SOUVENIRS.length} 項四國必買伴手禮與行前備註清單。
+              19 晚住宿、27 間沿途餐館與備案、14 間精選餐廳及 8 個點心與備選地點。日期為主線建議，換日、節假日與實際訂位請另查。
             </p>
           </div>
 
@@ -165,7 +166,7 @@ export function DossierSection({
               onClick={() => setActiveTab('meals')}
             >
               <ForkKnife size={16} weight="regular" aria-hidden="true" />
-              <span>順路餐桌（16）</span>
+              <span>順路餐桌（27）</span>
             </button>
             <button
               type="button"
@@ -175,7 +176,7 @@ export function DossierSection({
               onClick={() => setActiveTab('michelin')}
             >
               <Medal size={16} weight="regular" aria-hidden="true" />
-              <span>米其林推薦（{MICHELIN_RESTAURANTS.length}）</span>
+              <span>精選餐廳（{MICHELIN_RESTAURANTS.length}）</span>
             </button>
             <button
               type="button"
@@ -332,6 +333,10 @@ export function DossierSection({
               ))}
             </div>
 
+            <details className="trip-tickets">
+              <summary>甜點、咖啡與備選地點（8）</summary>
+              {OTHER_VENUES.map(v => <p key={v.name}><a href={v.url} target="_blank" rel="noopener noreferrer">{v.name} ↗</a> {v.note}</p>)}
+            </details>
             <div className="meals-grid">
               {mealEntries.map((meal) => {
                 const placeId = MEAL_TO_PLACE_ID[meal.code];
@@ -407,11 +412,11 @@ export function DossierSection({
                         rel="noopener noreferrer"
                         className="inline-ext-link"
                       >
-                        <span>官網</span>
+                        <span>店家資訊</span>
                         <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
                       </a>
                       <a
-                        href={googleMapSearch(`${meal.name} ${meal.city}`)}
+                        href={googleMapSearch(meal.mapQuery || `${meal.name} ${meal.city}`)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-ext-link"
@@ -810,7 +815,7 @@ export function DossierSection({
 
                     <p className="souvenir-tip">{m.tip}</p>
 
-                    {m.dayNumber !== undefined && onJumpToDay && (
+                    {m.dayNumber != null && onJumpToDay && (
                       <div className="souvenir-card-foot">
                         <button
                           type="button"

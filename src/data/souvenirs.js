@@ -3,8 +3,8 @@ export const SOUVENIR_COUNTRIES = ['全部', '奧地利', '匈牙利', '德國',
 
 export const SOUVENIR_GUIDES = [
   {
-    title: '歐盟離境退稅一次辦（5/15 維也納 T3）',
-    text: '同店單筆達退稅門檻即可索取 Global Blue / Planet 退稅單：德國 €50.01、奧地利 €75.01、捷克 2,001 CZK、匈牙利 63,001 HUF；四國皆屬歐盟，統一於 5/15 維也納機場 T3 離境前一次海關蓋章領款。',
+    title: '歐盟離境退稅一次辦（5/15 維也納機場）',
+    text: "結帳時向店家確認退稅門檻，核對護照資料及單據。5/15 托運品先辦 DEV 再交運，手提品在安檢後依指示辦理。",
   },
   {
     title: '台灣海關檢疫紅線（切勿誤踩）',
@@ -12,7 +12,7 @@ export const SOUVENIR_GUIDES = [
   },
   {
     title: '避開德語區週日休市（反轉路線已完美閃過 5/6 升天節！）',
-    text: '奧地利週日一般商店與超市休市（反轉路線已完美避開 5/6 升天節！）。建議 5/7 在布拉格老城、5/12 週三在薩爾茲堡糧食街、5/14 週五晚在 Wien Hbf 站內 INTERSPAR pronto（開至 23:00）一次買齊。',
+    text: "布拉格市區日與要塞日上午可視時間採買，5/14 回維也納後依抵達時間查車站超市。",
   },
 ];
 
@@ -41,7 +41,7 @@ export const SOUVENIRS = [
     en: 'Original Salzburger Mozartkugel (Café Fürst)',
     price: '約 €2／顆；超市紅金版約 €5／袋',
     where: '薩爾茲堡老城 Café-Konditorei Fürst（總店）',
-    dayHint: '5/12 週三糧食街商店全開買最順（5/10 傍晚返抵亦可順買）',
+    dayHint: '要塞日午餐前視時間購買',
     luggage: '隨身避免壓碎融化',
     tip: '只有「銀藍包裝」才是 1890 年創始店手工製作（開心果杏仁膏內餡）；想大量分送再於超市補紅金 Mirabell 版。',
     mapQuery: 'Café-Konditorei Fürst Alter Markt Salzburg',
@@ -185,7 +185,7 @@ export const SOUVENIRS = [
     en: 'Haribo & Ritter Sport (German Editions)',
     price: '約 €1.1–1.6／包（NT$40–55）',
     where: 'Berchtesgaden Hbf 旁超商或薩爾茲堡超市',
-    dayHint: '5/10 轉車候車空檔順手補貨',
+    dayHint: '5/10 不經貝希特斯加登總站，別為購物耽誤公車',
     luggage: '隨身／託運皆可',
     tip: '德國當地限定口味多達數十款（如覆盆子、蘭姆葡萄、榛果整顆巧克力），價格不到台灣一半。',
     mapQuery: 'Berchtesgaden Hauptbahnhof',
@@ -467,7 +467,7 @@ export const SCENIC_MAGNETS = [
     title: '迷你鍛鐵看板造型／莫札特與要塞彩繪陶磁鐵',
     material: '彩繪陶瓷・迷你鍛鐵',
     price: '約 €4.5–7.5（NT$160–265）',
-    where: '5/12 週三糧食街工藝小店／霍亨薩爾茲堡要塞商店',
+    where: '要塞日糧食街工藝小店／霍亨薩爾茲堡要塞商店',
     tip: '糧食街以百年鑄鐵招牌聞名，挑「迷你鑄鐵店招造型」或音符要塞彩繪陶最有在地靈魂。',
     dayNumber: 11,
   },
@@ -489,7 +489,7 @@ export const SCENIC_MAGNETS = [
     title: '經典 S 灣尖塔教堂＆天鵝手繪釉面陶瓷磁鐵',
     material: '手繪釉面陶瓷磚',
     price: '約 €5–8（NT$175–280）',
-    where: '5/11 哈修塔特 Marktplatz 周邊手工陶藝小店',
+    where: '哈修塔特日 Marktplatz 周邊手工陶藝小店',
     tip: '必收第一名！手繪彩陶完美重現木屋、尖塔與湖面天鵝，認明背面標示奧地利／歐盟製最精緻。',
     dayNumber: 10,
   },
@@ -500,7 +500,7 @@ export const SCENIC_MAGNETS = [
     title: '白馬標誌＆夏夫堡紅白復古登山火車磁鐵',
     material: '復古鐵牌・彩繪木片',
     price: '約 €4.5–6.5（NT$160–230）',
-    where: '5/12 聖沃夫岡白馬飯店對街小店／渡船碼頭',
+    where: '聖沃夫岡日白馬飯店對街小店／渡船碼頭',
     tip: '台灣極少見的小眾阿爾卑斯湖區磁鐵！復古紅白齒軌火車配白馬飯店超有收藏辨識度。',
     dayNumber: 11,
   },

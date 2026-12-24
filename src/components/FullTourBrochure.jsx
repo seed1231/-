@@ -1,3 +1,4 @@
+import { TicketLinks } from './TicketLinks';
 import { useEffect, useRef, useState } from 'react';
 import {
   AirplaneTilt,
@@ -14,9 +15,6 @@ import {
 } from '@phosphor-icons/react';
 import {
   DAYS,
-  HOURLY,
-  HOURLY_ALTERNATE,
-  HOURLY_KARLOVY_VARY,
   MEALS,
   MEAL_CITIES,
   STAYS,
@@ -27,7 +25,7 @@ import {
   GEO_PLACES,
   KARLOVY_VARY_PLACE_IDS,
   STAY_TO_PLACE_ID,
-  buildFullDayGoogleMapsUrl,
+  buildFirstLegUrl,
 } from '../data/geoPlaces';
 import { DAILY_LANDMARKS, LANDMARKS, PHOTOS } from '../data/media';
 import { resolveMealByCode } from '../data/michelin';
@@ -70,18 +68,18 @@ function matchSlotPlace(slot, places) {
 
 // Identify the exact check-in / hotel arrival slot in a day's schedule (if any)
 function findHotelSlotIndex(schedule) {
-  const priority = schedule.findIndex((s) => /回飯店入住|入住|抵達\s*B&B|寄放行李|放行李/.test(s.title));
+  const priority = schedule.findIndex((s) => /回飯店入住|入住|寄行李|抵達\s*B&B|寄放行李|放行李/.test(s.title));
   if (priority >= 0) return priority;
   return -1;
 }
 
 const TRANSIT_PASS_CARDS = [
   { city: '奧地利城際＆機場', pass: 'ÖBB App（Railjet 早鳥＋瓦豪區域火車與 DDSG 順流遊船）' },
-  { city: '維也納市區', pass: 'WienMobil App（2027 停售 48h／72h！改買 7 日數位 €26.10 ＆ 24h €10.10＋單程 €3.10 最省）' },
-  { city: '布達佩斯市區', pass: 'BudapestGO App（72h 交通卡，含 M1/M2/2 號電車/16 號公車）' },
-  { city: '國王湖＆百年鹽礦', pass: 'RVO 840 跨境公車一日券 €14.10（上車現金購買）＋ 國王湖電動船 €23.40' },
-  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 RegioJet 巴士（提前 3–4 週訂座）＋ 5/9 FlixBus 經 Linz Wissensturm 轉 ÖBB' },
-  { city: '布拉格市區', pass: 'PID Lítačka App（72h 交通卡，免費搭全新玻璃車頂佩特任山纜車）' },
+  { city: '維也納市區', pass: 'WienMobil 比較 7 日票與短期票，機場段另計' },
+  { city: '布達佩斯市區', pass: 'BudapestGO 72 小時票，5/2 中午查效期並補票' },
+  { city: '薩爾茲堡', pass: '住宿卡適用範圍先查，840 德國段與船票另付' },
+  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 RegioJet 與 5/9 FlixBus 待確認，Linz 轉乘至少留一小時' },
+  { city: '布拉格市區', pass: 'PID 72 小時票，5/6 下午補票，纜車營運與票種待確認' },
 ];
 
 export function FullTourBrochure({
@@ -166,7 +164,7 @@ export function FullTourBrochure({
 
             <h1>中歐四國經典慢旅 22 日</h1>
             <p className="brochure-subtitle">
-              維也納宮殿・布達佩斯平日溫泉＆多瑙河夜景・布拉格全景纜車・庫倫洛夫童話小鎮・德國國王湖與百年鹽礦・哈修塔特・瓦豪河谷遊船
+              維也納宮殿・布達佩斯平日溫泉＆多瑙河夜景・布拉格城堡與查理大橋・庫倫洛夫童話小鎮・德國國王湖與百年鹽礦・哈修塔特・瓦豪河谷遊船
             </p>
 
             <div className="brochure-date-bar">
@@ -228,7 +226,7 @@ export function FullTourBrochure({
             />
             <figcaption>
               <span>奧地利・匈牙利・德國・捷克</span>
-              <strong>100% 大眾運輸・32 間不重複美食・112 處座標</strong>
+              <strong>逐段交通・49 個餐飲地點含備案・官方票務</strong>
             </figcaption>
           </figure>
         </div>
@@ -267,7 +265,7 @@ export function FullTourBrochure({
                 <span>直飛（+1 日抵）</span>
               </div>
               <div className="flight-port">
-                <strong>維也納 VIE（T3）</strong>
+                <strong>維也納 VIE（航廈依機票）</strong>
                 <small>搭 Railjet 15 分直達 Wien Hbf</small>
               </div>
               <div className="flight-clock">
@@ -279,8 +277,8 @@ export function FullTourBrochure({
             <div className="flight-row">
               <span className="flight-leg-badge is-return">回程</span>
               <div className="flight-port">
-                <strong>維也納 VIE（T3）</strong>
-                <small>09:00 前抵航廈先辦歐盟退稅</small>
+                <strong>維也納 VIE（航廈依機票）</strong>
+                <small>08:25 前抵航廈先辦歐盟退稅</small>
               </div>
               <div className="flight-clock">
                 <strong>2027/05/15（六）</strong>
@@ -357,32 +355,22 @@ export function FullTourBrochure({
           </div>
           {DAYS.map((_, idx) => {
             const d = getCurrentDay(idx);
-            const bodyIndex = DAYS.findIndex((item) => item.title === d.title);
+            const bodyIndex = d.bodyIndex;
             const isAltSalzburg = tripState.alternate && bodyIndex === 15;
             const isKarlovyVary = Boolean(tripState.karlovyVary) && bodyIndex === 12;
 
-            const schedule = isAltSalzburg
-              ? HOURLY_ALTERNATE
-              : isKarlovyVary
-                ? HOURLY_KARLOVY_VARY
-                : HOURLY[DAYS[bodyIndex].id] || [];
-
+            const schedule = d.schedule;
             const placeIds = isAltSalzburg
               ? ALTERNATE_SALZBURG_PLACE_IDS
               : isKarlovyVary
                 ? KARLOVY_VARY_PLACE_IDS
                 : DAY_PLACE_IDS[bodyIndex] || ['wien-hbf'];
             const places = placeIds.map((id) => GEO_PLACES[id]).filter(Boolean);
-            const fullDayMapUrl = buildFullDayGoogleMapsUrl(places, 'transit');
+            const fullDayMapUrl = buildFirstLegUrl(places);
 
             const stay = d.stay ? STAYS[d.stay] : null;
 
-            const [time, routeTitle, routeNote] = isAltSalzburg
-              ? ['09:30', '飯店 → 薩爾茲堡老城', '國王湖遇雨備案']
-              : isKarlovyVary
-                ? ['08:30', '布拉格 Florenc ↔ 卡羅維瓦利溫泉小鎮', 'RegioJet 單程約 2h15m']
-                : d.summary;
-
+            const [time, routeTitle, routeNote, status] = d.summary;
             const { photo, label: photoLabel } = getDayPhoto(
               bodyIndex,
               d.city,
@@ -411,15 +399,11 @@ export function FullTourBrochure({
                         {isAltSalzburg ? '薩爾茲堡' : isKarlovyVary ? '卡羅維瓦利' : d.city}
                       </span>
                       <span className="brochure-transit-mini">
-                        {time} · {routeTitle}
+                        {time} · {routeTitle} · {status}
                       </span>
                     </div>
                     <h3>
-                      {isAltSalzburg
-                        ? '薩爾茲堡休閒日'
-                        : isKarlovyVary
-                          ? '卡羅維瓦利溫泉小鎮一日遊（選配方案）'
-                          : d.title}
+                      {d.title}
                     </h3>
                   </div>
 
@@ -432,7 +416,7 @@ export function FullTourBrochure({
                         className="brochure-mini-btn is-gold"
                       >
                         <NavigationArrow size={13} weight="fill" aria-hidden="true" />
-                        <span>Google 全線</span>
+                        <span>Google 首段</span>
                       </a>
                     )}
                     <button
@@ -446,6 +430,7 @@ export function FullTourBrochure({
                   </div>
                 </header>
 
+                <TicketLinks day={d} />
                 {/* Two-Column Visual + Hourly Highlights */}
                 <div className="brochure-day-body">
                   <figure className="brochure-day-photo">
@@ -773,28 +758,28 @@ export function FullTourBrochure({
               <ForkKnife size={18} weight="regular" aria-hidden="true" />
               <h3>22 天總旅費精算（含已購機票 NT$33,153）</h3>
               <p>
-                單人基本總旅費逐項精算約 <strong>NT$112,801（約 NT$11.3 萬／人，雙人約 NT$22.6 萬）</strong>：機票 $33,153 ＋ 住宿分攤 $28,333（19 晚全部已訂 ✅）＋ 20 日午晚餐＆19 日早餐（含 9 餐米其林＋5 晚泡麵）$24,980 ＋ 全線純大眾運輸＆遊船 $12,120（已套用 2027 官方最新票價＋薩爾茲堡免費交通卡＋瓦豪 Einfach-Raus 省錢票！）＋ 門票＆金色大廳音樂會 $7,730 ＋ 保險網卡洗衣雜支 $4,500 ＋ 五城現場城市稅＆匯差緩衝 $1,985（布拉格旅拍、Jellycat 與維也納 9 品牌輕奢包另計）。
+                主線初估每人約 NT$11.3 萬。票價、替代行程及餐食另依實際購買調整，旅拍與購物另計。
               </p>
             </div>
             <div className="brochure-note-card">
               <Train size={18} weight="regular" aria-hidden="true" />
-              <h3>100% 純大眾運輸＆早鳥購票時程</h3>
+              <h3>大眾運輸與購票時程</h3>
               <p>
-                跨國長程火車（維也納→布達佩斯、布達佩斯→布拉格、薩爾茲堡→維也納）於出發前 <strong>60–90 天</strong>在 ÖBB／ČD 官網搶早鳥票最省；5/8 國定假日布拉格→CK RegioJet 巴士與 5/9 CK→Linz Wissensturm FlixBus 建議提前 <strong>3–4 週</strong>訂座。
+                先確認日期與上下車站，再買限班票。跨國列車依各營運商開賣日查詢，分票轉乘需多留時間。
               </p>
             </div>
             <div className="brochure-note-card">
               <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
               <h3>防假日人潮＆離境退稅提醒</h3>
               <p>
-                塞切尼溫泉已排 4/30 週五平日（兩人合買 1 Cabin＋1 Locker）、哈修塔特排 5/11 週二純平日（Zauner 湖魚正常營業）；5/15 維也納 T3 離境退稅採分流辦理：<strong>託運退稅品</strong>先於大廳海關蓋章再託運，<strong>手提輕奢包款（Polène / Longchamp / Furla / Sandro 等）</strong>切勿拆標，過安檢出境後於禁區內海關蓋章退稅！
+                5/15 06:50 退房，目標 08:00、最晚 08:25 抵機場。托運品先辦 DEV 再交運，手提品依安檢後指示辦理。
               </p>
             </div>
             <div className="brochure-note-card">
               <MapPin size={18} weight="regular" aria-hidden="true" />
               <h3>德語區週日／國定假日商店公休＆車站例外補貨</h3>
               <p>
-                依奧地利、德國法規，<strong>星期日與國定假日多數一般商店、百貨與超市皆不營業</strong>（反轉路線已完美閃過 5/6 奧地利升天節！5/8 捷克解放日 200㎡ 以上賣場休市）。伴手禮請提前於平日（5/7 布拉格、5/12 週三薩爾茲堡糧食街、5/13–5/14 維也納）買齊；假日緊急採買可善用我們飯店旁 4–9 分鐘的例外營業站內超市：<strong>Salzburg Hbf SPAR（06:00–23:00）</strong>、<strong>Wien Hbf INTERSPAR pronto（06:00–23:00）</strong>與機場 T3 免稅店。
+                假日先查營業。5/8 捷克大型商店有營業限制，前晚備餐。週日優先查車站超市。
               </p>
             </div>
           </div>

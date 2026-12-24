@@ -38,7 +38,7 @@ function parsePageFromHash() {
   const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0].toLowerCase();
   if (VALID_PAGES.has(raw)) return raw;
   const params = new URLSearchParams(window.location.search);
-  if (params.get('day') && !raw) return 'itinerary';
+  if (params.get('day') && !window.location.hash) return 'itinerary';
   return 'home';
 }
 
@@ -278,7 +278,7 @@ export default function App() {
               onOpenFullBrochure={() => navigateTo('full')}
               onOpenGoogleMap={handleOpenGoogleMap}
             />
-            <InteractivePassportStage
+            <InteractivePassportStage tripState={tripState}
               onJumpToDay={handleJumpToDay}
               onStartAtlasTour={handleOpenGoogleMap}
               reducedMotion={reducedMotion}
@@ -377,6 +377,7 @@ export default function App() {
       )}
 
       <CommandSearch
+        getCurrentDay={getCurrentDay}
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
         onJumpToDay={handleJumpToDay}
@@ -385,6 +386,7 @@ export default function App() {
       />
 
       <ChecklistDrawer
+        getCurrentDay={getCurrentDay}
         isOpen={checklistOpen}
         onClose={() => setChecklistOpen(false)}
         checkedMap={checkedMap}

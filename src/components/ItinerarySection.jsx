@@ -1,3 +1,4 @@
+import { TicketLinks } from './TicketLinks';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -15,12 +16,7 @@ import {
   VideoCamera,
 } from '@phosphor-icons/react';
 import {
-  ALTERNATE_SALZBURG_BLOCKS,
   DAYS,
-  HOURLY,
-  HOURLY_ALTERNATE,
-  HOURLY_KARLOVY_VARY,
-  KARLOVY_VARY_BLOCKS,
   MEALS,
   MEAL_CITIES,
   STAYS,
@@ -149,40 +145,12 @@ export function ItinerarySection({
     }
   };
   const home = activeDay.stay ? STAYS[activeDay.stay] : null;
-  const [time, routeTitle, routeNote, status] = isAltSalzburg
-    ? ['09:30', '飯店 → 薩爾茲堡老城', '國王湖遇雨天時的薩爾茲堡室內備案', '規劃時間']
-    : isKarlovyVary
-      ? [
-          '08:30',
-          '布拉格 Florenc ↔ 卡羅維瓦利溫泉小鎮',
-          'RegioJet 直達約 2h 15m｜逛磨坊溫泉迴廊、喝溫泉杯、吃溫泉餅',
-          '待查班次',
-        ]
-      : activeDay.summary;
-
-  const schedule = isAltSalzburg
-    ? HOURLY_ALTERNATE
-    : isKarlovyVary
-      ? HOURLY_KARLOVY_VARY
-      : HOURLY[DAYS[activeBodyIndex].id] || [];
-
+  const [time, routeTitle, routeNote, status] = activeDay.summary;
+  const schedule = activeDay.schedule;
   const bodyDayId = DAYS[activeBodyIndex].id;
   const dayPhotoSummary = getDayPhotoSummary(bodyDayId, schedule, { isAltSalzburg, isKarlovyVary });
 
-  let refBlocks = isAltSalzburg
-    ? ALTERNATE_SALZBURG_BLOCKS
-    : isKarlovyVary
-      ? KARLOVY_VARY_BLOCKS
-      : activeDay.blocks;
-  if (tripState.swapped && (dayIndex === 16 || dayIndex === 17)) {
-    refBlocks = refBlocks.map((b) => ({
-      ...b,
-      text: b.text.replace(
-        '5/11 較差、5/12 較晴時，按網頁「交換 5/11、5/12」。',
-        '已交換 5/11 與 5/12；請再確認餐廳訂位日期。'
-      ),
-    }));
-  }
+  const refBlocks = activeDay.blocks;
 
   const featuredCity =
     isAltSalzburg
@@ -251,11 +219,7 @@ export function ItinerarySection({
               </div>
             </div>
             <h1 id="day-title" className="day-title" tabIndex={-1}>
-              {isAltSalzburg
-                ? '薩爾茲堡休閒日'
-                : isKarlovyVary
-                  ? '卡羅維瓦利溫泉小鎮一日遊（選配方案）'
-                  : activeDay.title}
+              {activeDay.title}
             </h1>
             {dayPhotoSummary.count > 0 && (
               <button
@@ -285,7 +249,7 @@ export function ItinerarySection({
                 <Train size={15} weight="regular" aria-hidden="true" />
                 <span>{time} · {routeTitle}</span>
               </span>
-              <span className={`status-tag ${status === '待查班次' ? 'is-pending' : ''}`}>
+              <span className={`status-tag ${status.includes('待確認') ? 'is-pending' : ''}`}>
                 {status}
               </span>
             </div>
@@ -295,6 +259,7 @@ export function ItinerarySection({
             </p>
           </section>
 
+          <TicketLinks day={activeDay} />
           {/* Weather Swap Callout on 5/11 & 5/12 */}
           {(dayIndex === 16 || dayIndex === 17) && (
             <div className="weather-notice day-animate" role="region" aria-label="哈修塔特天氣換日設定">
@@ -373,11 +338,7 @@ export function ItinerarySection({
             <DayRouteDiagram
               dayLabel={activeDay.day}
               dayTitle={
-                isAltSalzburg
-                  ? '薩爾茲堡休閒日'
-                  : isKarlovyVary
-                    ? '卡羅維瓦利溫泉小鎮一日遊'
-                    : activeDay.title
+                activeDay.title
               }
               places={dayMapPlaces}
               activeStepIdx={mapStepIdx}
@@ -653,7 +614,7 @@ export function ItinerarySection({
               <figcaption>
                 <div className="sidebar-photo-info">
                   <strong>{featuredPhoto.title}</strong>
-                  <p>{getLandmarkNote(featuredCity)}</p>
+                  <p>{isAltSalzburg ? activeDay.summary[2] : getLandmarkNote(featuredCity)}</p>
                 </div>
                 <div className="sidebar-photo-footer">
                   <button

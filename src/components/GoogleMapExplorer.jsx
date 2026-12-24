@@ -20,13 +20,12 @@ import {
 import {
   ALL_GEO_PLACES,
   ALTERNATE_SALZBURG_PLACE_IDS,
-  DAY_BEGINNER_TIPS,
   DAY_PLACE_IDS,
   GEO_PLACES,
   KARLOVY_VARY_PLACE_IDS,
   PLACE_CATEGORIES,
   STAY_TO_PLACE_ID,
-  buildFullDayGoogleMapsUrl,
+  buildFirstLegUrl,
   buildGoogleDirectionsUrl,
   buildGoogleEmbedUrl,
   buildGoogleOpenUrl,
@@ -36,7 +35,7 @@ import {
 import { DAYS } from '../data/tripData';
 
 const CATEGORY_KEYS = ['all', 'attraction', 'hotel', 'transport', 'meal'];
-const WACHAU_IDS = ['melk-abbey', 'melk-pier', 'duernstein', 'krems-station'];
+const WACHAU_IDS = ['melk', 'melk-abbey', 'rath', 'melk-pier', 'dock', 'duernstein', 'p2', 'krems-station'];
 
 const TILE_CONFIGS = {
   road: [
@@ -114,13 +113,9 @@ export function GoogleMapExplorer({
   onSelectCity,
   onAnnounce,
 }) {
-  // Never land on flight-only Day 1 / Day 22 by default when exploring Europe map
-  const effectiveDayIndex = dayIndex === 0 || dayIndex === 21 ? 1 : dayIndex;
-  const effectiveDay = effectiveDayIndex === dayIndex ? activeDay : getCurrentDay(effectiveDayIndex);
-  const effectiveBodyIndex =
-    effectiveDayIndex === dayIndex
-      ? activeBodyIndex
-      : DAYS.findIndex((item) => item.title === effectiveDay.title);
+  const effectiveDayIndex = dayIndex;
+  const effectiveDay = activeDay;
+  const effectiveBodyIndex = activeBodyIndex;
 
   const [scope, setScope] = useState('day'); // 'day' | 'city' | 'all'
   const [categoryFilter, setCategoryFilter] = useState('all');
@@ -236,14 +231,10 @@ export function GoogleMapExplorer({
     return c;
   }, [basePlaces]);
 
-  const fullDayUrl = useMemo(() => buildFullDayGoogleMapsUrl(dayPlaces, 'transit'), [dayPlaces]);
+  const fullDayUrl = useMemo(() => buildFirstLegUrl(dayPlaces), [dayPlaces]);
   const streetEmbedUrl = useMemo(() => buildGoogleEmbedUrl(selectedPlace, 'm'), [selectedPlace]);
 
-  const beginnerTip = isAltSalzburg
-    ? '5/10 已切換薩爾茲堡雨天備案，所有站點從飯店搭公車／步行皆可輕鬆串連。'
-    : isKarlovyVary
-      ? '5/7 已切換卡羅維瓦利溫泉小鎮方案！從 Hotel Legie 搭地鐵 C 線 2 站至 Florenc 轉 RegioJet 直達約 2h15m。'
-      : DAY_BEGINNER_TIPS[effectiveBodyIndex];
+  const beginnerTip = activeDay.summary.slice(2).join(" · ") + "。地圖為位置示意，分鐘數是查核當下估時，實際站點依票面。";
 
   // Helper: fit Leaflet map cleanly to a list of places
   const fitMapToPlaces = useCallback((placesList, animate = true) => {
@@ -701,7 +692,7 @@ export function GoogleMapExplorer({
                     rel="noopener noreferrer"
                     className="gmap-foot-btn is-gold"
                   >
-                    <span>Google 開啟全線</span>
+                    <span>Google 首段導航</span>
                     <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
                   </a>
                 ) : (

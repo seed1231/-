@@ -1,0 +1,20 @@
+import { TICKETS } from '../data/tickets';
+
+export function TicketLinks({ day }) {
+  const links = TICKETS[day.plan];
+  if (!links) return null;
+  return (
+    <div className="trip-tickets">
+      <strong>{day.day} 官方票務與查詢</strong>
+      <div>
+        {links.map(([kind, title, url]) => (
+          <a href={url} target="_blank" rel="noopener noreferrer" key={url}>
+            <b>{kind}</b> {title} ↗
+          </a>
+        ))}
+      </div>
+      {[4, 7].includes(day.plan) && <small>若 BKK 網頁無法開啟，可在 BudapestGO App 查票種與購票。</small>}
+      <small>請選 2027 年旅行日期，核對站名、餘位與退改條件。同一車次擇一平台購買，連結不代表已開賣或已預訂。</small>
+    </div>
+  );
+}

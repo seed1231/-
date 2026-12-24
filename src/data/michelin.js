@@ -1,378 +1,486 @@
 import { EXTRA_MEALS } from './extraMeals.js';
 
-// Curated high-CP Michelin Bib Gourmand dining guide (~NT$800–1,200/person, easy booking, 4.6★+)
-// All official URLs verified live HTTP 200.
-
 export const MICHELIN_CITIES = ['全部', '維也納', '布達佩斯', '薩爾茲堡', '布拉格'];
 
 export const MICHELIN_GUIDES = [
   {
-    title: '為什麼挑「米其林必比登（Bib Gourmand）」？',
-    text: '米其林官方專為「高品質、價格合理」餐廳設立的推薦標章。在維也納、布達佩斯與布拉格，點 1 份主餐＋前菜或甜點，人均只要 NT$850–1,180，就能吃到星級主廚團隊或百年口碑名店的水準。',
-  },
-  {
-    title: '最聰明預約節奏（好訂不踩雷）',
-    text: '這 14 間皆非半年搶不到的超難訂餐廳（PHO 100 更可現場直接入座、翻桌快），出發前 1–2 週透過官網線上系統（或 Email）即可輕鬆訂位；若想更省預算，平日「午間套餐（Mittagsmenü / Daily Lunch）」常只要 NT$450–850。',
-  },
-  {
-    title: '避開公休日與支付提醒',
-    text: '維也納老派必比登多於週日公休，布達佩斯部分餐廳週日／週一休息，本頁已依 2027 年 4/25–5/16 實際星期幾標註最佳安排日；另外維也納 Woracziczky 只收歐元現金，出發前記得備妥。',
-  },
+    "title": "訂位與營業",
+    "text": "日期為建議安排，假日、換日與備案須另確認，收到店家回覆才算訂妥。價格與評分僅供參考。"
+  }
 ];
 
 export const MICHELIN_RESTAURANTS = [
-  // === 維也納 ===
   {
-    id: 'mich-v-meixner',
-    photo: './images/michelin/meixners.jpg',
-    venuePhoto: './images/venues/meixners.jpg',
-    city: '維也納',
-    country: '奧地利',
-    name: 'Meixners Gastwirtschaft',
-    subtitle: '飯店旁百年在地必比登老酒館',
-    award: '米其林必比登 Bib Gourmand',
-    rating: '4.6★',
-    price: '約 €22–32／人（NT$770–1,120）',
-    bookingEase: '官網 Email／Google 線上預約',
-    hoursNote: '週一至週六 11:30–22:00（週日＆國定假日公休）',
-    transitTip: '就在第 10 區！從 B&B Hotel Wien-Hbf 步行約 10 分或搭電車 2 站直達',
-    dayHint: '已排入 5/13（週四）20:00 維也納必比登晚餐（買完輕奢包與 Jellycat 放回房再走 10 分用餐）！',
-    dayNumber: 18,
-    dishes: [
-      { name: 'Zwiebelrostbraten（洋蔥烤牛排）', note: '焦糖洋蔥酥香軟嫩、經典必點｜約 €26' },
-      { name: 'Fledermaus（酥炸秘製嫩豬排）', note: '奧地利老饕部位，外酥內嫩多汁｜約 €22' },
-      { name: 'Malakofftorte（維也納手工蘭姆蛋糕）', note: '招牌飯後甜點，香氣細緻不膩｜約 €7.5' },
+    "id": "mich-v-meixner",
+    "photo": "./images/michelin/meixners.jpg",
+    "venuePhoto": "./images/venues/meixners.jpg",
+    "city": "維也納",
+    "country": "奧地利",
+    "name": "Meixners Gastwirtschaft",
+    "subtitle": "Meixners Gastwirtschaft",
+    "award": "精選餐廳",
+    "rating": "4.6★",
+    "price": "約 €22–32／人（NT$770–1,120）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。19:20 才離開百貨會壓縮回房時間。",
+    "transitTip": "走 14 分至 Buchengasse 64，先確認最後點餐。",
+    "dayHint": "5/13 20:00",
+    "dayNumber": 18,
+    "dishes": [
+      {
+        "name": "Zwiebelrostbraten（洋蔥烤牛排）",
+        "note": "焦糖洋蔥酥香軟嫩、經典必點｜約 €26"
+      },
+      {
+        "name": "Fledermaus（酥炸秘製嫩豬排）",
+        "note": "奧地利老饕部位，外酥內嫩多汁｜約 €22"
+      },
+      {
+        "name": "Malakofftorte（維也納手工蘭姆蛋糕）",
+        "note": "招牌飯後甜點，香氣細緻不膩｜約 €7.5"
+      }
     ],
-    tip: '離 Wien Hbf 飯店最近的一間米其林必比登！幾乎都是在地維也納人用餐、氣氛溫馨不拘束，週一至週六都有營業很好排。',
-    url: 'https://www.meixners-gastwirtschaft.at/',
-    mapQuery: 'Meixners Gastwirtschaft Buchengasse 64 Vienna',
+    "tip": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。19:20 才離開百貨會壓縮回房時間。",
+    "url": "https://meixners-gastwirtschaft.at/kontakt/",
+    "mapQuery": "Meixners Gastwirtschaft Buchengasse 64 Vienna"
   },
   {
-    id: 'mich-v-woracziczky',
-    photo: './images/michelin/woracziczky.jpg',
-    venuePhoto: './images/venues/woracziczky.jpg',
-    city: '維也納',
-    country: '奧地利',
-    name: 'Gasthaus Woracziczky',
-    subtitle: '美泉宮 U4 回程順路・創意維也納小酒館',
-    award: '米其林必比登 Bib Gourmand',
-    rating: '4.6★',
-    price: '約 €22–32／人（NT$770–1,120）',
-    bookingEase: '官網 Email／電話預約（提前 1 週）',
-    hoursNote: '週一至週五午晚餐（週六日公休・只收歐元現金）',
-    transitTip: '地鐵 U4 Pilgramgasse 站步行約 7 分，搭 U4 往返美泉宮超順路',
-    dayHint: '已排入 4/27（週二）12:45 美泉宮 U4 回程必比登午間特餐！',
-    dayNumber: 2,
-    dishes: [
-      { name: 'Rindstatar mit Avocado（酪梨生牛肉塔塔）', note: '鎮店招牌前菜，鮮甜清爽｜約 €16' },
-      { name: 'Tafelspitz（維也納清燉嫩牛肉）', note: '肉質細嫩配蘋果辣根醬，水準直逼名店｜約 €26' },
-      { name: '平日午間主廚特餐', note: '每週更換的當季料理，CP 值極高｜約 €18–24' },
+    "id": "mich-v-woracziczky",
+    "photo": "./images/michelin/woracziczky.jpg",
+    "venuePhoto": "./images/venues/woracziczky.jpg",
+    "city": "維也納",
+    "country": "奧地利",
+    "name": "Gasthaus Woracziczky",
+    "subtitle": "Gasthaus Woracziczky",
+    "award": "精選餐廳",
+    "rating": "4.6★",
+    "price": "約 €22–32／人（NT$770–1,120）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "週一到五 11:30–14、18 點起，只收現金。12:45 可，坡頂最晚 11:40 動身。",
+    "transitTip": "先訂位，只收現金。",
+    "dayHint": "4/27 12:45",
+    "dayNumber": 2,
+    "dishes": [
+      {
+        "name": "Rindstatar mit Avocado（酪梨生牛肉塔塔）",
+        "note": "鎮店招牌前菜，鮮甜清爽｜約 €16"
+      },
+      {
+        "name": "Tafelspitz（維也納清燉嫩牛肉）",
+        "note": "肉質細嫩配蘋果辣根醬，水準直逼名店｜約 €26"
+      },
+      {
+        "name": "平日午間主廚特餐",
+        "note": "每週更換的當季料理，CP 值極高｜約 €18–24"
+      }
     ],
-    tip: '第 5 區人氣鄰里必比登，把傳統奧地利菜做得輕盈現代。務必注意店內「僅收現金（Cash only）」且週末公休，安排平日午餐最超值。',
-    url: 'https://woracziczky.at/',
-    mapQuery: 'Gasthaus Woracziczky Spengergasse 52 Vienna',
+    "tip": "週一到五 11:30–14、18 點起，只收現金。12:45 可，坡頂最晚 11:40 動身。",
+    "url": "https://www.woracziczky.at/",
+    "mapQuery": "Gasthaus Woracziczky Spengergasse 52 Vienna"
   },
   {
-    id: 'mich-v-mast',
-    photo: './images/michelin/mast.jpg',
-    city: '維也納',
-    country: '奧地利',
-    name: 'MAST Weinbistro',
-    subtitle: '米其林必比登＋綠星雙認證餐酒館',
-    award: '必比登＋米其林綠星',
-    rating: '4.7★',
-    price: '約 €28–38／人（NT$980–1,330）',
-    bookingEase: '官網即時線上訂位（極方便）',
-    hoursNote: '週三至週日晚餐營業（週一、二公休）',
-    transitTip: '從 Wien Hbf 搭路面電車 D 線直達第 9 區 Porzellangasse，免轉車',
-    dayHint: '推薦 4/28（週三）或 5/13（週四）維也納慶功晚餐',
-    dayNumber: 18,
-    dishes: [
-      { name: '季節發酵蔬菜＆酸種麵包盤', note: '綠星招牌小農直送風味｜約 €12' },
-      { name: '當季嫩烤鴨胸／時令魚排主餐', note: '醬汁層次細膩，具星級水準｜約 €24–29' },
-      { name: '自然派奧地利單杯白酒／自製發酵氣泡飲', note: '不喝酒也有專業無酒精佐餐飲｜約 €6–9' },
+    "id": "mich-v-mast",
+    "photo": "./images/michelin/mast.jpg",
+    "city": "維也納",
+    "country": "奧地利",
+    "name": "MAST Weinbistro",
+    "subtitle": "MAST Weinbistro",
+    "award": "精選餐廳",
+    "rating": "4.7★",
+    "price": "約 €28–38／人（NT$980–1,330）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "週三至五午餐 12–14、晚間 18–21:30，六日晚餐。不能當週一、二備案。",
+    "transitTip": "備選餐廳，另查當日交通。",
+    "dayHint": "備選・未排入主線",
+    "dayNumber": null,
+    "dishes": [
+      {
+        "name": "季節發酵蔬菜＆酸種麵包盤",
+        "note": "綠星招牌小農直送風味｜約 €12"
+      },
+      {
+        "name": "當季嫩烤鴨胸／時令魚排主餐",
+        "note": "醬汁層次細膩，具星級水準｜約 €24–29"
+      },
+      {
+        "name": "自然派奧地利單杯白酒／自製發酵氣泡飲",
+        "note": "不喝酒也有專業無酒精佐餐飲｜約 €6–9"
+      }
     ],
-    tip: '雙重米其林肯定的時髦小餐館，官網直接點日期就能即時確認訂位！兩人分享 1 前菜＋2 主餐即可壓在人均約 NT$1,100 左右。',
-    url: 'https://www.mast.wine/',
-    mapQuery: 'MAST Weinbistro Porzellangasse 53 Vienna',
-  },
-
-  // === 布達佩斯 ===
-  {
-    id: 'mich-b-stand25',
-    photo: './images/michelin/stand25.jpg',
-    venuePhoto: './images/venues/stand25.jpg',
-    city: '布達佩斯',
-    country: '匈牙利',
-    name: 'Stand25 Bisztró',
-    subtitle: '米其林二星主廚打造的平價必比登小館',
-    award: '米其林必比登 Bib Gourmand',
-    rating: '4.7★',
-    price: '約 9,500–13,500 HUF／人（NT$880–1,250）',
-    bookingEase: '官網 SevenRooms 即時線上預約',
-    hoursNote: '週一至週六 12:00–22:00（週日公休；5/1 勞動節先於官網確認）',
-    transitTip: '就在布達城堡山腳 Attila út 10，逛完漁人堡與城堡區步行下山即達',
-    dayHint: '已排入 5/1（週六）12:00 布達城堡下山必比登午餐（備案 4/30 N28）！',
-    dayNumber: 6,
-    dishes: [
-      { name: 'Gulyásleves（主廚版匈牙利燉牛肉湯）', note: '二星團隊黃金比例，湯頭濃郁深邃｜約 4,900 HUF' },
-      { name: 'Brassói（嫩煎豬菲力配脆薯）', note: '布達佩斯名菜天花板，蒜香迷人｜約 8,500 HUF' },
-      { name: 'Somlói Galuska（匈牙利經典三層海綿甜點）', note: '必點收尾甜點，核桃與巧克力香超絕｜約 3,900 HUF' },
-    ],
-    tip: '想用不到四分之一價格品嚐布達佩斯米其林二星 Stand 主廚團隊手藝，就選這間！午晚餐皆採單點制，兩人合點 1 湯＋2 主餐＋1 甜點約 NT$1,100／人。',
-    url: 'https://stand25.hu/',
-    mapQuery: 'Stand25 Bisztro Attila ut 10 Budapest',
+    "tip": "週三至五午餐 12–14、晚間 18–21:30，六日晚餐。不能當週一、二備案。",
+    "url": "https://www.mast.wine/kontakt.html",
+    "mapQuery": "MAST Weinbistro Porzellangasse 53 Vienna"
   },
   {
-    id: 'mich-b-n28',
-    photo: './images/michelin/n28.jpg',
-    city: '布達佩斯',
-    country: '匈牙利',
-    name: 'N28 Wine & Kitchen',
-    subtitle: '歌劇院劇院區・高質感新派匈牙利餐酒館',
-    award: '米其林必比登 Bib Gourmand',
-    rating: '4.7★',
-    price: '約 9,000–13,000 HUF／人（NT$830–1,200）',
-    bookingEase: '官網即時線上預約（選擇多、好訂）',
-    hoursNote: '週二至週六午晚餐（週日、一公休）',
-    transitTip: '佩斯側第六區 Nagymező utca 28，地鐵 M1 Opera 站步行 3 分',
-    dayHint: '推薦 4/29（週四）晚餐或 4/30（週五）午間套餐',
-    dayNumber: 5,
-    dishes: [
-      { name: '平日每日午間菜單（Daily Lunch）', note: '依當日新鮮食材設計，CP 值爆表｜約 6,500–9,500 HUF' },
-      { name: '爐烤曼加利察捲毛豬／嫩煎鴨胸', note: '匈牙利國寶豬油花香甜不膩｜約 8,500–10,500 HUF' },
-      { name: '托卡伊貴腐酒單杯／手工果汁特調', note: '館藏百款匈牙利小農酒，單杯價位親民｜約 2,200 HUF' },
+    "id": "mich-b-stand25",
+    "photo": "./images/michelin/stand25.jpg",
+    "venuePhoto": "./images/venues/stand25.jpg",
+    "city": "布達佩斯",
+    "country": "匈牙利",
+    "name": "Stand25 Bisztró",
+    "subtitle": "Stand25 Bisztró",
+    "award": "精選餐廳",
+    "rating": "4.7★",
+    "price": "約 9,500–13,500 HUF／人（NT$880–1,250）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "週一到六午餐 12–16，最晚入座 14:30、點餐 14:45。5/1 假日是否開待確認，不要只靠平日表。",
+    "transitTip": "從城堡走 21 分。假日營業待確認，未取得回覆先備簡餐。",
+    "dayHint": "5/1 12:00",
+    "dayNumber": 6,
+    "dishes": [
+      {
+        "name": "Gulyásleves（主廚版匈牙利燉牛肉湯）",
+        "note": "二星團隊黃金比例，湯頭濃郁深邃｜約 4,900 HUF"
+      },
+      {
+        "name": "Brassói（嫩煎豬菲力配脆薯）",
+        "note": "布達佩斯名菜天花板，蒜香迷人｜約 8,500 HUF"
+      },
+      {
+        "name": "Somlói Galuska（匈牙利經典三層海綿甜點）",
+        "note": "必點收尾甜點，核桃與巧克力香超絕｜約 3,900 HUF"
+      }
     ],
-    tip: '離安德拉什大街與聖史蒂芬聖殿都很近，服務親切、英文溝通零障礙，官網可直接選時段即時訂位。',
-    url: 'https://n28.hu/',
-    mapQuery: 'N28 Wine & Kitchen Nagymezo utca 28 Budapest',
+    "tip": "週一到六午餐 12–16，最晚入座 14:30、點餐 14:45。5/1 假日是否開待確認，不要只靠平日表。",
+    "url": "https://stand25.hu/?lang=en",
+    "mapQuery": "Stand25 Bisztro Attila ut 10 Budapest"
   },
   {
-    id: 'mich-b-marumba',
-    photo: './images/michelin/marumba.jpg',
-    venuePhoto: './images/venues/marumba.jpg',
-    city: '布達佩斯',
-    country: '匈牙利',
-    name: 'Marumba',
-    subtitle: '猶太區人氣必比登・地中海匈牙利共享餐桌',
-    award: '米其林必比登 Bib Gourmand',
-    rating: '4.6★',
-    price: '約 8,500–11,500 HUF／人（NT$790–1,060）',
-    bookingEase: '官網集團訂位頁即時預約（週日也營業）',
-    hoursNote: '每日午晚餐皆營業（週日不休市好安排）',
-    transitTip: '第七區 Holló utca 1，就在煙草街會堂與 Szimpla Kert 步行 3 分處',
-    dayHint: '布達佩斯彈性備案（5/1 勞動節若 Két Szerecsen 休店的最佳神援，週日亦營業）',
-    dayNumber: 6,
-    dishes: [
-      { name: '煙燻紅椒鷹嘴豆泥＆現烤手工麵包', note: '香氣濃郁微辣開胃，共享必點｜約 3,200 HUF' },
-      { name: '香料炙烤蔬菜＆匈牙利風味慢燉料理', note: '調味層次豐富，吃膩大塊肉排時超解膩｜約 5,500–7,500 HUF' },
-      { name: '自家發酵花草康普茶／無酒精調飲', note: '手作果香清爽，不喝酒也能享受微醺氛圍｜約 1,900 HUF' },
+    "id": "mich-b-n28",
+    "photo": "./images/michelin/n28.jpg",
+    "city": "布達佩斯",
+    "country": "匈牙利",
+    "name": "N28 Wine & Kitchen",
+    "subtitle": "N28 Wine & Kitchen",
+    "award": "精選餐廳",
+    "rating": "4.7★",
+    "price": "約 9,000–13,000 HUF／人（NT$830–1,200）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "指南列週二至六 12–23，週日、一休。5/2 不適合。",
+    "transitTip": "備選餐廳，另查當日交通。",
+    "dayHint": "備選・未排入主線",
+    "dayNumber": null,
+    "dishes": [
+      {
+        "name": "平日每日午間菜單（Daily Lunch）",
+        "note": "依當日新鮮食材設計，CP 值爆表｜約 6,500–9,500 HUF"
+      },
+      {
+        "name": "爐烤曼加利察捲毛豬／嫩煎鴨胸",
+        "note": "匈牙利國寶豬油花香甜不膩｜約 8,500–10,500 HUF"
+      },
+      {
+        "name": "托卡伊貴腐酒單杯／手工果汁特調",
+        "note": "館藏百款匈牙利小農酒，單杯價位親民｜約 2,200 HUF"
+      }
     ],
-    tip: '布達佩斯必比登名店中少見「週日照常營業」且氛圍輕鬆不拘謹的一間！採多道分食制，連續吃了幾天燉肉後換換清新地中海香料非常舒服。',
-    url: 'https://dobrumba.hu/',
-    mapQuery: 'Marumba Hollo utca 1 Budapest',
-  },
-
-  // === 薩爾茲堡 ===
-  {
-    id: 'mich-s-brandstaetter',
-    photo: './images/michelin/brandstaetter.jpg',
-    city: '薩爾茲堡',
-    country: '奧地利',
-    name: 'Gasthof Brandstätter',
-    subtitle: '薩爾茲堡人氣必比登・阿爾卑斯傳統名館',
-    award: '米其林必比登 Bib Gourmand',
-    rating: '4.6★',
-    price: '約 €26–36／人（NT$910–1,260）',
-    bookingEase: '官網線上訂位表單／Email 預約',
-    hoursNote: '每日營業為主（5/9–5/12 純平日皆正常營業）',
-    transitTip: '從薩爾茲堡中央車站搭市區公車 4 號／S-Bahn 約 12 分抵達 Liefering',
-    dayHint: '推薦 5/9（週日）或 5/11（週二）哈修塔特返抵慶功晚餐',
-    dayNumber: 11,
-    dishes: [
-      { name: 'Salzburger Tafelspitz（薩爾茲堡清燉牛肉）', note: '湯清肉嫩，經典奧地利家傳手藝｜約 €26' },
-      { name: '香煎阿爾卑斯湖區鱒魚排', note: '在地鮮魚配香草奶油馬鈴薯｜約 €27' },
-      { name: 'Kaiserschmarrn（現煎皇家鬆餅）', note: '焦糖微脆配梅子果醬，兩人共享剛好｜約 €14' },
-    ],
-    tip: '薩爾茲堡市區極少數同時獲「米其林必比登＋奧地利雙帽」卻維持小酒館價位的老字號！避開觀光客擠爆的糧食街，能靜靜享受高水準奧地利料理。',
-    url: 'https://www.hotel-brandstaetter.com/',
-    mapQuery: 'Hotel Gasthof Brandstatter Munchner Bundesstrasse 69 Salzburg',
-  },
-
-  // === 布拉格 ===
-  {
-    id: 'mich-p-vycep',
-    photo: './images/michelin/vycep.jpg',
-    venuePhoto: './images/venues/vycep.jpg',
-    city: '布拉格',
-    country: '捷克',
-    name: 'Výčep（Korunní）',
-    subtitle: '摩拉維亞職人手作・最潮新派捷克必比登',
-    award: '米其林必比登 Bib Gourmand',
-    rating: '4.7★',
-    price: '約 550–780 CZK／人（NT$780–1,100）',
-    bookingEase: '官網即時線上訂位（全年每日營業）',
-    hoursNote: '每日 11:30–23:00 營業，無公休日超好排',
-    transitTip: '位於質感住宅區 Vinohrady，搭地鐵 A 線 Jiřího z Poděbrad 或電車 10／16 直達',
-    dayHint: '布拉格彈性備案（Vinohrady 質感住宅區必比登，全年無休）',
-    dayNumber: 10,
-    dishes: [
-      { name: '羊奶起司煙燻脆培根 Langoš', note: '米其林評審點名必吃，鹹香酥脆｜約 215 CZK' },
-      { name: '慢燉野豬肉馬鈴薯丸配紫甘藍', note: '自製熟成醬汁濃郁不死鹹｜約 395 CZK' },
-      { name: 'Větrník（捷克焦糖香草泡芙）', note: '外殼酥脆內餡輕盈，必點收尾｜約 165 CZK' },
-    ],
-    tip: '從麵包、起司到醃肉全部店內手工製作，氣氛活潑像升級版捷克酒館，價格卻非常親民！布拉格最值得專程搭 10 分鐘電車去吃的一間必比登。',
-    url: 'https://www.vycepkorunni.cz/',
-    mapQuery: 'Vycep Korunni 1304/92 Prague',
+    "tip": "指南列週二至六 12–23，週日、一休。5/2 不適合。",
+    "url": "https://guide.michelin.com/gb/en/central-hungary/budapest/restaurant/n28-wine-and-kitchen?millesime=prioritizedtocompletedata",
+    "mapQuery": "N28 Wine & Kitchen Nagymezo utca 28 Budapest"
   },
   {
-    id: 'mich-p-umateje',
-    photo: './images/michelin/umateje.jpg',
-    city: '布拉格',
-    country: '捷克',
-    name: 'U Matěje',
-    subtitle: '捷克明星主廚名店・超狂份量奧匈經典菜',
-    award: '米其林必比登 Bib Gourmand',
-    rating: '4.7★',
-    price: '約 580–820 CZK／人（NT$820–1,150）',
-    bookingEase: '官網線上訂位系統（建議提前 1–2 週）',
-    hoursNote: '每日 11:30–22:30 營業，午晚餐皆可輕鬆預訂',
-    transitTip: '布拉格 6 區，逛完布拉格城堡從地鐵 A 線 Hradčanská 轉公車 131 約 10 分即達',
-    dayHint: '推薦 5/5（週三）布拉格城堡結束後順路晚餐',
-    dayNumber: 10,
-    dishes: [
-      { name: '傳奇維也納炸小牛排配馬鈴薯沙拉', note: '主廚招牌名菜，金黃薄脆不油膩｜約 495 CZK' },
-      { name: '油封脆皮鴨腿配白酒高麗菜＆手工麵疙瘩', note: '外皮酥脆骨肉分離，份量超大方｜約 435 CZK' },
-      { name: '香草奶油菌菇嫩煎小牛肉', note: '捷克傳統奶油醬的頂級詮釋｜約 375 CZK' },
+    "id": "mich-b-marumba",
+    "photo": "./images/michelin/marumba.jpg",
+    "venuePhoto": "./images/venues/marumba.jpg",
+    "city": "布達佩斯",
+    "country": "匈牙利",
+    "name": "Marumba",
+    "subtitle": "Marumba",
+    "award": "精選餐廳",
+    "rating": "4.6★",
+    "price": "約 8,500–11,500 HUF／人（NT$790–1,060）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "Holló utca 1 素食店，平日 17 點、週末中午起，廚房到 22。",
+    "transitTip": "備選餐廳，另查當日交通。",
+    "dayHint": "備選・未排入主線",
+    "dayNumber": null,
+    "dishes": [
+      {
+        "name": "煙燻紅椒鷹嘴豆泥＆現烤手工麵包",
+        "note": "香氣濃郁微辣開胃，共享必點｜約 3,200 HUF"
+      },
+      {
+        "name": "香料炙烤蔬菜＆匈牙利風味慢燉料理",
+        "note": "調味層次豐富，吃膩大塊肉排時超解膩｜約 5,500–7,500 HUF"
+      },
+      {
+        "name": "自家發酵花草康普茶／無酒精調飲",
+        "note": "手作果香清爽，不喝酒也能享受微醺氛圍｜約 1,900 HUF"
+      }
     ],
-    tip: '捷克家喻戶曉主廚 Jan Punčochář 的必比登代表作，一道主餐約 NT$530–700、份量誠意滿滿，加上前菜或甜點剛好落在人均 NT$1,000 甜蜜點！',
-    url: 'https://www.umateje1.cz/',
-    mapQuery: 'U Mateje U Mateje 1/11 Prague',
+    "tip": "Holló utca 1 素食店，平日 17 點、週末中午起，廚房到 22。",
+    "url": "https://marumba.hu/en/contact/",
+    "mapQuery": "Marumba Holló utca 1 Budapest"
   },
   {
-    id: 'mich-p-nakopci',
-    photo: './images/michelin/nakopci.jpg',
-    city: '布拉格',
-    country: '捷克',
-    name: 'Na Kopci',
-    subtitle: '連年必比登法捷小館・千元出頭吃多道式饗宴',
-    award: '米其林必比登 Bib Gourmand',
-    rating: '4.7★',
-    price: '單點約 550–780 CZK（NT$780–1,100）',
-    bookingEase: '官網 Bookio 即時線上訂位',
-    hoursNote: '每日營業（平日 11:30–14:30 / 17:30–23:00；週末全日）',
-    transitTip: '布拉格 5 區近地鐵 B 線 Anděl 站，從高堡或老城搭地鐵／電車約 15 分',
-    dayHint: '推薦 5/6（週四）高堡散步後晚餐或 5/7（週五）布拉格告別餐',
-    dayNumber: 12,
-    dishes: [
-      { name: 'Na Kopci 招牌手切生牛肉塔塔配現炸脆薯', note: '法式調味細膩度滿分｜約 320 CZK' },
-      { name: '法式爐烤兔腿／當季香煎鮮魚主餐', note: '捷克食材融合法餐醬汁手法｜約 320–390 CZK' },
-      { name: '升級選項：Menu Kopec 4 道式主廚套餐', note: '想慶祝可直接點整套 4 道菜｜約 1,200 CZK（NT$1,680）' },
+    "id": "mich-s-brandstaetter",
+    "photo": "./images/michelin/brandstaetter.jpg",
+    "city": "薩爾茲堡",
+    "country": "奧地利",
+    "name": "Gasthof Brandstätter",
+    "subtitle": "Gasthof Brandstätter",
+    "award": "精選餐廳",
+    "rating": "4.6★",
+    "price": "約 €26–36／人（NT$910–1,260）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "官網餐廳週一到五，午餐 11:30–14。5/9 週日別用，住宿早餐時段另計。",
+    "transitTip": "備選餐廳，另查當日交通。",
+    "dayHint": "備選・未排入主線",
+    "dayNumber": null,
+    "dishes": [
+      {
+        "name": "Salzburger Tafelspitz（薩爾茲堡清燉牛肉）",
+        "note": "湯清肉嫩，經典奧地利家傳手藝｜約 €26"
+      },
+      {
+        "name": "香煎阿爾卑斯湖區鱒魚排",
+        "note": "在地鮮魚配香草奶油馬鈴薯｜約 €27"
+      },
+      {
+        "name": "Kaiserschmarrn（現煎皇家鬆餅）",
+        "note": "焦糖微脆配梅子果醬，兩人共享剛好｜約 €14"
+      }
     ],
-    tip: '連續多年穩居布拉格必比登榜單的溫馨家庭餐館，法餐底蘊卻只要捷克小館價錢；單點前菜＋主餐約 NT$850–1,050，CP 值無敵！',
-    url: 'https://www.nakopci.com/',
-    mapQuery: 'Restaurace Na Kopci K Zaverce 2774/20 Prague',
+    "tip": "官網餐廳週一到五，午餐 11:30–14。5/9 週日別用，住宿早餐時段另計。",
+    "url": "https://www.hotel-brandstaetter.com/de/restaurant/oeffnungszeiten-reservierung",
+    "mapQuery": "Hotel Gasthof Brandstatter Munchner Bundesstrasse 69 Salzburg"
   },
   {
-    id: 'mich-p-imperial',
-    photo: './images/michelin/imperial.jpg',
-    venuePhoto: './images/venues/imperial_prague.jpg',
-    city: '布拉格',
-    country: '捷克',
-    name: 'Café Imperial（布拉格帝國咖啡廳）',
-    subtitle: '1914 絕美馬賽克磁磚殿堂・米其林名廚正統熱食餐廳',
-    award: '米其林指南推薦 Selected',
-    rating: '4.6★',
-    price: '約 600–850 CZK／人（NT$850–1,190）',
-    bookingEase: '官網即時線上預約（建議提前 2–3 週預訂 5/7 週五晚餐！）',
-    hoursNote: '每日 07:00–23:00 營業（午晚餐全時段供應熱食）',
-    transitTip: '就在 Na Poříčí 15！從市民會館走 3 分即達，餐後搭地鐵 C 線 2 站直回 Hotel Legie',
-    dayHint: '已排入 5/7（週五）18:00 布拉格告別晚餐！',
-    dayNumber: 12,
-    dishes: [
-      { name: 'Braised Veal Cheeks（紅酒慢燉小牛頰配馬鈴薯泥）', note: '全店必吃王牌主餐，入口即化｜約 545 CZK' },
-      { name: 'Kulajda（南波希米亞蒔蘿菌菇水波蛋濃湯）', note: '捷克傳統名湯天花板｜約 185 CZK' },
-      { name: 'Beef Wellington / Imperial Cake（威靈頓牛排／帝國蛋糕）', note: '想慶祝可直接升級招牌威靈頓牛排｜約 699 CZK' },
+    "id": "mich-p-vycep",
+    "photo": "./images/michelin/vycep.jpg",
+    "venuePhoto": "./images/venues/vycep.jpg",
+    "city": "布拉格",
+    "country": "捷克",
+    "name": "Výčep（Korunní）",
+    "subtitle": "Výčep",
+    "award": "精選餐廳",
+    "rating": "4.7★",
+    "price": "約 550–780 CZK／人（NT$780–1,100）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "平日 11–23，14:45–17 廚房暫停，平日晚餐點餐到 21:45。",
+    "transitTip": "備選餐廳，另查當日交通。",
+    "dayHint": "備選・未排入主線",
+    "dayNumber": null,
+    "dishes": [
+      {
+        "name": "羊奶起司煙燻脆培根 Langoš",
+        "note": "米其林評審點名必吃，鹹香酥脆｜約 215 CZK"
+      },
+      {
+        "name": "慢燉野豬肉馬鈴薯丸配紫甘藍",
+        "note": "自製熟成醬汁濃郁不死鹹｜約 395 CZK"
+      },
+      {
+        "name": "Větrník（捷克焦糖香草泡芙）",
+        "note": "外殼酥脆內餡輕盈，必點收尾｜約 165 CZK"
+      }
     ],
-    tip: '別被名字誤會——這裡是名廚 Zdeněk Pohlreich 坐鎮的正統餐館，不喝咖啡也能享用頂級熱食！百年藝術裝飾馬賽克磁磚大廳媲美紐約宮殿，料理水準卻遠勝觀光打卡店。',
-    url: 'https://www.cafeimperial.cz/en/',
-    mapQuery: 'Cafe Imperial Na Porici 15 Prague',
+    "tip": "平日 11–23，14:45–17 廚房暫停，平日晚餐點餐到 21:45。",
+    "url": "https://www.vycepkorunni.cz/kontakt/",
+    "mapQuery": "Vycep Korunni 1304/92 Prague"
   },
   {
-    id: 'mich-p-pho100',
-    photo: './images/food/pho100_dish.jpg',
-    venuePhoto: './images/venues/pho100_prague.jpg',
-    city: '布拉格',
-    country: '捷克',
-    name: 'PHO 100（河內現磨越式河粉）',
-    subtitle: '米其林一星 Taro 團隊打造・河內進口製麵機每日現磨米河粉',
-    award: '米其林必比登 Bib Gourmand',
-    rating: '4.6★',
-    price: '約 245–340 CZK／人（NT$345–480）',
-    bookingEase: '現場直接入座（翻桌極快，12:00–13:30 略候 10 分）',
-    hoursNote: '週一至五 11:00–21:00｜週六日 12:00–21:00',
-    transitTip: '位於 Smíchov / Anděl（Nádražní 300/100），搭地鐵 B 線 8 分直達市民會館與飯店 Florenc！',
-    dayHint: '已排入 5/7（週五）12:30 布拉格解膩熱湯河粉午餐！',
-    dayNumber: 12,
-    dishes: [
-      { name: 'Phở Bò（隔夜慢熬牛骨高湯＋現磨鮮米河粉）', note: '河內製麵機現作滑嫩米河粉配嫩牛肉與醃蒜片｜約 245 CZK' },
-      { name: 'Phở Gà（舒肥嫩雞清甜河粉）', note: '清爽鮮美、連吃多天歐餐後超解膩｜約 235 CZK' },
-      { name: 'Bánh Quẩy（現炸酥脆越式油條）', note: '在地老饕必加點，沾牛骨熱湯吃絕配｜約 45 CZK' },
+    "id": "mich-p-umateje",
+    "photo": "./images/michelin/umateje.jpg",
+    "city": "布拉格",
+    "country": "捷克",
+    "name": "U Matěje",
+    "subtitle": "U Matěje",
+    "award": "精選餐廳",
+    "rating": "4.7★",
+    "price": "約 580–820 CZK／人（NT$820–1,150）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "每天 11:30–23。地點不在老城，另排交通。",
+    "transitTip": "備選餐廳，另查當日交通。",
+    "dayHint": "備選・未排入主線",
+    "dayNumber": null,
+    "dishes": [
+      {
+        "name": "傳奇維也納炸小牛排配馬鈴薯沙拉",
+        "note": "主廚招牌名菜，金黃薄脆不油膩｜約 495 CZK"
+      },
+      {
+        "name": "油封脆皮鴨腿配白酒高麗菜＆手工麵疙瘩",
+        "note": "外皮酥脆骨肉分離，份量超大方｜約 435 CZK"
+      },
+      {
+        "name": "香草奶油菌菇嫩煎小牛肉",
+        "note": "捷克傳統奶油醬的頂級詮釋｜約 375 CZK"
+      }
     ],
-    tip: '歐洲連吃十幾天排餐馬鈴薯後的終極救星！由布拉格米其林一星 Taro 兄弟檔創立，開放廚房現磨河粉香氣四溢，三百多台幣就能吃到米其林必比登！',
-    url: 'https://pho100.cz/',
-    mapQuery: 'PHO 100 Nadrazni 300/100 Prague',
+    "tip": "每天 11:30–23。地點不在老城，另排交通。",
+    "url": "https://www.umateje1.cz/kontakt",
+    "mapQuery": "U Mateje U Mateje 1/11 Prague"
   },
   {
-    id: 'mich-b-94konyha',
-    photo: './images/food/bp_94konyha_dish.jpg',
-    venuePhoto: './images/venues/bp_94konyha.jpg',
-    city: '布達佩斯',
-    country: '匈牙利',
-    name: "94' Konyha & Bar（Király 街亞洲麵飯）",
-    subtitle: '第 7 區 Király 街人氣越式融合餐酒館・必比登平價解膩神店',
-    award: '米其林必比登 Bib Gourmand',
-    rating: '4.6★',
-    price: '約 4,200–5,800 HUF／人（NT$390–535）',
-    bookingEase: '官網／Facebook 線上預約（週二至週日營業）',
-    hoursNote: '週二至週日 12:00–23:00（週一公休；5/2 週日照常營業！）',
-    transitTip: '位於 Király utca 39！從布達佩斯西站搭 4/6 號電車 2 站走 5 分即達，餐後回飯店僅 10 分鐘',
-    dayHint: '已排入 5/2（週日）18:30 布達佩斯告別解膩麵飯晚餐！',
-    dayNumber: 7,
-    dishes: [
-      { name: "94' Gohan（招牌 XO 醬嫩牛肉炒飯）", note: '米其林評審點名必吃！香氣爆棚超撫慰台灣胃｜約 4,400 HUF' },
-      { name: 'Phở Bò（西貢秘方清甜牛肉河粉）', note: '香料濃郁熱湯配滑嫩河粉，連吃多日燉肉後超解膩｜約 3,900 HUF' },
-      { name: 'Crispy Rock Shrimp / 鮮蝦春捲', note: '雙人分享前菜，清爽酥脆超開胃｜約 3,200 HUF' },
+    "id": "mich-p-nakopci",
+    "photo": "./images/michelin/nakopci.jpg",
+    "city": "布拉格",
+    "country": "捷克",
+    "name": "Na Kopci",
+    "subtitle": "Na Kopci",
+    "award": "精選餐廳",
+    "rating": "4.7★",
+    "price": "單點約 550–780 CZK（NT$780–1,100）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "平日 11:30–14:30、17:30–23，週末連續營業。不要排 15 點平日午餐。",
+    "transitTip": "備選餐廳，另查當日交通。",
+    "dayHint": "備選・未排入主線",
+    "dayNumber": null,
+    "dishes": [
+      {
+        "name": "Na Kopci 招牌手切生牛肉塔塔配現炸脆薯",
+        "note": "法式調味細膩度滿分｜約 320 CZK"
+      },
+      {
+        "name": "法式爐烤兔腿／當季香煎鮮魚主餐",
+        "note": "捷克食材融合法餐醬汁手法｜約 320–390 CZK"
+      },
+      {
+        "name": "升級選項：Menu Kopec 4 道式主廚套餐",
+        "note": "想慶祝可直接點整套 4 道菜｜約 1,200 CZK（NT$1,680）"
+      }
     ],
-    tip: '連續在布達佩斯吃三天紅椒燉肉後，週日晚間來這間 Király 街必比登喝一碗熱牛肉河粉、配一盤 94\' Gohan XO 醬牛肉炒飯，平價又解膩！',
-    url: 'https://guide.michelin.com/en/budapest-region/budapest/restaurant/94-konyha-bar',
-    mapQuery: "94' Konyha & Bar Kiraly utca 39 Budapest",
+    "tip": "平日 11:30–14:30、17:30–23，週末連續營業。不要排 15 點平日午餐。",
+    "url": "https://www.nakopci.com/",
+    "mapQuery": "Restaurace Na Kopci K Zaverce 2774/20 Prague"
   },
   {
-    id: 'mich-p-sugo',
-    photo: './images/food/sugo_pasta_dish.jpg',
-    venuePhoto: './images/venues/sugo_pasta_bar.jpg',
-    city: '布拉格',
-    country: '捷克',
-    name: 'Sugo Pasta Bar（Karlín 手工義大利麵吧）',
-    subtitle: '義大利主廚 Andrea Sirtori 現擀手工義大利麵・距飯店僅 1 站電車',
-    award: '米其林必比登 Bib Gourmand',
-    rating: '4.7★',
-    price: '約 340–480 CZK／人（NT$475–670）',
-    bookingEase: '官網即時線上預約（週一至週六營業）',
-    hoursNote: '週一至五 11:00–15:00 / 17:00–22:30｜週六 11:00–22:00（週日公休！）',
-    transitTip: '就在 Karlín 區 Sokolovská 715/107！從 Hotel Legie 搭地鐵 C 線 2 站至 Florenc 轉電車 1 站（約 12 分）即達！',
-    dayHint: '已排入 5/6（週四）18:00 布拉格必比登手工義大利麵晚餐！',
-    dayNumber: 11,
-    dishes: [
-      { name: 'Rigatoni al Ragù（慢燉牛腱肉醬手工水管麵）', note: '每日現擀麵體彈牙掛醬，招牌必點｜約 325 CZK' },
-      { name: 'Casarecce con Guanciale（義式風乾豬頰羊奶起司麵）', note: '鹹香濃郁、正統羅馬手法｜約 315 CZK' },
-      { name: 'Tiramisugo（主廚招牌手作提拉米蘇）', note: '口感綿密輕盈，雙人合點一份收尾滿分｜約 155 CZK' },
+    "id": "mich-p-imperial",
+    "photo": "./images/michelin/imperial.jpg",
+    "venuePhoto": "./images/venues/imperial_prague.jpg",
+    "city": "布拉格",
+    "country": "捷克",
+    "name": "Café Imperial（布拉格帝國咖啡廳）",
+    "subtitle": "Café Imperial",
+    "award": "精選餐廳",
+    "rating": "4.6★",
+    "price": "約 600–850 CZK／人（NT$850–1,190）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "每天 07–23。市區版 18:00 可，卡羅維瓦利版取消或改晚。餐後步行回房 31 分。",
+    "transitTip": "火藥塔步行約 7 分，僅市區版訂位。",
+    "dayHint": "5/7 18:00",
+    "dayNumber": 12,
+    "dishes": [
+      {
+        "name": "Braised Veal Cheeks（紅酒慢燉小牛頰配馬鈴薯泥）",
+        "note": "全店必吃王牌主餐，入口即化｜約 545 CZK"
+      },
+      {
+        "name": "Kulajda（南波希米亞蒔蘿菌菇水波蛋濃湯）",
+        "note": "捷克傳統名湯天花板｜約 185 CZK"
+      },
+      {
+        "name": "Beef Wellington / Imperial Cake（威靈頓牛排／帝國蛋糕）",
+        "note": "想慶祝可直接升級招牌威靈頓牛排｜約 699 CZK"
+      }
     ],
-    tip: '務必避開週日公休，排在 5/6 週四晚間剛剛好，吃完搭地鐵 C 線 2 站直回 Hotel Legie 超輕鬆，手工鮮麵主餐不到五百台幣就能摘必比登！',
-    url: 'https://www.sugopastabar.cz/',
-    mapQuery: 'Sugo Pasta Bar Sokolovska 715/107 Prague',
+    "tip": "每天 07–23。市區版 18:00 可，卡羅維瓦利版取消或改晚。餐後步行回房 31 分。",
+    "url": "https://cafeimperial.cz/kontakt/",
+    "mapQuery": "Cafe Imperial Na Porici 15 Prague"
   },
+  {
+    "id": "mich-p-pho100",
+    "photo": "./images/food/pho100_dish.jpg",
+    "venuePhoto": "./images/venues/pho100_prague.jpg",
+    "city": "布拉格",
+    "country": "捷克",
+    "name": "PHO 100（河內現磨越式河粉）",
+    "subtitle": "PHO 100",
+    "award": "精選餐廳",
+    "rating": "4.6★",
+    "price": "約 245–340 CZK／人（NT$345–480）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "Nádražní 300/100，平日 11–21，最後點餐 20:30。12:30 可，從鹿壕繞到 Smíchov 再去火藥塔多花交通時間。",
+    "transitTip": "Nádražní 300/100，若不想繞路改老城用餐。",
+    "dayHint": "5/7 12:30",
+    "dayNumber": 12,
+    "dishes": [
+      {
+        "name": "Phở Bò（隔夜慢熬牛骨高湯＋現磨鮮米河粉）",
+        "note": "河內製麵機現作滑嫩米河粉配嫩牛肉與醃蒜片｜約 245 CZK"
+      },
+      {
+        "name": "Phở Gà（舒肥嫩雞清甜河粉）",
+        "note": "清爽鮮美、連吃多天歐餐後超解膩｜約 235 CZK"
+      },
+      {
+        "name": "Bánh Quẩy（現炸酥脆越式油條）",
+        "note": "在地老饕必加點，沾牛骨熱湯吃絕配｜約 45 CZK"
+      }
+    ],
+    "tip": "Nádražní 300/100，平日 11–21，最後點餐 20:30。12:30 可，從鹿壕繞到 Smíchov 再去火藥塔多花交通時間。",
+    "url": "https://www.pho100.cz/contact-us",
+    "mapQuery": "PHO 100 Nadrazni 300/100 Prague"
+  },
+  {
+    "id": "mich-b-94konyha",
+    "photo": "./images/food/bp_94konyha_dish.jpg",
+    "venuePhoto": "./images/venues/bp_94konyha.jpg",
+    "city": "布達佩斯",
+    "country": "匈牙利",
+    "name": "94' Konyha & Bar（Király 街亞洲麵飯）",
+    "subtitle": "94' Konyha & Bar",
+    "award": "精選餐廳",
+    "rating": "4.6★",
+    "price": "約 4,200–5,800 HUF／人（NT$390–535）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "指南列 Király 39 週二至日 12–23，週一休。18:30 可，餐後去自由橋步行 31 分。",
+    "transitTip": "Király 39，晚餐後直接回房。",
+    "dayHint": "5/2 18:30",
+    "dayNumber": 7,
+    "dishes": [
+      {
+        "name": "94' Gohan（招牌 XO 醬嫩牛肉炒飯）",
+        "note": "米其林評審點名必吃！香氣爆棚超撫慰台灣胃｜約 4,400 HUF"
+      },
+      {
+        "name": "Phở Bò（西貢秘方清甜牛肉河粉）",
+        "note": "香料濃郁熱湯配滑嫩河粉，連吃多日燉肉後超解膩｜約 3,900 HUF"
+      },
+      {
+        "name": "Crispy Rock Shrimp / 鮮蝦春捲",
+        "note": "雙人分享前菜，清爽酥脆超開胃｜約 3,200 HUF"
+      }
+    ],
+    "tip": "指南列 Király 39 週二至日 12–23，週一休。18:30 可，餐後去自由橋步行 31 分。",
+    "url": "https://guide.michelin.com/en/central-hungary/budapest/restaurant/94-konyha-bar",
+    "mapQuery": "94' Konyha & Bar Kiraly utca 39 Budapest"
+  },
+  {
+    "id": "mich-p-sugo",
+    "photo": "./images/food/sugo_pasta_dish.jpg",
+    "venuePhoto": "./images/venues/sugo_pasta_bar.jpg",
+    "city": "布拉格",
+    "country": "捷克",
+    "name": "Sugo Pasta Bar（Karlín 手工義大利麵吧）",
+    "subtitle": "Sugo Pasta Bar",
+    "award": "精選餐廳",
+    "rating": "4.7★",
+    "price": "約 340–480 CZK／人（NT$475–670）",
+    "bookingEase": "訂位與營業日請先向店家確認",
+    "hoursNote": "Karlín 店平日 11–15、17–22:30，18:00 可。若晚餐後一定要拍橋，19:15 前結帳。",
+    "transitTip": "往 Karlín 搭車約 26 分，19:15 前離開。",
+    "dayHint": "5/6 18:00",
+    "dayNumber": 11,
+    "dishes": [
+      {
+        "name": "Rigatoni al Ragù（慢燉牛腱肉醬手工水管麵）",
+        "note": "每日現擀麵體彈牙掛醬，招牌必點｜約 325 CZK"
+      },
+      {
+        "name": "Casarecce con Guanciale（義式風乾豬頰羊奶起司麵）",
+        "note": "鹹香濃郁、正統羅馬手法｜約 315 CZK"
+      },
+      {
+        "name": "Tiramisugo（主廚招牌手作提拉米蘇）",
+        "note": "口感綿密輕盈，雙人合點一份收尾滿分｜約 155 CZK"
+      }
+    ],
+    "tip": "Karlín 店平日 11–15、17–22:30，18:00 可。若晚餐後一定要拍橋，19:15 前結帳。",
+    "url": "https://www.sugopastabar.cz/",
+    "mapQuery": "Sugo Pasta Bar Sokolovska 715/107 Prague"
+  }
 ];
 
 export const MICHELIN_BY_ID = Object.fromEntries(

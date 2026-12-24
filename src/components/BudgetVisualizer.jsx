@@ -33,7 +33,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '維也納 V1｜smartments Wien Hauptbahnhof（3 晚・已訂 ✅）',
         fx: 'Booking 實付 €228.52（約 NT$8,065｜均 NT$2,688／晚）',
         single: 4033,
-        note: '中央車站步行 4 分｜附完整小廚房＋B1 洗烘衣房',
+        note: "中央車站步行約 3 分，附小廚房",
       },
       {
         tag: '4/29–5/3',
@@ -47,37 +47,37 @@ const RAW_BUDGET_CATEGORIES = [
         name: '布拉格 P1｜Hotel Legie（5 晚平日・已訂 ✅）',
         fx: 'Booking 實付 €338.75（約 NT$11,856｜均 NT$2,371／晚）',
         single: 5928,
-        note: 'I. P. Pavlova 地鐵 C 線＆22 號觀光電車門口 1 分鐘！全線直達免轉車',
+        note: "I. P. Pavlova 地鐵 C 線旁，主站搭車約 8 分",
       },
       {
         tag: '5/8–5/9',
         name: '庫倫洛夫 C1｜Pension Faber（1 晚・已訂 ✅）',
         fx: 'Booking 實付 €82.25（約 NT$2,879｜評價 9.2★）',
         single: 1440,
-        note: '拉特朗街城堡正門 1 分｜Špičák 巴士站順下坡步行 5 分即達',
+        note: "Špičák 步行 11 分，AN 約 14 分",
       },
       {
         tag: '5/9–5/13',
         name: '薩爾茲堡 S1｜Hotel Modus（4 晚純平日・已訂 ✅）',
         fx: 'Booking 實付 €424.45（約 NT$14,200｜均 NT$3,550／晚）',
         single: 7100,
-        note: '步行 9 分抵車站、5 分到米拉貝爾花園｜免費附贈 Guest Mobility Ticket 全邦交通卡',
+        note: "步行 10 分抵車站、9 分到米拉貝爾花園。無櫃檯。",
       },
       {
         tag: '5/13–5/15',
         name: '維也納 V2｜B&B Hotel Wien-Hbf（2 晚回程・已訂 ✅）',
         fx: 'Booking 實付 €202.97（約 NT$7,104｜均 NT$3,552／晚・免費取消）',
         single: 3552,
-        note: '24h 櫃檯可免費寄行李｜5/15 拖大行李走 4 分搭機場 Railjet',
+        note: "先確認寄物。5/15 06:50 退房走 5 分至車站。",
       },
     ],
   },
   {
     id: 'meals',
     shortLabel: '餐食',
-    label: '20 日全程餐食＆19 日早餐（含 9 餐米其林＋5 晚泡麵）',
+    label: "主線餐食與 19 天早餐",
     color: '#c87b46',
-    note: '全程餐廳零重複！已含 7 間必比登＋2 間米其林推薦、點心與 19 天超市／麵包店早餐',
+    note: "含早餐、正餐、點心與房內簡餐，備案與換日另估。",
     items: [
       {
         tag: '4/26 維也納',
@@ -88,10 +88,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '4/27 維也納',
-        name: "午 ★必比登 Gasthaus Woracziczky ＋ 晚 Reinthaler's Beisl 經典炸排",
+        name: "午 Gasthaus Woracziczky ＋ 晚 Reinthaler's Beisl 經典炸排",
         fx: '€21（僅收現金）+ €21.5',
         single: 1485,
-        note: '平日必比登午間特餐＋老城 4.6★ 薄脆維也納炸排',
+        note: "午餐只收現金，晚餐現場候位。",
       },
       {
         tag: '4/28 維也納',
@@ -116,14 +116,14 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/1 布達佩斯',
-        name: '午 ★必比登 Stand25 Bisztró ＋ 晚 Két Szerecsen 嫩煎鴨胸餐酒館',
+        name: '午 Stand25 Bisztró ＋ 晚 Két Szerecsen 嫩煎鴨胸餐酒館',
         fx: '10,750 + 11,100 HUF',
         single: 2010,
-        note: '二星團隊必比登午餐＋歌劇院旁 4.6★ 法匈小酒館（含服務費）',
+        note: "勞動節兩家餐廳皆須先確認。",
       },
       {
         tag: '5/2 布達佩斯',
-        name: "Gelarto Rosa 玫瑰冰 ＋ 午 Hungarikum 三道式鴨腿 ＋ 晚 ★必比登 94' Konyha",
+        name: "午 Hungarikum ＋ Gelarto Rosa ＋ 晚 94’ Konyha",
         fx: '1,800 + 13,350 + 5,000 HUF',
         single: 1855,
         note: '三道式脆皮烤鴨腿必提前 3–4 週訂位；晚間亞洲河粉炒飯解膩',
@@ -140,28 +140,28 @@ const RAW_BUDGET_CATEGORIES = [
         name: '午 國王湖百年漁屋現燻紅點鮭 ＋ 晚 1663 Bärenwirt 百年炸烤雞',
         fx: '€13.5 + €20.5',
         single: 1195,
-        note: '紅蔥頭教堂湖畔午餐＋薩爾茲堡 360 年烤雞名館',
+        note: "返航優先，魚售罄改乾糧，晚餐 18:45",
       },
       {
-        tag: '5/11 哈修塔特',
-        name: '午 Gasthof Zauner 百年湖白魚 ＋ 晚泡麵夜 3/5（車站 SPAR 熟食）',
+        tag: '哈修塔特日',
+        name: '午 Seewirt Zauner 百年湖白魚 ＋ 晚泡麵夜 3/5（車站 SPAR 熟食）',
         fx: '€21.5 + €5.5',
         single: 945,
         note: '市集廣場百年鮮魚老店＋回程車站超市熱食配泡麵',
       },
       {
-        tag: '5/12 薩爾茲堡',
+        tag: '要塞日',
         name: '午 Balkan Grill Walter Bosna 烤腸 ＋ 晚 Zwettler’s Wirtshaus 老城酒館',
         fx: '€6（只收現金）+ €21.5',
         single: 960,
-        note: '4.9★ 百年咖哩烤腸＋週三純平日晚間焦糖洋蔥牛排',
+        note: "要塞日 11:45 午餐，湖區晚回先通知餐廳",
       },
       {
         tag: '5/8 庫倫洛夫',
-        name: '午 Krčma Šatlava 古地窖炭烤肋排 ＋ 煙囪捲 ＋ 晚 Restaurace Depo 燉牛頰',
+        name: "午 簡餐 ＋ 晚 Restaurace Depo",
         fx: '465 + 65 + 330 CZK',
         single: 1200,
-        note: '14 世紀古地窖明火炭烤＋舊釀酒廠槽裝皮爾森生啤',
+        note: "Šatlava 只作晚餐備選，不同時預訂",
       },
       {
         tag: '5/3 布拉格',
@@ -179,31 +179,31 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/5 布拉格',
-        name: '午 ★米其林推薦 Kuchyň 露台 ＋ 城堡星巴克 ＋ 晚泡麵夜 4/5',
+        name: '午 Kuchyň 露台 ＋ 城堡星巴克 ＋ 晚泡麵夜 4/5',
         fx: '500 + 145 + 135 CZK',
         single: 1090,
         note: '俯瞰紅屋頂海的宮廷熱菜＋世界最美星巴克果茶／可可',
       },
       {
         tag: '5/6 布拉格',
-        name: '午 ★必比登 Alma Prague 午間菜單 ＋ 晚 ★必比登 Sugo Pasta Bar 手工麵',
+        name: '午 Alma Prague 午間菜單 ＋ 晚 Sugo Pasta Bar 手工麵',
         fx: '385 + 410 CZK',
         single: 1110,
-        note: '一日雙摘布拉格米其林必比登，人均僅 NT$1,110！',
+        note: "午餐 Alma，晚餐 Sugo。",
       },
       {
         tag: '5/7 布拉格',
-        name: '午 ★必比登 PHO 100 河粉 ＋ 晚 ★米其林推薦 帝國咖啡廳告別晚餐',
+        name: '午 PHO 100 河粉 ＋ 晚 帝國咖啡廳告別晚餐',
         fx: '295 + 730 CZK',
         single: 1430,
         note: '現磨鮮米越式熱河粉解膩＋1914 馬賽克殿堂慢燉小牛頰',
       },
       {
         tag: '5/13 維也納',
-        name: '午 Nordsee 車站現煎鮭魚 ＋ 晚 ★必比登 Meixners Gastwirtschaft',
+        name: '午 Nordsee 車站現煎鮭魚 ＋ 晚 Meixners Gastwirtschaft',
         fx: '€12 + €26',
         single: 1330,
-        note: '買完輕奢包與 Jellycat 放回飯店後，步行 10 分吃百年必比登',
+        note: "購物後先回飯店，步行約 14 分赴晚餐。",
       },
       {
         tag: '5/14 瓦豪',
@@ -240,7 +240,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '維也納機場 T3 ↔ Wien Hbf Railjet 來回直達車票',
         fx: '€4.5 × 2（避開 2027 S7 施工）',
         single: 320,
-        note: 'ÖBB App 購票，15 分直達車站走 4 分到飯店',
+        note: "車程約 15 分，實際班次待確認，市區票另計",
       },
       {
         tag: '4/26 寄物',
@@ -251,24 +251,24 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '4/26–4/29',
-        name: '維也納 7 日數位交通卡（2027 已停售 48h／72h，7 日數位最省！）',
+        name: "維也納 7 日交通票候選",
         fx: '€26.10（WienMobil App 數位票）',
         single: 915,
-        note: '2027 新制停售 48h／72h！買 3 張 24h 要 €30.30，改買 7 日數位票省 €4.20 且涵蓋至 4/29',
+        note: "依實際搭乘次數比較短期票，機場段另購。",
       },
       {
         tag: '4/29 跨國',
         name: 'ÖBB 早鳥城際列車：Wien Hbf → Budapest-Keleti',
         fx: '€15–29（估 €22）',
         single: 770,
-        note: '直達 2h 49m，提前 60–90 天官網搶早鳥最省',
+        note: "RJX 269 09:40–12:35，當日待確認",
       },
       {
         tag: '4/29–5/2',
         name: '布達佩斯 72h 交通卡 ＋ 5/2 續購 24h 交通卡',
         fx: '5,750 + 2,750 HUF（BudapestGO）',
         single: 765,
-        note: '2027 官方票價；無限搭乘 2 號多瑙河景觀電車、M1 百年黃線、16 號城堡山公車',
+        note: "若 4/29 12:45 啟用則 5/2 同時到期",
       },
       {
         tag: '5/1 夜景船',
@@ -282,28 +282,28 @@ const RAW_BUDGET_CATEGORIES = [
         name: 'ČD / MÁV 早鳥直達列車：布達佩斯西站 → 布拉格主站（EC 278）',
         fx: '€20–32（估 €26）',
         single: 910,
-        note: '09:30–16:23 一車直達（6h 53m 免轉車），門口 4/6 電車 8 分抵西站',
+        note: "09:30–16:23 當日待確認，往西站搭車約 12 分",
       },
       {
         tag: '5/3–5/8',
-        name: '布拉格 72h 數位票（含佩特任纜車）＋ 24h ＋ 5/8 單程電車',
+        name: "布拉格 72h 票與到期後補票",
         fx: '340 + 140 + 36 CZK（PID Lítačka App）',
         single: 725,
-        note: 'App 數位票比紙本便宜！5/8 從 Hotel Legie 門口搭 10／16 號電車 10 分直達 Na Knížecí',
+        note: "5/6 檢查效期。5/8 往 Na Knížecí 約 17 分，先查電車",
       },
       {
         tag: '5/8 移城',
-        name: 'RegioJet 巴士：布拉格 Na Knížecí → 庫倫洛夫 AN（純大眾運輸）',
+        name: "RegioJet 巴士往 CK，依票面選站",
         fx: '€9–12（估 €11）',
         single: 385,
-        note: '5/8 國定解放日極熱門，務必提前 3–4 週訂 RegioJet 座位',
+        note: "09:00–11:40 待確認",
       },
       {
         tag: '5/9 跨國',
         name: '庫倫洛夫 → Linz（FlixBus）＋ Linz → 薩爾茲堡（ÖBB／Westbahn 方案 A）',
         fx: '€12（FlixBus）+ €13（早鳥火車）',
         single: 875,
-        note: '100% 純大眾運輸轉 1 次約 3h，比共乘接駁省 NT$490／人！',
+        note: "巴士及列車待確認。林茲留至少一小時",
       },
       {
         tag: '5/9–5/12',
@@ -314,45 +314,45 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/10 德國',
-        name: 'RVO 840 跨境公車一日券 ＋ 國王湖來回電動遊船（至紅蔥頭教堂）',
-        fx: '€14.10（840 現金）+ €23.40（遊船）',
+        name: "840 跨境段與國王湖往返船票預算",
+        fx: "暫留原預算，票價待查",
         single: 1315,
-        note: '2027 最新官方票價！週一純平日 840 直達 Berchtesgaden 轉 841／842，回程鹽礦直返',
+        note: "840 直達國王湖，德國段與中停鹽礦先向司機確認",
       },
       {
-        tag: '5/11 湖區',
+        tag: '哈修塔特日',
         name: '薩爾茲堡 ↔ 哈修塔特（善用免費全邦卡搭 150 公車補差額＋站渡）',
         fx: '約 €22（邦內段 €0！比全段火車省 €10）',
         single: 770,
-        note: '週二純平日（Zauner 開門！）持 Guest Mobility Ticket 搭 150 至邦界免費，僅補 Bad Ischl 後段＋渡輪',
+        note: "住宿卡搭 150 至 Bad Ischl，火車與渡船另計",
       },
       {
-        tag: '5/12 湖區',
-        name: '聖沃夫岡 546 公車 ＋ 沃夫岡湖單程渡船（150 邦內段免費！）',
-        fx: '約 €16（邦內段 €0）',
+        tag: '聖沃夫岡日',
+        name: "聖沃夫岡 150 轉 546 往返",
+        fx: "預留額，實價待確認",
         single: 560,
-        note: '週三商店全開！持免費交通卡搭 150 至 St. Gilgen 轉渡船 25 分直達白馬飯店碼頭',
+        note: "Strobl 轉車，546 與回程待確認",
       },
       {
         tag: '5/13 跨國',
-        name: 'ÖBB / Westbahn 早鳥直達列車：薩爾茲堡 → 維也納中央車站',
+        name: "ÖBB RJX 61 往 Wien Hbf",
         fx: '€19–29（估 €24）',
         single: 840,
-        note: '09:07–11:32 直達僅 2h 25m（比從布拉格省近 2 小時！）',
+        note: "09:07–11:32 當日待確認",
       },
       {
         tag: '5/13–5/14',
-        name: '維也納 24h 數位票 ＋ 5/14 晚間單程數位票（2027 停售 48h 省法！）',
+        name: "維也納 24h 票與後續單程票",
         fx: '€10.10 + €3.10 = €13.20（WienMobil App）',
         single: 465,
         note: '5/14 整天在瓦豪，買 24h（涵蓋 5/13 下午～5/14 早晨）＋1 張單程票最省錢！',
       },
       {
         tag: '5/14 瓦豪',
-        name: '瓦豪河谷 ÖBB Einfach-Raus 雙人慢車日票 ＋ DDSG 順流遊船 ＋ WL1',
-        fx: '€39 ÷ 2（€19.5）+ €30 + €3',
+        name: "瓦豪河谷火車、DDSG 與 715 公車",
+        fx: "沿用預留額，依實際選車與票種重算",
         single: 1840,
-        note: '導遊省錢神票！週五 09:00 後搭 REX 區域火車 2 人合買 €39，梅爾克→杜倫施坦遊船務必提前 2–3 週訂票',
+        note: "09:40 前到 Melk，13:50–15:10 遊船，火車與 715 待確認",
       },
     ],
   },
@@ -372,10 +372,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '4/28 維也納',
-        name: '維也納金色大廳（Musikverein）正規古典音樂會坐票',
-        fx: '€35–55（估 €45；U30 €20）',
+        name: "金色大廳 Wiener Mozart Orchester",
+        fx: "票價依座位，預算暫估",
         single: 1575,
-        note: '2027/2 月官網開搶陽台坐票；備案旁邊卡爾教堂《四季》€45–55',
+        note: "4/28 20:15 開演，19:30 到場",
       },
       {
         tag: '4/30 布達佩斯',
@@ -392,11 +392,11 @@ const RAW_BUDGET_CATEGORIES = [
         note: '免花 3 小時看全劇即可走進金箔大廳與皇家包廂並聽現場詠嘆調',
       },
       {
-        tag: '4/30 布達佩斯',
+        tag: "5/2 布達佩斯",
         name: '煙草街猶太會堂（歐洲最大猶太會堂）門票',
         fx: '約 10,800 HUF',
         single: 1000,
-        note: '週五 15:00 停止售票（已排 14:15 入場）；若僅外觀拍照可省此筆',
+        note: "週日 10:00，特殊休館日另查",
       },
       {
         tag: '5/10 德國',
@@ -406,7 +406,7 @@ const RAW_BUDGET_CATEGORIES = [
         note: '換礦工服、搭地底火車、溜超長木滑梯與地底鏡湖木筏，全室內不怕雨',
       },
       {
-        tag: '5/12 薩爾茲堡',
+        tag: '要塞日',
         name: '霍亨薩爾茲堡要塞來回纜車＋全區門票',
         fx: '€18',
         single: 630,
@@ -533,7 +533,7 @@ const OPTIONAL_BUDGETS = [
     title: '夏夫堡登山火車／卡羅維瓦利一日遊',
     range: '單人約 NT$560–1,820',
     fx: '夏夫堡 €52｜KV 巴士 €16',
-    detail: '5/12 聖沃夫岡可選搭百年齒軌火車（€52）；5/7 若切換卡羅維瓦利溫泉小鎮則加計 RegioJet 來回巴士。',
+    detail: "卡羅維瓦利版另計巴士，聖沃夫岡不排登山車。",
   },
   {
     tag: '伴手禮＆Jellycat',
@@ -625,10 +625,10 @@ export function BudgetVisualizer({ reducedMotion }) {
       <section className="budget-viz-card" aria-labelledby="budget-viz-title">
         <div className="budget-viz-head">
           <div>
-            <span className="sp-en-kicker">INTERACTIVE BUDGET TELEMETRY · 2027 LATEST SYNC</span>
+            <span className="sp-en-kicker">INTERACTIVE BUDGET TELEMETRY · BASE PLAN ESTIMATE</span>
             <h2 id="budget-viz-title">22 天總旅費互動結構分析</h2>
             <p className="budget-viz-sub">
-              依最新 22 日行程逐項加總（1 EUR ≈ NT$35 · 1 CZK ≈ NT$1.4 · 100 HUF ≈ NT$9.2），已完整涵蓋機票、19 晚住宿、19 天早餐、9 餐米其林、5 晚泡麵夜、全線大眾運輸遊船與門票；點選任一類別可篩選下方詳細明細。
+              以原主線預算估算，交通、餐食和門票沿用預留金額，未依即時票價、換日或備案重算。點類別查看明細。
             </p>
           </div>
 
@@ -734,7 +734,7 @@ export function BudgetVisualizer({ reducedMotion }) {
           </div>
           <div className="budget-cash-pill">
             <Info size={14} weight="bold" aria-hidden="true" />
-            <span>現金建議備 €300–400（4/27 Woracziczky、5/10 840 公車 €14.10、5/12 Bosna 只收現金），其餘 90% 刷海外回饋 ≥ 3% 信用卡一律選當地幣別（拒用 DCC），可再倒省約 NT$1,200–1,800／人！</span>
+            <span>依主線預估，換日、備案與實際票價另計。Woracziczky、跨境公車與渡船先備現金。</span>
           </div>
         </div>
 

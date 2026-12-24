@@ -1,3 +1,5 @@
+import { DAYS } from '../data/tripData';
+import { TicketLinks } from './TicketLinks';
 import { useEffect, useState } from 'react';
 import {
   ArrowRight,
@@ -15,32 +17,32 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 1 · 即早鎖定住宿（可免費取消）',
     items: [
-      { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 ✅）＆ V2 B&B Wien-Hbf（5/13–15 已訂 ✅）', hint: '兩段皆已訂房！V1 出發前確認自助入住密碼／Hotelbird App；V2 有 24h 櫃檯可免費寄行李' },
+      { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 ✅）＆ V2 B&B Wien-Hbf（5/13–15 已訂 ✅）', hint: '兩段皆已訂房！V1 出發前確認自助入住密碼／Hotelbird App；V2 提前寄物先確認' },
       { id: 'stay-budapest', label: '布達佩斯 The Honest Budapest（4/29–5/3 已訂 NT$12,560 ✅）', hint: 'Dohány utca 64｜走 3 分搭 M2 紅線 1 站直達 Keleti 火車站（含 5/1 勞動節）' },
       { id: 'stay-prague', label: '布拉格 Hotel Legie（5/3–8 已訂 €338.75 ≈ NT$11,856 ✅）', hint: 'Sokolská 33｜I. P. Pavlova 地鐵 C 線＆22 號電車門口 1 分鐘！' },
-      { id: 'stay-ck', label: '庫倫洛夫 Pension Faber（5/8–9 已訂 €82.25 ≈ NT$2,879 ✅）', hint: 'Latrán 38｜RegioJet 選 Špičák 下車走 5 分即達；抵達前 30–60 分用 Booking 訊息通知屋主！' },
-      { id: 'stay-salzburg', label: '薩爾茲堡 Hotel Modus（5/9–13 已訂 NT$14,200 ✅）', hint: 'Paracelsusstraße 12a｜步行 9 分抵車站＋免費送 Guest Mobility Ticket 全邦交通卡' },
+      { id: 'stay-ck', label: '庫倫洛夫 Pension Faber（5/8–9 已訂 €82.25 ≈ NT$2,879 ✅）', hint: 'Latrán 38｜RegioJet 依票面下車，Špičák 走 11 分即達；抵達前 30–60 分用 Booking 訊息通知屋主！' },
+      { id: 'stay-salzburg', label: '薩爾茲堡 Hotel Modus（5/9–13 已訂 NT$14,200 ✅）', hint: 'Paracelsusstraße 12a｜無櫃檯，步行 10 分抵車站＋免費送 Guest Mobility Ticket 全邦交通卡' },
     ],
   },
   {
     stage: '階段 2 · 出發前 60–90 天搶跨國早鳥火車＆音樂會',
     items: [
-      { id: 'train-vie-bud', label: 'ÖBB 早鳥：4/29 維也納 → 布達佩斯（09:40）', hint: '約 €15–29／人' },
-      { id: 'train-bud-szg', label: 'ČD / MÁV 早鳥：5/3 布達佩斯西站 → 布拉格（09:30 直達）', hint: 'EC 278 免轉車，約 €20–32／人' },
-      { id: 'train-prg-vie', label: 'ÖBB / Westbahn 早鳥：5/13 薩爾茲堡 → 維也納（09:07 直達）', hint: '僅 2h 25m，約 €19–29／人' },
-      { id: 'ticket-musikverein', label: '2027/2 月搶 4/28 維也納金色大廳正規場坐票＆確認 ETIAS', hint: 'musikverein.at（€35–55／U30 €20）；並至歐盟官網確認 2027 Q2 ETIAS（€20）是否已開辦' },
+      { id: 'train-vie-bud', label: 'ÖBB 早鳥：4/29 維也納 → 布達佩斯（09:40 待確認）', hint: '約 €15–29／人' },
+      { id: 'train-bud-szg', label: 'ČD / MÁV 早鳥：5/3 布達佩斯西站 → 布拉格（09:30 待確認）', hint: 'EC 278 免轉車，約 €20–32／人' },
+      { id: 'train-prg-vie', label: 'ÖBB RJX 61 早鳥：5/13 薩爾茲堡 → 維也納（09:07 待確認）', hint: '僅 2h 25m，約 €19–29／人' },
+      { id: 'ticket-musikverein', label: '2027/2 月搶 4/28 維也納金色大廳20:15 場＆確認 ETIAS', hint: '票價與開賣依場館或主辦方。ETIAS 是否適用待歐盟公告。' },
     ],
   },
   {
     stage: '階段 3 · 出發前 2–4 週預訂場次、餐廳、旅拍與巴士',
     items: [
-      { id: 'ticket-saltmine', label: '5/10 鹽礦 15:00 門票＆4/30 布達佩斯歌劇院 16:30 導覽票', hint: '鹽礦 €24.5 官網先訂；布達佩斯歌劇院 OperaTour（opera.hu）16:30 英文導覽含現場演唱！' },
-      { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK RegioJet 巴士座位（09:00）', hint: '5/8 捷克解放日極熱門務必提前 3–4 週訂座' },
-      { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → Linz FlixBus（09:35 主力）＆ 轉火車赴薩爾茲堡', hint: '務必選停 Linz Wissensturm（中央車站旁走 2 分，避開 Industriezeile）！轉 11:30/11:46 奧鐵（合計約 €20–30／人）' },
+      { id: 'ticket-saltmine', label: '5/10 鹽礦 15:00 門票＆4/30 布達佩斯歌劇院 16:30 導覽票', hint: '場次待確認，鹽礦需 14:45 報到。選雨備時先查退改。' },
+      { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK RegioJet 巴士座位（09:00 待確認）', hint: '5/8 捷克解放日極熱門務必提前 3–4 週訂座' },
+      { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → Linz FlixBus（09:35 待確認）＆ 轉火車赴薩爾茲堡', hint: '核對 CK 上車站，選 Wissensturm 步行 3 分到林茲總站，預留至少一小時轉乘。' },
       {
         id: 'book-restaurants',
-        label: '線上訂位順路米其林＆人氣名店（皆好訂）',
-        hint: "4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆Két Szerecsen、5/2 Hungarikum（提前 3–4 週！）＆94' Konyha、5/5 Kuchyň、5/6 Sugo、5/7 帝國咖啡廳、5/8 Depo／Šatlava、5/13 Meixners",
+        label: '確認主線餐廳訂位與假日營業',
+        hint: "4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆Két Szerecsen、5/2 Hungarikum（提前 3–4 週！）＆94' Konyha、5/5 Kuchyň、5/6 Sugo、5/7 帝國咖啡廳（限市區版）、5/8 Depo（未訂到再問 Šatlava）、5/13 Meixners",
       },
       { id: 'book-photoshoot', label: '預約 5/4（週二純平日）布拉格清晨 06:15 旅拍攝影師', hint: '查理大橋＋小城 2h 黃金空景（平日人更少）；清晨 8–13°C 備風衣與平底鞋' },
     ],
@@ -48,9 +50,9 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 4 · 出發前 1 週必備 App、交通確認與隨身清單',
     items: [
-      { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（100% 純大眾運輸免 Bolt）；5/10 跨境德國務必帶護照正本！' },
-      { id: 'prep-noodles', label: '5 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋摺疊碗＋10 包純粉包袋麵', hint: 'V1 smartments 房內有廚房，其餘多無熱水壺；2 人 5 晚共 10 包袋麵最省行李空間，歐盟禁攜含真實肉塊泡麵！' },
-      { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 瓦豪 DDSG 船票＆5/9 領薩爾茲堡免費交通卡', hint: '5/14–15 遇歐洲聖靈降臨節連假（Pfingsten），船票務必預購、5/15 提早 07:20 退房搭 07:45 Railjet 赴 T3' },
+      { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（以大眾運輸為主）；5/10 跨境德國務必帶護照正本！' },
+      { id: 'prep-noodles', label: '5 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋摺疊碗＋10 包純粉包袋麵', hint: 'V1 smartments 房內有廚房，其餘多無熱水壺；2 人 5 晚共 10 包袋麵最省行李空間，選無肉無奶製品，或到當地再買。' },
+      { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 瓦豪 DDSG 船票＆5/9 領薩爾茲堡免費交通卡', hint: '5/15 06:50 退房，機場車次待確認，最晚 08:25 到。' },
     ],
   },
 ];
@@ -58,6 +60,7 @@ export const CHECKLIST_GROUPS = [
 export const TOTAL_CHECKLIST_ITEMS = CHECKLIST_GROUPS.reduce((sum, g) => sum + g.items.length, 0);
 
 export function ChecklistDrawer({
+  getCurrentDay,
   isOpen,
   onClose,
   checkedMap,
@@ -152,6 +155,10 @@ export function ChecklistDrawer({
             </div>
 
             <div className="drawer-body">
+              <details className="drawer-group">
+                <summary>依日期查看官方訂票與班次</summary>
+                {DAYS.map((_, i) => <TicketLinks key={i} day={getCurrentDay(i)} />)}
+              </details>
               {CHECKLIST_GROUPS.map((group) => (
                 <section key={group.stage} className="drawer-group">
                   <h4>{group.stage}</h4>

@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DAYS, HOURLY, STAYS } from '../src/data/tripData.js';
+import { DAY_PLACE_IDS, GEO_PLACES, LEG_TRANSIT_LABELS } from '../src/data/geoPlaces.js';
+import { resolveMealByCode } from '../src/data/michelin.js';
+import { MEALS, MEAL_CITIES } from '../src/data/tripData.js';
+
+test('22 days, chronological timelines and valid linked stops and meals', () => {
+  assert.equal(DAYS.length, 22);
+  assert.equal(DAYS.filter(d => STAYS[d.stay]).length, 19);
+  for (const [i, day] of DAYS.entries()) {
+    const slots = HOURLY[day.id];
+    const times = slots.map(s => s.time);
+    assert.deepEqual(times, [...new Set(times)].sort(), day.id);
+    for (const code of slots.flatMap(s => s.meals)) assert.ok(resolveMealByCode(code, MEALS, MEAL_CITIES), code);
+    const ids = DAY_PLACE_IDS[i];
+    ids.forEach((id, j) => {
+      assert.ok(GEO_PLACES[id], id);
+      if (j) assert.ok(LEG_TRANSIT_LABELS[ids[j-1]+'->'+id], day.id+' '+id);
+    });
+  }
+});
+test('changes to bookings and transport are visible in both timeline and summary', () => {
+  for (const [i,time] of [[3,'20:15'],[4,'12:35'],[7,'13:30'],[15,'08:10'],[16,'15:45'],[17,'13:15'],[19,'15:10'],[20,'06:50']]) {
+    assert.ok(HOURLY[DAYS[i].id].some(s => s.time === time), time);
+    assert.ok(DAYS[i].summary.join(' ').includes(time), time);
+  }
+  for (const i of [1,13,14,15,17,18,19,20]) assert.match(DAYS[i].summary[3],/待確認/);
+  assert.ok(!DAY_PLACE_IDS[5].includes('dohany-synagogue'));
+  assert.ok(DAY_PLACE_IDS[7].includes('dohany-synagogue'));
+  assert.ok(DAY_PLACE_IDS[13].includes('ck-spicak'));
+  assert.ok(!DAY_PLACE_IDS[15].includes('berchtesgaden-hbf'));
+});
+
+import { resolveDay } from '../src/data/tripData.js';
+import { TICKETS } from '../src/data/tickets.js';
+import { buildGoogleDirectionsUrl } from '../src/data/geoPlaces.js';
+import { SLOT_PHOTO_GUIDES, getSlotPhotoGuide } from '../src/data/photoSpots.js';
+
+test('tickets, map legs and restaurants follow all variants, including swapped dates', () => {
+  for (let mask = 0; mask < 8; mask++) {
+    const state = { alternate: mask & 1, swapped: mask & 2, karlovyVary: mask & 4 };
+    DAYS.forEach((date, index) => {
+      const day = resolveDay(index, state);
+      assert.equal(day.day, date.day);
+      if (index !== 21) assert.ok(TICKETS[day.plan]?.length);
+      for (const [,label,url] of TICKETS[day.plan] || []) {
+        assert.equal(new URL(url).protocol, 'https:', label);
+      }
+      if (index === 15 && state.alternate) {
+        assert.ok(!JSON.stringify(TICKETS[day.plan]).includes('salzbergwerk'));
+        assert.equal(day.city, '薩爾茲堡');
+      }
+      if (index === 12 && state.karlovyVary) assert.ok(!day.meals.includes('mich-p-imperial'));
+      if (index === 16 && state.swapped) assert.equal(day.plan, 17);
+      if (index === 17 && state.swapped) assert.equal(day.plan, 16);
+      const ids = DAY_PLACE_IDS[day.plan];
+      assert.equal(new Set(ids).size, ids.length);
+      ids.slice(1).forEach((id, j) => {
+        const hint = LEG_TRANSIT_LABELS[ids[j]+'->'+id];
+        assert.ok(hint);
+        const params = new URL(buildGoogleDirectionsUrl(GEO_PLACES[id], GEO_PLACES[ids[j]])).searchParams;
+        assert.equal(params.get('destination'), GEO_PLACES[id].query);
+        if (/^步行約/.test(hint)) assert.equal(params.get('travelmode'), 'walking');
+      });
+    });
+  }
+});
+
+test('each photo tip is attached to a real slot in the relevant plan', () => {
+  for (const key of Object.keys(SLOT_PHOTO_GUIDES)) {
+    const [id, time] = key.split('|');
+    const slots = id === 'ALT_SALZBURG' ? resolveDay(15, { alternate:true }).schedule
+      : id === 'KARLOVY_VARY' ? resolveDay(12, { karlovyVary:true }).schedule : HOURLY[id];
+    assert.ok(slots.some(slot => slot.time === time), key);
+  }
+  assert.equal(getSlotPhotoGuide('2027-05-07','09:30',{ isKarlovyVary:true }), null);
+});

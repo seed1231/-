@@ -14,7 +14,7 @@ import {
 } from '@phosphor-icons/react';
 import {
   PLACE_CATEGORIES,
-  buildFullDayGoogleMapsUrl,
+  buildFirstLegUrl,
   buildGoogleDirectionsUrl,
   classifyTransitLeg,
   getLegTransitHint,
@@ -87,7 +87,7 @@ export function DayRouteDiagram({
     return MODE_LEGEND_ORDER.filter((m) => set.has(m.mode));
   }, [legs]);
 
-  const fullDayUrl = useMemo(() => buildFullDayGoogleMapsUrl(places, 'transit'), [places]);
+  const fullDayUrl = useMemo(() => buildFirstLegUrl(places), [places]);
 
   if (!places || places.length === 0) return null;
 
@@ -197,7 +197,7 @@ export function DayRouteDiagram({
             {dayLabel} {dayTitle}（共 {places.length} 站）
           </h2>
           <p>
-            依照下方順序搭車與移動；點選任一站點可切換右側 Google 座標，點選中間「搭車標籤」可直接預覽該段大眾運輸路線。
+            依照下方順序搭車與移動；點選任一站點可切換右側 Google 座標，點選中間「搭車標籤」可直接預覽該段路線。
           </p>
         </div>
 
@@ -209,7 +209,7 @@ export function DayRouteDiagram({
             className="schematic-fullday-btn"
           >
             <NavigationArrow size={14} weight="fill" aria-hidden="true" />
-            <span>Google Maps 全線導航</span>
+            <span>Google Maps 首段導航</span>
             <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
           </a>
         )}
@@ -320,7 +320,7 @@ export function DayRouteDiagram({
                       target="_blank"
                       rel="noopener noreferrer"
                       className="metro-leg-ext"
-                      title={`在 Google Maps 開啟從「${cleanPlaceTitle(leg.from.name)}」到「${cleanPlaceTitle(leg.to.name)}」的大眾運輸導航`}
+                      title={`在 Google Maps 開啟從「${cleanPlaceTitle(leg.from.name)}」到「${cleanPlaceTitle(leg.to.name)}」的導航`}
                     >
                       <NavigationArrow size={13} weight="regular" aria-hidden="true" />
                       <span>導航</span>

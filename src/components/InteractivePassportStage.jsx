@@ -24,7 +24,7 @@ const STOPS = [
     lng: 16.3731,
     dates: '4/26–4/28 · 3 晚',
     dayIndex: 1,
-    leg: 'EC 143 跨國火車 2h 49m → 布達佩斯',
+    leg: "RJX 269 約 2h55 → Keleti・當日待確認",
     highlight: '聖史蒂芬大教堂・美泉宮花園・金色大廳音樂會',
     photo: './images/vienna_spring.jpg',
   },
@@ -37,7 +37,7 @@ const STOPS = [
     lng: 19.0402,
     dates: '4/29–5/2 · 4 晚',
     dayIndex: 4,
-    leg: 'EC 278 直達火車 6h 53m → 布拉格',
+    leg: "EC 278 → 布拉格・當日待確認",
     highlight: '平日塞切尼溫泉・漁人堡・多瑙河黃金夜景',
     photo: './images/budapest_danube.jpg',
   },
@@ -50,7 +50,7 @@ const STOPS = [
     lng: 14.4213,
     dates: '5/3–5/7 · 5 晚深遊',
     dayIndex: 8,
-    leg: 'RegioJet 巴士 2h 40m → 庫倫洛夫',
+    leg: "RegioJet → 庫倫洛夫・待確認",
     highlight: '查理大橋日出・布拉格城堡・佩特任纜車',
     photo: './images/prague_charles_bridge.jpg',
   },
@@ -63,7 +63,7 @@ const STOPS = [
     lng: 14.3159,
     dates: '5/8 · 童話夜宿 1 晚',
     dayIndex: 13,
-    leg: 'FlixBus＋ÖBB 經 Linz 3h → 薩爾茲堡',
+    leg: "FlixBus 經 Linz 轉火車・待確認",
     highlight: '伏爾塔瓦河 S 彎・彩繪塔・無團客藍調夜景',
     photo: './images/krumlov.webp',
   },
@@ -76,7 +76,7 @@ const STOPS = [
     lng: 13.0458,
     dates: '5/9–5/12 · 4 晚基地',
     dayIndex: 14,
-    leg: '840 景觀公車 50m → 德國國王湖',
+    leg: "840 直達約 67 分 → 德國國王湖",
     highlight: '霍亨薩爾茲堡要塞・莫札特老城・米拉貝爾花園',
     photo: './images/salzburg.webp',
   },
@@ -89,7 +89,7 @@ const STOPS = [
     lng: 12.989,
     dates: '5/10 · 跨境一日遊',
     dayIndex: 15,
-    leg: '電動遊船＋貝希特斯加登百年鹽礦滑梯',
+    leg: "遊船待確認，13:10 前回站搭車往鹽礦",
     highlight: '紅蔥頭教堂・回音壁・德奧阿爾卑斯峽灣',
     photo: './images/koenigssee.jpg',
   },
@@ -100,10 +100,10 @@ const STOPS = [
     en: 'Hallstatt',
     lat: 47.5622,
     lng: 13.6494,
-    dates: '5/11 · 湖區一日遊',
+    dates: "5/11 或換日 · 湖區一日遊",
     dayIndex: 16,
-    leg: '5/13 Railjet 直達 2h 25m → 返回維也納',
-    highlight: '湖岸渡輪登島・明信片觀景點・百年湖魚老店',
+    leg: "5/13 RJX 61 → 維也納・待確認",
+    highlight: '渡船進村・明信片觀景點・百年湖魚老店',
     photo: './images/hallstatt.webp',
   },
   {
@@ -115,7 +115,7 @@ const STOPS = [
     lng: 15.5204,
     dates: '5/14 · 經典多瑙河遊船',
     dayIndex: 19,
-    leg: 'DDSG 多瑙河遊船 → 杜倫施坦 → 返回維也納賦歸',
+    leg: "DDSG 至杜倫施坦 → 715 與火車待確認",
     highlight: '梅爾克金色修道院・河谷葡萄梯田・藍塔小鎮',
     photo: './images/wachau.jpg',
   },
@@ -152,7 +152,7 @@ const STAMPS = [
   {
     code: 'CZ',
     country: '捷克 Czechia',
-    cities: '布拉格百塔 · 佩特任玻璃纜車 · 庫倫洛夫',
+    cities: '布拉格百塔 · 查理大橋 · 庫倫洛夫',
     nights: '6 晚',
     coords: '50.0875° N, 14.4213° E',
     stopIdx: 2,
@@ -198,7 +198,7 @@ const TILE_PROVIDERS = {
  * Right: Interactive Google Maps Central Europe 8-Stop Loop (Leaflet + Google zh-TW tiles,
  *        zero flicker, zero hover jump, chronological auto-cruise, and real-photo HUD)
  */
-export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reducedMotion }) {
+export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reducedMotion, tripState }) {
   const [activeStopIdx, setActiveStopIdx] = useState(0);
   const [autoCruise, setAutoCruise] = useState(!reducedMotion);
   const [stampedCode, setStampedCode] = useState(null);
@@ -213,7 +213,12 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
   const fallbackIdxRef = useRef(0);
   const tileErrorsRef = useRef(0);
 
-  const activeStop = STOPS[activeStopIdx];
+  const stop = STOPS[activeStopIdx];
+  const activeStop = stop.dayIndex === 16
+    ? { ...stop, dayIndex: tripState.swapped ? 17 : 16, dates: (tripState.swapped ? '5/12' : '5/11') + ' · 湖區一日遊' }
+    : tripState.alternate && stop.dayIndex === 15
+      ? { ...stop, dates: '5/10 已改薩爾茲堡雨備', leg: '跨境路線僅供參考' }
+      : stop;
   const activeStamp = STAMPS.find((s) => s.code === activeStop.code) || STAMPS[0];
 
   useEffect(() => {

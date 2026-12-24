@@ -19,7 +19,7 @@ export const SLOT_PHOTO_GUIDES = {
   },
   '2027-04-26|11:30': {
     tags: ['Vlog 必錄'],
-    tip: '沿黃金 U 型精品街拍 STEFFL 1F Jellycat 可愛玩偶牆與歐風櫥窗，走進 Polène Michaelerplatz 拍音樂廳皮革天花板與維也納藤編設計超有質感！',
+    tip: '沿黃金 U 型精品街拍 STEFFL 1F Jellycat 可愛玩偶牆與歐風櫥窗，購物留到 5/13。',
   },
   '2027-04-26|13:15': {
     tags: ['旅拍首選'],
@@ -79,7 +79,7 @@ export const SLOT_PHOTO_GUIDES = {
   },
 
   // === D5 4/29 布達佩斯 ===
-  '2027-04-29|14:45': {
+  '2027-04-29|14:00': {
     tags: ['Vlog 必錄'],
     tip: '上二樓欄杆俯拍百年鐵藝屋頂與成排紅椒吊串，錄市場叫賣與現炸 Lángos 超有旅行感。',
   },
@@ -137,7 +137,7 @@ export const SLOT_PHOTO_GUIDES = {
   },
 
   // === D8 5/2 國會正面＆百年麥當勞 ===
-  '2027-05-02|10:45': {
+  '2027-05-02|14:00': {
     tags: ['Vlog 必錄'],
     tip: '必錄店員用刮刀一片片塑出玫瑰花瓣冰淇淋的特寫鏡頭，拿著在聖史蒂芬聖殿前打卡超可愛。',
   },
@@ -152,10 +152,6 @@ export const SLOT_PHOTO_GUIDES = {
     mapQuery: '47.5068,19.0394',
     tip: '對岸 Batthyány tér 河堤是拍「國會大廈完整對稱正面」的唯一黃金角度，午後順光超清晰！',
   },
-  '2027-05-02|17:15': {
-    tags: ['Vlog 必錄'],
-    tip: '西站百年古蹟麥當勞內部挑高鐵藝穹頂＋黃銅吊燈華麗到不像速食店，拍 10 秒反差轉場超吸睛。',
-  },
 
   // === D15 5/9 薩爾茲堡 ===
   '2027-05-09|15:30': {
@@ -165,11 +161,7 @@ export const SLOT_PHOTO_GUIDES = {
     mapQuery: '47.8056,13.0419',
     tip: '《真善美》取景地！站花園階梯中央拍「對稱花壇＋遠方霍亨薩爾茲堡要塞」經典軸線構圖。',
   },
-  '2027-05-09|16:45': {
-    tags: ['明信片機位', 'Vlog 必錄'],
-    tip: '走上馬卡特橋拍愛情鎖、碧綠薩爾察赫河與老城尖塔群，微風拂過超適合拍慢動作 Vlog。',
-  },
-  '2027-05-09|18:00': {
+  '2027-05-09|17:45': {
     tags: ['Vlog 必錄'],
     tip: 'Augustiner 修道院啤酒大廳自取陶杯、木桶直出拉霸與 2,400 席熱鬧氛圍，錄舉杯聲超有代入感！',
   },
@@ -216,7 +208,7 @@ export const SLOT_PHOTO_GUIDES = {
     tags: ['明信片機位', '空景晨光'],
     tip: '搭首班纜車上要塞全景平台，俯拍薩爾茲堡老城屋頂海與南側雪山雙重 360° 視野。',
   },
-  '2027-05-12|14:30': {
+  '2027-05-12|15:00': {
     tags: ['旅拍首選', 'Vlog 必錄'],
     photo: './images/photospots/st_wolfgang.jpg',
     spot: '聖沃夫岡 Schafbergbahn 渡船碼頭木棧橋＋白馬飯店（Weisses Rössl）前彩繪木屋湖岸',
@@ -227,7 +219,7 @@ export const SLOT_PHOTO_GUIDES = {
   // === D14 5/8 庫倫洛夫 CK ===
   '2027-05-08|14:00': {
     tags: ['明信片機位', 'Vlog 必錄'],
-    tip: '彩繪塔色彩斑斕極具童話感，護城熊坑可錄一小段可愛花絮，登塔可拍 360° 橘紅屋瓦海。',
+    tip: '彩繪塔色彩斑斕極具童話感，登塔可拍 360° 橘紅屋瓦海。',
   },
   '2027-05-08|15:00': {
     tags: ['旅拍首選', '明信片機位'],
@@ -249,13 +241,9 @@ export const SLOT_PHOTO_GUIDES = {
     mapQuery: '48.8116,14.3150',
     tip: '住一晚的獨家特權！07:30 團客進城前，獨佔整個無人童話石板巷、河岸木橋與斗篷橋自拍拍到飽。',
   },
-  '2027-05-03|17:00': {
+  '2027-05-03|17:50': {
     tags: ['明信片機位', 'Vlog 必錄'],
-    tip: '萊特納公園 Hanavský 涼亭旁是布拉格最強「五橋連排＋伏爾塔瓦河彎」高地大景，夕陽金光超絕！',
-  },
-  '2027-05-03|20:15': {
-    tags: ['藍調夜景'],
-    tip: '泰恩教堂雙魔鬼尖塔在深藍夜空下打上暖金燈光，用中長焦壓縮廣場燈影與教堂超有戲劇感。',
+    tip: '萊特納公園 Hanavský 涼亭旁是布拉格最強「五橋連排＋伏爾塔瓦河彎」高地大景，延誤就略過。',
   },
 
   // === D10 5/4 布拉格旅拍日 ===
@@ -362,7 +350,7 @@ export const SLOT_PHOTO_GUIDES = {
     tags: ['Vlog 必錄'],
     tip: 'DDSG 遊船上層露天甲板沿多瑙河順流拍兩岸葡萄園梯田與古堡廢墟，錄河風與微醺 Vlog 超療癒！',
   },
-  '2027-05-14|15:35': {
+  '2027-05-14|15:10': {
     tags: ['旅拍首選', '明信片機位'],
     photo: './images/wachau.jpg',
     spot: '杜倫施坦碼頭東側葡萄園高台步道＆修道院中庭仰拍粉藍巴洛克鐘塔',
@@ -371,14 +359,14 @@ export const SLOT_PHOTO_GUIDES = {
   },
 
   // === 選配方案 ===
-  'ALT_SALZBURG|10:30': {
+  'ALT_SALZBURG|09:30': {
     tags: ['旅拍首選', '明信片機位'],
     photo: './images/days/day09_mirabell.jpg',
     spot: '米拉貝爾花園北側「飛馬噴泉階梯正中央」，對稱花壇＋遠方要塞中軸線',
     mapQuery: '47.8056,13.0419',
     tip: '米拉貝爾花園對稱花壇與城堡中軸線，上午光線柔和最容易拍出經典合照。',
   },
-  'KARLOVY_VARY|11:30': {
+  'KARLOVY_VARY|11:00': {
     tags: ['旅拍首選', 'Vlog 必錄'],
     photo: './images/karlovy-vary.jpg',
     spot: '磨坊溫泉迴廊（Mlýnská kolonáda）新文藝復興石柱長廊＆白色雕花市場迴廊',
@@ -394,6 +382,7 @@ export function getSlotPhotoGuide(dayId, time, { isAltSalzburg = false, isKarlov
   if (isKarlovyVary && SLOT_PHOTO_GUIDES[`KARLOVY_VARY|${time}`]) {
     return SLOT_PHOTO_GUIDES[`KARLOVY_VARY|${time}`];
   }
+  if (isAltSalzburg || isKarlovyVary) return null;
   return SLOT_PHOTO_GUIDES[`${dayId}|${time}`] || null;
 }
 

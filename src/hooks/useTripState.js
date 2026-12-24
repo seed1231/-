@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { DAYS } from '../data/tripData';
+import { DAYS, resolveDay } from '../data/tripData';
 import { LANDMARKS } from '../data/media';
 
 const STORAGE_KEY = 'central-europe-guide-v1';
@@ -69,13 +69,8 @@ export function useTripState() {
   );
 
   const getCurrentDay = useCallback(
-    (position) => {
-      const date = DAYS[position];
-      if (!tripState.swapped || (position !== 16 && position !== 17)) return date;
-      const body = DAYS[position === 16 ? 17 : 16];
-      return { ...body, id: date.id, day: date.day, weekday: date.weekday };
-    },
-    [tripState.swapped]
+    (position) => resolveDay(position, tripState),
+    [tripState]
   );
 
   const getLandmarkDay = useCallback(
@@ -108,9 +103,9 @@ export function useTripState() {
       setDayIndex(clamped);
 
       const d = getCurrentDay(clamped);
-      const bodyIndex = DAYS.findIndex((item) => item.title === d.title);
+      const bodyIndex = d.bodyIndex;
       const nextCity =
-        tripState.alternate && bodyIndex === 9
+        tripState.alternate && bodyIndex === 15
           ? '薩爾茲堡'
           : LANDMARKS[d.city]
             ? d.city
@@ -140,7 +135,7 @@ export function useTripState() {
       delete nextTimes.hallstattTrain;
       const next = { ...prev, swapped: nextSwapped, times: nextTimes };
       persist(next);
-      announce(nextSwapped ? '已交換 5/5 與 5/6 行程。' : '已恢復原本日期。');
+      announce(nextSwapped ? '已交換 5/11 與 5/12 行程。' : '已恢復原本日期。');
       return next;
     });
   }, [persist, announce]);
@@ -204,16 +199,16 @@ export function useTripState() {
     return [
       { segment: 0, dayIndex: 4, back: false },
       { segment: 1, dayIndex: 8, back: false },
+      { segment: 2, dayIndex: 13, back: false },
+      { segment: 3, dayIndex: 14, back: false },
       ...(tripState.alternate
         ? []
         : [
-            { segment: 5, dayIndex: 9, back: false },
-            { segment: 5, dayIndex: 9, back: true },
+            { segment: 5, dayIndex: 15, back: false },
+            { segment: 5, dayIndex: 15, back: true },
           ]),
       { segment: 6, dayIndex: hallstattDay, back: false },
       { segment: 6, dayIndex: hallstattDay, back: true },
-      { segment: 2, dayIndex: 12, back: false },
-      { segment: 3, dayIndex: 13, back: false },
       { segment: 4, dayIndex: 18, back: false },
       { segment: 7, dayIndex: 19, back: false },
       { segment: 7, dayIndex: 19, back: true },
@@ -221,7 +216,7 @@ export function useTripState() {
   }, [tripState.alternate, getLandmarkDay]);
 
   const activeDay = getCurrentDay(dayIndex);
-  const activeBodyIndex = DAYS.findIndex((item) => item.title === activeDay.title);
+  const activeBodyIndex = activeDay.bodyIndex;
 
   return {
     dayIndex,

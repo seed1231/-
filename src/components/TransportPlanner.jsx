@@ -14,43 +14,28 @@ export function TransportPlanner({
   onToggleAlternate,
 }) {
   if (bodyIndex === 15) {
+    if (alternate) return (
+      <button type="button" className="btn-secondary" onClick={onToggleAlternate}>
+        恢復國王湖一日遊
+      </button>
+    );
     const start = parseClock(times.koenigsseeArrive);
-    const end = parseClock(times.koenigsseeLeave);
+    const end = parseClock(times.koenigsseeStop);
     const span = start === null || end === null ? null : end - start;
-    const isWarning = span !== null && span < 210;
-    const resultText =
-      span === null
-        ? '輸入預計抵達國王湖碼頭與搭末班船返程時間（建議湖區停留至少 4 小時，可完整走訪上湖與紅蔥頭教堂）。'
-        : span < 0
-          ? '請核對離湖時間須晚於抵達時間。'
-          : `國王湖停留約 ${Math.floor(span / 60)} 小時 ${span % 60} 分鐘。${
-              span < 210 ? ' 時間較緊，建議只停聖巴多羅買教堂不上 Salet 上湖。' : ' 時間充裕，可完整走訪上湖 Obersee 與紅蔥頭教堂！'
-            }`;
+    const isWarning = (end !== null && end > 790) || (span !== null && span <= 0);
+    const resultText = span !== null && span <= 0 ? '請檢查時間順序。'
+      : end > 836 ? '已錯過 13:56 備班，下一班趕不上鹽礦。立即問計程車或聯絡場館。'
+      : end > 790 ? '已超過 13:10 目標。先看 13:26 能否搭上，最後備班 13:56。'
+      : '只到 St. Bartholomä，回船待確認。從碼頭另走 8 分，13:10 前回到公車站。';
 
     return (
-      <details className="planner-box" open={alternate}>
+      <details className="planner-box">
         <summary className="planner-summary">
           <SlidersHorizontal size={16} weight="regular" aria-hidden="true" />
           <span>確認國王湖公車與電動船時程（含雨天備案）</span>
         </summary>
         <div className="planner-content">
-          <label className="planner-field">
-            <span>前往方式</span>
-            <select
-              value={times.mode || '840 公車轉 841／842 公車（約 1h，RVO 一日券）'}
-              onChange={(e) => onTimeChange('mode', e.target.value)}
-            >
-              {[
-                '840 公車轉 841／842 公車（約 1h，RVO 一日券）',
-                '840 公車直達百年鹽礦＋接 841 往國王湖（純公車）',
-              ].map((choice) => (
-                <option key={choice} value={choice}>
-                  {choice}
-                </option>
-              ))}
-            </select>
-          </label>
-
+          <p>Salzburg Hbf J 月台 08:10 搭 840 直達，09:17 抵達。</p>
           <div className="planner-time-grid">
             <label className="planner-field">
               <span>抵達國王湖碼頭</span>
@@ -61,11 +46,11 @@ export function TransportPlanner({
               />
             </label>
             <label className="planner-field">
-              <span>搭船返抵碼頭轉公車</span>
+              <span>走回 Königssee 公車站</span>
               <input
                 type="time"
-                value={times.koenigsseeLeave || ''}
-                onChange={(e) => onTimeChange('koenigsseeLeave', e.target.value)}
+                value={times.koenigsseeStop || ''}
+                onChange={(e) => onTimeChange('koenigsseeStop', e.target.value)}
               />
             </label>
           </div>
@@ -73,7 +58,7 @@ export function TransportPlanner({
           <p className={`planner-result ${isWarning ? 'is-warn' : ''}`}>{resultText}</p>
 
           <button type="button" className="btn-secondary" onClick={onToggleAlternate}>
-            {alternate ? '恢復國王湖一日遊' : '雨天改看薩爾茲堡室內備案'}
+            雨天改看薩爾茲堡室內備案
           </button>
         </div>
       </details>
@@ -84,12 +69,12 @@ export function TransportPlanner({
     const arrive = parseClock(times.ferryArrive);
     const train = parseClock(times.hallstattTrain);
     const diff = arrive === null || train === null ? null : train - arrive;
-    const isWarning = diff !== null && diff < 15;
+    const isWarning = diff !== null && diff < 10;
     const resultText =
       diff === null
         ? '渡船與回程火車尚待確認。'
-        : diff < 15
-          ? '少於 15 分鐘，請查較早渡船或較晚火車。'
+        : diff < 10
+          ? '少於 10 分鐘，請查較早渡船或較晚火車。'
           : `兩段間預留 ${diff} 分鐘。請再核對當天班次。`;
 
     return (
@@ -138,17 +123,15 @@ export function TransportPlanner({
     const leave = parseClock(times.airportLeave);
     const arrive = parseClock(times.airportArrive);
     const isWarning =
-      arrive !== null && ((leave !== null && leave >= arrive) || arrive > 570);
+      arrive !== null && ((leave !== null && leave >= arrive) || arrive > 505);
     const resultText =
       arrive === null
-        ? '有辦理歐盟退稅建議 09:00 前抵 T3（無退稅底線為 09:30）。'
+        ? '06:50 退房，目標 08:00 到機場，班次待確認。'
         : leave !== null && leave >= arrive
           ? '請確認出發時間早於抵達時間。'
-          : arrive > 570
-            ? '預計超過 09:30，請改搭 08:15–08:30 較早的 Railjet。'
-            : arrive > 540
-              ? '介於 09:00–09:30：無退稅可從容登機；若有退稅建議提早 20 分鐘。'
-              : '目前安排符合 09:00 前抵航廈，辦理退稅與託運非常充裕！';
+          : arrive > 505
+            ? '超過 08:25，改搭較早班次或叫車。'
+            : '符合最晚 08:25 抵達目標，仍須預留退稅與安檢時間。';
 
     return (
       <details className="planner-box">

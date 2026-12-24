@@ -2272,3 +2272,22 @@ select:focus-visible {
     display: none !important;
   }
 }
+
+.trip-tickets {
+  padding: 14px 16px;
+  margin-block: 12px;
+  border: 1px solid #bed2c8;
+  border-radius: 14px;
+  background: #f4f9f5;
+  color: #214639;
+  font-size: 14px;
+  line-height: 1.6;
+  break-inside: avoid;
+}
+.trip-tickets > div { display:flex; flex-wrap:wrap; gap:8px; margin-block:8px; }
+.trip-tickets a { color:inherit; padding:8px 10px; background:white; border:1px solid #b1cabe; border-radius:9px; }
+.trip-tickets a:hover, .trip-tickets a:focus-visible { background:#dfede5; }
+.trip-tickets b { color:#85502e; margin-right:4px; }
+.trip-tickets small { display:block; font-size:12px; }
+.transport-card-top, .tb-top { flex-wrap: wrap; }
+.transport-card .status-tag, .tb-top .status-tag { white-space: normal; }

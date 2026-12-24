@@ -7,7 +7,8 @@ import {
   MapPin,
   X,
 } from '@phosphor-icons/react';
-import { DAYS, HOURLY, MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
+import { TICKETS } from '../data/tickets';
+import { DAYS, MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
 import { MICHELIN_RESTAURANTS } from '../data/michelin';
 import { EXTRA_MEALS } from '../data/extraMeals';
 import { ALL_GEO_PLACES } from '../data/geoPlaces';
@@ -15,9 +16,10 @@ import { ALL_PACKING_ITEMS, PACKING_IMPORTANT_NOTES } from '../data/packing';
 import { SLOT_PHOTO_GUIDES } from '../data/photoSpots';
 import { LUXURY_BAGS, SCENIC_MAGNETS } from '../data/souvenirs';
 
-const QUICK_TAGS = ['旅拍', 'Vlog', '鹽礦', '塞切尼溫泉', '必比登', '攜帶物品', '哈修塔特', '藍調夜景'];
+const QUICK_TAGS = ['旅拍', 'Vlog', '鹽礦', '塞切尼溫泉', '訂票', '攜帶物品', '哈修塔特', '藍調夜景'];
 
 export function CommandSearch({
+  getCurrentDay,
   isOpen,
   onClose,
   onJumpToDay,
@@ -40,8 +42,9 @@ export function CommandSearch({
   const index = useMemo(() => {
     const items = [];
 
-    DAYS.forEach((d, idx) => {
-      const slots = HOURLY[d.id] || [];
+    DAYS.forEach((_, idx) => {
+      const d = getCurrentDay(idx);
+      const slots = d.schedule;
       const slotText = slots.map((s) => `${s.title} ${s.detail} ${s.cost || ''}`).join(' ');
       items.push({
         id: `day-${idx}`,
@@ -49,7 +52,7 @@ export function CommandSearch({
         badge: `Day ${String(idx + 1).padStart(2, '0')} · ${d.day}`,
         title: `${d.city}｜${d.title}`,
         sub: d.summary?.[2] || d.summary?.[1] || '',
-        haystack: `day ${idx + 1} ${d.day} ${d.city} ${d.title} ${slotText}`.toLowerCase(),
+        haystack: `day ${idx + 1} ${d.day} ${d.city} ${d.title} ${slotText} ${d.summary.join(" ")} ${(TICKETS[d.plan] || []).map(([kind,label]) => kind + label).join(" ")}`.toLowerCase(),
         action: () => onJumpToDay(idx),
       });
     });
@@ -86,7 +89,7 @@ export function CommandSearch({
       items.push({
         id: `mich-${m.id}`,
         type: 'meal',
-        badge: `米其林 · ${m.city}`,
+        badge: `精選餐廳 · ${m.city}`,
         title: m.name,
         sub: `${m.award} · ${m.price}`,
         haystack: `${m.id} ${m.city} ${m.name} ${m.subtitle} ${m.award} ${m.price} ${m.tip} ${dishNames}`.toLowerCase(),
@@ -145,10 +148,10 @@ export function CommandSearch({
 
     Object.entries(SLOT_PHOTO_GUIDES).forEach(([key, guide]) => {
       const [dayId, time] = key.split('|');
-      const dayIdx = DAYS.findIndex((d) => d.id === dayId);
+      const dayIdx = DAYS.findIndex((_, i) => DAYS[getCurrentDay(i).plan]?.id === dayId);
       if (dayIdx < 0) return;
-      const d = DAYS[dayIdx];
-      const slot = (HOURLY[dayId] || []).find((s) => s.time === time);
+      const d = getCurrentDay(dayIdx);
+      const slot = d.schedule.find((s) => s.time === time);
       if (!slot) return;
       items.push({
         id: `photo-${key}`,
@@ -197,7 +200,7 @@ export function CommandSearch({
     });
 
     return items;
-  }, [onJumpToDay, onOpenDossierTab, onOpenPlaceInGoogleMap]);
+  }, [getCurrentDay, onJumpToDay, onOpenDossierTab, onOpenPlaceInGoogleMap]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();

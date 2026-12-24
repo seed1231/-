@@ -1,0 +1,59 @@
+// Plan numbers 22 and 23 are the Prague excursion and Salzburg rain alternatives.
+const rail = ['訂票', 'ÖBB 火車・選 Book ticket', 'https://www.oebb.at/en/'];
+const timetable = ['查班次', 'ÖBB 路線與月台', 'https://fahrplan.oebb.at/'];
+const mav = ['訂票', 'MÁV 國際列車', 'https://jegy.mav.hu/'];
+const regio = ['訂票', 'RegioJet 巴士', 'https://regiojet.com/'];
+const pid = ['查班次', '布拉格 PID', 'https://pid.cz/en/'];
+const local = ['查班次', 'Salzburg Verkehr', 'https://salzburg-verkehr.at/'];
+const bus150 = ['查班次', '150 平日表', 'https://salzburg-verkehr.at/wp-content/uploads/2026/11/Buchseite-93-150-M-j27-10-1.pdf'];
+const city = ['票務', '維也納 7 日票', 'https://www.wienerlinien.at/de/7-tage-wien'];
+
+export const TICKETS = {
+  0: [['查規定', 'ETIAS 適用日期', 'https://travel-europe.europa.eu/etias']],
+  1: [rail, timetable, city],
+  2: [['選購', '美泉宮付費庭園（一般花園免買）', 'https://www.schoenbrunn.at/en/all-tickets/exclusive-gardens-at-schoenbrunn']],
+  3: [
+    ['訂票', '4/28 金色大廳 20:15', 'https://musikverein.at/en/konzert/wiener-mozart-orchester-000670e0'],
+    ['選購', '國家圖書館 Prunksaal', 'https://ticket.onb.ac.at/eintritt_prunksaal'],
+  ],
+  4: [rail, mav, ['票務', 'BKK 72 小時票', 'https://bkk.hu/en/tickets-and-passes/prices/72-hour-budapest-travelcard/']],
+  5: [
+    ['訂票', '塞切尼溫泉', 'https://jegyek.szechenyifurdo.hu/'],
+    ['票務', 'OperaTour 導覽・先選語言', 'https://tour.opera.hu/en/about-us/guided-tours/operatour-8211-guided-tours-at-the-restored-opera-house/'],
+    ['訂票', '歌劇院售票處・選 OperaTour', 'https://jegy.opera.hu/venue/magyar-allami-operahaz?lang=en'],
+  ],
+  6: [['選購', 'Legenda 夜船（候選船公司）', 'https://legenda.hu/en']],
+  7: [
+    ['票務', '煙草街會堂 Dohány', 'https://jewishtourhungary.com/en'],
+    ['票務', '聖史蒂芬聖殿中殿', 'https://bazilikabudapest.hu/en/jegyarak/'],
+    ['票務', 'BKK 單次票', 'https://bkk.hu/en/tickets-and-passes/prices/single-ticket'],
+  ],
+  8: [mav, ['訂票', 'ČD 捷克鐵路', 'https://www.cd.cz/en/'], pid],
+  9: [['查營運', '佩特任山纜車', 'https://pid.cz/en/funicular/']],
+  10: [['票務', '布拉格城堡套票', 'https://www.hrad.cz/en/prague-castle-for-visitors/tickets']],
+  11: [pid],
+  12: [pid],
+  13: [regio, pid, ['選購', '庫倫洛夫城堡導覽', 'https://www.zamek-ceskykrumlov.cz/en/on-line-tickets']],
+  14: [['訂票', 'FlixBus・CK 至 Linz', 'https://www.flixbus.com/bus-routes/bus-cesky-krumlov-linz'], rail, timetable],
+  15: [
+    ['訂票', '鹽礦・目標 15:00', 'https://www.salzbergwerk.de/en/ticketshop/'],
+    ['票務', '國王湖往返 St. Bartholomä', 'https://www.seenschifffahrt.de/de/koenigssee/tickets-preise'],
+    ['查班次', '840 去回程', 'https://www.berchtesgaden.de/fileadmin/Berchtesgaden/PDFs/Busfahrpl%C3%A4ne/840.pdf'],
+  ],
+  16: [rail, timetable, bus150,
+    ['查班次', '車站 → 村', 'https://hallstattschifffahrt.at/uploads/downloads/Fahrplan-Bahnhof-2027.pdf'],
+    ['查班次', '村 → 車站', 'https://hallstattschifffahrt.at/uploads/downloads/Fahrplan-Markt-2027.pdf'],
+  ],
+  17: [['訂票', '要塞・選含纜車票', 'https://www.festung-hohensalzburg.at/en/your-visit/tickets/'], bus150, local],
+  18: [rail, timetable, ['訂票', '藝術史博物館 KHM', 'https://shop.khm.at/en/tickets/kunsthistorisches-museum-200000000001005-T001-02'], ['票務', 'KHM 官網備用入口', 'https://www.khm.at/en/']],
+  19: [
+    ['訂票', 'DDSG・Melk 至 Dürnstein', 'https://ddsg-blue-danube.at/de/produkte/wachauschifffahrten/'],
+    ['票務', '梅爾克修道院散客', 'https://www.stiftmelk.at/besuchen-erleben/individualgaeste/'],
+    rail, timetable, ['查班次', 'VOR 715', 'https://www.vor.at/'],
+  ],
+  20: [rail, timetable, ['查班次', '機場巴士 VAB1', 'https://viennaairport.com/en/passengers/arrival__parking/bus_connections'],
+    ['查規定', '機場退稅 DEV', 'https://viennaairport.com/en/passengers/airport/vat_refund']],
+  22: [regio, pid],
+  23: [['票務', '自然博物館', 'https://www.hausdernatur.at/en/hours-and-prices.html'],
+    ['票務', '莫札特出生地', 'https://mozarteum.at/en/mozart-museums/mozarts-birthplace']],
+};
