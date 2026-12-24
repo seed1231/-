@@ -14,7 +14,10 @@ export const TICKETS = {
   0: [['查規定', '長榮桃園站報到與自助託運', 'https://www.evaair.com/zh-tw/fly-prepare/at-the-airport/worldwide-airports/?countryCode=TPE'], ['查規定', 'ETIAS 適用日期', 'https://travel-europe.europa.eu/etias']],
   1: [rail, timetable, lockers, city],
   2: [['訂票', '美泉宮短版 State Apartments・10:00 待確認', 'https://www.imperialtickets.com/en/schoenbrunn-palace/state-apartments-ticket/62?_locale=en'],
-    ['查票種', '美泉宮短版・約 40 分', 'https://www.schoenbrunn.at/en/all-tickets/state-apartments']],
+    ['查票種', '美泉宮短版・約 40 分', 'https://www.schoenbrunn.at/en/all-tickets/state-apartments'],
+    ['查菜單', 'Café Gloriette 坡頂輕食', 'https://www.gloriette-cafe.at/kulinarik/'],
+    ['聯絡', '咖啡廳營業時間與訂位詢問', 'https://www.gloriette-cafe.at/kontakt/'],
+    ['查班次', 'WienMobil・U4 當日路線', 'https://www.wienmobil.at/']],
   3: [
     ['訂票', '4/28 金色大廳 20:15', 'https://musikverein.at/en/konzert/wiener-mozart-orchester-000670e0'],
     ['備選', '圖書館入館（主線只看外觀）', 'https://ticket.onb.ac.at/eintritt_prunksaal'],

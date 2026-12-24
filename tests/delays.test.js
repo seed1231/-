@@ -77,3 +77,9 @@ test('waiting for the manual counter instead of self bag drop puts the gate goal
   assert.equal(manual[1].finish,'11:50');
   assert.equal(manual[1].late,20);
 });
+
+test('Vienna includes four consecutive daytime delays and another transfer before dinner', () => {
+  assert.deepEqual(simulateDay(2).map(r=>[r.extra,r.finish,r.spare-r.extra-r.carry]),[
+    [60,'09:39',21],[120,'16:40',10],[30,'17:35',10],
+  ]);
+});

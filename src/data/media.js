@@ -217,7 +217,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Vienna',
     coords: '48.21° N, 16.37° E',
-    note: '4/27 美泉宮。10:00 短版待確認，逛平面花園後 11:10 離園。',
+    note: '4/27 美泉宮。10:00 短版待確認，11:35 到凱旋門坡頂，12:00 Café Gloriette 輕食。',
   },
   布達佩斯: {
     photoIndex: 1,
@@ -464,7 +464,7 @@ export const CHAPTERS = [
     startIndex: 0,
     endIndex: 3,
     photo: './images/vienna_spring.jpg',
-    summary: '桃園啟程前往維也納，欣賞霍夫堡與國家圖書館外觀、美泉宮短版與巴洛克花園與美景宮鏡面水池。',
+    summary: '桃園啟程前往維也納，欣賞霍夫堡與國家圖書館外觀、美泉宮短版、凱旋門坡頂與美景宮鏡面水池。',
   },
   {
     code: '02',

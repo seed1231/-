@@ -170,3 +170,13 @@ test('checkout on the accommodation card matches the airport timeline', () => {
   assert.ok(STAYS[DAYS[19].stay].info.includes(checkout.time + ' 退房、' + leave.time + ' 離店'));
   assert.ok(resolveDay(20).summary.join(' ').includes(leave.time));
 });
+
+test('Vienna hilltop lunch, walking legs and U4 match the day plan', () => {
+  const day = resolveDay(2);
+  assert.deepEqual(day.schedule.find(s=>s.time==='12:00')?.meals, ['mich-v-gloriette']);
+  assert.equal(resolveMealByCode(day.meals[0],MEALS,MEAL_CITIES).name.includes('Café Gloriette'),true);
+  assert.ok(TICKETS[2].some(t=>t[2].includes('gloriette-cafe.at')));
+  assert.deepEqual(DAY_PLACE_IDS[2].slice(2,10), ['palace-garden','neptune','gloriette','cafe-gloriette','palace-back','schonbrunn-u4','ketten-u4','naschmarkt']);
+  assert.match(LEG_TRANSIT_LABELS['schonbrunn-u4->ketten-u4'],/U4/);
+  assert.doesNotMatch(JSON.stringify(day), /Woracziczky|Pilgramgasse|11:10 離園/);
+});

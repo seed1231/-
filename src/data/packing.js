@@ -29,7 +29,7 @@ export const PACKING_IMPORTANT_NOTES = [
     id: 'note-cash',
     tag: '刷卡與現金',
     title: '90% 感應刷卡＋小額歐元現金備用',
-    body: '4/27 Woracziczky 僅收歐元現金、德國 840 公車上車付現，建議帶 €300–400（含 €1–2 硬幣上廁所）。刷卡一律選「當地幣別 EUR／HUF／CZK」拒選台幣 DCC。',
+    body: '德國 840 公車上車付現，建議帶 €300–400（含 €1–2 硬幣上廁所）。刷卡一律選「當地幣別 EUR／HUF／CZK」拒選台幣 DCC。',
   },
   {
     id: 'note-holiday',
@@ -69,7 +69,7 @@ export const PACKING_GROUPS = [
         name: '歐元現金約 €300–400（含小面額 €10／€20 與 €1–2 硬幣）',
         carry: '隨身',
         priority: '必帶',
-        note: '4/27 Woracziczky 僅收歐元現金、840 公車現金購票與歐陸投幣廁所必備。',
+        note: '840 公車現金購票與歐陸投幣廁所必備。',
       },
       {
         id: 'pack-cards',

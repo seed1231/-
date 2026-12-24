@@ -530,10 +530,10 @@ export function DossierSection({
                         <span>{item.award}</span>
                       </span>
                     </div>
-                    <span className="michelin-rating-pill">
+                    {item.rating && <span className="michelin-rating-pill">
                       <Star size={12} weight="fill" aria-hidden="true" />
                       <span>{item.rating}</span>
-                    </span>
+                    </span>}
                   </div>
 
                   <h3>{item.name}</h3>

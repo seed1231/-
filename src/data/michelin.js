@@ -45,38 +45,26 @@ export const MICHELIN_RESTAURANTS = [
     "mapQuery": "Meixners Gastwirtschaft Buchengasse 64 Vienna"
   },
   {
-    "id": "mich-v-woracziczky",
-    "photo": "./images/michelin/woracziczky.jpg",
-    "venuePhoto": "./images/venues/woracziczky.jpg",
-    "city": "維也納",
-    "country": "奧地利",
-    "name": "Gasthaus Woracziczky",
-    "subtitle": "Gasthaus Woracziczky",
-    "award": "精選餐廳",
-    "rating": "4.6★",
-    "price": "約 €22–32／人（NT$770–1,120）",
-    "bookingEase": "訂位與營業日請先向店家確認",
-    "hoursNote": "週一到五 11:30–14、18 點起，只收現金。12:45 可，坡頂最晚 11:20 動身。",
-    "transitTip": "先訂位，只收現金。",
-    "dayHint": "4/27 12:45",
-    "dayNumber": 2,
-    "dishes": [
-      {
-        "name": "Rindstatar mit Avocado（酪梨生牛肉塔塔）",
-        "note": "鎮店招牌前菜，鮮甜清爽｜約 €16"
-      },
-      {
-        "name": "Tafelspitz（維也納清燉嫩牛肉）",
-        "note": "肉質細嫩配蘋果辣根醬，水準直逼名店｜約 €26"
-      },
-      {
-        "name": "平日午間主廚特餐",
-        "note": "每週更換的當季料理，CP 值極高｜約 €18–24"
-      }
+    id: 'mich-v-gloriette',
+    city: '維也納',
+    country: '奧地利',
+    name: 'Café Gloriette',
+    subtitle: '美泉宮凱旋門坡頂咖啡廳',
+    award: '景觀輕食',
+    price: '估 €19–27／人，預留 €23（NT$805）',
+    bookingEase: '現場候位，訂位須店家回覆確認',
+    hoursNote: '官網列每日 09:00 至天黑，出發前再核對。',
+    transitTip: '在凱旋門中央，用餐後原路下坡，經正門往 U4 Schönbrunn。',
+    dayHint: '4/27 12:00',
+    dayNumber: 2,
+    dishes: [
+      { name: 'Hühnersandwich 雞肉三明治', note: '配生菜與番茄。' },
+      { name: 'Gefülltes Croissant 夾餡可頌', note: '火腿、起司、蛋與生菜。' },
+      { name: 'Apfelstrudel 蘋果捲', note: '可兩人分一份，品項與售價依現場。' },
     ],
-    "tip": "週一到五 11:30–14、18 點起，只收現金。12:45 可，坡頂最晚 11:20 動身。",
-    "url": "https://www.woracziczky.at/",
-    "mapQuery": "Gasthaus Woracziczky Spengergasse 52 Vienna"
+    tip: '12:00 輕食，留 50 分用餐及結帳。候位滿 20 分或雨天不上坡就改吃預備餐。',
+    url: 'https://www.gloriette-cafe.at/kulinarik/',
+    mapQuery: 'Café Gloriette, Schönbrunn, Vienna'
   },
   {
     "id": "mich-v-mast",
@@ -511,7 +499,7 @@ export function resolveMealByCode(code, mealsDict, mealCities, fallbackCity = ''
       dishPhoto: mich.photo,
       venuePhoto: mich.venuePhoto || null,
       url: mich.url,
-      when: `${mich.rating} · ${mich.price}`,
+      when: [mich.rating || mich.dayHint, mich.price].join(" · "),
       info: `【${mich.award} · ${mich.bookingEase}】${mich.tip}`,
       dishes: mich.dishes,
       orderTip: mich.transitTip,

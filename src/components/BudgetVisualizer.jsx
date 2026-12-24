@@ -235,7 +235,7 @@ export function BudgetVisualizer({ reducedMotion }) {
           </div>
           <div className="budget-cash-pill">
             <Info size={14} weight="bold" aria-hidden="true" />
-            <span>依主線預估，換日、備案與實際票價另計。Woracziczky、跨境公車與渡船先備現金。</span>
+            <span>依主線預估，換日、備案與實際票價另計。跨境公車與渡船先備現金。</span>
           </div>
         </div>
 

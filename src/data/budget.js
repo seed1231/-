@@ -84,10 +84,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '4/27 維也納',
-        name: "午 Gasthaus Woracziczky ＋ 晚 Reinthaler's Beisl 經典炸排",
-        fx: '€21（僅收現金）+ €21.5',
-        single: 1485,
-        note: "午餐只收現金，晚餐現場候位。",
+        name: "午 Café Gloriette 輕食 ＋ 晚 Reinthaler's Beisl 經典炸排",
+        fx: '午估 €23 + 晚估 €21.5',
+        single: 44.5 * 35,
+        note: "坡頂午餐每人估 €19–27，取中間值。晚餐現場候位。",
       },
       {
         tag: '4/28 維也納',

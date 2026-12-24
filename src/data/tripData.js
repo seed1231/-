@@ -67,33 +67,33 @@ export const DAYS = [
     "id": "2027-04-27",
     "day": "4/27",
     "weekday": "二",
-    "title": "美泉宮短版與巴洛克花園",
+    "title": "美泉宮短版、凱旋門坡頂與 Café Gloriette",
     "city": "維也納",
     "stay": "V1",
     "blocks": [
       {
-        "text": "10:00 入宮時段待確認，選 State Apartments。11:10 離園，搭 U4 至 Pilgramgasse，出站走約 7 分，午餐只收現金。",
+        "text": "10:00 入宮時段待確認，選 State Apartments。前晚備三明治。雨天或路滑就留在平地，改吃備餐。坡頂咖啡廳等 20 分仍未入座就改吃備餐。15:30 後到市場略過購物，16:30 從市場往車站，16:50 搭車。",
         "sources": [
           {
             "name": "美泉宮",
             "url": "https://www.schoenbrunn.at/en/visitor-information/opening-times"
           },
           {
-            "name": "Woracziczky",
-            "url": "https://www.woracziczky.at/"
+            "name": "Café Gloriette",
+            "url": "https://www.gloriette-cafe.at/kulinarik/"
           }
         ]
       }
     ],
     "summary": [
       "07:30",
-      "美泉宮短版 → 納許市場 → 市政廳",
-      "10:00 入宮，11:10 離園，12:45 午餐備現金。",
-      "入場時段待確認"
+      "美泉宮短版 → 凱旋門坡頂 → U4 → 納許市場 → 市政廳",
+      "10:00 入宮，12:00 Café Gloriette 輕食，預計 13:40 搭 U4，17:45 晚餐。",
+      "入場時段待確認・午餐現場候位"
     ],
     "source": null,
     "meals": [
-      "mich-v-woracziczky",
+      "mich-v-gloriette",
       "V-R2"
     ]
   },
@@ -1353,33 +1353,69 @@ export const HOURLY = {
     {
       "time": "10:50",
       "title": "巴洛克花園",
-      "detail": "平面花壇拍照 20 分，不上坡。入場延誤或下雨就縮短。",
+      "detail": "沿花壇中軸往海神噴泉走 15 分，途中回望宮殿。",
       "meals": []
     },
     {
-      "time": "11:10",
-      "title": "搭 U4 赴午餐",
-      "detail": "往 Pilgramgasse，出站步行約 7 分。連同等車、找店共抓 49 分。",
+      "time": "11:05",
+      "title": "海神噴泉與緩坡",
+      "detail": "沿曲折步道慢走上山約 30 分。下雨、路滑或體力不足就取消上坡與咖啡廳，改吃自備簡餐。",
       "meals": []
     },
     {
-      "time": "12:45",
-      "title": "Gasthaus Woracziczky",
-      "detail": "先訂位，只收現金。",
+      "time": "11:35",
+      "title": "凱旋門坡頂 Gloriette",
+      "detail": "留 25 分拍皇宮全景及走到中央咖啡廳。不含另售票的屋頂觀景台。",
+      "meals": []
+    },
+    {
+      "time": "12:00",
+      "title": "Café Gloriette 輕食",
+      "detail": "用餐結帳抓 50 分，午餐每人預留 €23。候位滿 20 分仍未入座就離開，改吃自備三明治。",
       "meals": [
-        "mich-v-woracziczky"
+        "mich-v-gloriette"
       ]
     },
     {
-      "time": "14:40",
-      "title": "納許市場",
-      "detail": "步行 20 分或搭車約 10 分，再走 18 分到 Mariahilfer Straße 70。",
+      "time": "12:50",
+      "title": "原路下坡",
+      "detail": "步行約 30 分回宮殿，沿途不用趕路。",
+      "meals": []
+    },
+    {
+      "time": "13:20",
+      "title": "往 Schönbrunn 地鐵站",
+      "detail": "從宮殿經正門走到 U4，抓 20 分含找月台。",
+      "meals": []
+    },
+    {
+      "time": "13:40",
+      "title": "U4 往 Heiligenstadt｜預估",
+      "detail": "在 Kettenbrückengasse 下車，含候車、出站與步行到市場共抓 30 分。出門前查 WienMobil 當日改道。",
+      "meals": []
+    },
+    {
+      "time": "14:10",
+      "title": "納許市場 Naschmarkt",
+      "detail": "正常逛 60 分。15:30 後到就取消購物街，市場可縮到 20 分。略過購物時向市場東端走，16:30 就往 Karlsplatz 站。若更晚抵達，直接去餐廳。",
+      "meals": []
+    },
+    {
+      "time": "15:10",
+      "title": "步行至 Mariahilfer Straße 70｜可略過",
+      "detail": "步行約 18 分，約 15:28 抵達，最多逛 82 分。",
+      "meals": []
+    },
+    {
+      "time": "16:50",
+      "title": "出發去 Reinthaler’s Beisl",
+      "detail": "購物街搭 U3 到 Stephansplatz 再步行。略過購物則從 Karlsplatz 搭 U1 到 Stephansplatz。車程加步行預估 15 分，另留 40 分等車找店。",
       "meals": []
     },
     {
       "time": "17:45",
       "title": "Reinthaler’s Beisl",
-      "detail": "購物街搭車約 12 分。候位超過半小時取消夜拍。",
+      "detail": "Dorotheergasse 2–4，現場候位。等超過 30 分或用餐延誤就取消市政廳夜拍。",
       "meals": [
         "V-R2"
       ]
