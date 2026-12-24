@@ -13,12 +13,28 @@ test('95 point route protects rest and keeps the six bookings',()=>{
   assert.ok(DAY_PLACE_IDS[19].includes('spittelau'));
   for(let i=0;i<22;i++) assert.doesNotMatch(JSON.stringify(resolveDay(i)),/叫車|接送|藝術史博物館|歌劇院導覽|715 公車/);
 });
-test('all 77 windows absorb consecutive 20 minute events with 15 minutes left',()=>{
+test('all 78 windows absorb consecutive 20 minute events with 15 minutes left',()=>{
  const rows=Array.from({length:22},(_,i)=>simulateDay(i)).flat();
- assert.equal(rows.length,77);
+ assert.equal(rows.length,78);
  assert.equal(rows.filter(r=>r.protection).length,31);
  for(const r of rows) {
   assert.equal(r.extra,20*r.delays.length);
   assert.ok(r.spare-r.carry-r.extra>=15 && !r.conditional,r.label);
  }
+});
+
+test('river break, lake delays and early Hallstatt return protect the booked stays', () => {
+  assert.ok(DAY_PLACE_IDS[9].includes('slavia'));
+  assert.match(JSON.stringify(resolveDay(11)), /天文鐘/);
+  assert.match(JSON.stringify(resolveDay(12)), /火藥塔/);
+  assert.ok(!resolveDay(16).meals.includes('H-R1'));
+  const lake = simulateDay(15).find(r=>r.to==='13:56');
+  assert.deepEqual([lake.extra, lake.parts.多等一班, lake.finish, lake.spare-lake.extra],[60,30,'13:23',33]);
+  const mine = simulateDay(15).find(r=>r.to==='15:45');
+  assert.deepEqual([mine.parts.自備午餐,mine.finish,mine.spare-mine.extra],[20,'15:29',16]);
+  const ferry = simulateDay(16).find(r=>r.to==='16:07');
+  assert.deepEqual([ferry.from,ferry.extra,ferry.spare-ferry.extra],['14:15',40,56]);
+  for (const i of [2,3,5,6,7,9,10,11,12]) {
+    assert.ok(simulateDay(i).some(r=>r.parts.用餐===60 || r.parts.午餐===60), i);
+  }
 });

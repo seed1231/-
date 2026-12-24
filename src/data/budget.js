@@ -134,14 +134,14 @@ const RAW_BUDGET_CATEGORIES = [
         name: '午 自備簡餐 ＋ 晚 回房簡餐（雨備才去 Bärenwirt）',
         fx: '簡餐 €5 + 晚餐上限 €20.5（含雨備預留）',
         single: 893,
-        note: "11:00 排回船，18:22 搭 840。雨備版晚餐 18:45",
+        note: "10:35 排回船，18:22 搭 840。雨備版晚餐 18:45",
       },
       {
         tag: '哈修塔特日',
-        name: '午 Seewirt Zauner 百年湖白魚 ＋ 晚泡麵夜（車站 SPAR 熟食）',
-        fx: '€21.5 + €5.5',
-        single: 945,
-        note: '市集廣場百年鮮魚老店＋回程車站超市熱食配泡麵',
+        name: '午 自備簡餐 ＋ 晚泡麵夜（車站 SPAR 熟食）',
+        fx: '€6 + €5.5',
+        single: 402.5,
+        note: '前晚備午餐，湖畔用餐 20 分，回房吃預備晚餐',
       },
       {
         tag: '聖沃夫岡日',
@@ -165,9 +165,9 @@ const RAW_BUDGET_CATEGORIES = [
         note: "先買好，不為晚餐再出門。",
       },      {
         tag: '5/4 布拉格',
-        name: '午 U Glaubiců 小城地窖烤鴨 ＋ 晚 Kantýna 傳奇肉舖大食堂',
-        fx: '400 + 390 CZK',
-        single: 1105,
+        name: '午 U Glaubiců 小城地窖烤鴨 ＋ Café Slavia ＋ 晚 Kantýna 傳奇肉舖大食堂',
+        fx: '400 + 180 + 390 CZK',
+        single: 1358,
         note: '小城拱頂地窖烤鴨＋百年銀行改建肉舖現切牛排烤肉',
       },
       {
@@ -379,7 +379,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: "貝希特斯加登百年鹽礦（Salzbergwerk）導覽門票",
         fx: "暫估 €26.50",
         single: 928,
-        note: "15:00 場次待確認，14:45 報到。",
+        note: "16:00 場次待確認，15:45 報到。",
       },      {
         tag: '4/27 維也納',
         name: '美泉宮短版 State Apartments',

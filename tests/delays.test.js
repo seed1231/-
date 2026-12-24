@@ -84,6 +84,6 @@ test('manual check-in starts only at 09:30 and keeps two independent queue delay
 
 test('Vienna includes four consecutive daytime delays and another transfer before dinner', () => {
   assert.deepEqual(simulateDay(2).map(r=>[r.extra,r.finish,r.spare-r.extra-r.carry]),[
-    [40,'09:19',41],[80,'16:00',50],[20,'17:25',20],
+    [40,'09:19',41],[80,'16:30',20],[20,'17:25',20],
   ]);
 });

@@ -62,7 +62,7 @@ export const MICHELIN_RESTAURANTS = [
       { name: 'Gefülltes Croissant 夾餡可頌', note: '火腿、起司、蛋與生菜。' },
       { name: 'Apfelstrudel 蘋果捲', note: '可兩人分一份，品項與售價依現場。' },
     ],
-    tip: '12:00 輕食，留 50 分用餐及結帳。候位滿 20 分或雨天不上坡就改吃預備餐。',
+    tip: '12:00 輕食，內用 60 分，點餐結帳另留 20 分。候位滿 20 分或雨天不上坡就改吃預備餐。',
     url: 'https://www.gloriette-cafe.at/kulinarik/',
     mapQuery: 'Café Gloriette, Schönbrunn, Vienna'
   },

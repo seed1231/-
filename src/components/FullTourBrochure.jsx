@@ -82,7 +82,7 @@ const TRANSIT_PASS_CARDS = [
   { city: '布達佩斯市區', pass: 'BudapestGO 72 小時票，5/2 中午查效期並補票' },
   { city: '薩爾茲堡', pass: '住宿票含 150 至 Bad Ischl 及 546 至聖沃夫岡，840 德國段與船票另付' },
   { city: '布拉格→CK→薩爾茲堡', pass: '5/8 RegioJet 與 5/9 FlixBus 待確認，Linz 選 12:45 起、抵站至少 80 分後的車' },
-  { city: '布拉格市區', pass: 'PID 72 小時票，5/6 下午補票，佩特任纜車已復駛，可用有效 24／72 小時票' },
+  { city: '布拉格市區', pass: 'PID 72 小時票，5/6 下午補票。旅拍後搭 22 號電車到國家劇院' },
 ];
 
 export function FullTourBrochure({

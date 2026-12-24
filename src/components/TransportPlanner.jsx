@@ -22,14 +22,13 @@ export function TransportPlanner({
     const start = parseClock(times.koenigsseeArrive);
     const end = parseClock(times.koenigsseeStop);
     const span = start === null || end === null ? null : end - start;
-    const isWarning = start >= 610 || (end !== null && end > 790) || (span !== null && span <= 0);
-    const resultText = span === null ? '請填寫抵達碼頭及回到公車站的時間。11:00 排回船，13:10 前回站。'
+    const isWarning = start >= 570 || end > 821 || (span !== null && span <= 0);
+    const resultText = span === null ? '請填抵達碼頭及回站時間。10:35 排回船，13:56 搭 840。'
       : span <= 0 ? '請檢查時間順序。'
-      : end >= 836 ? '已到或超過 13:56 備班時間，下一班趕不上鹽礦。聯絡場館改場或取消。'
-      : end >= 806 ? '已到或超過 13:26 發車時間，若沒搭上，先聯絡鹽礦再考慮 13:56 → 14:22。'
-      : start >= 610 ? '已到 10:10。若仍未上船，留在湖岸，保留 13:26 公車。'
-      : end > 790 ? '已超過 13:10 目標。先看 13:26 能否搭上，最後備班 13:56。'
-      : '11:00 排回船，約每 30 分一班，實際待確認。航程約 35 分，下船走 8 分，13:10 前回站。';
+      : end > 821 ? '距 13:56 不足 15 分或已發車，別跑。錯過就聯絡鹽礦改場。'
+      : start >= 570 ? '09:30 還沒上船就留湖岸，13:56 搭 840。'
+      : end > 780 ? '先搭 13:56 的 840，到鹽礦再吃自備餐，15:45 報到。'
+      : '10:35 排回船，實際船班待確認。13:00 前回站可吃自備餐 20 分，13:56 搭 840。';
 
     return (
       <details className="planner-box">

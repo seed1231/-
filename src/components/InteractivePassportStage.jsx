@@ -51,7 +51,7 @@ const STOPS = [
     dates: '5/3–5/7 · 5 晚深遊',
     dayIndex: 8,
     leg: "RegioJet → 庫倫洛夫・待確認",
-    highlight: '查理大橋日出・布拉格城堡・佩特任纜車',
+    highlight: '查理大橋日出・布拉格城堡・Café Slavia',
     photo: './images/prague_charles_bridge.jpg',
   },
   {
@@ -89,7 +89,7 @@ const STOPS = [
     lng: 12.989,
     dates: '5/10 · 跨境一日遊',
     dayIndex: 15,
-    leg: "遊船待確認，13:10 前回站搭車往鹽礦",
+    leg: "遊船待確認，13:56 搭車往鹽礦",
     highlight: '紅蔥頭教堂・回音壁・德奧阿爾卑斯峽灣',
     photo: './images/koenigssee.jpg',
   },
@@ -103,7 +103,7 @@ const STOPS = [
     dates: "5/11 或換日 · 湖區一日遊",
     dayIndex: 16,
     leg: "5/13 RJX 61 → 維也納・待確認",
-    highlight: '渡船進村・明信片觀景點・百年湖魚老店',
+    highlight: '渡船進村・明信片觀景點・湖畔野餐',
     photo: './images/hallstatt.webp',
   },
   {

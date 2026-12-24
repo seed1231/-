@@ -21,7 +21,7 @@ test('22 days, chronological timelines and valid linked stops and meals', () => 
   }
 });
 test('changes to bookings and transport are visible in both timeline and summary', () => {
-  for (const [i,time] of [[3,'20:15'],[4,'12:35'],[7,'14:05'],[15,'07:10'],[16,'15:15'],[17,'09:15'],[19,'15:30'],[20,'05:55']]) {
+  for (const [i,time] of [[3,'20:15'],[4,'12:35'],[7,'14:20'],[15,'07:10'],[16,'14:15'],[17,'09:15'],[19,'15:30'],[20,'05:55']]) {
     assert.ok(HOURLY[DAYS[i].id].some(s => s.time === time), time);
     assert.ok(DAYS[i].summary.join(' ').includes(time), time);
   }
@@ -81,10 +81,10 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
   const lake = resolveDay(15);
   assert.ok(!lake.meals.includes('K-R1'));
   assert.ok(!lake.schedule.flatMap(s => s.meals).includes('K-R1'));
-  assert.match(lake.schedule.find(s => s.time === '11:00').title, /排/);
+  assert.match(lake.schedule.find(s => s.time === '10:35').title, /排/);
   assert.ok(TICKETS[15].some(t => t[2].includes('Fahrplan_Sommer')));
   for (const [i, time, edge] of [
-    [15,'11:00','st-bartholomae->lake-pier-back'],
+    [15,'10:35','st-bartholomae->lake-pier-back'],
     [17,'15:00','gilgen-pier->wolf-pier'], [17,'17:15','troop->strobl-back'],
     [17,'18:41','strobl-back->s-back'], [19,'08:15','wien-hbf->melk']
   ]) {
@@ -121,7 +121,7 @@ test('every simulated window follows real slots, including weather and excursion
       assert.ok(w.fallback.length);
     }
   }
-  assert.equal(timeMargins(16).find(r => r.label === '下火車轉船').spare, 56);
+  assert.equal(timeMargins(16).find(r => r.label === '下火車轉船').spare, 80);
   assert.equal(timeMargins(17)[2].delayed, 50);
 });
 
@@ -148,7 +148,7 @@ test('Prague stays in the centre after lunch', () => {
 test('earlier connections and direct routes stay in sync across maps, summaries and meal lists', () => {
   for (const [i,time,leg] of [
     [15,'07:10','salzburg-hbf->park'], [15,'18:22','salt-back->s-back'],
-    [16,'06:15','salzburg-hbf->bad'], [16,'09:10','bad->hallstatt-bahnhof'],
+    [16,'07:15','salzburg-hbf->bad'], [16,'10:04','bad->hallstatt-bahnhof'],
     [16,'17:54','bad-back->s-back'], [17,'09:15','salzburg-hbf->gilgen'],
     [19,'12:45','melk-pier->krems-pier'], [19,'17:52','krems-station->spittelau'],
   ]) {

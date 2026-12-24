@@ -29,7 +29,7 @@ test('all eight plan combinations keep meal times and rating breakdowns aligned'
 });
 
 test('main trip includes palace, cable car and boat with provisional times', () => {
-  assert.equal(SINGLE_TOTAL * 2, 227230);
+  assert.equal(SINGLE_TOTAL * 2, 226651);
   for (const [index,pattern] of [[2,/美泉宮.*短版/],[17,/十二角峰.*遊船/]]) {
     const day = resolveDay(index);
     assert.match(day.title, pattern);

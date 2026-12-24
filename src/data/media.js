@@ -257,7 +257,7 @@ export const LANDMARKS = {
     country: '德國',
     en: 'Königssee',
     coords: '47.5892° N, 12.9890° E',
-    note: "5/10 07:10 搭 840 直達國王湖，11:00 排回船，實際船班待確認。13:10 回站，轉往鹽礦。",
+    note: "5/10 07:10 搭 840 直達國王湖，10:35 排回船，實際船班待確認。13:56 轉車往鹽礦。",
   },
   哈修塔特: {
     photoIndex: 0,
@@ -265,7 +265,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Hallstatt',
     coords: '47.56° N, 13.65° E',
-    note: "經 Bad Ischl 進村，湖岸散步，15:15 從 Markt 搭回船。",
+    note: "經 Bad Ischl 進村，湖岸散步，14:15 從 Markt 搭回船。",
   },
   瓦豪河谷: {
     photoIndex: 7,
@@ -478,7 +478,7 @@ export const CHAPTERS = [
     startIndex: 8,
     endIndex: 12,
     photo: './images/prague_charles_bridge.jpg',
-    summary: '走訪查理大橋、布拉格城堡、高堡與新世界巷。佩特任山視體力選去，市民會館附近休息。',
+    summary: '走訪查理大橋、布拉格城堡、高堡與新世界巷。旅拍後到 Café Slavia 看河景，市民會館附近休息。',
   },
   {
     code: '04',
