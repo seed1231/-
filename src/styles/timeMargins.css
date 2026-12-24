@@ -18,3 +18,17 @@
 .time-margins summary strong { display: inline-block; margin-inline-start: .55em; }
 .time-margins div { border-top: 1px solid #ccdfd6; padding: .7rem 0; }
 .time-margins p { margin: .2em 0 .6em; font-size: inherit; line-height: inherit; }
+.time-margins select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: .25rem 0 .6rem;
+  padding: .4rem;
+  border: 1px solid #9bbeb1;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+}
+.time-margins small { font-size: .88rem; color: #48635d; }

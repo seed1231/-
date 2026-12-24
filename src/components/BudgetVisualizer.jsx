@@ -68,7 +68,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '維也納 V2｜B&B Hotel Wien-Hbf（2 晚回程・已訂 ✅）',
         fx: 'Booking 實付 €202.97（約 NT$7,104｜均 NT$3,552／晚・免費取消）',
         single: 3552,
-        note: "5/15 06:30 退房、06:50 離店，拖箱到站留 20 分。",
+        note: "5/15 06:10 退房、06:30 離店，拖箱到站留 20 分。",
       },
     ],
   },
@@ -154,7 +154,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '午 Balkan Grill Walter Bosna 烤腸 ＋ 晚 Zwettler’s Wirtshaus 老城酒館',
         fx: '€6（只收現金）+ €21.5',
         single: 960,
-        note: "要塞日 11:15 午餐，湖區晚回先通知餐廳",
+        note: "要塞日 11:05 午餐，湖區晚回先通知餐廳",
       },
       {
         tag: '5/8 庫倫洛夫',
@@ -203,7 +203,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '午 Nordsee 車站現煎鮭魚 ＋ 晚 Meixners Gastwirtschaft',
         fx: '€12 + €26',
         single: 1330,
-        note: "18:10 前離開百貨，先回飯店。19:25 前出發赴晚餐。",
+        note: "17:50 前離開百貨，先回飯店。19:25 前出發赴晚餐。",
       },
       {
         tag: '5/14 瓦豪',
@@ -303,7 +303,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '庫倫洛夫 → Linz（FlixBus）＋ Linz → 薩爾茲堡（ÖBB／Westbahn 方案 A）',
         fx: '€12（FlixBus）+ €13（早鳥火車）',
         single: 875,
-        note: "巴士及列車待確認。林茲留至少一小時",
+        note: "巴士及列車待確認。林茲選 12:45 起、抵站至少 80 分後的車",
       },
       {
         tag: '5/9–5/12',
@@ -375,7 +375,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: "金色大廳 Wiener Mozart Orchester",
         fx: "票價依座位，預算暫估",
         single: 1575,
-        note: "4/28 20:15 開演，19:15 到場",
+        note: "4/28 20:15 開演，19:00 到場",
       },
       {
         tag: '4/30 布達佩斯',

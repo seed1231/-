@@ -79,7 +79,7 @@ const TRANSIT_PASS_CARDS = [
   { city: '維也納市區', pass: 'WienMobil 比較 7 日票與短期票，機場段另計' },
   { city: '布達佩斯市區', pass: 'BudapestGO 72 小時票，5/2 中午查效期並補票' },
   { city: '薩爾茲堡', pass: '住宿票含 150 至 Bad Ischl 及 546 至聖沃夫岡，840 德國段與船票另付' },
-  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 RegioJet 與 5/9 FlixBus 待確認，Linz 轉乘至少留一小時' },
+  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 RegioJet 與 5/9 FlixBus 待確認，Linz 選 12:45 起、抵站至少 80 分後的車' },
   { city: '布拉格市區', pass: 'PID 72 小時票，5/6 下午補票，佩特任纜車已復駛，可用有效 24／72 小時票' },
 ];
 
@@ -261,7 +261,7 @@ export function FullTourBrochure({
               <span className="flight-leg-badge">去程</span>
               <div className="flight-port">
                 <strong>台北桃園 TPE（T2）</strong>
-                <small>建議 20:15–20:30 報到</small>
+                <small>建議 19:50 抵達航廈</small>
               </div>
               <div className="flight-clock">
                 <strong>2027/04/25（日）</strong>
@@ -793,7 +793,7 @@ export function FullTourBrochure({
               <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
               <h3>防假日人潮＆離境退稅提醒</h3>
               <p>
-                5/15 06:30 退房、06:50 離店，目標 08:00 到機場站、最晚 08:25 進航廈。托運品先辦 DEV 再交運，手提品依安檢後指示辦理。
+                5/15 06:10 退房、06:30 離店，目標 07:40 到機場站、最晚 08:25 進航廈。托運品先辦 DEV 再交運，手提品依安檢後指示辦理。
               </p>
             </div>
             <div className="brochure-note-card">

@@ -6,7 +6,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/bitzinger_vienna.jpg",
     "url": "https://bitzinger.wien/de/wuerstelstand",
     "when": "4/28 17:30 · 約 €8–12（NT$280–420）",
-    "info": "認 Albertina 店，官網列每日營業至凌晨。17:30 可，現場排隊。18:45 前離開。",
+    "info": "認 Albertina 店，官網列每日營業至凌晨。17:30 可，現場排隊。18:25 前離開。",
     "dishes": [
       {
         "name": "Käsekrainer（維也納爆汁起司烤香腸）",
@@ -80,8 +80,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/ket_szerecsen_dish.jpg",
     "venuePhoto": "./images/venues/ket_szerecsen.jpg",
     "url": "https://www.ketszerecsen.hu/",
-    "when": "5/1 16:50 · 約 9,500–12,500 HUF（NT$880–1,160）",
-    "info": "一般週末 09–23:30。勞動節另確認，16:50 先訂。若訂 20:00 船，18:15 結帳，18:30 離席，19:30 前抵票面碼頭。",
+    "when": "5/1 16:10 · 約 9,500–12,500 HUF（NT$880–1,160）",
+    "info": "一般週末 09–23:30。勞動節另確認，16:10 先訂。若訂 20:00 船，16:30 未入座就換簡餐，17:40 結帳，17:55 離席，19:05 前抵票面碼頭。",
     "dishes": [
       {
         "name": "Pan-seared Duck Breast（季節嫩煎粉紅鴨胸）",
@@ -256,7 +256,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/melk_rathauskeller.jpg",
     "url": "https://rs-gastro.at/rathauskeller-kontakt/",
     "when": "5/14 11:05 · 約 €16–22（NT$560–770）",
-    "info": "Melk 店每日 09–23，廚房 11–21。11:05 吃，11:40 未上菜就問外帶，12:25 前離開，先認 Hafenspitz 碼頭。",
+    "info": "Melk 店每日 09–23，廚房 11–21。11:05 吃，11:15 未入座改簡餐，11:40 未上菜就問外帶，12:20 前離開，若晚到改簡餐、11:55 往碼頭，先認 Hafenspitz 碼頭。",
     "dishes": [
       {
         "name": "Wachauer Marillenknödel（瓦豪手作杏桃餃）",
@@ -328,7 +328,7 @@ export const OTHER_VENUES = [
   },
   {
     "day": "5/7 備",
-    "note": "Café Pupp 每日 11–19，14:15 可。若搭 16:30 巴士，15:20 前離開回車站。",
+    "note": "Café Pupp 每日 11–19，14:15 可。若搭 16:30 巴士，14:25 未入座就取消咖啡，14:55 前離開回車站。",
     "url": "https://www.pupp.cz/cafe-pupp",
     "name": "Café Pupp",
     "i": 48

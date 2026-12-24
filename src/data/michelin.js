@@ -22,7 +22,7 @@ export const MICHELIN_RESTAURANTS = [
     "rating": "4.6★",
     "price": "約 €22–32／人（NT$770–1,120）",
     "bookingEase": "訂位與營業日請先向店家確認",
-    "hoursNote": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。18:10 前離開百貨，19:25 前從住宿出門。",
+    "hoursNote": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。17:50 前離開百貨，19:25 前從住宿出門。",
     "transitTip": "走 14 分至 Buchengasse 64，先確認最後點餐。",
     "dayHint": "5/13 20:00",
     "dayNumber": 18,
@@ -40,7 +40,7 @@ export const MICHELIN_RESTAURANTS = [
         "note": "招牌飯後甜點，香氣細緻不膩｜約 €7.5"
       }
     ],
-    "tip": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。18:10 前離開百貨，19:25 前從住宿出門。",
+    "tip": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。17:50 前離開百貨，19:25 前從住宿出門。",
     "url": "https://meixners-gastwirtschaft.at/kontakt/",
     "mapQuery": "Meixners Gastwirtschaft Buchengasse 64 Vienna"
   },
@@ -56,7 +56,7 @@ export const MICHELIN_RESTAURANTS = [
     "rating": "4.6★",
     "price": "約 €22–32／人（NT$770–1,120）",
     "bookingEase": "訂位與營業日請先向店家確認",
-    "hoursNote": "週一到五 11:30–14、18 點起，只收現金。12:45 可，坡頂最晚 11:40 動身。",
+    "hoursNote": "週一到五 11:30–14、18 點起，只收現金。12:45 可，坡頂最晚 11:20 動身。",
     "transitTip": "先訂位，只收現金。",
     "dayHint": "4/27 12:45",
     "dayNumber": 2,
@@ -74,7 +74,7 @@ export const MICHELIN_RESTAURANTS = [
         "note": "每週更換的當季料理，CP 值極高｜約 €18–24"
       }
     ],
-    "tip": "週一到五 11:30–14、18 點起，只收現金。12:45 可，坡頂最晚 11:40 動身。",
+    "tip": "週一到五 11:30–14、18 點起，只收現金。12:45 可，坡頂最晚 11:20 動身。",
     "url": "https://www.woracziczky.at/",
     "mapQuery": "Gasthaus Woracziczky Spengergasse 52 Vienna"
   },

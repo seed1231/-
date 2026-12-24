@@ -345,7 +345,7 @@ export const LANDMARKS = {
     country: '捷克',
     en: 'Letná Park Bridges',
     coords: '50.0942° N, 14.4158° E',
-    note: "5/7 市區版 16:05 萊特納公園選去，16:50 回市區赴晚餐。",
+    note: "5/7 市區版 16:05 萊特納公園選去，16:35 回市區赴晚餐。",
   },
   布拉格城堡: {
     photoIndex: 17,
@@ -385,7 +385,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Vienna Farewell',
     coords: '48.1984° N, 16.3718° E',
-    note: "5/15 06:30 退房、06:50 離店，機場車次待確認。最晚 08:25 抵達，核對航廈與 DEV。",
+    note: "5/15 06:10 退房、06:30 離店，機場車次待確認。最晚 08:25 抵達，核對航廈與 DEV。",
   },
   雲海返抵台灣: {
     photoIndex: 22,
