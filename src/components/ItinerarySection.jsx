@@ -1,5 +1,7 @@
+import { useCompactLayout } from '../hooks/useCompactLayout';
+import { MobileDayControls } from './MobileDayControls';
 import { TicketLinks } from './TicketLinks';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import {
@@ -70,7 +72,14 @@ export function ItinerarySection({
   const gmapSidebarRef = useRef(null);
   const [mapStepIdx, setMapStepIdx] = useState(0);
   const [mapViewMode, setMapViewMode] = useState('pin'); // 'pin' | 'route'
-  const [activePanel, setActivePanel] = useState('route'); // 'route' | 'hourly' | 'notes'
+  const compact = useCompactLayout();
+  const [preferredPanel, setActivePanel] = useState(null);
+  const activePanel = compact ? preferredPanel ?? 'hourly'
+    : !preferredPanel || preferredPanel === 'map' ? 'route' : preferredPanel;
+
+  useLayoutEffect(() => {
+    if (compact) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [compact, activePanel, dayIndex]);
 
   useEffect(() => {
     setMapStepIdx(0);
@@ -132,6 +141,7 @@ export function ItinerarySection({
   const handleDiagramSelectStop = (idx) => {
     setMapStepIdx(idx);
     setMapViewMode('pin');
+    if (compact) return setActivePanel('map');
     if (window.innerWidth < 1024 && gmapSidebarRef.current) {
       gmapSidebarRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -140,6 +150,7 @@ export function ItinerarySection({
   const handleDiagramSelectLeg = (targetStopIdx) => {
     setMapStepIdx(targetStopIdx);
     setMapViewMode('route');
+    if (compact) return setActivePanel('map');
     if (window.innerWidth < 1024 && gmapSidebarRef.current) {
       gmapSidebarRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -177,13 +188,16 @@ export function ItinerarySection({
     <section
       id="itinerary"
       className="itinerary-section itinerary-page-view"
-      aria-labelledby="itinerary-title"
+      aria-labelledby={compact ? 'day-title' : 'itinerary-title'}
     >
-      <DateNavigator
+      {compact ? (
+        <MobileDayControls dayIndex={dayIndex} getCurrentDay={getCurrentDay} onSelectDay={onSelectDay}
+          panel={activePanel} onPanelChange={setActivePanel} />
+      ) : <DateNavigator
         dayIndex={dayIndex}
         getCurrentDay={getCurrentDay}
         onSelectDay={(idx) => onSelectDay(idx)}
-      />
+      />}
 
       <div ref={stageRef} className="shell itinerary-grid">
         {/* Main Editorial Journal Column */}
@@ -218,6 +232,7 @@ export function ItinerarySection({
                 </button>
               </div>
             </div>
+            {compact && <p className="mobile-city">{isAltSalzburg ? '薩爾茲堡' : activeDay.city} · 當地時間</p>}
             <h1 id="day-title" className="day-title" tabIndex={-1}>
               {activeDay.title}
             </h1>
@@ -243,7 +258,7 @@ export function ItinerarySection({
           </header>
 
           {/* Compact Google Material 3 Transport Summary Bar */}
-          <section className="transport-card is-compact day-animate" aria-label="今日交通摘要">
+          {(!compact || activePanel !== 'map') && <section className="transport-card is-compact day-animate" aria-label="今日交通摘要">
             <div className="transport-card-top">
               <span className="transport-label">
                 <Train size={15} weight="regular" aria-hidden="true" />
@@ -257,9 +272,9 @@ export function ItinerarySection({
               {routeNote}
               {dayIndex === 0 || dayIndex === 20 ? ' · 隔日抵達（+1 日）' : ''}
             </p>
-          </section>
+          </section>}
 
-          <TicketLinks day={activeDay} />
+          {(!compact || activePanel === 'notes') && <TicketLinks day={activeDay} />}
           {/* Weather Swap Callout on 5/11 & 5/12 */}
           {(dayIndex === 16 || dayIndex === 17) && (
             <div className="weather-notice day-animate" role="region" aria-label="哈修塔特天氣換日設定">
@@ -303,7 +318,7 @@ export function ItinerarySection({
           )}
 
           {/* Google Material 3 Segmented Control — Progressive Disclosure (Zero Clutter) */}
-          <div className="m3-segmented-bar" role="tablist" aria-label="切換今日檢視方式">
+          {!compact && <div className="m3-segmented-bar" role="tablist" aria-label="切換今日檢視方式">
             <button
               type="button"
               role="tab"
@@ -331,7 +346,7 @@ export function ItinerarySection({
             >
               <span>交通與票券詳情</span>
             </button>
-          </div>
+          </div>}
 
           {/* Panel 1: Visual Daily Transit & Sightseeing Route Schematic Diagram */}
           {activePanel === 'route' && (
@@ -371,6 +386,8 @@ export function ItinerarySection({
                       <p>{item.detail}</p>
 
                       {photoGuide && (
+                        <details open={!compact} className="photo-fold">
+                          <summary><Camera size={18} /> 拍攝建議 <CaretDown /></summary>
                         <div
                           className={`slot-photo-guide ${photoGuide.photo ? 'has-photo' : ''}`}
                           aria-label="拍攝與 Vlog 建議"
@@ -424,6 +441,7 @@ export function ItinerarySection({
                             <p className="spg-tip">{photoGuide.tip}</p>
                           </div>
                         </div>
+                        </details>
                       )}
 
                       {item.meals && item.meals.length > 0 && (
@@ -559,7 +577,7 @@ export function ItinerarySection({
 
         {/* Contextual Sidebar: Direct Google Maps Tour + Tonight's Stay + Landmark */}
         <aside className="day-sidebar">
-          <div ref={gmapSidebarRef} className="day-animate">
+          {(!compact || activePanel === 'map') && <div ref={gmapSidebarRef} className="day-animate">
             <DayMiniGoogleMap
               activeDay={activeDay}
               activeBodyIndex={activeBodyIndex}
@@ -573,7 +591,7 @@ export function ItinerarySection({
               }}
               onExpandFullMap={onOpenPlaceInGoogleMap}
             />
-          </div>
+          </div>}
 
           {home ? (
             <div className="day-animate">

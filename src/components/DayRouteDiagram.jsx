@@ -197,7 +197,7 @@ export function DayRouteDiagram({
             {dayLabel} {dayTitle}（共 {places.length} 站）
           </h2>
           <p>
-            依照下方順序搭車與移動；點選任一站點可切換右側 Google 座標，點選中間「搭車標籤」可直接預覽該段路線。
+            點站名看地圖，點兩站間的交通標籤預覽路線。
           </p>
         </div>
 
@@ -266,7 +266,7 @@ export function DayRouteDiagram({
                       <span className="metro-city-tag">{place.city}</span>
                     </div>
                     <span className="metro-pin-action">
-                      {isStopActive ? '右側地圖顯示中' : '查看座標 →'}
+                      {isStopActive ? '已選取' : '查看座標 →'}
                     </span>
                   </div>
                   <h3>{place.name}</h3>

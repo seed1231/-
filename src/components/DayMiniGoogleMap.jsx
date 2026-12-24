@@ -243,7 +243,8 @@ export function DayMiniGoogleMap({
   const viewMode = controlledViewMode || 'pin';
 
   // 'overview' = Real Google Maps tiles with ALL stops & routes | 'directions' = Official Google Maps live route iframe
-  const [mapMode, setMapMode] = useState('overview');
+  const [preferredMode, setMapMode] = useState(viewMode === 'route' ? 'directions' : 'overview');
+  const mapMode = places.length > 1 ? preferredMode : 'overview';
   const [tileStyle, setTileStyle] = useState('roadmap'); // 'roadmap' | 'satellite'
   const [containerW, setContainerW] = useState(520);
   const canvasRef = useRef(null);
@@ -553,7 +554,7 @@ export function DayMiniGoogleMap({
         <div>
           <span className="day-gmap-kicker">
             <MapTrifold size={14} weight="bold" aria-hidden="true" />
-            <span>GOOGLE 地圖路線總覽</span>
+            <span>GOOGLE MAPS</span>
           </span>
           <h4>
             {activeDay.day} · {places.length} 站完整路線
@@ -566,7 +567,7 @@ export function DayMiniGoogleMap({
           onClick={() => onExpandFullMap?.(currentPlace.id)}
         >
           <ArrowsOutSimple size={14} weight="regular" aria-hidden="true" />
-          <span>全螢幕探索頁</span>
+          <span>大地圖</span>
         </button>
       </div>
 
@@ -580,7 +581,7 @@ export function DayMiniGoogleMap({
           onClick={() => setMapMode('overview')}
         >
           <MapPin size={14} weight="bold" aria-hidden="true" />
-          <span>全日多站 Google 地圖</span>
+          <span>全日地圖</span>
         </button>
         {places.length >= 2 && (
           <button
@@ -591,7 +592,7 @@ export function DayMiniGoogleMap({
             onClick={() => setMapMode('directions')}
           >
             <NavigationArrow size={14} weight="fill" aria-hidden="true" />
-            <span>Google 即時路線（逐段）</span>
+            <span>逐段導航</span>
           </button>
         )}
       </div>

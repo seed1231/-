@@ -449,8 +449,12 @@ export function GoogleMapExplorer({
   // Smoothly keep selected sidebar card visible without scrolling the whole page
   useEffect(() => {
     const el = sidebarItemRefs.current[selectedPlace.id];
-    if (el) {
-      el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const list = el?.closest('.gmap-pin-list');
+    if (list && list.scrollHeight > list.clientHeight) {
+      const item = el.getBoundingClientRect();
+      const box = list.getBoundingClientRect();
+      if (item.top < box.top) list.scrollTop += item.top - box.top;
+      else if (item.bottom > box.bottom) list.scrollTop += item.bottom - box.bottom;
     }
   }, [selectedPlace.id]);
 
@@ -484,7 +488,10 @@ export function GoogleMapExplorer({
               className="gmap-day-select"
               value={effectiveDayIndex}
               aria-label="選擇導覽日期"
-              onChange={(e) => onSelectDay(Number(e.target.value))}
+              onChange={(e) => {
+                setCategoryFilter('all');
+                onSelectDay(Number(e.target.value));
+              }}
             >
               {DAYS.map((_, idx) => {
                 const d = getCurrentDay(idx);
@@ -533,6 +540,7 @@ export function GoogleMapExplorer({
                 type="button"
                 className={`gmap-cat-pill ${active ? 'is-active' : ''}`}
                 aria-pressed={active}
+                disabled={counts[key] === 0}
                 onClick={() => {
                   setCategoryFilter(key);
                   const nextList =
@@ -610,7 +618,7 @@ export function GoogleMapExplorer({
                 }}
               >
                 <MapPin size={13} weight="fill" aria-hidden="true" />
-                <span>Google 實景</span>
+                <span>實景</span>
               </button>
             </div>
 
@@ -685,7 +693,7 @@ export function GoogleMapExplorer({
                   </a>
                 )}
 
-                {scope === 'day' && dayPlaces.length > 1 ? (
+                {dayStepIdx === 0 && dayPlaces.length > 1 ? (
                   <a
                     href={fullDayUrl}
                     target="_blank"
@@ -702,7 +710,7 @@ export function GoogleMapExplorer({
                     rel="noopener noreferrer"
                     className="gmap-foot-btn is-gold"
                   >
-                    <span>Google 開啟</span>
+                    <span>開啟此站</span>
                     <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
                   </a>
                 )}
@@ -786,7 +794,12 @@ export function GoogleMapExplorer({
                       role="option"
                       aria-selected={isSelected}
                       className={`gmap-pin-item ${isSelected ? 'is-selected' : ''}`}
-                      onClick={() => handleSelectStop(place, true)}
+                      onClick={event => {
+                        handleSelectStop(place, true);
+                        if (window.matchMedia('(max-width: 820px)').matches) {
+                          event.currentTarget.closest('.gmap-split')?.scrollIntoView({ block: 'start' });
+                        }
+                      }}
                     >
                       <div className="gmap-pin-item-top">
                         <div className="gmap-pin-badges">

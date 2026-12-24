@@ -1,3 +1,4 @@
+import { useCompactLayout } from '../hooks/useCompactLayout';
 import { EXTRA_MEALS, OTHER_VENUES } from '../data/extraMeals';
 import { useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
@@ -77,6 +78,7 @@ export function DossierSection({
   packingState,
   reducedMotion,
 }) {
+  const compact = useCompactLayout();
   const [internalTab, setInternalTab] = useState('stays');
   const activeTab = controlledTab || internalTab;
   const setActiveTab = (next) => {
@@ -156,7 +158,7 @@ export function DossierSection({
               onClick={() => setActiveTab('stays')}
             >
               <Bed size={16} weight="regular" aria-hidden="true" />
-              <span>精選住宿（6）</span>
+              <span>{compact ? '住宿' : <>精選住宿（6）</>}</span>
             </button>
             <button
               type="button"
@@ -166,7 +168,7 @@ export function DossierSection({
               onClick={() => setActiveTab('meals')}
             >
               <ForkKnife size={16} weight="regular" aria-hidden="true" />
-              <span>順路餐桌（27）</span>
+              <span>{compact ? '順路餐桌' : <>順路餐桌（27）</>}</span>
             </button>
             <button
               type="button"
@@ -176,7 +178,7 @@ export function DossierSection({
               onClick={() => setActiveTab('michelin')}
             >
               <Medal size={16} weight="regular" aria-hidden="true" />
-              <span>精選餐廳（{MICHELIN_RESTAURANTS.length}）</span>
+              <span>{compact ? '精選餐廳' : <>精選餐廳（{MICHELIN_RESTAURANTS.length}）</>}</span>
             </button>
             <button
               type="button"
@@ -186,7 +188,7 @@ export function DossierSection({
               onClick={() => setActiveTab('souvenirs')}
             >
               <Gift size={16} weight="regular" aria-hidden="true" />
-              <span>伴手禮・買包・磁鐵（{SOUVENIRS.length + LUXURY_BAGS.length + SCENIC_MAGNETS.length}）</span>
+              <span>{compact ? '伴手禮' : <>伴手禮・買包・磁鐵（{SOUVENIRS.length + LUXURY_BAGS.length + SCENIC_MAGNETS.length}）</>}</span>
             </button>
             <button
               type="button"
@@ -196,7 +198,7 @@ export function DossierSection({
               onClick={() => setActiveTab('budget')}
             >
               <ChartPieSlice size={16} weight="regular" aria-hidden="true" />
-              <span>總旅費分析</span>
+              <span>{compact ? '旅費' : <>總旅費分析</>}</span>
             </button>
             <button
               type="button"
@@ -206,7 +208,7 @@ export function DossierSection({
               onClick={() => setActiveTab('packing')}
             >
               <SuitcaseRolling size={16} weight="regular" aria-hidden="true" />
-              <span>攜帶與備註（{packingState ? `${packingState.stats.done}/${packingState.stats.total}` : '28'}）</span>
+              <span>{compact ? '行李清單' : <>攜帶與備註（{packingState ? `${packingState.stats.done}/${packingState.stats.total}` : '28'}）</>}</span>
             </button>
           </div>
         </div>

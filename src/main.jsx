@@ -9,6 +9,7 @@ import './styles/schematic.css';
 import './styles/brochure.css';
 import './styles/itinerary.css';
 import './styles/awwwards.css';
+import './styles/mobile.css';
 import App from './App';
 
 createRoot(document.getElementById('root')).render(

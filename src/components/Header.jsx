@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  ArrowUp,
   Bed,
   BookOpenText,
   CalendarDots,
@@ -167,7 +168,8 @@ export function Header({
                 onNavigate(id);
               }}
             >
-              <Icon size={21} weight={active ? 'fill' : 'regular'} aria-hidden="true" />
+              {active && scrolled ? <ArrowUp size={21} weight="bold" aria-hidden="true" /> :
+                <Icon size={21} weight={active ? 'fill' : 'regular'} aria-hidden="true" />}
               <span>{shortLabel}</span>
             </a>
           );

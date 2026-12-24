@@ -146,8 +146,10 @@ export function FullTourBrochure({
     if (!el) return;
     const railEl = document.getElementById('brochure-daily');
     const railH = railEl ? railEl.getBoundingClientRect().height : 56;
-    const top = window.scrollY + el.getBoundingClientRect().top - railH - 14;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    const mobile = window.matchMedia('(max-width: 820px)').matches;
+    const headerH = mobile ? document.querySelector('.site-header')?.offsetHeight || 0 : 0;
+    const top = window.scrollY + el.getBoundingClientRect().top - railH - headerH - 14;
+    window.scrollTo({ top: Math.max(0, top), behavior: mobile ? 'instant' : 'smooth' });
   };
 
   return (
@@ -313,6 +315,16 @@ export function FullTourBrochure({
       {/* 3. Sticky Day 1..22 Quick-Jump Rail (Zero-Clip Auto-Centering Active Day Pill) */}
       <div id="brochure-daily" className="brochure-sticky-rail" role="navigation" aria-label="22 天快速跳轉列">
         <div className="shell brochure-rail-inner">
+          <select className="mobile-full-date" aria-label="全覽跳至日期" value={visibleDay}
+            onChange={e => {
+              const i = Number(e.target.value);
+              scrollToSection(`brochure-day-${i + 1}`, i);
+            }}>
+            {DAYS.map((_, i) => {
+              const d = getCurrentDay(i);
+              return <option key={i} value={i}>第 {i+1} 天 · {d.day} 週{d.weekday} · {d.city}</option>;
+            })}
+          </select>
           <div ref={railPillsRef} className="brochure-rail-pills">
             {DAYS.map((_, idx) => {
               const d = getCurrentDay(idx);
