@@ -916,7 +916,7 @@ export const STAYS = {
     "walk": "Špičák 站步行 5 分（450m）｜城堡正門 1 分",
     "origin": "Český Krumlov, Špičák",
     "destination": "Pension Faber, Latrán 38, Český Krumlov",
-    "bookingTip": "已確認訂房（€85.92 ≈ NT$3,007，現場另付城市稅 50 CZK／人）！無 24h 櫃檯，5/8 巴士抵達前 30–60 分鐘務必用 Booking 訊息通知屋主交鑰匙；老宅無電梯，可先備 1 袋輕裝過夜包。",
+    "bookingTip": "已確認訂房（€82.25 ≈ NT$2,879，現場另付城市稅 50 CZK／人）！無 24h 櫃檯，5/8 巴士抵達前 30–60 分鐘務必用 Booking 訊息通知屋主交鑰匙；老宅無電梯，可先備 1 袋輕裝過夜包。",
     "bookingLinks": [
       {
         "label": "Booking 民宿頁面",

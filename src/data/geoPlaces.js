@@ -859,7 +859,7 @@ export const GEO_PLACES = {
  lat: 48.8127,
  lng: 14.3168,
  zoom: 16,
- note: '5/8 → 5/9（1 晚已訂・實付 €85.92 ≈ NT$3,007！）｜Latrán 38，Špičák 巴士站順下坡走 5 分、城堡正門 1 分（評價 9.2★）！',
+ note: '5/8 → 5/9（1 晚已訂・實付 €82.25 ≈ NT$2,879！）｜Latrán 38，Špičák 巴士站順下坡走 5 分、城堡正門 1 分（評價 9.2★）！',
  query: 'Pension Faber Latran 38 Cesky Krumlov',
  },
  'ck-castle': {
