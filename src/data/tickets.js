@@ -8,9 +8,11 @@ const local = ['查班次', 'Salzburg Verkehr', 'https://salzburg-verkehr.at/'];
 const bus150 = ['查班次', '150 平日表', 'https://salzburg-verkehr.at/wp-content/uploads/2026/11/Buchseite-93-150-M-j27-10-1.pdf'];
 const city = ['票務', '維也納 7 日票', 'https://www.wienerlinien.at/de/7-tage-wien'];
 
+const lockers = ['查寄物', 'Wien Hbf 地下層數位櫃', 'https://hauptbahnhofcity.oebb.at/de/services/schliessfaecher'];
+
 export const TICKETS = {
   0: [['查規定', 'ETIAS 適用日期', 'https://travel-europe.europa.eu/etias']],
-  1: [rail, timetable, city],
+  1: [rail, timetable, lockers, city],
   2: [['選購', '美泉宮付費庭園（一般花園免買）', 'https://www.schoenbrunn.at/en/all-tickets/exclusive-gardens-at-schoenbrunn']],
   3: [
     ['訂票', '4/28 金色大廳 20:15', 'https://musikverein.at/en/konzert/wiener-mozart-orchester-000670e0'],
@@ -48,13 +50,14 @@ export const TICKETS = {
   17: [['訂票', '要塞・選含纜車票', 'https://www.festung-hohensalzburg.at/en/your-visit/tickets/'], bus150,
     ['查班次', '546 去回程・平日表', 'https://www.ooevv.at/fileadmin/OOEVV/Downloads/Fahrplaene/546.pdf'],
     ['查規定', '住宿交通票涵蓋 150 與 546', 'https://salzburg-verkehr.at/en/mccom_faq/is-the-trip-to-st-wolfgang-im-salzkammergut-included-in-the-guest-mobility-ticket/'], local],
-  18: [rail, timetable, ['訂票', '藝術史博物館 KHM', 'https://shop.khm.at/en/tickets/kunsthistorisches-museum-200000000001005-T001-02'], ['票務', 'KHM 官網備用入口', 'https://www.khm.at/en/']],
+  18: [rail, timetable, lockers, ['訂票', '藝術史博物館 KHM', 'https://shop.khm.at/en/tickets/kunsthistorisches-museum-200000000001005-T001-02'], ['票務', 'KHM 官網備用入口', 'https://www.khm.at/en/']],
   19: [
     ['訂票', 'DDSG・Melk 至 Dürnstein', 'https://ddsg-blue-danube.at/de/produkte/wachauschifffahrten/'],
     ['票務', '梅爾克修道院散客', 'https://www.stiftmelk.at/besuchen-erleben/individualgaeste/'],
     rail, timetable, ['查班次', 'VOR 715・指定日待確認', 'https://www.vor.at/'],
   ],
-  20: [rail, timetable, ['查班次', '機場巴士 VAB1', 'https://viennaairport.com/en/passengers/arrival__parking/bus_connections'],
+  20: [rail, timetable,
+    ['查規定', '維也納機場航廈與報到櫃檯', 'https://viennaairport.com/en/passengers/airport/airlines'], ['查班次', '機場巴士 VAB1', 'https://viennaairport.com/en/passengers/arrival__parking/bus_connections'],
     ['查規定', '機場退稅 DEV', 'https://viennaairport.com/en/passengers/airport/vat_refund']],
   22: [regio, pid],
   23: [['票務', '自然博物館', 'https://www.hausdernatur.at/en/hours-and-prices.html'],

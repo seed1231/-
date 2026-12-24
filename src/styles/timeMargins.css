@@ -1,0 +1,20 @@
+.time-margins {
+  margin: .7rem 0 1rem;
+  padding: 0 1rem;
+  background: #f3f7f5;
+  border: 1px solid #d4e4de;
+  border-radius: 12px;
+  color: #1d433b;
+  font-size: .95rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.time-margins summary {
+  padding: .8rem 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.time-margins strong { color: #90421a; }
+.time-margins summary strong { display: inline-block; margin-inline-start: .55em; }
+.time-margins div { border-top: 1px solid #ccdfd6; padding: .7rem 0; }
+.time-margins p { margin: .2em 0 .6em; font-size: inherit; line-height: inherit; }

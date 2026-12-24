@@ -68,7 +68,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '維也納 V2｜B&B Hotel Wien-Hbf（2 晚回程・已訂 ✅）',
         fx: 'Booking 實付 €202.97（約 NT$7,104｜均 NT$3,552／晚・免費取消）',
         single: 3552,
-        note: "先確認寄物。5/15 06:50 退房走 5 分至車站。",
+        note: "5/15 06:30 退房、06:50 離店，拖箱到站留 20 分。",
       },
     ],
   },
@@ -203,7 +203,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '午 Nordsee 車站現煎鮭魚 ＋ 晚 Meixners Gastwirtschaft',
         fx: '€12 + €26',
         single: 1330,
-        note: "購物後先回飯店，步行約 14 分赴晚餐。",
+        note: "18:10 前離開百貨，先回飯店。19:25 前出發赴晚餐。",
       },
       {
         tag: '5/14 瓦豪',
@@ -214,7 +214,7 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/15 離境',
-        name: '維也納機場 T3 禁區早午餐',
+        name: '維也納機場 安檢後簡餐（時間充足才買）',
         fx: '約 €13',
         single: 450,
         note: '完成託運與手提包退稅後悠閒用餐登機',
@@ -244,10 +244,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '4/26 寄物',
-        name: 'Wien Hbf 車站 XL 行李寄物櫃（smartments 15:00 入住前）',
-        fx: '約 €5／人（€10 雙人 2 格分攤）',
+        name: 'Wien Hbf 車站數位寄物櫃（smartments 15:00 入住前）',
+        fx: '暫留 €5／人，按櫃型另補，5/13 備案另計',
         single: 175,
-        note: 'smartments 無現場行李房，09:15 抵站先寄物輕裝逛老城',
+        note: 'smartments 無現場行李房，09:30 目標寄物，數位櫃可預約，實價依尺寸與時長',
       },
       {
         tag: '4/26–4/29',

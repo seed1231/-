@@ -1,5 +1,6 @@
 import { useCompactLayout } from '../hooks/useCompactLayout';
 import { MobileDayControls } from './MobileDayControls';
+import { TimeMargins } from './TimeMargins';
 import { TicketLinks } from './TicketLinks';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
@@ -286,6 +287,7 @@ export function ItinerarySection({
             </p>
           </section>}
 
+          {(!compact || activePanel === 'hourly') && <TimeMargins day={activeDay} />}
           {(!compact || activePanel === 'notes') && <TicketLinks day={activeDay} />}
           {/* Weather Swap Callout on 5/11 & 5/12 */}
           {(dayIndex === 16 || dayIndex === 17) && (
@@ -623,7 +625,7 @@ export function ItinerarySection({
               <h3>{dayIndex === 0 ? '長程夜班機飛往維也納' : '平安返抵台灣'}</h3>
               <p>
                 {dayIndex === 0
-                  ? '23:35 自桃園機場 T2 起飛，隔日當地時間 07:05 抵達維也納國際機場 T3。'
+                  ? '23:35 自桃園機場 T2 起飛，隔日當地時間 07:05 抵達維也納國際機場，航廈依機票。'
                   : '當地時間 06:30 抵達桃園機場 T2，預留 45–90 分鐘入境與提領行李。'}
               </p>
             </div>

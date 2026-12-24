@@ -97,7 +97,7 @@ export const SOUVENIRS = [
     en: 'Jellycat Official Stockist · STEFFL Marketplace (Floor 1)',
     price: '吊飾／小款約 €18–32；中大型約 €35–60（NT$630–2,100）',
     where: 'STEFFL 百貨 1F Marketplace（Kärntner Straße 19，週一–五開至 20:00）',
-    dayHint: '4/26 先逛看貨，5/13（週四）18:15 回程結帳不佔 18 天行李空間！',
+    dayHint: '5/13 17:30 視時間逛 STEFFL，18:10 離開。若車站寄物就略過。',
     luggage: '蓬鬆輕量・建議回程裝登機袋或壓縮防塵袋',
     tip: '中歐無獨立 Jellycat Diner 旗艦店，維也納 STEFFL 1F 是最順路的官方授權專區！同棟可與 Sandro / Maje / A.P.C. 合併發票湊 €75.01 退稅（沿線備選：布達佩斯 Odu Store，Dorottya utca 2）。',
     mapQuery: 'STEFFL Department Store Karntner Strasse 19 Vienna',
@@ -270,15 +270,15 @@ export const SOUVENIRS = [
 export const LUXURY_BAG_NOTES = [
   {
     title: '買包＆Jellycat 黃金節奏：4/26 先看款，5/13 回程分時段結帳！',
-    text: '4/26 落地先逛 Polène、Longchamp、Furla、Coccinelle 與 STEFFL 百貨（1F Jellycat 專區＋Sandro／Maje／A.P.C.／Tory Burch）試揹看色號，千萬別扛大袋搭 18 天火車！5/13（週四）16:30–18:15 先衝 18:00 關的 SAGAN 與 19:00 打烊的街邊獨立專櫃（Polène 預留排隊時間！），18:15–19:10 再進開至 20:00 的 STEFFL 一次買包＋挑 Jellycat 合併退稅！',
+    text: '4/26 寄好行李才看款，5/13 16:00 離館，地圖主線選 SAGAN。若想去 Polène 就替換，不連逛。17:05 前結束，17:30 到 STEFFL，18:10 前離開。行李若在車站就放棄百貨，17:30 先去取箱。',
   },
   {
-    title: '維也納機場 T3 精品包退稅分流口訣（超重要！）',
-    text: '① 放行李箱「託運」的伴手禮／包款：進航廈先在「報到大廳海關櫃檯」蓋章再託運。② 「手提登機」的輕奢包款（Polène / Furla / Sandro 等）：先辦登機過安檢出境後，在「禁區內海關櫃檯」出示全新未拆封包款蓋章領退稅！',
+    title: '維也納機場退稅與行李交運',
+    text: '先確認歐盟離境點。維也納出境時，託運商品先在 DEV 區用指定 Wi-Fi 或機台驗證，遇人工查驗先出示商品再交運。手提商品過安檢後到登機門區 DEV 櫃檯。驗證完成再依單據辦理退款。',
   },
   {
     title: '結帳退稅防雷 3 件事',
-    text: '① 結帳務必帶護照正本索取 Tax-Free Form（Global Blue / Planet）。② 刷卡永遠選「歐元 EUR」結帳、拒選台幣 DCC。③ 離境蓋章前切勿拆標或揹出門使用，以免海關抽驗拒退。',
+    text: '① 結帳務必帶護照正本索取 Tax-Free Form（Global Blue / Planet）。② 刷卡永遠選「歐元 EUR」結帳、拒選台幣 DCC。③ 離境驗證前切勿拆標或揹出門使用，以免海關抽驗拒退。',
   },
 ];
 

@@ -273,7 +273,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Wachau Valley',
     coords: '48.3958° N, 15.5204° E',
-    note: '5/14 搭 ÖBB 區域火車與 DDSG 順流遊船，欣賞梅爾克修道院花園與杜倫施坦藍塔小鎮。',
+    note: '5/14 搭 ÖBB 區域火車與 DDSG 順流遊船，重點參觀梅爾克修道院主展區與杜倫施坦藍塔小鎮。',
   },
   卡羅維瓦利: {
     photoIndex: 8,
@@ -345,7 +345,7 @@ export const LANDMARKS = {
     country: '捷克',
     en: 'Letná Park Bridges',
     coords: '50.0942° N, 14.4158° E',
-    note: "5/3 17:50 視列車抵達時間選去萊特納公園，晚餐 19:15。",
+    note: "5/3 17:25 前完成入住才安排 18:10 去萊特納公園，晚餐 19:15。",
   },
   布拉格城堡: {
     photoIndex: 17,
@@ -385,7 +385,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Vienna Farewell',
     coords: '48.1984° N, 16.3718° E',
-    note: "5/15 06:50 退房，機場車次待確認。最晚 08:25 抵達，核對航廈與 DEV。",
+    note: "5/15 06:30 退房、06:50 離店，機場車次待確認。最晚 08:25 抵達，核對航廈與 DEV。",
   },
   雲海返抵台灣: {
     photoIndex: 22,

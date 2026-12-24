@@ -237,11 +237,11 @@ export const SLOT_PHOTO_GUIDES = {
   '2027-05-09|07:00': {
     tags: ['旅拍首選', '空景晨光'],
     photo: './images/photospots/ck_morning_lane.jpg',
-    spot: '拉賽尼基木橋（Lazebnický most）中央＋Seminární zahrada 觀景露台（07:30 無人空景）',
+    spot: '拉賽尼基木橋（Lazebnický most）中央＋Seminární zahrada 觀景露台（晨拍選一處）',
     mapQuery: '48.8116,14.3150',
-    tip: '住一晚的獨家特權！07:30 團客進城前，獨佔整個無人童話石板巷、河岸木橋與斗篷橋自拍拍到飽。',
+    tip: '住一晚的獨家特權！只拍木橋，07:30 回房吃早餐，別趕著搬行李。',
   },
-  '2027-05-03|17:50': {
+  '2027-05-03|18:10': {
     tags: ['明信片機位', 'Vlog 必錄'],
     tip: '萊特納公園 Hanavský 涼亭旁是布拉格最強「五橋連排＋伏爾塔瓦河彎」高地大景，延誤就略過。',
   },
@@ -334,9 +334,9 @@ export const SLOT_PHOTO_GUIDES = {
     photo: './images/days/day19_khm_vienna.jpg',
     spot: 'KHM 一樓中央大理石樓梯中段仰拍克林姆拱門＋二樓八角圓頂咖啡廳迴廊對稱俯拍',
     mapQuery: '48.2038,16.3618',
-    tip: 'KHM 大理石中央大廳階梯＋二樓圓頂咖啡廳對稱構圖震撼全歐，14:00 精華逛完剛好空出 2h45m 買包＆Jellycat！',
+    tip: 'KHM 大理石中央大廳階梯＋二樓圓頂咖啡廳對稱構圖震撼全歐，14:00 入場，15:45 先領寄物，行李留車站就略過百貨。',
   },
-  '2027-05-13|18:15': {
+  '2027-05-13|17:30': {
     tags: ['Vlog 必錄'],
     tip: 'STEFFL 百貨 1F Marketplace 的 Jellycat 官方專區超療癒，適合拍「挑選維也納戰利品開箱前導」Vlog 片段！',
   },

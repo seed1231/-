@@ -41,7 +41,7 @@ export const PACKING_IMPORTANT_NOTES = [
     id: 'note-taxfree',
     tag: '歐盟退稅分流',
     title: '5/15 維也納機場「託運 vs. 手提精品包」退稅分流口訣',
-    body: "5/15 06:50 退房，機場車次待確認，最晚 08:25 抵達。托運品先辦 DEV 再交運，手提品按安檢後指示辦理。",
+    body: "5/15 06:30 退房、06:50 離店，機場車次待確認，最晚 08:25 抵達。托運品先辦 DEV 再交運，手提品按安檢後指示辦理。",
   },
   {
     id: 'note-hotel',
@@ -299,7 +299,7 @@ export const ALL_PACKING_ITEMS = PACKING_GROUPS.flatMap((g) =>
 export const PACKING_MEMO_TEMPLATES = [
   {
     label: '＋ 訂房與航班代號',
-    text: '【航班＆住宿備忘】\n・長榮去程 BR65 訂位代號：\n・維也納 V1 smartments（4/26–29・€228.52）確認號：\n・布達佩斯 B1 Honest（4/29–5/3・€344）確認號：\n・布拉格 P1 Hotel Legie（5/3–5/8・€338.75）確認號：\n・CK C1 Pension Faber（5/8–5/9・€82.25）確認號：\n・薩爾茲堡 S1 Hotel Modus（5/9–5/13・€424.45）確認號：\n・維也納 V2 B&B Wien-Hbf（5/13–5/15・€202.97）確認號：',
+    text: '【航班＆住宿備忘】\n・去程航班及訂位代號（依電子機票）：\n・維也納 V1 smartments（4/26–29・€228.52）確認號：\n・布達佩斯 B1 Honest（4/29–5/3・€344）確認號：\n・布拉格 P1 Hotel Legie（5/3–5/8・€338.75）確認號：\n・CK C1 Pension Faber（5/8–5/9・€82.25）確認號：\n・薩爾茲堡 S1 Hotel Modus（5/9–5/13・€424.45）確認號：\n・維也納 V2 B&B Wien-Hbf（5/13–5/15・€202.97）確認號：',
   },
   {
     label: '＋ 親友代買清單',

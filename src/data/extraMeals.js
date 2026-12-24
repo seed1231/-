@@ -6,7 +6,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/bitzinger_vienna.jpg",
     "url": "https://bitzinger.wien/de/wuerstelstand",
     "when": "4/28 17:30 · 約 €8–12（NT$280–420）",
-    "info": "認 Albertina 店，官網列每日營業至凌晨。17:30 可，現場排隊。19:15 前離開。",
+    "info": "認 Albertina 店，官網列每日營業至凌晨。17:30 可，現場排隊。19:00 前離開。",
     "dishes": [
       {
         "name": "Käsekrainer（維也納爆汁起司烤香腸）",
@@ -80,8 +80,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/ket_szerecsen_dish.jpg",
     "venuePhoto": "./images/venues/ket_szerecsen.jpg",
     "url": "https://www.ketszerecsen.hu/",
-    "when": "5/1 17:30 · 約 9,500–12,500 HUF（NT$880–1,160）",
-    "info": "一般週末 09–23:30。勞動節另確認，17:30 先訂。若訂 20:00 船，18:40 前結帳，19:30 前抵票面碼頭。",
+    "when": "5/1 17:15 · 約 9,500–12,500 HUF（NT$880–1,160）",
+    "info": "一般週末 09–23:30。勞動節另確認，17:15 先訂。若訂 20:00 船，18:40 前結帳，19:30 前抵票面碼頭。",
     "dishes": [
       {
         "name": "Pan-seared Duck Breast（季節嫩煎粉紅鴨胸）",
@@ -230,8 +230,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/wien_nordsee.jpg",
     "venuePhoto": "./images/venues/nordsee_wien.jpg",
     "url": "https://hauptbahnhofcity.oebb.at/de/gastronomie/nordsee",
-    "when": "5/13 12:00 · 約 €10–14（NT$350–490）",
-    "info": "ÖBB 商場頁列每日 09–23，車站午餐可用。若要寄物，先放箱子再排餐。",
+    "when": "5/13 11:50 · 約 €10–14（NT$350–490）",
+    "info": "ÖBB 商場頁列每日 09–23，車站午餐可用。先買外帶再去 B&B。若住宿不收箱子，先用站內櫃再用餐，17:30 回站取箱。",
     "dishes": [
       {
         "name": "Bremer / Backfisch Baguette（酥炸鮮魚排塔塔醬堡）",
@@ -255,8 +255,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/melk_apricot.jpg",
     "venuePhoto": "./images/venues/melk_rathauskeller.jpg",
     "url": "https://rs-gastro.at/rathauskeller-kontakt/",
-    "when": "5/14 11:45 · 約 €16–22（NT$560–770）",
-    "info": "Melk 店每日 09–23，廚房 11–21。11:45 吃，12:40 前離開，先認 Hafenspitz 碼頭。",
+    "when": "5/14 11:30 · 約 €16–22（NT$560–770）",
+    "info": "Melk 店每日 09–23，廚房 11–21。11:30 吃，12:05 未上菜就問外帶，12:40 前離開，先認 Hafenspitz 碼頭。",
     "dishes": [
       {
         "name": "Wachauer Marillenknödel（瓦豪手作杏桃餃）",

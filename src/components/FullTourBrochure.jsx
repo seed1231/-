@@ -1,3 +1,4 @@
+import { TimeMargins } from './TimeMargins';
 import { TicketLinks } from './TicketLinks';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -446,6 +447,7 @@ export function FullTourBrochure({
                   </div>
                 </header>
 
+                <TimeMargins day={d} />
                 <TicketLinks day={d} />
                 {d.blocks.map((block, i) => (
                   <p key={i} className="brochure-backup">{block.text}</p>
@@ -791,7 +793,7 @@ export function FullTourBrochure({
               <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
               <h3>防假日人潮＆離境退稅提醒</h3>
               <p>
-                5/15 06:50 退房，目標 08:00、最晚 08:25 抵機場。托運品先辦 DEV 再交運，手提品依安檢後指示辦理。
+                5/15 06:30 退房、06:50 離店，目標 08:00 到機場站、最晚 08:25 進航廈。托運品先辦 DEV 再交運，手提品依安檢後指示辦理。
               </p>
             </div>
             <div className="brochure-note-card">

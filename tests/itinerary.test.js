@@ -96,3 +96,31 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
   assert.ok(TICKETS[17].some(t => t[2].endsWith('/546.pdf')));
   assert.match(resolveDay(19).schedule.find(s => s.time === '16:15').detail,/待確認/);
 });
+
+test('allow for checkout, luggage and boarding before onward travel', () => {
+  for (const [i, time] of [[4,'08:30'],[8,'08:00'],[13,'07:20'],[14,'08:00'],[18,'07:55'],[20,'06:30']]) {
+    assert.ok(resolveDay(i).schedule.some(s => s.time === time), DAYS[i].day);
+  }
+  assert.deepEqual(DAY_PLACE_IDS[18].slice(2,5), ['wien-hbf','nordsee-hbf','stay-v2']);
+  assert.doesNotMatch(JSON.stringify(resolveDay(1)), /備零錢/);
+});
+
+import { timeMargins } from '../src/data/timeMargins.js';
+
+test('every simulated window follows real slots, including weather and excursion variants', () => {
+  for (let plan = 0; plan < 24; plan++) {
+    const day = plan === 22 ? resolveDay(12, { karlovyVary:true })
+      : plan === 23 ? resolveDay(15, { alternate:true }) : resolveDay(plan);
+    const times = day.schedule.map(s => s.time);
+    const windows = timeMargins(day.plan);
+    assert.ok(windows.length);
+    for (const w of windows) {
+      assert.ok(times.includes(w.from) && times.includes(w.to), day.day + ' ' + w.label);
+      assert.ok(w.spare >= 0 && w.duration > 0, w.label);
+      assert.equal(w.delayed, w.spare - 15);
+      assert.ok(w.fallback.length);
+    }
+  }
+  assert.equal(timeMargins(16)[0].spare, 0);
+  assert.equal(timeMargins(17)[2].delayed, -10);
+});

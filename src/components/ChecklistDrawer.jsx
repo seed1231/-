@@ -18,7 +18,7 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 1 · 即早鎖定住宿（可免費取消）',
     items: [
-      { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 ✅）＆ V2 B&B Wien-Hbf（5/13–15 已訂 ✅）', hint: '兩段皆已訂房！V1 出發前確認自助入住密碼／Hotelbird App；V2 提前寄物先確認' },
+      { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 ✅）＆ V2 B&B Wien-Hbf（5/13–15 已訂 ✅）', hint: '兩段皆已訂房！V1 存入住碼，先量行李含輪尺寸，確認車站數位櫃和感應卡。V2 先問能否寄物' },
       { id: 'stay-budapest', label: '布達佩斯 The Honest Budapest（4/29–5/3 已訂 NT$12,560 ✅）', hint: 'Dohány utca 64｜走 3 分搭 M2 紅線 1 站直達 Keleti 火車站（含 5/1 勞動節）' },
       { id: 'stay-prague', label: '布拉格 Hotel Legie（5/3–8 已訂 €338.75 ≈ NT$11,856 ✅）', hint: 'Sokolská 33｜I. P. Pavlova 地鐵 C 線＆22 號電車門口 1 分鐘！' },
       { id: 'stay-ck', label: '庫倫洛夫 Pension Faber（5/8–9 已訂 €82.25 ≈ NT$2,879 ✅）', hint: 'Latrán 38｜RegioJet 依票面下車，Špičák 走 11 分即達；抵達前 30–60 分用 Booking 訊息通知屋主！' },
@@ -45,7 +45,7 @@ export const CHECKLIST_GROUPS = [
       {
         id: 'book-restaurants',
         label: '確認主線餐廳訂位與假日營業',
-        hint: "4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆Két Szerecsen、5/2 Hungarikum（提前 3–4 週！）＆94' Konyha、5/5 Kuchyň、5/6 Sugo、5/7 帝國咖啡廳（限市區版）、5/8 Depo（未訂到再問 Šatlava）、5/13 Meixners",
+        hint: "4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆17:15 Két Szerecsen、5/2 Hungarikum（提前 3–4 週！）＆94' Konyha、5/5 Kuchyň、5/6 Sugo、5/7 帝國咖啡廳（限市區版）、5/8 Depo（未訂到再問 Šatlava）、5/13 Meixners、5/14 11:30 Rathauskeller Melk",
       },
       { id: 'book-photoshoot', label: '預約 5/4（週二純平日）布拉格清晨 06:15 旅拍攝影師', hint: '查理大橋＋小城 2h 黃金空景（平日人更少）；清晨 8–13°C 備風衣與平底鞋' },
     ],
@@ -55,7 +55,7 @@ export const CHECKLIST_GROUPS = [
     items: [
       { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（以大眾運輸為主）；5/10 跨境德國務必帶護照正本！' },
       { id: 'prep-noodles', label: '5 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋摺疊碗＋10 包純粉包袋麵', hint: 'V1 smartments 房內有廚房，其餘多無熱水壺；2 人 5 晚共 10 包袋麵最省行李空間，選無肉無奶製品，或到當地再買。' },
-      { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 瓦豪 DDSG 船票＆5/9 領薩爾茲堡免費交通卡', hint: '5/15 06:50 退房，機場車次待確認，最晚 08:25 到。' },
+      { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 瓦豪 DDSG 船票＆5/9 領薩爾茲堡免費交通卡', hint: '5/15 06:30 退房、06:50 離店，機場車次待確認，最晚 08:25 到。' },
     ],
   },
 ];

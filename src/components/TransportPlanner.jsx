@@ -126,15 +126,17 @@ export function TransportPlanner({
     const leave = parseClock(times.airportLeave);
     const arrive = parseClock(times.airportArrive);
     const isWarning =
-      arrive !== null && ((leave !== null && leave >= arrive) || arrive > 505);
+      arrive !== null && ((leave !== null && arrive - leave < 65) || arrive > 505);
     const resultText =
       arrive === null
-        ? '06:50 退房，目標 08:00 到機場，班次待確認。'
+        ? '06:30 退房、06:50 離店，目標 08:00 到機場，班次待確認。'
         : leave !== null && leave >= arrive
           ? '請確認出發時間早於抵達時間。'
           : arrive > 505
             ? '超過 08:25，改搭較早班次或叫車。'
-            : '符合最晚 08:25 抵達目標，仍須預留退稅與安檢時間。';
+            : leave !== null && arrive - leave < 65
+              ? '若搭火車，拖箱、找月台、車程與走到航廈估需 65 分，還沒算等車。請再查班次。'
+              : '符合最晚 08:25 到航廈的目標，請確認已計入下車後步行時間。';
 
     return (
       <details className="planner-box">
