@@ -21,7 +21,7 @@ test('22 days, chronological timelines and valid linked stops and meals', () => 
   }
 });
 test('changes to bookings and transport are visible in both timeline and summary', () => {
-  for (const [i,time] of [[3,'20:15'],[4,'12:35'],[7,'13:30'],[15,'08:10'],[16,'15:45'],[17,'13:15'],[19,'15:10'],[20,'06:50']]) {
+  for (const [i,time] of [[3,'20:15'],[4,'12:35'],[7,'13:45'],[15,'08:10'],[16,'15:15'],[17,'13:15'],[19,'15:10'],[20,'06:50']]) {
     assert.ok(HOURLY[DAYS[i].id].some(s => s.time === time), time);
     assert.ok(DAYS[i].summary.join(' ').includes(time), time);
   }
@@ -81,12 +81,12 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
   const lake = resolveDay(15);
   assert.ok(!lake.meals.includes('K-R1'));
   assert.ok(!lake.schedule.flatMap(s => s.meals).includes('K-R1'));
-  assert.match(lake.schedule.find(s => s.time === '11:30').title, /排/);
+  assert.match(lake.schedule.find(s => s.time === '11:00').title, /排/);
   assert.ok(TICKETS[15].some(t => t[2].includes('Fahrplan_Sommer')));
   for (const [i, time, edge] of [
-    [15,'11:30','st-bartholomae->lake-pier-back'],
-    [17,'14:36','strobl->st-wolfgang'], [17,'17:15','troop->strobl-back'],
-    [17,'17:45','strobl-back->s-back'], [19,'09:15','wien-hbf->melk']
+    [15,'11:00','st-bartholomae->lake-pier-back'],
+    [17,'14:56','strobl->st-wolfgang'], [17,'17:15','troop->strobl-back'],
+    [17,'17:45','strobl-back->s-back'], [19,'08:35','wien-hbf->melk']
   ]) {
     const day = resolveDay(i);
     assert.ok(day.schedule.some(s => s.time === time), time);
@@ -98,7 +98,7 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
 });
 
 test('allow for checkout, luggage and boarding before onward travel', () => {
-  for (const [i, time] of [[4,'08:30'],[8,'08:00'],[13,'07:20'],[14,'08:00'],[18,'07:55'],[20,'06:30']]) {
+  for (const [i, time] of [[4,'08:30'],[8,'08:00'],[13,'07:10'],[14,'08:00'],[18,'07:45'],[20,'06:30']]) {
     assert.ok(resolveDay(i).schedule.some(s => s.time === time), DAYS[i].day);
   }
   assert.deepEqual(DAY_PLACE_IDS[18].slice(2,5), ['wien-hbf','nordsee-hbf','stay-v2']);
@@ -121,6 +121,25 @@ test('every simulated window follows real slots, including weather and excursion
       assert.ok(w.fallback.length);
     }
   }
-  assert.equal(timeMargins(16)[0].spare, 0);
-  assert.equal(timeMargins(17)[2].delayed, -10);
+  assert.equal(timeMargins(16)[0].spare, 20);
+  assert.equal(timeMargins(17)[2].delayed, 10);
+});
+
+test('each main and alternate window absorbs an extra 15 minutes', () => {
+  const main = DAYS.flatMap((_, i) => timeMargins(i));
+  assert.ok(main.length >= 52);
+  const short = [...main, ...timeMargins(22), ...timeMargins(23)].filter(w => w.delayed < 0);
+  assert.deepEqual(short.map(w => w.label), []);
+});
+
+test('Prague routes and park photo follow the city day only', () => {
+  assert.ok(!DAY_PLACE_IDS[8].includes('letna-park'));
+  assert.ok(!DAY_PLACE_IDS[22].includes('letna-park'));
+  assert.ok(SLOT_PHOTO_GUIDES['2027-05-07|16:05']);
+  for (const [from, to] of [['stay-p1','meal-p1'], ['powder','letna-park'], ['letna-park','cafe-imperial']]) {
+    const ids = DAY_PLACE_IDS[from === 'stay-p1' ? 8 : 12];
+    assert.equal(ids[ids.indexOf(from)+1], to);
+    const url = new URL(buildGoogleDirectionsUrl(GEO_PLACES[to], GEO_PLACES[from]));
+    assert.equal(url.searchParams.get('travelmode'), 'transit');
+  }
 });

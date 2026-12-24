@@ -22,14 +22,14 @@ export function TransportPlanner({
     const start = parseClock(times.koenigsseeArrive);
     const end = parseClock(times.koenigsseeStop);
     const span = start === null || end === null ? null : end - start;
-    const isWarning = start >= 645 || (end !== null && end > 790) || (span !== null && span <= 0);
-    const resultText = span === null ? '請填寫抵達碼頭及回到公車站的時間。11:30 排回船，13:10 前回站。'
+    const isWarning = start >= 610 || (end !== null && end > 790) || (span !== null && span <= 0);
+    const resultText = span === null ? '請填寫抵達碼頭及回到公車站的時間。11:00 排回船，13:10 前回站。'
       : span <= 0 ? '請檢查時間順序。'
       : end >= 836 ? '已到或超過 13:56 備班時間，下一班趕不上鹽礦。立即問計程車或聯絡場館。'
       : end >= 806 ? '已到或超過 13:26 發車時間，若沒搭上，改搭 13:56 → 14:22，直接去鹽礦。'
-      : start >= 645 ? '已到 10:45。若人多，留在湖岸，保留 13:26 公車。'
+      : start >= 610 ? '已到 10:10。若仍未上船，留在湖岸，保留 13:26 公車。'
       : end > 790 ? '已超過 13:10 目標。先看 13:26 能否搭上，最後備班 13:56。'
-      : '11:30 排回船，約每 30 分一班，實際待確認。航程約 35 分，下船走 8 分，13:10 前回站。';
+      : '11:00 排回船，約每 30 分一班，實際待確認。航程約 35 分，下船走 8 分，13:10 前回站。';
 
     return (
       <details className="planner-box">

@@ -140,7 +140,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '午 自備簡餐 ＋ 晚 1663 Bärenwirt 百年炸烤雞',
         fx: '簡餐預留 €5 + 晚餐估 €20.5',
         single: 893,
-        note: "11:30 排回船，晚餐 18:45，錯過 17:22 公車先改訂位",
+        note: "11:00 排回船，晚餐 18:45，錯過 17:22 公車先改訂位",
       },
       {
         tag: '哈修塔特日',
@@ -154,7 +154,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '午 Balkan Grill Walter Bosna 烤腸 ＋ 晚 Zwettler’s Wirtshaus 老城酒館',
         fx: '€6（只收現金）+ €21.5',
         single: 960,
-        note: "要塞日 11:45 午餐，湖區晚回先通知餐廳",
+        note: "要塞日 11:15 午餐，湖區晚回先通知餐廳",
       },
       {
         tag: '5/8 庫倫洛夫',
@@ -331,7 +331,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: "聖沃夫岡 150 轉 546 往返",
         fx: "€0（持有效住宿交通票）",
         single: 0,
-        note: "Strobl 轉車。14:36 往 Markt，17:15 回程，17:45 接 150",
+        note: "Strobl 轉車。14:56 往 Markt，17:15 回程，17:45 接 150",
       },
       {
         tag: '5/13 跨城',
@@ -352,7 +352,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: "瓦豪河谷火車、DDSG 與 715 公車",
         fx: "沿用預留額，依實際選車與票種重算",
         single: 1840,
-        note: "目標 09:15–09:25 到 Melk，13:50–15:10 遊船，火車與 715 待確認",
+        note: "目標 08:35–08:45 到 Melk，13:50–15:10 遊船，火車與 715 待確認",
       },
     ],
   },
@@ -375,7 +375,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: "金色大廳 Wiener Mozart Orchester",
         fx: "票價依座位，預算暫估",
         single: 1575,
-        note: "4/28 20:15 開演，19:30 到場",
+        note: "4/28 20:15 開演，19:15 到場",
       },
       {
         tag: '4/30 布達佩斯',

@@ -37,7 +37,7 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 3 · 出發前 2–4 週預訂場次、餐廳、旅拍與巴士',
     items: [
-      { id: 'lake-return', label: '5/10 帶護照、簡餐，11:30 排回船', hint: '13:10 回站，搭 13:26 的 840，備班 13:56。' },
+      { id: 'lake-return', label: '5/10 帶護照、簡餐，11:00 排回船', hint: '13:10 回站，搭 13:26 的 840，備班 13:56。' },
       { id: 'lake-cash', label: '哈修塔特備歐元現金，聖沃夫岡確認住宿交通票', hint: '渡船只收現金。546 回程 17:15 從 Markt 上車。' },
       { id: 'ticket-saltmine', label: '5/10 鹽礦 15:00 門票＆4/30 布達佩斯歌劇院 16:30 導覽票', hint: '場次待確認，鹽礦需 14:45 報到。選雨備時先查退改。' },
       { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK RegioJet 巴士座位（09:00 待確認）', hint: '捷克國定假日，前晚買早餐，確認 Špičák 或 AN。' },
@@ -45,7 +45,7 @@ export const CHECKLIST_GROUPS = [
       {
         id: 'book-restaurants',
         label: '確認主線餐廳訂位與假日營業',
-        hint: "4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆17:15 Két Szerecsen、5/2 Hungarikum（提前 3–4 週！）＆94' Konyha、5/5 Kuchyň、5/6 Sugo、5/7 帝國咖啡廳（限市區版）、5/8 Depo（未訂到再問 Šatlava）、5/13 Meixners、5/14 11:30 Rathauskeller Melk",
+        hint: "4/27 Woracziczky、4/30 Gettó Gulyás、5/1 Stand25＆16:50 Két Szerecsen、5/2 Hungarikum（提前 3–4 週！）＆94' Konyha、5/5 Kuchyň、5/6 Sugo、5/7 帝國咖啡廳（限市區版）、5/8 Depo（未訂到再問 Šatlava）、5/13 Meixners、5/14 11:05 Rathauskeller Melk",
       },
       { id: 'book-photoshoot', label: '預約 5/4（週二純平日）布拉格清晨 06:15 旅拍攝影師', hint: '查理大橋＋小城 2h 黃金空景（平日人更少）；清晨 8–13°C 備風衣與平底鞋' },
     ],

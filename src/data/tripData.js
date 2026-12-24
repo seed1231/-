@@ -86,7 +86,7 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "08:25",
+      "08:15",
       "美泉宮 → 納許市場 → 市政廳",
       "11:40 離開坡頂，午餐備歐元現金。",
       "規劃時間"
@@ -106,7 +106,7 @@ export const DAYS = [
     "stay": "V1",
     "blocks": [
       {
-        "text": "13:35 至 14:20 只有 45 分，圖書館排隊就略過沃蒂夫教堂。19:30 到場，認 Großer Saal 20:15 場。",
+        "text": "13:35 至 14:20 只有 45 分，圖書館排隊就略過沃蒂夫教堂。19:15 到場，認 Großer Saal 20:15 場。",
         "sources": [
           {
             "name": "音樂之友協會 4 月節目表",
@@ -118,7 +118,7 @@ export const DAYS = [
     "summary": [
       "09:30",
       "上美景宮 → 沃蒂夫教堂 → Musikverein",
-      "19:30 到場，20:15–22:05 金色大廳。",
+      "19:15 到場，20:15–22:05 金色大廳。",
       "場次已公布・票況待確認"
     ],
     "source": null,
@@ -244,7 +244,7 @@ export const DAYS = [
     "summary": [
       "09:15",
       "煙草街 → 聖殿 → 國會 → Batthyány tér",
-      "10:00 會堂，13:30 預計參觀聖殿中殿。",
+      "10:00 會堂，13:45 預計參觀聖殿中殿。",
       "規劃時間"
     ],
     "source": null,
@@ -262,7 +262,7 @@ export const DAYS = [
     "stay": "P1",
     "blocks": [
       {
-        "text": "從 Budapest-Nyugati 出發，跨境經斯洛伐克。抵達後先入住，延誤就略過公園。",
+        "text": "從 Budapest-Nyugati 出發，跨境經斯洛伐克。抵達後先入住，直接前往晚餐。",
         "sources": [
           {
             "name": "MÁV 跨國表第 1 頁",
@@ -274,7 +274,7 @@ export const DAYS = [
     "summary": [
       "09:30",
       "EC 278・Nyugati → Praha hl.n.",
-      "08:00 開始退房，09:30 → 16:23，晚到直接吃飯。",
+      "08:00 退房，09:30 → 16:23，入住後直接赴 19:15 晚餐。",
       "跨國表已列・當日待確認"
     ],
     "source": null,
@@ -301,9 +301,9 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "05:15",
+      "05:00",
       "查理大橋 → 小城 → 斯特拉霍夫",
-      "05:15 離店。佩特任纜車已復駛，14:00 若仍在排隊就改搭電車。",
+      "05:00 離店。佩特任纜車已復駛，14:15 若仍在排隊就改搭電車。",
       "已復駛・當日維修待確認"
     ],
     "source": null,
@@ -385,9 +385,9 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "09:30",
-      "Nový Svět → 鹿壕 → Smíchov → 老城",
-      "鹿壕關閉就沿街散步，今晚買好隔日車上食物。",
+      "08:25",
+      "新世界巷 → Smíchov → 火藥塔 → 萊特納選去",
+      "先買好隔日早餐。15:00 前未能出發就略過公園，18:00 晚餐。",
       "規劃時間"
     ],
     "source": null,
@@ -421,7 +421,7 @@ export const DAYS = [
     "summary": [
       "09:00",
       "Na Knížecí → Český Krumlov",
-      "07:20 退房，08:30 前到月台。09:00–11:40 為候選。",
+      "07:10 退房，08:30 前到月台。09:00–11:40 為候選。",
       "RegioJet 待確認"
     ],
     "source": null,
@@ -471,7 +471,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "840 住宿票只到國界。自備簡餐，取消湖魚午餐。船約每半小時一班，已購票仍需排隊。若 10:45 仍未上船且人多，留在岸邊。",
+        "text": "840 住宿票只到國界。自備簡餐，取消湖魚午餐。船約每半小時一班，已購票仍需排隊。若 10:10 仍未上船，留在岸邊。",
         "sources": [
           {
             "name": "840 官方表第 2、1 頁",
@@ -483,7 +483,7 @@ export const DAYS = [
     "summary": [
       "08:10",
       "搭乘 840 直達 → St. Bartholomä → 鹽礦",
-      "08:10 搭 840，11:30 排回船，13:10 回站，14:45 鹽礦報到。",
+      "08:10 搭 840，11:00 排回船，13:10 回站，14:45 鹽礦報到。",
       "840 與船班間隔已公布・實際開船及鹽礦場次待確認"
     ],
     "source": null,
@@ -500,7 +500,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "150 至 Bad Ischl 可用住宿票，火車另購，渡船只收歐元現金。去程轉船只有 5 分，先收好背包，下車直接往碼頭。",
+        "text": "150 至 Bad Ischl 可用住宿票，火車另購，渡船只收歐元現金。去程轉船留 35 分，回程靠岸後留 45 分找月台。",
         "sources": [
           {
             "name": "150 平日表",
@@ -524,7 +524,7 @@ export const DAYS = [
     "summary": [
       "07:45",
       "150 → Bad Ischl → 火車 → 渡船",
-      "07:45 去程，15:45 從 Markt 回船，18:56 回總站。",
+      "07:45 去程，11:00 搭船進村，15:15 回船接 16:07 火車，18:56 回總站。",
       "平日表已列・前晚複查"
     ],
     "source": null,
@@ -541,7 +541,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "有效 Guest Mobility Ticket 涵蓋 150 與 546，可在 Strobl 換車。下雨就留市區，15:30 後才到轉車站就縮短散步。",
+        "text": "有效 Guest Mobility Ticket 涵蓋 150 與 546，可在 Strobl 換車。下雨就留市區，趕不上 15:36 就在 Strobl 散步。",
         "sources": [
           {
             "name": "Salzburg Verkehr",
@@ -553,7 +553,7 @@ export const DAYS = [
     "summary": [
       "13:15",
       "要塞 → Salzburg Hbf → Strobl → St. Wolfgang",
-      "13:15 搭 150，14:36 轉 546。17:15 從 Markt 回程，17:45 轉 150。",
+      "13:15 搭 150，14:56 轉 546。17:15 從 Markt 回程，17:45 轉 150。",
       "平日表已列・當日異動與晚餐訂位待確認"
     ],
     "source": null,
@@ -583,7 +583,7 @@ export const DAYS = [
     "summary": [
       "09:07",
       "RJX 61・Salzburg Hbf → Wien Hbf",
-      "07:55 退房，09:07–11:32。17:30 取箱或逛 STEFFL，18:10 前離開。",
+      "07:45 退房，09:07–11:32。17:30 取箱或逛 STEFFL，18:10 前離開。",
       "西線當日班次待確認"
     ],
     "source": null,
@@ -621,7 +621,7 @@ export const DAYS = [
     "summary": [
       "13:50",
       "Melk → Dürnstein → Krems",
-      "09:15–09:25 目標抵 Melk，13:50 DDSG → 15:10 下船，16:15 到 P2 候車。",
+      "08:35–08:45 目標抵 Melk，13:50 DDSG → 15:10 下船，16:15 到 P2 候車。",
       "船表已列・火車及 715 待確認"
     ],
     "source": null,
@@ -922,8 +922,8 @@ export const MEALS = {
     "dishPhoto": "./images/food/spareribs.jpg",
     "venuePhoto": "./images/venues/salm_braeu.jpg",
     "url": "https://salmbraeu.com/restaurant/",
-    "when": "4/28 12:00 · 約 NT$550–750",
-    "info": "每天 11–23:30，廚房到 22:30。從下美景宮出來吃，最晚 13:10 結帳。",
+    "when": "4/28 11:45 · 約 NT$550–750",
+    "info": "每天 11–23:30，廚房到 22:30。從下美景宮出來吃，12:45 請店員結帳，12:55 離席。",
     "dishes": [
       {
         "name": "Spareribs（招牌炭烤豬肋排）",
@@ -1060,8 +1060,8 @@ export const MEALS = {
     "dishPhoto": "./images/food/bosna.jpg",
     "venuePhoto": "./images/salzburg.webp",
     "url": "https://www.gay.salzburg.info/de/kulinarik-shopping/traditionsbetriebe/balkan-grill",
-    "when": "要塞日 11:45 · 約 NT$250–350",
-    "info": "觀光局列每天 11–18:30。11:45 可，排到 12:00 還沒點就換外帶。",
+    "when": "要塞日 11:15 · 約 NT$250–350",
+    "info": "觀光局列每天 11–18:30。11:15 可，排到 11:30 還沒點就換外帶。",
     "dishes": [
       {
         "name": "Original Bosna Nr. 1（招牌 1 號咖哩烤腸堡）",
@@ -1084,7 +1084,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/koenigssee_hut.jpg",
     "url": "https://www.koenigssee.de/gastro/fischer-vom-koenigssee",
     "when": "自由加選，5/10 不排入行程",
-    "info": "僅供另日參考。鹽礦日自備簡餐，11:30 排回船。",
+    "info": "僅供另日參考。鹽礦日自備簡餐，11:00 排回船。",
     "dishes": [
       {
         "name": "Geräucherter Saibling（現燻國王湖紅點鮭）",
@@ -1153,7 +1153,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/lokal_dlouha.jpg",
     "url": "https://lokal-dlouha.ambi.cz/",
     "when": "5/3 19:15 · 約 NT$530–730",
-    "info": "Dlouhá 店先訂 19:15。列車誤點就略過公園。",
+    "info": "Dlouhá 店先訂 19:15。列車誤點先通知餐廳。",
     "dishes": [
       {
         "name": "Svíčková na smetaně（現煮捷克奶油燉牛肉）",
@@ -1321,7 +1321,7 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "14:05",
+      "time": "13:50",
       "title": "離開霍夫堡取行李",
       "detail": "搭車約 16 分，另留找地下層、取件與等電梯時間。",
       "meals": []
@@ -1341,7 +1341,7 @@ export const HOURLY = {
   ],
   "2027-04-27": [
     {
-      "time": "08:25",
+      "time": "08:15",
       "title": "前往美泉宮",
       "detail": "U1 轉 U4 約 39 分，另留找月台及等車時間。前晚複查施工。",
       "meals": []
@@ -1415,13 +1415,13 @@ export const HOURLY = {
     {
       "time": "11:00",
       "title": "下美景宮",
-      "detail": "只看外觀。11:40 往 Salm Bräu，從園內走到出口再到餐廳留 10–15 分。",
+      "detail": "只看外觀。11:20 往 Salm Bräu，從園內走到出口再到餐廳留 10–15 分。",
       "meals": []
     },
     {
-      "time": "12:00",
+      "time": "11:45",
       "title": "Salm Bräu",
-      "detail": "13:00 請店員結帳，13:10 前離開，走約 17 分到歌劇院。排隊過久就刪圖書館入館。",
+      "detail": "12:45 請店員結帳，12:55 前離開，走約 17 分到歌劇院。排隊過久就刪圖書館入館。",
       "meals": [
         "V-R3"
       ]
@@ -1453,13 +1453,13 @@ export const HOURLY = {
     {
       "time": "17:30",
       "title": "Bitzinger Albertina",
-      "detail": "排隊過長就換簡餐。19:00 離開，走約 9 分，再找正確入口。",
+      "detail": "排隊過長就換簡餐。18:45 離開，走約 9 分，再找正確入口。",
       "meals": [
         "EX-V1"
       ]
     },
     {
-      "time": "19:30",
+      "time": "19:15",
       "title": "金色大廳報到",
       "detail": "核對 Großer Saal、寄衣與座位。",
       "meals": []
@@ -1503,7 +1503,7 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "14:00",
+      "time": "14:15",
       "title": "中央市場二樓午餐",
       "detail": "先吃再逛，攤位可能早收。延誤改 Király 店 Belvárosi。",
       "meals": [
@@ -1549,14 +1549,14 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "10:50",
+      "time": "10:30",
       "title": "沖洗更衣",
       "detail": "若 11:30 才出浴場，跳過公園直接去 Paprika。",
       "meals": []
     },
     {
       "time": "11:30",
-      "title": "城市公園與沃伊達奇城堡",
+      "title": "城市公園與沃伊達奇城堡選去",
       "detail": "步行約 4 分看外觀，再走 11 分至餐廳。",
       "meals": []
     },
@@ -1631,21 +1631,21 @@ export const HOURLY = {
     {
       "time": "14:30",
       "title": "瑪格麗特島",
-      "detail": "搭車約 30 分。16:20 離島，另留假日等車時間。",
+      "detail": "搭車約 30 分。15:50 離島，另留假日等車時間。",
       "meals": []
     },
     {
-      "time": "17:15",
+      "time": "16:50",
       "title": "Két Szerecsen",
-      "detail": "勞動節營業及訂位待確認。若買 20:00 船，先告知 18:40 要走，18:25 請店員結帳。",
+      "detail": "勞動節營業及訂位待確認。若買 20:00 船，先告知 18:30 要走，18:15 請店員結帳。",
       "meals": [
         "EX-B4"
       ]
     },
     {
-      "time": "18:40",
-      "title": "夜船前結帳",
-      "detail": "以 20:00 候選船班倒推，19:30 前到票面碼頭。遇封路或出餐太慢先去碼頭，訂妥後按票面調整。",
+      "time": "18:30",
+      "title": "離席前往碼頭",
+      "detail": "結完帳直接去票面碼頭，19:30 前到。若訂到其他船班，按票面報到時間倒推晚餐。",
       "meals": []
     },
     {
@@ -1671,11 +1671,11 @@ export const HOURLY = {
     {
       "time": "10:00",
       "title": "煙草街猶太會堂",
-      "detail": "確認特殊休館日與服裝，11:25 離開。",
+      "detail": "確認特殊休館日與服裝，11:10 離開。",
       "meals": []
     },
     {
-      "time": "11:25",
+      "time": "11:10",
       "title": "離開會堂赴午餐",
       "detail": "步行約 21 分。Hungarikum 只收線上訂位，未訂到改 Kisharang。",
       "meals": []
@@ -1695,31 +1695,31 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "13:30",
+      "time": "13:45",
       "title": "聖史蒂芬聖殿",
       "detail": "餐廳步行 9 分，週日中殿下午開放。",
       "meals": []
     },
     {
-      "time": "14:00",
+      "time": "14:30",
       "title": "Gelarto Rosa 選去",
-      "detail": "午餐若到 13:20 才結帳就順延聖殿，略過冰店；14:05 前未拿到冰就直接走向國會。",
+      "detail": "若午餐或聖殿延誤就略過。14:35 前未拿到冰就直接往國會。",
       "meals": []
     },
     {
-      "time": "14:25",
+      "time": "15:00",
       "title": "國會大廈外觀",
       "detail": "走約 15 分，不排內部導覽。",
       "meals": []
     },
     {
-      "time": "14:45",
+      "time": "15:25",
       "title": "多瑙河畔鞋子",
       "detail": "走 7 分，再走 11 分到自由廣場。",
       "meals": []
     },
     {
-      "time": "16:00",
+      "time": "16:30",
       "title": "Batthyány tér",
       "detail": "搭車約 8 分，河對岸拍國會。預留轉車赴晚餐。",
       "meals": []
@@ -1753,15 +1753,15 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "17:25",
-      "title": "飯店出發或留房休息",
-      "detail": "16:23 抵站後抓一小時出站、拖箱轉地鐵、入住。17:25 未就緒就取消公園，直接去晚餐。",
+      "time": "17:45",
+      "title": "完成入住，放行李休息",
+      "detail": "下車到入住留 82 分鐘，含買票、拖箱、找出口及辦理入住。晚到先聯絡餐廳。",
       "meals": []
     },
     {
-      "time": "18:10",
-      "title": "萊特納公園選去",
-      "detail": "從飯店搭車約 34 分，留 10 分找路。只看五橋，18:35 離開，走約 19 分至餐廳。",
+      "time": "18:05",
+      "title": "飯店出發赴 Lokál",
+      "detail": "直接搭車去 Dlouhá 分店，交通估 25 分，另留等車找路及提早到店時間。當天再查路線。",
       "meals": []
     },
     {
@@ -1775,9 +1775,9 @@ export const HOURLY = {
   ],
   "2027-05-04": [
     {
-      "time": "05:15",
+      "time": "05:00",
       "title": "離店赴旅拍",
-      "detail": "前晚與攝影師確認橋的哪一端。步行約 29 分，留 15 分找人和整理衣著。",
+      "detail": "前晚與攝影師確認橋的哪一端。步行約 29 分，留 20 分找人和整理衣著。",
       "meals": []
     },
     {
@@ -1807,13 +1807,13 @@ export const HOURLY = {
       ]
     },
     {
-      "time": "13:30",
+      "time": "13:45",
       "title": "Újezd 纜車站",
-      "detail": "走約 9 分。2026/9/22 已復駛，有效布拉格 24／72 小時票可用，30／90 分票不適用。停駛或排到 14:00 改搭電車到 Pohořelec。",
+      "detail": "走約 9 分。2026/9/22 已復駛，有效布拉格 24／72 小時票可用，30／90 分票不適用。停駛或排到 14:15 改搭電車到 Pohořelec。",
       "meals": []
     },
     {
-      "time": "14:15",
+      "time": "14:35",
       "title": "佩特任山選去",
       "detail": "只看塔外觀，往修道院步行約 10 分。",
       "meals": []
@@ -1873,13 +1873,13 @@ export const HOURLY = {
       ]
     },
     {
-      "time": "14:15",
+      "time": "14:40",
       "title": "城堡 Starbucks 選去",
-      "detail": "午餐若尚未結帳或露台關閉就跳過，14:50 直接下坡。",
+      "detail": "午餐若尚未結帳或露台關閉就跳過，15:20 直接下坡。",
       "meals": []
     },
     {
-      "time": "14:50",
+      "time": "15:20",
       "title": "下坡至小城廣場",
       "detail": "步行 9 分，搭車約 17 分回房。",
       "meals": []
@@ -1937,7 +1937,7 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "17:10",
+      "time": "16:55",
       "title": "離開 Josefov 赴 Karlín",
       "detail": "搭車約 26 分，先確認票券已生效；18:00 晚餐。",
       "meals": []
@@ -1959,7 +1959,7 @@ export const HOURLY = {
   ],
   "2027-05-07": [
     {
-      "time": "08:40",
+      "time": "08:25",
       "title": "從 Hotel Legie 出門",
       "detail": "搭車約 29 分，留 15 分找站與走到巷口。",
       "meals": []
@@ -1985,15 +1985,33 @@ export const HOURLY = {
       ]
     },
     {
-      "time": "14:15",
+      "time": "14:30",
       "title": "火藥塔與市民會館",
       "detail": "搭車約 19 分，下午採買。",
       "meals": []
     },
     {
+      "time": "15:00",
+      "title": "決定是否去萊特納公園",
+      "detail": "查當日交通到 Hanavský pavilon，含等車、上坡抓 45 分。雨天、累了或來不及就留老城採買。",
+      "meals": []
+    },
+    {
+      "time": "16:05",
+      "title": "萊特納公園選去",
+      "detail": "在涼亭附近看五橋，沿原路回站。",
+      "meals": []
+    },
+    {
+      "time": "16:50",
+      "title": "離開公園赴晚餐",
+      "detail": "搭車回市區，含候車、找餐廳抓 45 分。",
+      "meals": []
+    },
+    {
       "time": "18:00",
       "title": "Café Imperial",
-      "detail": "火藥塔步行約 7 分，僅市區版訂位。",
+      "detail": "只訂市區版。略過公園可從火藥塔走約 7 分，17:30 動身即可。",
       "meals": [
         "mich-p-imperial"
       ]
@@ -2007,9 +2025,9 @@ export const HOURLY = {
   ],
   "2027-05-08": [
     {
-      "time": "07:20",
+      "time": "07:10",
       "title": "退房並搬行李",
-      "detail": "07:35 前離開。查電車 10／16 至 Anděl，含步行平常約 17 分，另留搬箱、等車及找客運月台時間。",
+      "detail": "07:25 前離開。查電車 10／16 至 Anděl，含步行平常約 17 分，另留搬箱、等車及找客運月台時間。",
       "meals": []
     },
     {
@@ -2117,7 +2135,7 @@ export const HOURLY = {
   ],
   "2027-05-10": [
     {
-      "time": "07:25",
+      "time": "07:15",
       "title": "帶護照正本離店",
       "detail": "走 10 分到 Salzburg Hbf，帶乾糧。住宿卡只到邊境，向司機確認德國段與鹽礦中停票。",
       "meals": []
@@ -2131,7 +2149,7 @@ export const HOURLY = {
     {
       "time": "09:17",
       "title": "Königssee Parkplatz",
-      "detail": "走 550 公尺約 8 分到 Seelände，先問回船隊伍。",
+      "detail": "走 550 公尺約 8 分到 Seelände，先問回船隊伍。10:10 仍未上船就留在岸邊。",
       "meals": []
     },
     {
@@ -2147,15 +2165,15 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "11:30",
+      "time": "11:00",
       "title": "排隊搭回船",
-      "detail": "回船 10:15 起約每半小時一班，爭取約 11:45 上船，實際待確認。若 12:15 才上，約 12:50 靠岸，走 8 分回站。",
+      "detail": "回船 10:15 起約每半小時一班，目標最晚約 11:45 上船，航程約 35 分。實際開船待確認。",
       "meals": []
     },
     {
-      "time": "12:50",
-      "title": "最晚約此時回到岸邊",
-      "detail": "假設 12:15 成功上船，約 12:50 靠岸。先下船走回站牌，再吃自備簡餐。若仍在湖上，改查 13:56 備班。",
+      "time": "12:20",
+      "title": "預計回到岸邊",
+      "detail": "下船後走約 8 分回站再吃簡餐。若 12:15 才搭船，約 12:50 靠岸，來不及就改搭 13:56。",
       "meals": []
     },
     {
@@ -2219,19 +2237,19 @@ export const HOURLY = {
     {
       "time": "10:04",
       "title": "火車往 Hallstatt Bahnhof",
-      "detail": "10:25 到，立即走往碼頭。誤車查 10:28 → 10:56。",
+      "detail": "10:25 到站。若改搭 10:28 → 10:56，不趕 11:00 船，查 12:00 船並聯絡午餐店改時間。",
       "meals": []
     },
     {
       "time": "10:25",
       "title": "Hallstatt Bahnhof 下車轉船",
-      "detail": "火車準點才有 5 分。提前備妥現金、下車跟指標往碼頭。客滿或誤點查 11:00，取消觀景點也別奔跑。",
+      "detail": "預留 35 分鐘下車、走到碼頭、準備現金及排隊。略過 10:30 船。",
       "meals": []
     },
     {
-      "time": "10:30",
+      "time": "11:00",
       "title": "渡船進村",
-      "detail": "約 10:37 抵 Markt，轉乘只有 5 分，錯過查 11:00。",
+      "detail": "約 11:07 抵 Markt。誤點或客滿就查 12:00 船，略過觀景點並延後午餐。",
       "meals": []
     },
     {
@@ -2255,21 +2273,21 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "15:00",
+      "time": "14:25",
       "title": "從村內回碼頭",
       "detail": "保持在步行 15 分範圍內。先上洗手間、備好船票或現金。",
       "meals": []
     },
     {
-      "time": "15:25",
+      "time": "14:50",
       "title": "Markt 碼頭排隊",
       "detail": "看往 Bahnhof 方向。",
       "meals": []
     },
     {
-      "time": "15:45",
+      "time": "15:15",
       "title": "渡船往車站",
-      "detail": "約 15:52 靠站側碼頭，找往 Bad Ischl 月台。錯過可搭 17:15 船接 17:32 火車，17:52 抵 Bad Ischl，再查續車。",
+      "detail": "約 15:22 靠站側碼頭，找往 Bad Ischl 月台，等 16:07。錯過船先查 15:45，若接不上就重查火車及 150。晚班可查 17:15 船接 17:32 火車。",
       "meals": []
     },
     {
@@ -2301,25 +2319,25 @@ export const HOURLY = {
     {
       "time": "09:15",
       "title": "要塞觀景",
-      "detail": "10:45 開始排下山纜車，票種要含纜車。11:15 尚未下山就省略墓園。",
+      "detail": "10:20 開始排下山纜車，票種要含纜車。10:45 尚未下山就省略墓園。",
+      "meals": []
+    },
+    {
+      "time": "10:45",
+      "title": "大教堂外觀，墓園選去",
+      "detail": "下站步行約 2 分看教堂外觀。若晚下山就略過墓園，直接走去買午餐。",
       "meals": []
     },
     {
       "time": "11:15",
-      "title": "大教堂與聖彼得墓園",
-      "detail": "下站步行約 2 分到教堂，再走 3 分。",
-      "meals": []
-    },
-    {
-      "time": "11:45",
       "title": "Balkan Grill Walter",
-      "detail": "走約 9 分，外帶。12:00 還沒點到就換現成簡餐，保留總站轉車時間。",
+      "detail": "走約 9 分，外帶。11:30 還沒點到就換現成簡餐，保留總站轉車時間。",
       "meals": [
         "S-R2"
       ]
     },
     {
-      "time": "12:15",
+      "time": "12:00",
       "title": "前往中央車站",
       "detail": "預留市區接駁、等車及找 F 站牌時間。12:55 前到總站，不在中途站照抄總站時刻。",
       "meals": []
@@ -2327,17 +2345,17 @@ export const HOURLY = {
     {
       "time": "13:15",
       "title": "搭 150 到 Strobl",
-      "detail": "Salzburg Hbf F → Strobl Busbahnhof A 14:26，留 10 分找 546。",
+      "detail": "Salzburg Hbf F → Strobl Busbahnhof A 14:26，留 30 分找 546。",
       "meals": []
     },
     {
-      "time": "14:36",
+      "time": "14:56",
       "title": "546 往 St. Wolfgang i.S. Markt",
-      "detail": "14:46 抵達，錯過搭 14:56 → 15:06。",
+      "detail": "15:06 抵達。錯過查 15:36 → 15:46，縮短散步，仍搭 17:15 回程。再晚就留在 Strobl。",
       "meals": []
     },
     {
-      "time": "15:00",
+      "time": "15:20",
       "title": "聖沃夫岡湖畔彈性散步",
       "detail": "Markt 走約 7 分至白馬飯店，再走 3 分到朝聖教堂，不排登山車。",
       "meals": []
@@ -2377,9 +2395,9 @@ export const HOURLY = {
   ],
   "2027-05-13": [
     {
-      "time": "07:55",
+      "time": "07:45",
       "title": "退房",
-      "detail": "無電梯，兩人搬箱、退房抓 15 分。08:10 離店，走到總站留 20 分，再找車廂。",
+      "detail": "無電梯，兩人搬箱、退房抓 15 分。08:00 離店，走到總站留 20 分，再找車廂。",
       "meals": []
     },
     {
@@ -2415,7 +2433,7 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "13:00",
+      "time": "13:10",
       "title": "前往藝術史博物館",
       "detail": "從 B&B 搭車約 24 分，若寄在總站就直接從站內出發。留出寄衣、安檢和驗票時間。",
       "meals": []
@@ -2423,7 +2441,7 @@ export const HOURLY = {
     {
       "time": "14:00",
       "title": "Kunsthistorisches Museum",
-      "detail": "只選重點展廳。15:45 往出口，先領寄物再離館。",
+      "detail": "入館時間可順延，若遇排隊就縮短參觀。只選重點展廳。15:45 往出口，先領寄物再離館。",
       "meals": []
     },
     {
@@ -2455,39 +2473,39 @@ export const HOURLY = {
   ],
   "2027-05-14": [
     {
-      "time": "06:30",
+      "time": "06:00",
       "title": "查車及出發準備",
-      "detail": "火車待確認。前晚查到 Melk 09:15–09:25 的方案，第一班車發車前至少 40 分離店，必要時早於 06:30。",
+      "detail": "火車待確認。前晚查到 Melk 08:35–08:45 的方案，第一班車發車前至少 40 分離店，必要時早於 06:00。",
+      "meals": []
+    },
+    {
+      "time": "08:35",
+      "title": "Melk 抵站目標",
+      "detail": "目標 08:35–08:45，火車待確認。走 10–15 分到入口。沒有合適車次就縮短參觀或改帶簡餐，保留報到時間。",
       "meals": []
     },
     {
       "time": "09:15",
-      "title": "Melk 抵站目標",
-      "detail": "目標 09:15–09:25，火車待確認。走 10–15 分到入口，晚到縮短參觀或午餐。",
-      "meals": []
-    },
-    {
-      "time": "10:00",
       "title": "梅爾克修道院重點參觀",
-      "detail": "只看開放中的主展區，完整參觀建議至少 2.5 小時，今天不排花園。不買無法在 11:15 前結束的導覽。",
+      "detail": "只看開放中的主展區，完整參觀建議至少 2.5 小時，今天不排花園。不買無法在 10:45 前結束的導覽。",
       "meals": []
     },
     {
-      "time": "11:15",
+      "time": "10:45",
       "title": "離開修道院",
       "detail": "大門下坡到市區餐廳留 10–15 分，找不到樓梯就走一般道路。",
       "meals": []
     },
     {
-      "time": "11:30",
+      "time": "11:05",
       "title": "Rathauskeller Melk",
-      "detail": "入座先說 12:40 必須離席。12:05 還沒上菜就問外帶，12:25 結帳。",
+      "detail": "入座先說 12:25 必須離席。11:40 還沒上菜就問外帶，12:10 結帳。",
       "meals": [
         "EX-W1"
       ]
     },
     {
-      "time": "12:40",
+      "time": "12:25",
       "title": "離開餐廳赴 Hafenspitz",
       "detail": "步行約 1 公里，原估 13 分，另留找船席時間。往 Kolomaniau 1，依票面確認。",
       "meals": []
@@ -2511,7 +2529,7 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "15:55",
+      "time": "15:40",
       "title": "離開藍塔往 Parkplatz P2",
       "detail": "走約 7 分，晚靠岸只看外觀，不爬城堡。",
       "meals": []
@@ -2557,9 +2575,9 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "10:10",
-      "title": "安檢與出境目標",
-      "detail": "交運完成就往安檢，手提退稅品依安檢後 DEV 指示辦理，驗證與領款分開。若時間不足先登機。",
+      "time": "10:25",
+      "title": "最晚進安檢",
+      "detail": "這是最晚目標，交運完立即往安檢。10:05 前能進安檢才多留 20 分辦手提品 DEV，否則放棄該筆退稅，直接出境赴登機門。",
       "meals": []
     },
     {
@@ -2605,7 +2623,7 @@ export const HOURLY_ALTERNATE = [
     "meals": []
   },
   {
-    "time": "10:00",
+    "time": "10:30",
     "title": "Haus der Natur",
     "detail": "依開放時間參觀。",
     "meals": []
@@ -2641,7 +2659,7 @@ export const ALTERNATE_SALZBURG_BLOCKS = [
 
 export const HOURLY_KARLOVY_VARY = [
   {
-    "time": "07:30",
+    "time": "07:15",
     "title": "離店",
     "detail": "I. P. Pavlova 搭 C 線三站到 Florenc，約 14 分，先查施工。",
     "meals": []
@@ -2680,7 +2698,7 @@ export const HOURLY_KARLOVY_VARY = [
 
 export const KARLOVY_VARY_BLOCKS = [
   {
-    "text": "07:30 離店，08:30 去、16:30 回都須核票。取消市區晚餐訂位。",
+    "text": "07:15 離店，08:30 去、16:30 回都須核票。取消市區晚餐訂位。",
     "sources": []
   }
 ];
@@ -2688,9 +2706,9 @@ export const KARLOVY_VARY_BLOCKS = [
 const kv = {
   "title": "卡羅維瓦利溫泉小鎮",
   "summary": [
-    "07:30",
+    "07:15",
     "Florenc ↔ Karlovy Vary",
-    "07:30 離店，08:30 去、16:30 回都須核票。取消市區晚餐訂位。",
+    "07:15 離店，08:30 去、16:30 回都須核票。取消市區晚餐訂位。",
     "往返巴士待確認"
   ]
 };

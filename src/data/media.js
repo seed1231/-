@@ -257,7 +257,7 @@ export const LANDMARKS = {
     country: '德國',
     en: 'Königssee',
     coords: '47.5892° N, 12.9890° E',
-    note: "5/10 搭 840 直達國王湖，11:30 排回船，實際船班待確認。13:10 回站，轉往鹽礦。",
+    note: "5/10 搭 840 直達國王湖，11:00 排回船，實際船班待確認。13:10 回站，轉往鹽礦。",
   },
   哈修塔特: {
     photoIndex: 0,
@@ -265,7 +265,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Hallstatt',
     coords: '47.56° N, 13.65° E',
-    note: "經 Bad Ischl 進村，湖岸散步，15:45 從 Markt 搭回船。",
+    note: "經 Bad Ischl 進村，湖岸散步，15:15 從 Markt 搭回船。",
   },
   瓦豪河谷: {
     photoIndex: 7,
@@ -345,7 +345,7 @@ export const LANDMARKS = {
     country: '捷克',
     en: 'Letná Park Bridges',
     coords: '50.0942° N, 14.4158° E',
-    note: "5/3 17:25 前完成入住才安排 18:10 去萊特納公園，晚餐 19:15。",
+    note: "5/7 市區版 16:05 萊特納公園選去，16:50 回市區赴晚餐。",
   },
   布拉格城堡: {
     photoIndex: 17,
@@ -407,7 +407,7 @@ export const DAILY_LANDMARKS = {
   5: '塞切尼溫泉',
   6: '漁人堡',
   7: '布達佩斯',
-  8: '萊特納公園',
+  8: '布拉格',
   9: '布拉格',
   10: '布拉格城堡',
   11: '老城廣場',

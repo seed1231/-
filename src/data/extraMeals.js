@@ -6,7 +6,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/bitzinger_vienna.jpg",
     "url": "https://bitzinger.wien/de/wuerstelstand",
     "when": "4/28 17:30 · 約 €8–12（NT$280–420）",
-    "info": "認 Albertina 店，官網列每日營業至凌晨。17:30 可，現場排隊。19:00 前離開。",
+    "info": "認 Albertina 店，官網列每日營業至凌晨。17:30 可，現場排隊。18:45 前離開。",
     "dishes": [
       {
         "name": "Käsekrainer（維也納爆汁起司烤香腸）",
@@ -30,8 +30,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/bp_langos_dish.jpg",
     "venuePhoto": "./images/food/bp_langos.jpg",
     "url": "https://piaconline.hu/en/opening-hours/",
-    "when": "4/29 14:00 · 約 3,500–5,500 HUF（NT$320–500）",
-    "info": "中央市場週四到 18，二樓各攤自行收攤。14:00 到優先吃飯，不保證每攤開到閉市。",
+    "when": "4/29 14:15 · 約 3,500–5,500 HUF（NT$320–500）",
+    "info": "中央市場週四到 18，二樓各攤自行收攤。14:15 到優先吃飯，不保證每攤開到閉市。",
     "dishes": [
       {
         "name": "Sajtos-tejfölös Lángos（起司酸奶蒜香炸餅）",
@@ -80,8 +80,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/ket_szerecsen_dish.jpg",
     "venuePhoto": "./images/venues/ket_szerecsen.jpg",
     "url": "https://www.ketszerecsen.hu/",
-    "when": "5/1 17:15 · 約 9,500–12,500 HUF（NT$880–1,160）",
-    "info": "一般週末 09–23:30。勞動節另確認，17:15 先訂。若訂 20:00 船，18:40 前結帳，19:30 前抵票面碼頭。",
+    "when": "5/1 16:50 · 約 9,500–12,500 HUF（NT$880–1,160）",
+    "info": "一般週末 09–23:30。勞動節另確認，16:50 先訂。若訂 20:00 船，18:15 結帳，18:30 離席，19:30 前抵票面碼頭。",
     "dishes": [
       {
         "name": "Pan-seared Duck Breast（季節嫩煎粉紅鴨胸）",
@@ -255,8 +255,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/melk_apricot.jpg",
     "venuePhoto": "./images/venues/melk_rathauskeller.jpg",
     "url": "https://rs-gastro.at/rathauskeller-kontakt/",
-    "when": "5/14 11:30 · 約 €16–22（NT$560–770）",
-    "info": "Melk 店每日 09–23，廚房 11–21。11:30 吃，12:05 未上菜就問外帶，12:40 前離開，先認 Hafenspitz 碼頭。",
+    "when": "5/14 11:05 · 約 €16–22（NT$560–770）",
+    "info": "Melk 店每日 09–23，廚房 11–21。11:05 吃，11:40 未上菜就問外帶，12:25 前離開，先認 Hafenspitz 碼頭。",
     "dishes": [
       {
         "name": "Wachauer Marillenknödel（瓦豪手作杏桃餃）",
