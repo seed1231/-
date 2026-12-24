@@ -31,7 +31,7 @@ function DayMargins({ plan }) {
         <strong>{risk ? risk.label + (risk.missed ? ' 可能錯過' : ' 可能延後') : '試算最少剩 ' + Math.min(...rows.map(r => r.spare - r.extra - r.carry)) + ' 分'}</strong>
       </summary>
       <p><b>先做這件事</b>　{decisions[plan]}</p>
-      {plan === 20 && <p><strong>人工櫃檯備案</strong>　09:30 開始交運，含排隊與延誤估 10:25 才能進安檢，比目標晚 15 分。下方主線只適用於符合自助託運資格者。</p>}
+      {plan === 20 && <p><strong>僅人工託運</strong>　假設開櫃後基本候位 10 分。若不能提前排隊、基本候位達 25 分，連續兩次各延誤 20 分就沒有餘裕。快速安檢可能另收費，未計入試算。</p>}
       <label>模擬情境
         <select value={scenario} onChange={e => select(e.target.value)}>
           <option value="all">連續誤點、候餐與轉乘</option>

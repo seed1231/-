@@ -58,7 +58,7 @@ export const CHECKLIST_GROUPS = [
     items: [
       { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（以大眾運輸為主）；選國王湖方案跨境德國務必帶護照正本！' },
       { id: 'prep-noodles', label: '5 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋摺疊碗＋10 包純粉包袋麵', hint: 'V1 smartments 房內有廚房，其餘多無熱水壺；2 人 5 晚共 10 包袋麵最省行李空間，選無肉無奶製品，或到當地再買。' },
-      { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 梅爾克修道院與 DDSG 至 Krems/Stein 船票＆5/9 領薩爾茲堡免費交通卡', hint: '5/15 05:35 退房、05:55 離店，機場車次待確認，最晚 07:50 到。' },
+      { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 梅爾克修道院與 DDSG 至 Krems/Stein 船票＆5/9 領薩爾茲堡免費交通卡', hint: '5/15 05:35 退房、05:55 離店，機場車次待確認，07:50 前到 T3，08:50 候位，09:30 人工託運。' },
     ],
   },
 ];

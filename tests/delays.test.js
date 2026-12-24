@@ -71,11 +71,15 @@ test('all planned goals, including flexible stops, absorb consecutive 20-minute 
   }
 });
 
-test('waiting for the manual counter instead of self bag drop puts the gate goal at risk', () => {
-  const [drop, gate] = timeMargins(20).slice(-2);
-  const manual = simulateWindows([{...drop,from:'09:30',spare:drop.spare-30}, gate]);
-  assert.equal(manual[1].finish,'11:30');
-  assert.equal(manual[1].late,0);
+test('manual check-in starts only at 09:30 and keeps two independent queue delays', () => {
+  const gate = simulateDay(20).at(-1);
+  assert.equal(gate.from,'09:30');
+  assert.equal(gate.extra,40);
+  assert.equal(gate.finish,'11:15');
+  assert.equal(gate.spare-gate.extra,15);
+  const [back] = simulateWindows([{...gate,duration:gate.duration+15,spare:gate.spare-15}]);
+  assert.equal(back.finish,'11:30');
+  assert.equal(back.spare-back.extra,0);
 });
 
 test('Vienna includes four consecutive daytime delays and another transfer before dinner', () => {
