@@ -35,7 +35,7 @@ const PILLARS = [
     en: 'PUBLIC TRANSIT',
     title: "大眾運輸與步行",
     metric: '火車・地鐵・跨境公車・遊船・纜車',
-    desc: "以大眾運輸與步行為主，機場、跨境巴士及船班另留緩衝。佩特任山纜車未開就改走小城。",
+    desc: "以大眾運輸與步行為主，機場、跨境巴士及船班另留緩衝。佩特任山纜車已復駛，遇維修改搭電車。",
     Icon: Train,
     actionLabel: "查看逐段動線與 Google 地圖",
     target: 'map',

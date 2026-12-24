@@ -233,7 +233,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Salzburg',
     coords: '47.80° N, 13.05° E',
-    note: "搭要塞纜車俯瞰老城，下午從總站搭 150 轉 546，回程待確認。",
+    note: "搭要塞纜車俯瞰老城，13:15 搭 150 轉 546，17:15 從 Markt 回程。",
   },
   庫倫洛夫: {
     photoIndex: 6,
@@ -257,7 +257,7 @@ export const LANDMARKS = {
     country: '德國',
     en: 'Königssee',
     coords: '47.5892° N, 12.9890° E',
-    note: "5/10 搭 840 直達國王湖，回船待確認。13:10 回站，轉往鹽礦。",
+    note: "5/10 搭 840 直達國王湖，11:30 排回船，實際船班待確認。13:10 回站，轉往鹽礦。",
   },
   哈修塔特: {
     photoIndex: 0,
@@ -508,7 +508,7 @@ export const CHAPTERS = [
     startIndex: 14,
     endIndex: 17,
     photo: './images/hallstatt.webp',
-    summary: '完美閃過 5/6 升天節連假！週一～週三純平日輕鬆走訪德國國王湖、哈修塔特湖岸與聖沃夫岡，糧食街商店全開！',
+    summary: '平日走訪國王湖、哈修塔特與聖沃夫岡。前晚確認湖上天氣、船班及轉車。',
   },
   {
     code: '06',

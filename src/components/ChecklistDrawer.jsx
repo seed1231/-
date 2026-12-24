@@ -37,8 +37,10 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 3 · 出發前 2–4 週預訂場次、餐廳、旅拍與巴士',
     items: [
+      { id: 'lake-return', label: '5/10 帶護照、簡餐，11:30 排回船', hint: '13:10 回站，搭 13:26 的 840，備班 13:56。' },
+      { id: 'lake-cash', label: '哈修塔特備歐元現金，聖沃夫岡確認住宿交通票', hint: '渡船只收現金。546 回程 17:15 從 Markt 上車。' },
       { id: 'ticket-saltmine', label: '5/10 鹽礦 15:00 門票＆4/30 布達佩斯歌劇院 16:30 導覽票', hint: '場次待確認，鹽礦需 14:45 報到。選雨備時先查退改。' },
-      { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK RegioJet 巴士座位（09:00 待確認）', hint: '5/8 捷克解放日極熱門務必提前 3–4 週訂座' },
+      { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK RegioJet 巴士座位（09:00 待確認）', hint: '捷克國定假日，前晚買早餐，確認 Špičák 或 AN。' },
       { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → Linz FlixBus（09:35 待確認）＆ 轉火車赴薩爾茲堡', hint: '核對 CK 上車站，選 Wissensturm 步行 3 分到林茲總站，預留至少一小時轉乘。' },
       {
         id: 'book-restaurants',

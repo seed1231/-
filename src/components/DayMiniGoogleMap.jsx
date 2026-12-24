@@ -69,7 +69,8 @@ function shortRouteTag(hint = '', mode = 'walk') {
   const t = String(hint);
   if (/待確認/.test(t)) return '待確認';
   if (/大眾運輸/.test(t)) return t.split('／')[0].replace('大眾運輸約 ', '搭車 ');
-  if (/840/.test(t)) return '840 公車';
+  const bus = t.match(/^(840|546|150)/);
+  if (bus) return bus[1] + ' 公車';
   if (/纜車/.test(t)) return '纜車';
   const minMatch = t.match(/(\d+(?:–\d+)?\s*(?:分|小時|h\s*\d*m?))/i);
   const dur = minMatch ? minMatch[1].replace(/\s+/g, '') : '';

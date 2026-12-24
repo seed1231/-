@@ -81,7 +81,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/ket_szerecsen.jpg",
     "url": "https://www.ketszerecsen.hu/",
     "when": "5/1 17:30 · 約 9,500–12,500 HUF（NT$880–1,160）",
-    "info": "一般週末 09–23:30。勞動節另確認，17:30 先訂。晚餐結束後依船票認碼頭。",
+    "info": "一般週末 09–23:30。勞動節另確認，17:30 先訂。若訂 20:00 船，18:40 前結帳，19:30 前抵票面碼頭。",
     "dishes": [
       {
         "name": "Pan-seared Duck Breast（季節嫩煎粉紅鴨胸）",
@@ -131,7 +131,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/baerenwirt.jpg",
     "url": "https://felleis-knittelfelder.at/baerenwirt/",
     "when": "5/10 18:45 · 約 €17–24（NT$595–840）",
-    "info": "官網每日，熱食 11:30–14、17:30–21:30。配合 840，建議 18:45。",
+    "info": "官網每日，熱食 11:30–14、17:30–21:30。搭 17:22 的 840 可約 18:45，改搭 18:22 先延後訂位。",
     "dishes": [
       {
         "name": "Steirisches Backhendl（史泰爾黃金酥炸嫩雞）",
@@ -156,7 +156,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/zwettlers.jpg",
     "url": "https://www.zwettlers.com/zh-hans/%E8%81%94%E7%B3%BB%E6%88%91%E4%BB%AC/",
     "when": "要塞日 19:30 · 約 €18–25（NT$630–875）",
-    "info": "19:30 預約可取消時段，班車晚到先問廚房。",
+    "info": "17:15 從 Markt 回程，19:30 預約可取消時段。若改搭 18:11 的 150，先延後晚餐。",
     "dishes": [
       {
         "name": "Zwiebelrostbraten（焦糖洋蔥嫩烤牛排）",

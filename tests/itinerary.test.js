@@ -76,3 +76,23 @@ test('each photo tip is attached to a real slot in the relevant plan', () => {
   }
   assert.equal(getSlotPhotoGuide('2027-05-07','09:30',{ isKarlovyVary:true }), null);
 });
+
+test('lake connections, meal cutoffs and Melk arrival agree across views', () => {
+  const lake = resolveDay(15);
+  assert.ok(!lake.meals.includes('K-R1'));
+  assert.ok(!lake.schedule.flatMap(s => s.meals).includes('K-R1'));
+  assert.match(lake.schedule.find(s => s.time === '11:30').title, /排/);
+  assert.ok(TICKETS[15].some(t => t[2].includes('Fahrplan_Sommer')));
+  for (const [i, time, edge] of [
+    [15,'11:30','st-bartholomae->lake-pier-back'],
+    [17,'14:36','strobl->st-wolfgang'], [17,'17:15','troop->strobl-back'],
+    [17,'17:45','strobl-back->s-back'], [19,'09:15','wien-hbf->melk']
+  ]) {
+    const day = resolveDay(i);
+    assert.ok(day.schedule.some(s => s.time === time), time);
+    assert.ok(day.summary.join(' ').includes(time), time);
+    assert.ok(LEG_TRANSIT_LABELS[edge]?.includes(time), edge);
+  }
+  assert.ok(TICKETS[17].some(t => t[2].endsWith('/546.pdf')));
+  assert.match(resolveDay(19).schedule.find(s => s.time === '16:15').detail,/待確認/);
+});

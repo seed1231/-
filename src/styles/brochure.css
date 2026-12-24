@@ -1177,3 +1177,13 @@
     border-color: #ccc;
   }
 }
+
+.brochure-backup {
+  margin: 0 0 1rem;
+  padding: .75rem 1rem;
+  border-inline-start: 3px solid #ad7837;
+  background: #fbf6ec;
+  color: #594124;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}

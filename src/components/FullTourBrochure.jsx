@@ -77,9 +77,9 @@ const TRANSIT_PASS_CARDS = [
   { city: '奧地利城際＆機場', pass: 'ÖBB App（Railjet 早鳥＋瓦豪區域火車與 DDSG 順流遊船）' },
   { city: '維也納市區', pass: 'WienMobil 比較 7 日票與短期票，機場段另計' },
   { city: '布達佩斯市區', pass: 'BudapestGO 72 小時票，5/2 中午查效期並補票' },
-  { city: '薩爾茲堡', pass: '住宿卡適用範圍先查，840 德國段與船票另付' },
+  { city: '薩爾茲堡', pass: '住宿票含 150 至 Bad Ischl 及 546 至聖沃夫岡，840 德國段與船票另付' },
   { city: '布拉格→CK→薩爾茲堡', pass: '5/8 RegioJet 與 5/9 FlixBus 待確認，Linz 轉乘至少留一小時' },
-  { city: '布拉格市區', pass: 'PID 72 小時票，5/6 下午補票，纜車營運與票種待確認' },
+  { city: '布拉格市區', pass: 'PID 72 小時票，5/6 下午補票，佩特任纜車已復駛，可用有效 24／72 小時票' },
 ];
 
 export function FullTourBrochure({
@@ -447,6 +447,9 @@ export function FullTourBrochure({
                 </header>
 
                 <TicketLinks day={d} />
+                {d.blocks.map((block, i) => (
+                  <p key={i} className="brochure-backup">{block.text}</p>
+                ))}
                 {/* Two-Column Visual + Hourly Highlights */}
                 <div className="brochure-day-body">
                   <figure className="brochure-day-photo">
