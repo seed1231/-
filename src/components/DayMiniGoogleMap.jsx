@@ -516,6 +516,13 @@ export function DayMiniGoogleMap({
     };
   }, [viewport, containerW, places, stepIdx]);
 
+  const mapHead = useRef(null);
+  const revealMap = () => {
+    if (window.matchMedia('(max-width: 960px)').matches) {
+      mapHead.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  };
+
   const currentPlace = places[stepIdx] || places[0];
   const prevPlace = stepIdx > 0 ? places[stepIdx - 1] : null;
   const legHint = prevPlace ? getLegTransitHint(prevPlace.id, currentPlace.id) : null;
@@ -572,7 +579,7 @@ export function DayMiniGoogleMap({
       </div>
 
       {/* Mode Tabs: Full-Day Real Google Map vs Official Google Maps Live Route Embed */}
-      <div className="rmap-mode-tabs" role="tablist" aria-label="切換地圖顯示方式">
+      <div ref={mapHead} className="rmap-mode-tabs" role="tablist" aria-label="切換地圖顯示方式">
         <button
           type="button"
           role="tab"
@@ -767,7 +774,7 @@ export function DayMiniGoogleMap({
                 onClick={handleFitAll}
               >
                 <Compass size={13} weight="bold" aria-hidden="true" />
-                <span>看今日全程</span>
+                <span>全程</span>
               </button>
 
               {cityCoreCluster && (
@@ -777,7 +784,7 @@ export function DayMiniGoogleMap({
                   onClick={handleFitCore}
                 >
                   <Crosshair size={13} weight="bold" aria-hidden="true" />
-                  <span>放大市區街景（{cityCoreCluster.length}站）</span>
+                  <span>市區 {cityCoreCluster.length} 站</span>
                 </button>
               )}
 
@@ -901,6 +908,7 @@ export function DayMiniGoogleMap({
                   type="button"
                   className={`rmap-stop-chip ${isSelected ? 'is-active' : ''}`}
                   onClick={() => {
+                    revealMap();
                     if (mapMode === 'overview') {
                       handleFocusStop(idx);
                     } else {
@@ -921,6 +929,7 @@ export function DayMiniGoogleMap({
                     style={{ '--leg-color': nextTransit.color }}
                     title={`點擊直接用 Google Maps 看此段路線：${nextHint}`}
                     onClick={() => {
+                      revealMap();
                       onStepChange?.(idx + 1, 'route');
                       setMapMode('directions');
                     }}

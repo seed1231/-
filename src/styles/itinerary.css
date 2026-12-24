@@ -1626,7 +1626,7 @@
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 960px) {
   .date-bar-intro {
     padding: 10px 0 4px;
   }
@@ -2188,7 +2188,7 @@
   box-shadow: 0 12px 28px rgba(16, 46, 40, 0.4);
 }
 
-@media (max-width: 820px) {
+@media (max-width: 960px) {
   .m3-back-top-fab {
     right: 12px;
     bottom: calc(68px + env(safe-area-inset-bottom, 0px));

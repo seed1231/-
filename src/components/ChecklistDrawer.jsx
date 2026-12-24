@@ -1,6 +1,7 @@
+import { useModalDialog } from '../hooks/useModalDialog';
 import { DAYS } from '../data/tripData';
 import { TicketLinks } from './TicketLinks';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -71,14 +72,7 @@ export function ChecklistDrawer({
 }) {
   const [drawerTab, setDrawerTab] = useState('bookings');
 
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [isOpen, onClose]);
+  const dialogRef = useModalDialog(isOpen);
 
   if (!isOpen) return null;
 
@@ -90,7 +84,7 @@ export function ChecklistDrawer({
   const packPct = packingState?.stats?.pct || 0;
 
   return (
-    <div
+    <dialog ref={dialogRef} onCancel={onClose}
       className="drawer-backdrop"
       role="dialog"
       aria-modal="true"
@@ -324,6 +318,6 @@ export function ChecklistDrawer({
           </>
         )}
       </aside>
-    </div>
+    </dialog>
   );
 }

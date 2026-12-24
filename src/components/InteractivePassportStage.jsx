@@ -200,7 +200,7 @@ const TILE_PROVIDERS = {
  */
 export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reducedMotion, tripState }) {
   const [activeStopIdx, setActiveStopIdx] = useState(0);
-  const [autoCruise, setAutoCruise] = useState(!reducedMotion);
+  const [autoCruise, setAutoCruise] = useState(() => !reducedMotion && !window.matchMedia('(max-width: 960px)').matches);
   const [stampedCode, setStampedCode] = useState(null);
   const [mapLayer, setMapLayer] = useState('road'); // 'road' | 'satellite'
 
@@ -317,6 +317,7 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
       fadeAnimation: false,
       preferCanvas: true,
       scrollWheelZoom: false,
+      dragging: !window.matchMedia('(pointer: coarse)').matches,
     });
 
     routeLayerRef.current = L.layerGroup().addTo(map);

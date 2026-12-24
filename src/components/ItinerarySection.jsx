@@ -79,7 +79,10 @@ export function ItinerarySection({
     : !preferredPanel || preferredPanel === 'map' ? 'route' : preferredPanel;
 
   useLayoutEffect(() => {
-    if (compact) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (compact) {
+      window.history.replaceState({ ...window.history.state, panel: activePanel }, '');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }, [compact, activePanel, dayIndex]);
 
   useLayoutEffect(() => {
@@ -652,7 +655,14 @@ export function ItinerarySection({
                     <Compass size={15} weight="regular" aria-hidden="true" />
                     <span>在 Google 地圖查看 {atlasCity}</span>
                   </button>
-                  <a href="#credits" className="credit-mini-link">
+                  <a href="#credits" className="credit-mini-link" onClick={e => {
+                    e.preventDefault();
+                    const credits = document.querySelector('#credits details');
+                    if (credits) {
+                      credits.open = true;
+                      credits.scrollIntoView({ block: 'start' });
+                    }
+                  }}>
                     圖片來源
                   </a>
                 </div>

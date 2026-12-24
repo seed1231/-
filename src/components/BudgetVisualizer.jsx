@@ -618,7 +618,7 @@ export function BudgetVisualizer({ reducedMotion }) {
   const ledgerRef = useRef(null);
   const handleToggleSelect = (id) => {
     setHoveredId(null);
-    if (window.matchMedia('(max-width: 820px)').matches) {
+    if (window.matchMedia('(max-width: 960px)').matches) {
       ledgerRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
     setSelectedCat((prev) => (prev === id ? 'all' : id));

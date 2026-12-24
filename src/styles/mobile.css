@@ -1,6 +1,6 @@
 .mobile-full-date, .photo-fold > summary { display: none; }
 
-@media screen and (max-width: 820px) {
+@media screen and (max-width: 960px) {
   html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .site-header .hdr-tool-btn, .day-stepper-btn, .gmap-step-btn,
   .gmap-foot-btn, .schematic-fullday-btn, .city-filter-bar button,
@@ -65,7 +65,7 @@
   .hourly-time::after {
     content: '';
     position: absolute;
-    right: -9px;
+    right: -8px;
     top: .55em;
     width: 6px;
     height: 6px;
@@ -127,7 +127,7 @@
     text-wrap: balance;
   }
   .gmap-cat-pill:disabled { opacity: .4; }
-  .gmap-split { scroll-margin-top: var(--header-h); }
+
   .gmap-canvas-shell { height: clamp(235px,35svh,375px); }
   .gmap-stepper { justify-content: space-between; }
   .gmap-dock-top .gmap-stepper { width: 100%; }
@@ -139,7 +139,7 @@
   .mobile-date { gap: 2px; }
   .mobile-panels button { font-size: 14px; gap: 3px; }
 }
-@media screen and (max-width: 820px) {
+@media screen and (max-width: 960px) {
   .mobile-date label {
     position: relative;
     display: grid;
@@ -187,10 +187,10 @@
     padding: 0;
   }
   .budget-analysis-shell .filter-chip { padding: 5px 2px; white-space: normal; min-height: 44px; font-size: 13px; }
-  .budget-ledger-section { scroll-margin-top: calc(var(--header-h) + 10px); }
+
   .budget-party-toggle button { min-height: 44px; }
 }
-@media screen and (max-width: 820px) {
+@media screen and (max-width: 960px) {
   .budget-analysis-shell .sp-en-kicker { display: none; }
   .budget-analysis-shell .budget-viz-card { padding: 16px 12px; }
   .budget-viz-head { gap: 12px; margin-bottom: 8px; }
@@ -209,7 +209,7 @@
   .blr-main small, .blr-amt small { font-size: 13px; }
   .budget-cat-total { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
   .budget-cat-foot, .boc-top { flex-wrap: wrap; gap: 6px; }
-  .michelin-panel, .meals-panel { scroll-margin-top: var(--header-h); }
+
   .food-cities {
     position: sticky;
     z-index: 12;
@@ -241,7 +241,6 @@
   .dossier-header .section-sub { font-size: 14px; line-height: 1.55; }
 }
 
-html:has(.cmd-backdrop[open]) { overflow: hidden; }
 dialog.cmd-backdrop { margin: 0; border: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
 .cmd-backdrop::backdrop { background: transparent; }
 .cmd-modal > :not(.cmd-results) { flex-shrink: 0; }
@@ -256,7 +255,7 @@ dialog.cmd-backdrop { margin: 0; border: 0; width: 100%; height: 100%; max-width
 .cmd-results .cmd-result-item { flex-shrink: 0; }
 .cmd-item-ico:is(.is-ticket,.is-budget,.is-other) { background: var(--pine); }
 
-@media screen and (max-width: 820px) {
+@media screen and (max-width: 960px) {
   .pocket-cover {
     padding: calc(var(--header-h) + clamp(34px, 8svh, 84px)) 0 20px;
     color: white;
@@ -291,7 +290,7 @@ dialog.cmd-backdrop { margin: 0; border: 0; width: 100%; height: 100%; max-width
   .master-header .section-sub { font-size: 14px; }
   .master-header .master-tabs { width: 100%; gap: 5px; flex-wrap: nowrap; }
   .master-tabs .dossier-tab { flex: 1; padding: 0 4px; min-height: 44px; font-size: 14px; justify-content: center; }
-  dialog.cmd-backdrop { padding: 0; top: var(--search-top,0px); bottom: auto; height: var(--search-height,100dvh); }
+  dialog.cmd-backdrop { padding: 0; top: var(--dialog-top,0px); bottom: auto; height: var(--dialog-height,100dvh); }
   .cmd-backdrop .cmd-modal {
     height: 100%; max-height: none; width: 100%; border-radius: 0; border: 0; animation: none;
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
@@ -319,7 +318,7 @@ dialog.cmd-backdrop { margin: 0; border: 0; width: 100%; height: 100%; max-width
 .cmd-clear, .cmd-filters button, .cmd-empty button, .pocket-tools button { background: transparent; }
 .cmd-empty button { color: var(--pine); text-decoration: underline; min-height: 44px; }
 .cmd-filters button[aria-pressed=true] { background: var(--sage-soft); }
-@media screen and (max-width: 820px) {
+@media screen and (max-width: 960px) {
   .pocket-cover { text-shadow: 0 1px 5px #0b221dc9; }
   .pocket-cover .pocket-search { text-shadow: none; }
   .pocket-home button:active { opacity: .78; }
@@ -334,10 +333,135 @@ dialog.cmd-backdrop { margin: 0; border: 0; width: 100%; height: 100%; max-width
 
 }
 
-@media screen and (max-width: 820px) and (max-height: 710px) {
+@media screen and (max-width: 960px) and (max-height: 710px) {
   .pocket-cover { padding-block: calc(var(--header-h) + 21px) 14px; }
   .pocket-search { margin-top: 12px; min-height: 46px; }
   .pocket-tools { padding: 8px 0; }
   .pocket-day h2 { font-size: 19px; margin-top: 7px; }
   .pocket-day > div { margin-top: 10px; }
+}
+
+/* Keep modal scrolling inside the active surface. */
+html:has(dialog[open]) { overflow: hidden; }
+dialog.drawer-backdrop, dialog.lightbox-backdrop {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
+}
+dialog.drawer-backdrop { padding: 0; }
+dialog::backdrop { background: transparent; }
+.drawer-body { min-height: 0; overscroll-behavior: contain; }
+.lightbox-figure { touch-action: pan-y pinch-zoom; }
+
+@media screen and (max-width: 960px) {
+  .shell {
+    max-width: calc(100% - 2 * max(16px, env(safe-area-inset-left), env(safe-area-inset-right)));
+  }
+  .mobile-tab-bar { padding-inline: max(4px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-right)); }
+  .mobile-tab-item { font-size: 12px; }
+  .mobile-tab-item.is-active { background: #345148; }
+  .site-header .hdr-tool-btn, .mobile-tab-item, .mobile-panels button { cursor: pointer; }
+  :is(.inline-ext-link, .copy-address-btn, .ledger-jump-btn, .pass-jump-btn, .terrain-mini-btn,
+    .tsh-step-btn, .tsh-go-btn, .terrain-launch-btn, .sp-pillar-link, .footer-brand,
+    .footer-credits, .brochure-mini-btn, .bslot-pin-btn, .atlas-fly-btn, .credit-mini-link,
+    .planner-summary, .rmap-ctrl-pill, .rmap-leg-chip, .day-fullday-btn, .memo-tpl-btn,
+    .drawer-mode-tab, .drawer-reset-btn, .drawer-open-full-btn, .drawer-group summary,
+    .trip-tickets summary, .gmap-float-layers button, .lightbox-nav, .lightbox-close) {
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+  }
+  .drawer-group summary, .trip-tickets summary { padding-block: 10px; }
+  .drawer-head .cmd-close-btn, .rmap-zoom-stack .rmap-zoom-btn, .gmap-canvas-shell .gmap-zoom-stack button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  .drawer-backdrop .checklist-drawer { width: min(100%,480px); padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom); }
+  .drawer-head, .drawer-footer, .drawer-progress-wrap { padding: 10px 14px; }
+  .drawer-mode-tabs { padding: 6px 12px; }
+  .drawer-head .drawer-kicker { display: none; }
+  .drawer-body { padding-inline: 14px; }
+  .drawer-footer { flex-wrap: wrap; }
+  .drawer-head h3 { font-size: 18px; }
+  .page-shell :is(input:not([type="checkbox"]), textarea, select) { font-size: 16px; }
+  .lightbox-backdrop .lightbox-close { top: calc(10px + env(safe-area-inset-top)); right: 12px; }
+  .lightbox-backdrop .lightbox-nav { top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); transform: none; }
+  .lightbox-figure img { max-height: calc(100dvh - 196px); }
+  .lightbox-figure figcaption { overflow-y: auto; max-height: 62px; }
+
+  .terrain-preview-head, .terrain-preview-foot, .ledger-footer, .sidebar-photo-footer,
+  .souvenir-card-foot, .michelin-card-foot, .passport-holo-foot { flex-wrap: wrap; gap: 8px; }
+  .terrain-preview-head { padding: 12px; }
+  .terrain-preview-head .terrain-head-controls { width: 100%; justify-content: space-between; gap: 4px; }
+  .terrain-head-controls .terrain-mini-btn { padding-inline: 7px; }
+  .atlas-city-rail { display: none; }
+  .rmap-mode-tabs { scroll-margin-top: 90px; }
+  .rmap-stop-index .rmap-stop-name { white-space: normal; overflow-wrap: anywhere; }
+  .rmap-stop-row-wrap .rmap-leg-chip { max-width: 44%; white-space: normal; }
+  .rmap-top-controls .rmap-ctrl-pill { padding-inline: 7px; }
+  .day-gmap-card .rmap-viewport { touch-action: pan-y pinch-zoom; }
+  .gmap-float-layers button { justify-content: center; }
+
+  .hourly-content, .ledger-footer > *, .sidebar-photo-footer > * { min-width: 0; }
+  .ledger-footer .inline-ext-link, .sidebar-photo-footer a, .inline-ext-link, .credit-mini-link { white-space: normal; }
+  .credit-mini-link { display: inline-flex; align-items: center; }
+  .brochure-photo-legend { flex-wrap: wrap; overflow: visible; }
+  .brochure-photo-legend .bpl-title { flex-basis: 100%; }
+  .bmeal-dishes-inline, .bslot-meta-actions, .bml-top { flex-wrap: wrap; }
+  .bmeal-dish-pills, .bmeal-dish-pill, .bml-top strong, .bslot-inline-card { min-width: 0; overflow-wrap: anywhere; }
+  .brochure-schedule-list .bslot-pin-btn { white-space: normal; }
+  .brochure-schedule-list .bslot-content > p { font-size: 15px; line-height: 1.65; }
+  .souvenirs-panel .city-filter-bar, .packing-panel .city-filter-bar, .personal-memo-templates {
+    display: flex; flex-wrap: wrap; overflow: visible; gap: 6px;
+  }
+  .memo-tpl-btn, .packing-panel .filter-chip, .souvenirs-panel .filter-chip { flex: 1 0 auto; padding-inline: 10px; }
+  .luxury-bags-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+  .luxury-bag-card, .bag-models-list, .bag-models-list li, .souvenir-card-top { min-width: 0; overflow-wrap: anywhere; }
+  .luxury-bag-card .bag-hours-pill, .bml-diff-pill, .bml-tw-ref { white-space: normal; }
+  .luxury-bag-card .souvenir-card-top { flex-wrap: wrap; }
+}
+@media screen and (max-width: 420px) {
+  .brochure-schedule-list .bslot-inline-stack, .brochure-schedule-list .bslot-content > .slot-photo-guide {
+    margin-left: calc(-54px - .7rem);
+  }
+  .brochure-schedule-list .bslot-inline-card { max-width: 100%; }
+  .rmap-ctrl-pill svg { display: none; }
+  .rmap-top-controls { left: 5px; right: 5px; gap: 4px; }
+  .rmap-top-controls .rmap-ctrl-pill { font-size: 12px; }
+}
+@media screen and (max-width: 960px) and (max-height: 500px) {
+  .mobile-tab-bar { padding-block: 0 env(safe-area-inset-bottom); }
+  .mobile-tab-item { flex-direction: row; gap: 6px; min-height: 44px; }
+  .mobile-trip-controls .shell { display: grid; grid-template-columns: minmax(190px, 2fr) 3fr; gap: 6px; }
+  .mobile-trip-controls .mobile-panels { margin: 0; }
+  .mobile-trip-controls { padding-block: 3px; }
+  .rmap-mode-tabs { scroll-margin-top: 36px; }
+  .food-cities { padding-block: 3px; }
+  .drawer-backdrop .checklist-drawer { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  .drawer-head { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+  .drawer-body { overflow: visible; }
+  .food-cities { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .michelin-panel .food-cities button:first-child { grid-column: auto; }
+  .cmd-modal .cmd-quick-tags { grid-template-columns: repeat(6,1fr); }
+}
+.footer-credits { scroll-margin-top: 90px; }
+@media screen and (max-width: 960px) {
+  .footer-credits summary { min-height: 44px; padding-block: 10px; }
+  .tsh-body .tsh-hi { white-space: normal; }
+  .rmap-stop-chip .rmap-stop-num { flex-shrink: 0; }
+  .terrain-head-controls .terrain-mini-btn { flex: 1; justify-content: center; }
+  .drawer-backdrop[open] { overflow: hidden; height: var(--dialog-height, 100dvh); top: var(--dialog-top, 0px); bottom: auto; }
+  .mobile-tab-bar, .site-header { -webkit-tap-highlight-color: transparent; }
+  .mobile-tab-item:active { background: var(--pine); }
+  .rmap-pin-btn::before, .rmap-label-pill::before {
+    content: '';
+    position: absolute;
+    inset: -7px -4px;
+  }
+  .rmap-top-controls { justify-content: flex-start; }
 }

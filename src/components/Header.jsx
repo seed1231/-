@@ -154,7 +154,7 @@ export function Header({
         </div>
       </header>
 
-      {/* Mobile thumb-friendly bottom tab bar (visible on <= 820px) */}
+      {/* Mobile thumb-friendly bottom tab bar (visible on <= 960px) */}
       <nav className="mobile-tab-bar" aria-label="行動版頁面切換">
         {PAGES.map(({ id, hash, shortLabel, Icon }) => {
           const active = currentPage === id;

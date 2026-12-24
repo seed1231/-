@@ -99,7 +99,10 @@ export function FullTourBrochure({
       rafId = 0;
       const sections = document.querySelectorAll('.brochure-day-article');
       if (!sections.length) return;
-      const anchorY = Math.min(180, window.innerHeight * 0.24);
+      // Account for both sticky bars even while the header animates out.
+      const railH = document.getElementById('brochure-daily')?.offsetHeight || 0;
+      const headerH = document.querySelector('.site-header')?.offsetHeight || 0;
+      const anchorY = Math.max(railH + headerH + 24, 180);
       let activeIdx = 0;
       sections.forEach((el, i) => {
         const rect = el.getBoundingClientRect();
@@ -146,8 +149,9 @@ export function FullTourBrochure({
     if (!el) return;
     const railEl = document.getElementById('brochure-daily');
     const railH = railEl ? railEl.getBoundingClientRect().height : 56;
-    const mobile = window.matchMedia('(max-width: 820px)').matches;
-    const headerH = mobile ? document.querySelector('.site-header')?.offsetHeight || 0 : 0;
+    const mobile = window.matchMedia('(max-width: 960px)').matches;
+    const goingUp = el.getBoundingClientRect().top < 0;
+    const headerH = mobile && goingUp ? document.querySelector('.site-header')?.offsetHeight || 0 : 0;
     const top = window.scrollY + el.getBoundingClientRect().top - railH - headerH - 14;
     window.scrollTo({ top: Math.max(0, top), behavior: mobile ? 'instant' : 'smooth' });
   };

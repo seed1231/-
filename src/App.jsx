@@ -19,7 +19,7 @@ import { ImageLightbox } from './components/ImageLightbox';
 import { IntroPreloader } from './components/IntroPreloader';
 import { LuxuryCursor } from './components/LuxuryCursor';
 import { InteractivePassportStage } from './components/InteractivePassportStage';
-import { useTripState } from './hooks/useTripState';
+import { getInitialDayIndex, useTripState } from './hooks/useTripState';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { usePackingState } from './hooks/usePackingState';
 
@@ -51,7 +51,7 @@ export default function App() {
   const mainRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(parsePageFromHash);
   const [dossierTab, setDossierTab] = useState('stays');
-  const [focusedPlaceId, setFocusedPlaceId] = useState(null);
+
   const [showBackTop, setShowBackTop] = useState(false);
 
   // Interactive Awwwards Overlays
@@ -73,6 +73,7 @@ export default function App() {
   // Global Cmd+K / Ctrl+K Command Palette Shortcut
   useEffect(() => {
     const onKeyDown = (e) => {
+      if (document.querySelector('.drawer-backdrop[open], .lightbox-backdrop[open]')) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setSearchOpen((prev) => !prev);
@@ -154,6 +155,7 @@ export default function App() {
   }, []);
 
   const handleResetChecklist = useCallback(() => {
+    if (!window.confirm('要清除所有行前預訂勾選嗎？')) return;
     setCheckedMap({});
     try {
       window.localStorage.removeItem(CHECKLIST_STORAGE_KEY);
@@ -190,14 +192,20 @@ export default function App() {
   } = useTripState();
 
   useEffect(() => {
-    const onHashChange = () => {
+    const onHistoryChange = () => {
       const next = parsePageFromHash();
-      setDestination(prev => ({ serial: prev.serial + 1 }));
+      setSearchOpen(false);
+      setChecklistOpen(false);
+      setLightboxState(null);
+      selectDay(getInitialDayIndex(), { fromHistory: true });
+      const { panel, tab } = window.history.state || {};
+      if (next === 'dossier' && tab) setDossierTab(tab);
+      setDestination(prev => ({ serial: prev.serial + 1, panel }));
       setCurrentPage(next);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+    window.addEventListener('popstate', onHistoryChange);
+    return () => window.removeEventListener('popstate', onHistoryChange);
+  }, [selectDay]);
 
   const navigateTo = useCallback(
     (pageId, options = {}) => {
@@ -205,13 +213,13 @@ export default function App() {
       if (target === 'dossier' && options.tab) {
         setDossierTab(options.tab);
       }
-      if (target !== currentPage || options.panel || options.tab) {
+      if (target !== currentPage || options.panel || options.tab || options.placeId) {
         setDestination(prev => ({ serial: prev.serial + 1, ...options }));
       }
       setCurrentPage(target);
       const nextHash = target === 'home' ? '#/' : `#/${target}`;
       if (window.location.hash !== nextHash) {
-        window.history.pushState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`);
+        window.history.pushState({ panel: options.panel, tab: options.tab }, '', `${window.location.pathname}${window.location.search}${nextHash}`);
       }
       window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'instant' });
     },
@@ -221,8 +229,8 @@ export default function App() {
   const handleSelectChapter = useCallback(
     (startIndex, city) => {
       setSelectedCity(city);
-      selectDay(startIndex);
       navigateTo('itinerary');
+      selectDay(startIndex);
     },
     [setSelectedCity, selectDay, navigateTo]
   );
@@ -238,16 +246,15 @@ export default function App() {
 
   const handleOpenPlaceInGoogleMap = useCallback(
     (placeId) => {
-      setFocusedPlaceId(placeId);
-      navigateTo('map');
+      navigateTo('map', { placeId });
     },
     [navigateTo]
   );
 
   const handleJumpToDay = useCallback(
     (idx, panel, time) => {
-      selectDay(idx);
       navigateTo('itinerary', { panel, time });
+      selectDay(idx);
     },
     [selectDay, navigateTo]
   );
@@ -264,7 +271,11 @@ export default function App() {
       {!compact && <IntroPreloader reducedMotion={reducedMotion} />}
       <LuxuryCursor reducedMotion={reducedMotion} />
 
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" onClick={e => {
+        e.preventDefault();
+        mainRef.current.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }}>
         跳至主要內容
       </a>
 
@@ -278,7 +289,7 @@ export default function App() {
         checklistTotal={TOTAL_CHECKLIST_ITEMS}
       />
 
-      <main id="main-content" ref={mainRef} className="page-main">
+      <main tabIndex={-1} id="main-content" ref={mainRef} className="page-main">
         {currentPage === 'home' && (
           <>
             {compact ? <MobileHome dayIndex={dayIndex} getCurrentDay={getCurrentDay}
@@ -318,7 +329,7 @@ export default function App() {
         )}
 
         {currentPage === 'map' && (
-          <AtlasShowcase
+          <AtlasShowcase key={destination.serial}
             dayIndex={dayIndex}
             selectedCity={selectedCity}
             onSelectCity={(city) => {
@@ -329,7 +340,7 @@ export default function App() {
             activeBodyIndex={activeBodyIndex}
             isAltSalzburg={isAltSalzburg}
             isKarlovyVary={isKarlovyVary}
-            focusedPlaceId={focusedPlaceId}
+            focusedPlaceId={destination.placeId}
             getCurrentDay={getCurrentDay}
             onSelectDay={(idx) => selectDay(idx)}
             onAnnounce={announce}
@@ -368,7 +379,10 @@ export default function App() {
         {currentPage === 'dossier' && (
           <DossierSection key={destination.serial} targetId={destination.targetId}
             activeTab={dossierTab}
-            onTabChange={setDossierTab}
+            onTabChange={tab => {
+              setDossierTab(tab);
+              window.history.replaceState({ ...window.history.state, tab }, '');
+            }}
             onJumpToDay={handleJumpToDay}
             onOpenPlaceInGoogleMap={handleOpenPlaceInGoogleMap}
             packingState={packingState}
@@ -377,7 +391,7 @@ export default function App() {
         )}
       </main>
 
-      <Footer />
+      <Footer onHome={() => navigateTo('home')} />
 
       {showBackTop && (
         <button

@@ -55,6 +55,7 @@ export function AtlasShowcase({
               getCurrentDay={getCurrentDay}
               onSelectDay={onSelectDay}
               onSelectCity={handleManualCity}
+              onFocusCity={onSelectCity}
               onAnnounce={onAnnounce}
             />
           </div>

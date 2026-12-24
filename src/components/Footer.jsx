@@ -1,12 +1,12 @@
 import { ArrowUp, Compass } from '@phosphor-icons/react';
 import { PHOTOS } from '../data/media';
 
-export function Footer() {
+export function Footer({ onHome }) {
   return (
     <footer id="credits" className="site-footer">
       <div className="shell footer-inner">
         <div className="footer-brand-col">
-          <a href="#top" className="footer-brand">
+          <a href="#/" onClick={e => { e.preventDefault(); onHome(); }} className="footer-brand">
             <span className="footer-crest" aria-hidden="true">
               <Compass size={17} weight="regular" />
             </span>
@@ -50,7 +50,10 @@ export function Footer() {
           </div>
         </details>
 
-        <a href="#top" className="back-to-top" aria-label="回到頁面頂端">
+        <a href="#main-content" onClick={e => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }} className="back-to-top" aria-label="回到頁面頂端">
           <span>回到頂端</span>
           <ArrowUp size={15} weight="regular" aria-hidden="true" />
         </a>

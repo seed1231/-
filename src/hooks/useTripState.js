@@ -16,7 +16,7 @@ function dateIn(timeZone) {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
-function getInitialDayIndex() {
+export function getInitialDayIndex() {
   if (typeof window === 'undefined') return 0;
   const params = new URLSearchParams(window.location.search);
   const linkedDate = params.get('day');
@@ -112,11 +112,12 @@ export function useTripState() {
             : '維也納';
       setSelectedCity(nextCity);
 
-      if (typeof window !== 'undefined' && window.location.protocol !== 'file:') {
+      if (!options.fromHistory && typeof window !== 'undefined' && window.location.protocol !== 'file:') {
         const url = new URL(window.location.href);
+        if (!url.hash && !url.searchParams.has('day')) url.hash = '/';
         url.searchParams.set('day', DAYS[clamped].id);
         if (options.jump) url.hash = 'itinerary';
-        window.history.replaceState(null, '', url);
+        window.history.replaceState(window.history.state, '', url);
       }
 
       if (options.jump) {
@@ -181,6 +182,7 @@ export function useTripState() {
   // Keyboard navigation (Left / Right arrow keys when not focused in inputs)
   useEffect(() => {
     const onKeyDown = (e) => {
+      if (document.querySelector('dialog[open]')) return;
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;

@@ -109,6 +109,7 @@ export function usePackingState() {
   }, []);
 
   const resetPacked = useCallback(() => {
+    if (!window.confirm('要清除所有打包勾選嗎？自訂物品與備忘錄會保留。')) return;
     setPackedMap({});
     try {
       window.localStorage.removeItem(PACKED_KEY);

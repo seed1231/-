@@ -1,3 +1,4 @@
+import { useModalDialog } from '../hooks/useModalDialog';
 import { searchTrip } from '../utils/search';
 import { useLayoutEffect, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -32,7 +33,7 @@ export function CommandSearch({
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef(null);
 
-  const dialogRef = useRef(null);
+  const dialogRef = useModalDialog(isOpen);
   const listRef = useRef(null);
   const [filter, setFilter] = useState('all');
 
@@ -41,22 +42,7 @@ export function CommandSearch({
     setQuery('');
     setFilter('all');
     setActiveIdx(0);
-    const dialog = dialogRef.current;
-    dialog.showModal();
     inputRef.current.focus({ preventScroll: true });
-    const viewport = window.visualViewport;
-    function fitKeyboard() {
-      dialog.style.setProperty('--search-height', (viewport?.height ?? window.innerHeight) + 'px');
-      dialog.style.setProperty('--search-top', (viewport?.offsetTop ?? 0) + 'px');
-    }
-    fitKeyboard();
-    viewport?.addEventListener('resize', fitKeyboard);
-    viewport?.addEventListener('scroll', fitKeyboard);
-    return () => {
-      viewport?.removeEventListener('resize', fitKeyboard);
-      viewport?.removeEventListener('scroll', fitKeyboard);
-      dialog.close();
-    };
   }, [isOpen]);
 
   const index = useMemo(() => {

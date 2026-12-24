@@ -1,3 +1,5 @@
+import { PLACES } from '../data/media';
+import { useCompactLayout } from '../hooks/useCompactLayout';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -111,8 +113,10 @@ export function GoogleMapExplorer({
   getCurrentDay,
   onSelectDay,
   onSelectCity,
+  onFocusCity,
   onAnnounce,
 }) {
+  const compact = useCompactLayout();
   const effectiveDayIndex = dayIndex;
   const effectiveDay = activeDay;
   const effectiveBodyIndex = activeBodyIndex;
@@ -124,6 +128,7 @@ export function GoogleMapExplorer({
 
   const mapContainerRef = useRef(null);
   const mapRef = useRef(null);
+  const pendingFocus = useRef(focusedPlaceId);
   const tileLayerRef = useRef(null);
   const routeLayerRef = useRef(null);
   const markerLayerRef = useRef(null);
@@ -200,13 +205,14 @@ export function GoogleMapExplorer({
   // Sync when jumping to a specific place from another page
   useEffect(() => {
     if (!focusedPlaceId || !GEO_PLACES[focusedPlaceId]) return;
+    pendingFocus.current = focusedPlaceId;
     const target = GEO_PLACES[focusedPlaceId];
     setCategoryFilter('all');
     if (dayPlaces.some((p) => p.id === focusedPlaceId)) {
       setScope('day');
     } else {
       setScope('city');
-      onSelectCity?.(target.city);
+      onFocusCity(target.city);
     }
     setSelectedPlaceId(focusedPlaceId);
     setIframeLoading(true);
@@ -342,6 +348,14 @@ export function GoogleMapExplorer({
     if (mapStyle === 'street') return;
     fitMapToPlaces(filteredPlaces, false);
   }, [filteredIdsKey, fitMapToPlaces]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Wait for the target city to load before centering a search result.
+  useEffect(() => {
+    const target = filteredPlaces.find(place => place.id === pendingFocus.current);
+    if (!target || !mapRef.current) return;
+    mapRef.current.setView([target.lat, target.lng], 15, { animate: false });
+    pendingFocus.current = null;
+  }, [filteredPlaces]);
 
   // 4. Render crisp route polylines & numbered markers (zero hover jump!)
   useEffect(() => {
@@ -483,6 +497,15 @@ export function GoogleMapExplorer({
             當日（{dayPlaces.length} 站）
           </button>
 
+          {compact && scope === 'city' && (
+            <select className="gmap-day-select" aria-label="選擇導覽城市" value={selectedCity}
+              onChange={e => onSelectCity(e.target.value)}>
+              {[...new Set([...PLACES.map(p => p.name), selectedCity])].map(city => (
+                <option key={city} value={city}>{city}{city === selectedCity ? ` · ${cityPlaces.length} 站` : ''}</option>
+              ))}
+            </select>
+          )}
+
           {scope === 'day' && (
             <select
               className="gmap-day-select"
@@ -514,7 +537,7 @@ export function GoogleMapExplorer({
               if (cityPlaces[0]) setSelectedPlaceId(cityPlaces[0].id);
             }}
           >
-            {selectedCity}（{cityPlaces.length}）
+            {compact ? '依城市' : <>{selectedCity}（{cityPlaces.length}）</>}
           </button>
 
           <button
@@ -522,11 +545,12 @@ export function GoogleMapExplorer({
             className={`gmap-scope-pill ${scope === 'all' ? 'is-active' : ''}`}
             aria-pressed={scope === 'all'}
             onClick={() => {
+              if (!europeAllPlaces.some(p => p.id === selectedPlace.id)) setSelectedPlaceId(europeAllPlaces[0].id);
               setScope('all');
               setCategoryFilter('all');
             }}
           >
-            全覽（{europeAllPlaces.length}）
+            {compact ? '全部站點' : <>全覽（{europeAllPlaces.length}）</>}
           </button>
         </div>
 
@@ -796,7 +820,7 @@ export function GoogleMapExplorer({
                       className={`gmap-pin-item ${isSelected ? 'is-selected' : ''}`}
                       onClick={event => {
                         handleSelectStop(place, true);
-                        if (window.matchMedia('(max-width: 820px)').matches) {
+                        if (window.matchMedia('(max-width: 960px)').matches) {
                           event.currentTarget.closest('.gmap-split')?.scrollIntoView({ block: 'start' });
                         }
                       }}
