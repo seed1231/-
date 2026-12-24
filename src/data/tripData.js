@@ -222,7 +222,7 @@ export const DAYS = [
     "stay": "B1",
     "blocks": [
       {
-        "text": "【漁人堡清晨旅拍黃金場＋勞動節避人潮】**5/1 為週六＋勞動節**，提早於 **06:30** 從 The Honest Budapest 走 3 分到 Blaha Lujza tér 搭 **M2 紅線至 Széll Kálmán tér 轉 16A 公車（4 分鐘）**直達（全程約 22 分、100% 純大眾運輸！），**07:00–08:30** 獨享漁人堡純白拱廊大順光拍情侶寫真／旅拍大片（09:00 前連上層觀景台皆未驗票且無團客！）。**09:00** 續逛馬加什教堂與靜謐布達城堡後巷，中午下山順路可吃山腳必比登 **Stand25 Bisztró**！",
+        "text": "【漁人堡清晨旅拍黃金場＋勞動節掃雷】**5/1 為週六＋匈牙利勞動節**（大型超市與中央市場皆公休，務必 4/30 晚先備好水與早餐！），提早於 **06:30** 從 The Honest Budapest 走 3 分到 Blaha Lujza tér 搭 **M2 紅線至 Széll Kálmán tér 轉 16A 公車（假日班距，4 分鐘）**直達（全程約 22 分、100% 純大眾運輸！），**07:00–08:30** 獨享漁人堡純白拱廊大順光拍情侶寫真／旅拍大片（09:00 前連上層觀景台皆未驗票且無團客！）。**09:00** 續逛馬加什教堂與靜謐布達城堡後巷，中午下山順路吃山腳必比登 **Stand25 Bisztró**（⚠️ 出發前 1 個月務必確認 5/1 勞動節營業狀態！）",
         "sources": []
       },
       {
@@ -506,7 +506,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "【100% 純大眾運輸・省錢方案 A！】**07:00–08:30** 趁團客抵達前獨享庫倫洛夫清晨無人童話街景。**09:15** 步行赴 **Český Krumlov, Špičák／AN** 搭 **FlixBus 直達 Linz（主力班次 `09:35 → 10:55`，備選 `11:45 → 13:05`／`13:35 → 14:55`，車程約 1h 15–20m；⚠️ 買票務必選停 `Linz Wissensturm` 中央車站旁，避開工業區 `Industriezeile`！）**。預留 35–45 分緩衝，於 Linz Hbf 轉乘 **ÖBB Railjet／Westbahn（每 15–30 分一班，如 `11:30 → 12:40` 或 `11:46 → 12:56`，車程 1h 10m）**直達 **Salzburg Hbf**（全程約 3 小時、每人僅 €20–30！）。抵站步行 9 分（或免費公車 2 分）抵 **Hotel Modus** 並領取 **免費 Guest Mobility Ticket 全邦交通卡**！",
+        "text": "【100% 純大眾運輸・省錢方案 A＋週日母親節掃雷！】**07:00–08:30** 趁團客抵達前獨享庫倫洛夫清晨無人童話街景。**09:15** 步行赴 **Český Krumlov, Špičák／AN** 搭 **FlixBus 直達 Linz（主力班次 `09:35 → 10:55`，備選 `11:45 → 13:05`／`13:35 → 14:55`，車程約 1h 15–20m；⚠️ 買票務必選停 `Linz Wissensturm` 中央車站旁，避開工業區 `Industriezeile`！）**。⚠️ 導遊提醒：為防巴士塞車導致綁班次早鳥票作廢，於 Linz Hbf 預留 **45–60 分緩衝**，優先買 **Westbahn 彈性車票**或 ÖBB 列車（每 15–30 分一班，如 `11:46 → 12:56`，車程 1h 10m）直達 **Salzburg Hbf**（全程約 3 小時、每人僅 €20–30！）。抵站步行 9 分（或免費公車 2 分）抵 **Hotel Modus** 並第一時間領取 **免費 Guest Mobility Ticket 全邦交通卡**！",
         "sources": [
           {
             "name": "FlixBus（CK → Linz）",
@@ -523,7 +523,7 @@ export const DAYS = [
         ]
       },
       {
-        "text": "**14:30–17:30** 週日午後悠閒漫步**米拉貝爾花園**與薩爾察赫河岸（註：週日奧地利一般商店休市，購物已排在 5/12 週三平日全開！如需補水可去 Salzburg Hbf 站內 SPAR 超市照常營業至 23:00）。**17:45** 沿河步行 10 分抵 2,400 席百年修道院啤酒大廳 **Augustiner Bräustübl（S-R1，週日 15:00 起營業）**大啖脆皮烤豬腳配木桶生啤！",
+        "text": "**14:30–17:15** 週日午後悠閒漫步**米拉貝爾花園**與薩爾察赫河岸（⚠️ 5/9 遇奧地利週日＋母親節，一般商店休市，購物已排在 5/12 週三全開！補水請去 Salzburg Hbf 站內 SPAR 超市照常營業至 23:00）。**17:30** 提早卡位 2,400 席百年修道院啤酒大廳 **Augustiner Bräustübl（S-R1，避開母親節家庭聚餐尖峰）**大啖脆皮烤豬腳配木桶生啤！",
         "sources": []
       }
     ],
@@ -685,15 +685,15 @@ export const DAYS = [
         ]
       },
       {
-        "text": "【導遊實務解壓版｜不趕排隊從容買包＆Jellycat！】**14:00–16:15** 搭 U1 訪**維也納藝術史博物館（KHM）**（2h15m 精華看主展廳＆圓頂咖啡廳）。**16:30–18:15** 先逛 18:00 關的在地設計師店 **SAGAN Vienna（距 KHM 走 7 分）**，再赴 19:00 打烊的**街邊獨立輕奢專櫃（Polène［預留 15–30 分排隊！］/ Furla / Coccinelle / Longchamp）**；**18:15–19:10** 轉進開至 20:00 的 **STEFFL 百貨（1F Marketplace Jellycat 官方專區＋Sandro / Maje / A.P.C. / Tory Burch 同棟合併發票退稅！）**。**19:20** 搭 U1（7 分鐘）回 B&B Wien-Hbf 放戰利品，輕裝步行 10 分吃 **20:00** 百年必比登 **Meixners Gastwirtschaft**（週四開至 22:00）！",
+        "text": "【導遊實務解壓版｜提早逛 KHM、不趕排隊從容買包＆Jellycat！】**13:30–15:30** 搭 U1 訪**維也納藝術史博物館（KHM）**（2 小時精華鎖定克林姆壁畫、布勒哲爾名畫＆圓頂咖啡廳）。**15:45–18:10** 提早開買！先衝 18:00 關的在地設計師店 **SAGAN Vienna（距 KHM 走 7 分）**，再逛 19:00 打烊的**街邊獨立輕奢專櫃（Polène［預留 20–40 分排隊，依 4/26 試揹筆記快狠準入手！］/ Furla / Coccinelle / Longchamp）**；**18:10–19:10** 轉進開至 20:00 的 **STEFFL 百貨（1F Marketplace Jellycat 官方專區＋Sandro / Maje / A.P.C. / Tory Burch 同棟合併發票退稅！）**。**19:15** 搭 U1（7 分鐘）回 B&B Wien-Hbf 放戰利品，輕裝步行 10 分吃 **20:00** 百年必比登 **Meixners Gastwirtschaft**（週四開至 22:00）！",
         "sources": [
           {
-            "name": "2027 參考班表",
-            "url": "https://www.seat61.com/trains-and-routes/prague-to-vienna-by-train.htm"
+            "name": "ÖBB 奧地利國鐵",
+            "url": "https://fahrplan.oebb.at/"
           },
           {
-            "name": "捷克國鐵 ČD",
-            "url": "https://www.cd.cz/en/"
+            "name": "Westbahn 民間快車",
+            "url": "https://westbahn.at/en/"
           },
           {
             "name": "藝術史博物館（週四開至 21:00）",
@@ -1427,7 +1427,7 @@ export const HOURLY = {
       "time": "09:15",
       "title": "Wien Hbf 車站寄放行李、輕裝搭 U1 進老城",
       "detail": "因 smartments Wien Hauptbahnhof 15:00 起全自助入住且無現場行李房，抵達 Wien Hbf 直接將兩咖大行李存入車站 XL 寄物櫃（約 €10／2 格），直接搭 U1 進老城最順！",
-      "cost": "維也納 72h 交通卡 €17.1／人＋寄物櫃 €5／人",
+      "cost": "維也納 7 日數位卡 €26.10／人（2027 停售 72h 最省解）＋寄物櫃 €5／人",
       "meals": []
     },
     {
@@ -1820,7 +1820,7 @@ export const HOURLY = {
     {
       "time": "13:45",
       "title": "國會大廈 Kossuth 廣場全景巡禮",
-      "detail": "沿科蘇特廣場近距離欣賞宏偉新哥德式國會尖塔與河岸建築群（4/29 啟用的 72h 交通卡約 13:00 到期，續買 24h 卡涵蓋至今晚與明早搭車去東站）。",
+      "detail": "沿科蘇特廣場近距離欣賞宏偉新哥德式國會尖塔與河岸建築群（4/29 啟用的 72h 交通卡約 13:00 到期，續買 24h 卡 2,750 HUF 涵蓋至今晚與明早搭電車去西站 Nyugati）。",
       "cost": "布達佩斯 24h 交通卡 2,500 HUF（約 NT$225）",
       "meals": []
     },
@@ -1869,8 +1869,8 @@ export const HOURLY = {
     {
       "time": "16:23",
       "title": "抵達布拉格主站、C 線 2 站（4 分）抵 Hotel Legie 放行李",
-      "detail": "於 PID Lítačka App 啟用 72h 交通卡（330 CZK），搭地鐵 C 線僅 2 站（4 分鐘！）至 I. P. Pavlova 走 1 分鐘抵 Hotel Legie 辦理入住！",
-      "cost": "布拉格 72h 交通卡 330 CZK（約 NT$460）",
+      "detail": "於 PID Lítačka App 啟用 72h 數位交通卡（340 CZK，比紙本省錢！），搭地鐵 C 線僅 2 站（4 分鐘！）至 I. P. Pavlova 走 1 分鐘抵 Hotel Legie 辦理入住！",
+      "cost": "布拉格 72h 數位交通卡 340 CZK（約 NT$475）",
       "meals": []
     },
     {
@@ -2069,7 +2069,7 @@ export const HOURLY = {
     {
       "time": "15:30",
       "title": "老城廣場、整點天文鐘＆猶太區街景",
-      "detail": "週四平日人潮較少，悠閒逛老城廣場並準點欣賞天文鐘報時（5/8 啟用的 72h 卡 15:00 到期，於 PID App 續購 24h 票涵蓋至明日移動）。",
+      "detail": "週四平日人潮較少，悠閒逛老城廣場並準點欣賞天文鐘報時（5/3 啟用的 72h 卡 16:30 到期，於 PID App 續購 24h 數位票 140 CZK 涵蓋至明日行程）。",
       "cost": "布拉格 24h 交通卡 120 CZK（約 NT$170）",
       "meals": []
     },
@@ -2213,7 +2213,7 @@ export const HOURLY = {
       "time": "07:40",
       "title": "步行 9 分鐘抵 Salzburg Hbf 巴士總站",
       "detail": "從 Hotel Modus 07:50 悠閒步行 8–10 分鐘即抵車站 840 月台（免等市區公車！）；備現金向司機買 RVO 一日券，務必隨身帶護照正本過德奧邊境！",
-      "cost": "RVO 840 公車一日券 €12.8／人（約 NT$450，現金）",
+      "cost": "RVO 840 公車一日券 €14.10／人（約 NT$495，現金）",
       "meals": []
     },
     {
@@ -2422,8 +2422,8 @@ export const HOURLY = {
     {
       "time": "11:32",
       "title": "提早抵達 Wien Hbf、步行 4 分寄放行李＆輕鬆午餐",
-      "detail": "比原路線早 1 小時多抵維也納！先到 B&B Hotel Wien-Hbf 寄放行李，在 Wien Hbf 商場吃 Nordsee 現煎鮭魚午餐、於 WienMobil App 啟用 48h 交通卡，下午逛 KHM 與精品街完全不趕！",
-      "cost": "午餐約 €10–14（NT$350–490）｜48h 卡 €14.1（NT$495）",
+      "detail": "比原路線早 1 小時多抵維也納！先到 B&B Hotel Wien-Hbf 寄放行李，在 Wien Hbf 商場吃 Nordsee 現煎鮭魚午餐、於 WienMobil App 啟用 24h 數位票（€10.10，2027 已停售 48h！明日回程再補 1 張 €3.10 單程票最省），13:30 進 KHM、15:45 開買精品與 Jellycat 完全不趕！",
+      "cost": "午餐約 €10–14（NT$350–490）｜24h＋單程數位票 €13.20（NT$465）",
       "meals": [
         "EX-V2"
       ]

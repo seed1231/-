@@ -1185,7 +1185,7 @@ export const GEO_PLACES = {
  lat: 50.0835,
  lng: 14.3951,
  zoom: 16,
- note: '5/9 午後｜持 72h 交通卡搭全新玻璃車頂纜車直上山坡公園與玫瑰園俯瞰紅瓦全城！',
+ note: '5/4 午後｜持 72h 數位交通卡搭全新玻璃車頂纜車直上山坡公園與玫瑰園俯瞰紅瓦全城！',
  query: 'Petřín Hill Prague',
  },
  'mucha-museum': {

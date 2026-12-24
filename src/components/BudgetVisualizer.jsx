@@ -154,7 +154,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '午 Balkan Grill Walter Bosna 烤腸 ＋ 晚 Zwettler’s Wirtshaus 老城酒館',
         fx: '€6（只收現金）+ €21.5',
         single: 960,
-        note: '4.9★ 百年咖哩烤腸＋升天節晚間焦糖洋蔥牛排',
+        note: '4.9★ 百年咖哩烤腸＋週三純平日晚間焦糖洋蔥牛排',
       },
       {
         tag: '5/8 庫倫洛夫',
@@ -165,10 +165,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/3 布拉格',
-        name: '午 CK 老城簡餐 ＋ 晚 Lokál Dlouhááá 現煮捷克奶油燉牛肉',
+        name: '午 EC 278 火車簡餐 ＋ 晚 Lokál Dlouhááá 現煮捷克奶油燉牛肉',
         fx: '180 + 320 CZK',
         single: 695,
-        note: 'Ambiente 集團 4.6★ 現煮正統捷克餐酒館',
+        note: 'EC 278 餐車或自備簡餐＋Ambiente 集團 4.6★ 現煮正統捷克餐酒館',
       },
       {
         tag: '5/4 布拉格',
@@ -250,11 +250,11 @@ const RAW_BUDGET_CATEGORIES = [
         note: 'smartments 無現場行李房，09:15 抵站先寄物輕裝逛老城',
       },
       {
-        tag: '4/26–4/28',
-        name: '維也納 72 小時市區交通卡（地鐵／電車／公車無限搭）',
-        fx: '€17.1（WienMobil App）',
-        single: 600,
-        note: '涵蓋 4/26 落地至 4/29 上午出發',
+        tag: '4/26–4/29',
+        name: '維也納 7 日數位交通卡（2027 已停售 48h／72h，7 日數位最省！）',
+        fx: '€26.10（WienMobil App 數位票）',
+        single: 915,
+        note: '2027 新制停售 48h／72h！買 3 張 24h 要 €30.30，改買 7 日數位票省 €4.20 且涵蓋至 4/29',
       },
       {
         tag: '4/29 跨國',
@@ -266,9 +266,9 @@ const RAW_BUDGET_CATEGORIES = [
       {
         tag: '4/29–5/2',
         name: '布達佩斯 72h 交通卡 ＋ 5/2 續購 24h 交通卡',
-        fx: '5,750 + 2,500 HUF（BudapestGO）',
-        single: 745,
-        note: '無限搭乘 2 號多瑙河景觀電車、M1 百年黃線、16 號城堡山公車',
+        fx: '5,750 + 2,750 HUF（BudapestGO）',
+        single: 765,
+        note: '2027 官方票價；無限搭乘 2 號多瑙河景觀電車、M1 百年黃線、16 號城堡山公車',
       },
       {
         tag: '5/1 夜景船',
@@ -286,10 +286,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/3–5/8',
-        name: '布拉格 72h 票（含佩特任纜車）＋ 24h 票 ＋ 5/8 單程電車',
-        fx: '330 + 120 + 30 CZK（PID Lítačka）',
-        single: 675,
-        note: '5/8 從 Hotel Legie 門口搭 10／16 號電車 10 分直達 Na Knížecí 巴士站往庫倫洛夫',
+        name: '布拉格 72h 數位票（含佩特任纜車）＋ 24h ＋ 5/8 單程電車',
+        fx: '340 + 140 + 36 CZK（PID Lítačka App）',
+        single: 725,
+        note: 'App 數位票比紙本便宜！5/8 從 Hotel Legie 門口搭 10／16 號電車 10 分直達 Na Knížecí',
       },
       {
         tag: '5/8 移城',
@@ -314,24 +314,24 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/10 德國',
-        name: 'RVO 840 跨境公車一日券 ＋ 國王湖來回電動遊船',
-        fx: '€12.8（現金）+ €26（遊船）',
-        single: 1360,
-        note: '週一純平日！840 公車直達 Berchtesgaden 轉 841／842，回程鹽礦直返',
+        name: 'RVO 840 跨境公車一日券 ＋ 國王湖來回電動遊船（至紅蔥頭教堂）',
+        fx: '€14.10（840 現金）+ €23.40（遊船）',
+        single: 1315,
+        note: '2027 最新官方票價！週一純平日 840 直達 Berchtesgaden 轉 841／842，回程鹽礦直返',
       },
       {
         tag: '5/11 湖區',
-        name: '薩爾茲堡 ↔ 哈修塔特 ÖBB 火車來回 ＋ 湖面站渡',
-        fx: '€28–35（估 €32）',
-        single: 1120,
-        note: '週二純平日（Zauner 開門！）或搭 150 號景觀公車經 Bad Ischl 轉乘',
+        name: '薩爾茲堡 ↔ 哈修塔特（善用免費全邦卡搭 150 公車補差額＋站渡）',
+        fx: '約 €22（邦內段 €0！比全段火車省 €10）',
+        single: 770,
+        note: '週二純平日（Zauner 開門！）持 Guest Mobility Ticket 搭 150 至邦界免費，僅補 Bad Ischl 後段＋渡輪',
       },
       {
         tag: '5/12 湖區',
-        name: '聖沃夫岡 546 湖區公車 ＋ 沃夫岡湖單程渡船（150 邦內免費）',
-        fx: '€18–22（估 €20）',
-        single: 700,
-        note: '週三商店全開！午後從 St. Gilgen 搭渡船 25 分直達白馬飯店碼頭',
+        name: '聖沃夫岡 546 公車 ＋ 沃夫岡湖單程渡船（150 邦內段免費！）',
+        fx: '約 €16（邦內段 €0）',
+        single: 560,
+        note: '週三商店全開！持免費交通卡搭 150 至 St. Gilgen 轉渡船 25 分直達白馬飯店碼頭',
       },
       {
         tag: '5/13 跨國',
@@ -342,17 +342,17 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/13–5/14',
-        name: '維也納 48 小時市區交通卡（WienMobil App）',
-        fx: '€14.1',
-        single: 495,
-        note: '涵蓋 5/13 藝術史博物館、買包放回飯店與 5/14 市區轉乘',
+        name: '維也納 24h 數位票 ＋ 5/14 晚間單程數位票（2027 停售 48h 省法！）',
+        fx: '€10.10 + €3.10 = €13.20（WienMobil App）',
+        single: 465,
+        note: '5/14 整天在瓦豪，買 24h（涵蓋 5/13 下午～5/14 早晨）＋1 張單程票最省錢！',
       },
       {
         tag: '5/14 瓦豪',
-        name: '瓦豪河谷 ÖBB 火車來回 ＋ DDSG 多瑙河順流遊船 ＋ WL1 接駁',
-        fx: '€24 + €30 + €3',
-        single: 1995,
-        note: '梅爾克 → 杜倫施坦 1h 45m 上層甲板遊船，再經 Krems 搭火車回維也納',
+        name: '瓦豪河谷 ÖBB Einfach-Raus 雙人慢車日票 ＋ DDSG 順流遊船 ＋ WL1',
+        fx: '€39 ÷ 2（€19.5）+ €30 + €3',
+        single: 1840,
+        note: '導遊省錢神票！週五 09:00 後搭 REX 區域火車 2 人合買 €39，梅爾克→杜倫施坦遊船務必提前 2–3 週訂票',
       },
     ],
   },
@@ -417,7 +417,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '布拉格城堡主線套票（聖維特大教堂＋舊皇宮＋黃金巷）',
         fx: '450 CZK',
         single: 630,
-        note: '週一平日入場避開週末團客人海',
+        note: '週三平日入場避開週末團客人海',
       },
       {
         tag: '5/13 維也納',
@@ -553,7 +553,7 @@ const OPTIONAL_BUDGETS = [
 
 /**
  * Interactive Kinetic SVG Radial Budget Sculptor + Full Itemized 22-Day Ledger
- * - Toggle Single (NT$113,136) <-> Couple (NT$226,272) with live GSAP count-up physics
+ * - Toggle Single (NT$112,801) <-> Couple (NT$225,602) with live GSAP count-up physics
  * - Click or hover any radial arc / legend row to inspect and filter detailed line items
  */
 export function BudgetVisualizer({ reducedMotion }) {
@@ -734,7 +734,7 @@ export function BudgetVisualizer({ reducedMotion }) {
           </div>
           <div className="budget-cash-pill">
             <Info size={14} weight="bold" aria-hidden="true" />
-            <span>現金建議備 €300–400（4/27 Woracziczky、5/10 840 公車、5/12 Bosna 只收現金），其餘 90% 感應刷卡選當地幣別</span>
+            <span>現金建議備 €300–400（4/27 Woracziczky、5/10 840 公車 €14.10、5/12 Bosna 只收現金），其餘 90% 刷海外回饋 ≥ 3% 信用卡一律選當地幣別（拒用 DCC），可再倒省約 NT$1,200–1,800／人！</span>
           </div>
         </div>
 

@@ -77,9 +77,9 @@ function findHotelSlotIndex(schedule) {
 
 const TRANSIT_PASS_CARDS = [
   { city: '奧地利城際＆機場', pass: 'ÖBB App（Railjet 早鳥＋瓦豪區域火車與 DDSG 順流遊船）' },
-  { city: '維也納市區', pass: 'WienMobil App（48h / 72h 交通卡，上車前啟用）' },
+  { city: '維也納市區', pass: 'WienMobil App（2027 停售 48h／72h！改買 7 日數位 €26.10 ＆ 24h €10.10＋單程 €3.10 最省）' },
   { city: '布達佩斯市區', pass: 'BudapestGO App（72h 交通卡，含 M1/M2/2 號電車/16 號公車）' },
-  { city: '國王湖＆百年鹽礦', pass: 'RVO 840 跨境公車一日券（上車現金向司機購買最划算）' },
+  { city: '國王湖＆百年鹽礦', pass: 'RVO 840 跨境公車一日券 €14.10（上車現金購買）＋ 國王湖電動船 €23.40' },
   { city: '布拉格→CK→薩爾茲堡', pass: '5/8 RegioJet 巴士（提前 3–4 週訂座）＋ 5/9 FlixBus 經 Linz Wissensturm 轉 ÖBB' },
   { city: '布拉格市區', pass: 'PID Lítačka App（72h 交通卡，免費搭全新玻璃車頂佩特任山纜車）' },
 ];
@@ -773,7 +773,7 @@ export function FullTourBrochure({
               <ForkKnife size={18} weight="regular" aria-hidden="true" />
               <h3>22 天總旅費精算（含已購機票 NT$33,153）</h3>
               <p>
-                單人基本總旅費逐項精算約 <strong>NT$113,136（約 NT$11.3 萬／人，雙人約 NT$22.6 萬）</strong>：機票 $33,153 ＋ 住宿分攤 $28,333（19 晚全部已訂 ✅）＋ 20 日午晚餐＆19 日早餐（含 9 餐米其林＋5 晚泡麵）$24,980 ＋ 全線純大眾運輸＆遊船 $12,455 ＋ 門票＆金色大廳音樂會 $7,730 ＋ 保險網卡洗衣雜支 $4,500 ＋ 五城現場城市稅＆匯差緩衝 $1,985（布拉格旅拍、Jellycat 與維也納 9 品牌輕奢包另計）。
+                單人基本總旅費逐項精算約 <strong>NT$112,801（約 NT$11.3 萬／人，雙人約 NT$22.6 萬）</strong>：機票 $33,153 ＋ 住宿分攤 $28,333（19 晚全部已訂 ✅）＋ 20 日午晚餐＆19 日早餐（含 9 餐米其林＋5 晚泡麵）$24,980 ＋ 全線純大眾運輸＆遊船 $12,120（已套用 2027 官方最新票價＋薩爾茲堡免費交通卡＋瓦豪 Einfach-Raus 省錢票！）＋ 門票＆金色大廳音樂會 $7,730 ＋ 保險網卡洗衣雜支 $4,500 ＋ 五城現場城市稅＆匯差緩衝 $1,985（布拉格旅拍、Jellycat 與維也納 9 品牌輕奢包另計）。
               </p>
             </div>
             <div className="brochure-note-card">
