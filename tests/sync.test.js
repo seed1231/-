@@ -20,10 +20,20 @@ test('all eight plan combinations keep meal times and rating breakdowns aligned'
     const getDay=i=>resolveDay(i,{swapped:mask&1,alternate:mask&2,karlovyVary:mask&4});
     const rating=tripRating(getDay);
     assert.equal(rating.rows.reduce((s,r)=>s+r[2],0),100);
-    assert.equal(rating.total,89-(mask&2?1:0)-(mask&4?2:0));
+    assert.equal(rating.total,91-(mask&2?1:0)-(mask&4?2:0));
     for(let i=0;i<22;i++) for(const {time,meals} of getDay(i).schedule) for(const code of meals) {
       const hint = (MEALS[code] ?? EXTRA_MEALS[code])?.when ?? MICHELIN_BY_ID[code]?.dayHint;
       assert.ok(hint?.includes(time),code+' '+hint+' '+time);
     }
+  }
+});
+
+test('main trip includes palace, cable car and boat with provisional times', () => {
+  assert.equal(SINGLE_TOTAL * 2, 228127);
+  for (const [index,pattern] of [[2,/美泉宮.*短版/],[17,/十二角峰.*遊船/]]) {
+    const day = resolveDay(index);
+    assert.match(day.title, pattern);
+    assert.match(day.summary[3], /待確認/);
+    assert.doesNotMatch(JSON.stringify(day),/要塞|草坡|14:56/);
   }
 });

@@ -25,7 +25,7 @@ const STOPS = [
     dates: '4/26–4/28 · 3 晚',
     dayIndex: 1,
     leg: "RJX 269 約 2h55 → Keleti・當日待確認",
-    highlight: '聖史蒂芬大教堂・美泉宮花園・金色大廳音樂會',
+    highlight: '聖史蒂芬大教堂・美泉宮短版・金色大廳音樂會',
     photo: './images/vienna_spring.jpg',
   },
   {
@@ -77,7 +77,7 @@ const STOPS = [
     dates: '5/9–5/12 · 4 晚基地',
     dayIndex: 14,
     leg: "840 直達約 67 分 → 德國國王湖",
-    highlight: '霍亨薩爾茲堡要塞・莫札特老城・米拉貝爾花園',
+    highlight: '十二角峰纜車・聖沃夫岡湖遊船（待確認）・米拉貝爾花園',
     photo: './images/salzburg.webp',
   },
   {

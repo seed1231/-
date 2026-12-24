@@ -21,7 +21,7 @@ test('22 days, chronological timelines and valid linked stops and meals', () => 
   }
 });
 test('changes to bookings and transport are visible in both timeline and summary', () => {
-  for (const [i,time] of [[3,'20:15'],[4,'12:35'],[7,'14:05'],[15,'07:10'],[16,'15:15'],[17,'12:15'],[19,'15:10'],[20,'05:55']]) {
+  for (const [i,time] of [[3,'20:15'],[4,'12:35'],[7,'14:05'],[15,'07:10'],[16,'15:15'],[17,'09:15'],[19,'15:10'],[20,'05:55']]) {
     assert.ok(HOURLY[DAYS[i].id].some(s => s.time === time), time);
     assert.ok(DAYS[i].summary.join(' ').includes(time), time);
   }
@@ -85,7 +85,7 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
   assert.ok(TICKETS[15].some(t => t[2].includes('Fahrplan_Sommer')));
   for (const [i, time, edge] of [
     [15,'11:00','st-bartholomae->lake-pier-back'],
-    [17,'14:56','strobl->st-wolfgang'], [17,'17:15','troop->strobl-back'],
+    [17,'15:00','gilgen-pier->wolf-pier'], [17,'17:15','troop->strobl-back'],
     [17,'18:41','strobl-back->s-back'], [19,'08:15','wien-hbf->melk']
   ]) {
     const day = resolveDay(i);
@@ -122,7 +122,7 @@ test('every simulated window follows real slots, including weather and excursion
     }
   }
   assert.equal(timeMargins(16).find(r => r.label === '下火車轉船').spare, 56);
-  assert.equal(timeMargins(17)[2].delayed, 70);
+  assert.equal(timeMargins(17)[2].delayed, 55);
 });
 
 test('each main and alternate window absorbs an extra 15 minutes', () => {
@@ -149,7 +149,7 @@ test('earlier connections and direct routes stay in sync across maps, summaries 
   for (const [i,time,leg] of [
     [15,'07:10','salzburg-hbf->park'], [15,'18:22','salt-back->s-back'],
     [16,'06:15','salzburg-hbf->bad'], [16,'09:10','bad->hallstatt-bahnhof'],
-    [16,'17:54','bad-back->s-back'], [17,'12:15','salzburg-hbf->strobl'],
+    [16,'17:54','bad-back->s-back'], [17,'09:15','salzburg-hbf->gilgen'],
     [19,'12:45','melk-pier->dock'], [19,'16:50','p2->krems-station'],
   ]) {
     assert.ok(LEG_TRANSIT_LABELS[leg].includes(time),leg);

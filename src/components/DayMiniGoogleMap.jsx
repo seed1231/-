@@ -67,7 +67,7 @@ function cleanName(name = '') {
 
 function shortRouteTag(hint = '', mode = 'walk') {
   const t = String(hint);
-  if (/待確認/.test(t)) return '待確認';
+  if (/待確認/.test(t)) return /纜車/.test(t) ? '纜車待確認' : /遊船/.test(t) ? '遊船待確認' : '待確認';
   if (/大眾運輸/.test(t)) return t.split('／')[0].replace('大眾運輸約 ', '搭車 ');
   const bus = t.match(/^(840|546|150)/);
   if (bus) return bus[1] + ' 公車';

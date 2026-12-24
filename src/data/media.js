@@ -217,7 +217,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Vienna',
     coords: '48.21° N, 16.37° E',
-    note: '4/27 美泉宮。沿花園主軸走到凱旋門，可回望宮殿與維也納市區。',
+    note: '4/27 美泉宮。10:00 短版待確認，逛平面花園後 11:10 離園。',
   },
   布達佩斯: {
     photoIndex: 1,
@@ -233,7 +233,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Salzburg',
     coords: '47.80° N, 13.05° E',
-    note: "搭要塞纜車俯瞰老城，12:15 搭 150 轉 546，17:15 從 Markt 回程，18:41 轉 150。",
+    note: "09:15 搭 150 赴聖吉爾根，十二角峰纜車與聖沃夫岡湖遊船待確認。17:15 從 Markt 回程，18:41 轉 150。",
   },
   庫倫洛夫: {
     photoIndex: 6,
@@ -464,7 +464,7 @@ export const CHAPTERS = [
     startIndex: 0,
     endIndex: 3,
     photo: './images/vienna_spring.jpg',
-    summary: '桃園啟程前往維也納，欣賞霍夫堡與國家圖書館外觀、美泉宮巴洛克花園與美景宮鏡面水池。',
+    summary: '桃園啟程前往維也納，欣賞霍夫堡與國家圖書館外觀、美泉宮短版與巴洛克花園與美景宮鏡面水池。',
   },
   {
     code: '02',
@@ -508,7 +508,7 @@ export const CHAPTERS = [
     startIndex: 14,
     endIndex: 17,
     photo: './images/hallstatt.webp',
-    summary: '平日走訪國王湖、哈修塔特與聖沃夫岡。前晚確認湖上天氣、船班及轉車。',
+    summary: '平日走訪國王湖、哈修塔特與聖沃夫岡。十二角峰纜車及遊船待確認。前晚確認湖上天氣、船班及轉車。',
   },
   {
     code: '06',

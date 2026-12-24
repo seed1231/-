@@ -12,7 +12,7 @@ export const SOUVENIR_GUIDES = [
   },
   {
     title: '避開德語區週日休市（反轉路線已完美閃過 5/6 升天節！）',
-    text: "布拉格市區日與要塞日上午可視時間採買，5/14 回維也納後依抵達時間查車站超市。",
+    text: "布拉格市區日與薩爾茲堡抵達日可視時間採買，5/14 回維也納後依抵達時間查車站超市。",
   },
 ];
 
@@ -41,7 +41,7 @@ export const SOUVENIRS = [
     en: 'Original Salzburger Mozartkugel (Café Fürst)',
     price: '約 €2／顆；超市紅金版約 €5／袋',
     where: '薩爾茲堡老城 Café-Konditorei Fürst（總店）',
-    dayHint: '要塞日午餐前視時間購買',
+    dayHint: '薩爾茲堡抵達後視時間購買',
     luggage: '隨身避免壓碎融化',
     tip: '只有「銀藍包裝」才是 1890 年創始店手工製作（開心果杏仁膏內餡）；想大量分送再於超市補紅金 Mirabell 版。',
     mapQuery: 'Café-Konditorei Fürst Alter Markt Salzburg',
@@ -467,7 +467,7 @@ export const SCENIC_MAGNETS = [
     title: '迷你鍛鐵看板造型／莫札特與要塞彩繪陶磁鐵',
     material: '彩繪陶瓷・迷你鍛鐵',
     price: '約 €4.5–7.5（NT$160–265）',
-    where: '要塞日糧食街工藝小店／霍亨薩爾茲堡要塞商店',
+    where: '薩爾茲堡市區工藝店，有空再逛',
     tip: '糧食街以百年鑄鐵招牌聞名，挑「迷你鑄鐵店招造型」或音符要塞彩繪陶最有在地靈魂。',
     dayNumber: 11,
   },

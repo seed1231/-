@@ -95,7 +95,7 @@ export const GEO_PLACES = {
   },
   "schoenbrunn": {
     "id": "schoenbrunn",
-    "name": "美泉宮 (Schloss Schönbrunn)",
+    "name": "美泉宮短版 State Apartments（10:00 待確認）",
     "en": "Schönbrunn Palace",
     "city": "維也納",
     "category": "attraction",
@@ -2130,8 +2130,21 @@ GEO_PLACES['nordsee-hbf'] = {
   query: 'Nordsee Wien Hauptbahnhof, Vienna', note: '站內依商場指標找店，地圖為車站定位。',
 };
 
+// Coordinates are overview pins. Navigation uses station names.
+for (const [id, name, query, lat, lng, city, category = 'transport'] of [
+  ['palace-garden', '美泉宮平面花園', 'Great Parterre Schönbrunn, Vienna', 48.1818, 16.3106, '維也納', 'attraction'],
+  ['gilgen', '聖吉爾根公車站', 'St. Gilgen Busbahnhof, Austria', 47.7655, 13.3603, '聖吉爾根'],
+  ['horn-base', '十二角峰纜車下站', 'Zwölferhorn Seilbahn Talstation, St. Gilgen', 47.7654, 13.3606, '聖吉爾根'],
+  ['horn-top', '十二角峰山頂站', 'Zwölferhorn Seilbahn Bergstation, St. Gilgen', 47.7431, 13.352, '聖吉爾根'],
+  ['gilgen-pier', '聖吉爾根碼頭', 'St. Gilgen Schiffstation, Wolfgangsee', 47.7654, 13.3644, '聖吉爾根'],
+  ['wolf-pier', '聖沃夫岡 Markt 碼頭', 'St. Wolfgang Markt Schiffstation, Wolfgangsee', 47.73705, 13.4499, '聖沃夫岡'],
+]) {
+  GEO_PLACES[id] = { id, name, en: query, query, lat, lng, city, category, zoom: 16, note: query };
+}
+
 // Return stops need their own route IDs but share the outbound coordinates.
 for (const [id, source, name] of [
+  ['horn-back', 'horn-base', '十二角峰纜車下站・往碼頭'],
   ['lake-pier-back', 'koenigssee-pier', 'Seelände 回程下船'],
   ['salt-back', 'salt', 'Salzbergwerk 回程站'],
 ]) {
@@ -2140,7 +2153,7 @@ for (const [id, source, name] of [
 export const ALL_GEO_PLACES = Object.values(GEO_PLACES).filter((p,i,all) => all.findIndex(x => x.name === p.name) === i);
 export const DAY_PLACE_IDS = {"0": ["tpe-t2"],
  "1": ["vie-airport", "wien-hbf", "stephansdom", "steffl-jellycat", "meal-v1", "hofburg", "wien-back", "stay-v1"],
- "2": ["stay-v1", "schoenbrunn", "gloriette", "mich-woracziczky", "naschmarkt", "maria", "meal-v2", "vienna-rathaus", "stay-v1-end"],
+ "2": ["stay-v1", "schoenbrunn", "palace-garden", "mich-woracziczky", "naschmarkt", "maria", "meal-v2", "vienna-rathaus", "stay-v1-end"],
  "3": ["stay-v1", "upper-belvedere", "lower", "meal-v3", "staatsoper", "library", "votivkirche", "karlskirche", "bitz", "musikverein", "stay-v1-end"],
  "4": ["stay-v1", "wien-hbf", "budapest-keleti", "stay-b1", "central-market-bp", "chain-bridge", "pichler-bp", "b-back", "vigado"],
  "5": ["stay-b1", "szechenyi-bath", "vajda", "paprika", "heroes-square", "budapest-opera", "meal-b2", "szimpla-kert", "b-end"],
@@ -2155,7 +2168,7 @@ export const DAY_PLACE_IDS = {"0": ["tpe-t2"],
  "14": ["stay-c1", "ck-bus-station", "linz", "linz-hbf", "salzburg-hbf", "stay-s1", "mirabell", "meal-s1", "s-home"],
  "15": ["stay-s1", "salzburg-hbf", "park", "koenigssee-pier", "st-bartholomae", "lake-pier-back", "park-back", "salt", "berchtesgaden-saltmine", "salt-back", "s-back", "s-home"],
  "16": ["stay-s1", "salzburg-hbf", "bad", "hallstatt-bahnhof", "hallstatt-markt", "hallstatt-viewpoint", "meal-h1", "markt-back", "hall-back", "bad-back", "s-back", "s-home"],
- "17": ["stay-s1", "tal", "hohensalzburg", "salzburg-hbf", "strobl", "st-wolfgang", "rossl", "kirche", "troop", "strobl-back", "s-back", "s-home"],
+ "17": ["stay-s1", "salzburg-hbf", "gilgen", "horn-base", "horn-top", "horn-back", "gilgen-pier", "wolf-pier", "rossl", "kirche", "troop", "strobl-back", "s-back", "s-home"],
  "18": ["stay-s1", "salzburg-hbf", "wien-hbf", "nordsee-hbf", "stay-v2", "khm-vienna", "v2-back", "mich-meixners", "v-home"],
  "19": ["stay-v2", "wien-hbf", "melk", "melk-abbey", "melk-pier", "dock", "duernstein", "p2", "krems-station", "wien-back", "meal-v4", "v-home"],
  "20": ["stay-v2", "wien-hbf", "vie-airport"],
@@ -2241,9 +2254,9 @@ export const LEG_TRANSIT_LABELS = {
   "meal-v1->hofburg": "步行約 6 分",
   "hofburg->wien-back": "大眾運輸約 16 分／步行約 39 分",
   "wien-back->stay-v1": "步行拖箱留 10 分",
-  "stay-v1->schoenbrunn": "大眾運輸約 39 分／步行約 80 分",
-  "schoenbrunn->gloriette": "步行約 18 分",
-  "gloriette->mich-woracziczky": "大眾運輸約 37 分／步行約 55 分",
+  "stay-v1->schoenbrunn": "U1 轉 U4 約 39 分，另留 15 分找月台等車",
+  "schoenbrunn->palace-garden": "步行約 10 分含出場，平面花園停留 20 分",
+  "palace-garden->mich-woracziczky": "11:10 離園，U4 至 Pilgramgasse，含步行候車找店約 49 分",
   "mich-woracziczky->naschmarkt": "大眾運輸約 10 分／步行約 20 分",
   "naschmarkt->maria": "步行約 18 分",
   "maria->meal-v2": "大眾運輸約 12 分／步行約 30 分",
@@ -2375,20 +2388,17 @@ export const LEG_TRANSIT_LABELS = {
   "hall-back->bad-back": "火車16:07–16:48・備班17:32",
   "bad-back->s-back": "150公車17:54–19:14",
   "s-back->s-home": "步行約10分",
-  "stay-s1->tal": "大眾運輸約 21 分／步行約 24 分",
-  "tal->hohensalzburg": "纜車上山",
-  "hohensalzburg->salzburg-hbf": "纜車下山後轉大眾運輸，10:40 從下站出發",
-  "hohensalzburg->salzburg-dom": "纜車下山後步行2分",
-  "salzburg-dom->peter": "步行約 3 分",
-  "peter->meal-s2": "步行約 9 分",
-  "meal-s2->salzburg-hbf": "大眾運輸・另日查班次",
-  "salzburg-hbf->strobl": "150公車 F 站12:15–13:26・到 A 站",
-  "strobl->st-wolfgang": "546公車14:56–15:06・備班15:36",
-  "st-wolfgang->rossl": "步行約 7 分",
+  "salzburg-hbf->gilgen": "150公車 F 站 09:15–10:08・平日表，當日複查",
+  "gilgen->horn-base": "步行約 10 分含找入口",
+  "horn-base->horn-top": "纜車上山約 11 分・五月營運待確認",
+  "horn-top->horn-back": "纜車下山約 11 分・營運待確認，13:50 未下山就不追船",
+  "horn-back->gilgen-pier": "步行約 10 分，另留 15 分購票登船",
+  "gilgen-pier->wolf-pier": "遊船 13:30–14:15 或 15:00–15:45・2026 參考，2027 待確認",
+  "wolf-pier->rossl": "步行約 7 分・晚到略過散步直赴 Markt 站",
   "rossl->kirche": "步行約 3 分",
   "kirche->troop": "步行返回站牌",
-  "troop->strobl-back": "546公車17:15–17:24・備班17:32",
-  "strobl-back->s-back": "150公車 B 站18:41–19:44・早班18:11",
+  "troop->strobl-back": "546公車17:15–17:24・備班17:32 需重查轉乘",
+  "strobl-back->s-back": "150公車 B 站18:41–19:44・錯過查 19:11",
   "s-back->zwettler": "大眾運輸約 11 分／步行約 28 分",
   "zwettler->s-home": "大眾運輸約 15 分／步行約 22 分",
   "salzburg-hbf->wien-hbf": "RJX61列車09:07–11:32待確認",

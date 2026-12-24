@@ -151,7 +151,7 @@ export function GoogleMapExplorer({
       return WACHAU_IDS.map((id) => GEO_PLACES[id]).filter(Boolean);
     }
     if (selectedCity === '薩爾茲堡') {
-      return ALL_GEO_PLACES.filter((p) => p.city === '薩爾茲堡' || p.city === '聖沃夫岡');
+      return ALL_GEO_PLACES.filter((p) => p.city === '薩爾茲堡' || p.city === '聖沃夫岡' || p.city === '聖吉爾根');
     }
     return ALL_GEO_PLACES.filter((p) => p.city === selectedCity);
   }, [selectedCity]);

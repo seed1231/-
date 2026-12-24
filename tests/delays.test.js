@@ -52,7 +52,7 @@ test('all targeted connections keep their full delay penalties and at least ten 
   for (const [plan, label, extra] of [
     [6,'夜船驗票',30], [15,'抵湖至去程船',60], [15,'鹽礦到回程站牌',30],
     [16,'Bad Ischl 轉火車',60], [16,'下火車轉船',30], [16,'火車轉 150',30],
-    [17,'赴總站搭 150',30], [17,'Strobl 轉 546',30], [17,'Strobl 轉 150',30],
+    [17,'赴總站搭 150',30], [17,'十二角峰至登船（待確認）',150], [17,'下船轉 546',60], [17,'Strobl 轉 150',30],
     [19,'DDSG 登船',30], [22,'咖啡店到回程客運',60],
   ]) {
     const r = simulateDay(plan).find(r => r.label === label);

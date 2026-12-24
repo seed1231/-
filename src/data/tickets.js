@@ -13,7 +13,8 @@ const lockers = ['查寄物', 'Wien Hbf 地下層數位櫃', 'https://hauptbahnh
 export const TICKETS = {
   0: [['查規定', '長榮桃園站報到與自助託運', 'https://www.evaair.com/zh-tw/fly-prepare/at-the-airport/worldwide-airports/?countryCode=TPE'], ['查規定', 'ETIAS 適用日期', 'https://travel-europe.europa.eu/etias']],
   1: [rail, timetable, lockers, city],
-  2: [['選購', '美泉宮付費庭園（一般花園免買）', 'https://www.schoenbrunn.at/en/all-tickets/exclusive-gardens-at-schoenbrunn']],
+  2: [['訂票', '美泉宮短版 State Apartments・10:00 待確認', 'https://www.imperialtickets.com/en/schoenbrunn-palace/state-apartments-ticket/62?_locale=en'],
+    ['查票種', '美泉宮短版・約 40 分', 'https://www.schoenbrunn.at/en/all-tickets/state-apartments']],
   3: [
     ['訂票', '4/28 金色大廳 20:15', 'https://musikverein.at/en/konzert/wiener-mozart-orchester-000670e0'],
     ['備選', '圖書館入館（主線只看外觀）', 'https://ticket.onb.ac.at/eintritt_prunksaal'],
@@ -47,8 +48,9 @@ export const TICKETS = {
     ['查班次', '車站 → 村', 'https://hallstattschifffahrt.at/uploads/downloads/Fahrplan-Bahnhof-2027.pdf'],
     ['查班次', '村 → 車站', 'https://hallstattschifffahrt.at/uploads/downloads/Fahrplan-Markt-2027.pdf'],
   ],
-  17: [['訂票', '要塞・選含纜車票', 'https://www.festung-hohensalzburg.at/en/your-visit/tickets/'], bus150,
-    ['查班次', '546 去回程・平日表', 'https://www.ooevv.at/fileadmin/OOEVV/Downloads/Fahrplaene/546.pdf'],
+  17: [['訂票', '十二角峰來回・選 Ticket-Shop（營運待確認）', 'https://www.zwoelferhorn.at/betriebszeiten-tarife/'],
+    ['訂票', '聖沃夫岡湖遊船・選 Tickets buchen（五月船班待確認）', 'https://www.5schaetze.at/de/wolfgangseeschifffahrt/preise-und-fahrplan.html'], bus150,
+    ['查班次', '546 回程・平日表', 'https://www.ooevv.at/fileadmin/OOEVV/Downloads/Fahrplaene/546.pdf'],
     ['查規定', '住宿交通票涵蓋 150 與 546', 'https://salzburg-verkehr.at/en/mccom_faq/is-the-trip-to-st-wolfgang-im-salzkammergut-included-in-the-guest-mobility-ticket/'], local],
   18: [rail, timetable, lockers, ['訂票', '藝術史博物館 KHM', 'https://shop.khm.at/en/tickets/kunsthistorisches-museum-200000000001005-T001-02'], ['票務', 'KHM 官網備用入口', 'https://www.khm.at/en/']],
   19: [

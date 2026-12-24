@@ -14,6 +14,7 @@ export function TicketLinks({ day }) {
         ))}
       </div>
       {[4, 7].includes(day.plan) && <small>若 BKK 網頁無法開啟，可在 BudapestGO App 查票種與購票。</small>}
+      {day.plan === 17 && <small>船票只需 St. Gilgen → St. Wolfgang Markt 單程，先查當日船表。線上若只有全日票或套票，改問碼頭售票處。纜車選 Zwölferhorn 來回。</small>}
       {day.plan === 10 && <small>城堡官網若要求瀏覽器驗證，請用手機瀏覽器開啟，或到城堡售票處詢問。</small>}
       <small>請選 2027 年旅行日期，核對站名、餘位與退改條件。同一車次擇一平台購買，連結不代表已開賣或已預訂。</small>
     </div>

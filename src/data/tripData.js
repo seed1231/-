@@ -67,12 +67,12 @@ export const DAYS = [
     "id": "2027-04-27",
     "day": "4/27",
     "weekday": "二",
-    "title": "美泉宮花園與凱旋門",
+    "title": "美泉宮短版與巴洛克花園",
     "city": "維也納",
     "stay": "V1",
     "blocks": [
       {
-        "text": "美泉宮以花園為主，進宮就刪爬坡。雨天略過草坡，查 U4 至 Pilgramgasse，出站走約 7 分，午餐只收現金。",
+        "text": "10:00 入宮時段待確認，選 State Apartments。11:10 離園，搭 U4 至 Pilgramgasse，出站走約 7 分，午餐只收現金。",
         "sources": [
           {
             "name": "美泉宮",
@@ -86,10 +86,10 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "08:00",
-      "美泉宮 → 納許市場 → 市政廳",
-      "11:20 離開坡頂，午餐備歐元現金。",
-      "規劃時間"
+      "07:30",
+      "美泉宮短版 → 納許市場 → 市政廳",
+      "10:00 入宮，11:10 離園，12:45 午餐備現金。",
+      "入場時段待確認"
     ],
     "source": null,
     "meals": [
@@ -532,12 +532,12 @@ export const DAYS = [
     "id": "2027-05-12",
     "day": "5/12",
     "weekday": "三",
-    "title": "薩爾茲堡要塞與聖沃夫岡",
+    "title": "十二角峰纜車與聖沃夫岡湖遊船",
     "city": "薩爾茲堡",
     "stay": "S1",
     "blocks": [
       {
-        "text": "有效住宿交通票涵蓋 150 與 546。前晚備餐，下山直接回總站，取消墓園、教堂和排隊午餐。去回程都在 Strobl 換車。",
+        "text": "有效住宿交通票涵蓋 150 與 546。纜車和船另付。前晚查天氣及營運，備好簡餐。船班沿用 2026 年五月平日表試算，2027 待確認。若無船，從聖吉爾根搭 150 直返。",
         "sources": [
           {
             "name": "Salzburg Verkehr",
@@ -547,10 +547,10 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "12:15",
-      "要塞 → Salzburg Hbf → Strobl → St. Wolfgang",
-      "12:15 搭 150，14:56 轉 546。17:15 從 Markt 回程，18:41 轉 150。",
-      "平日表已列・當日異動待確認"
+      "09:15",
+      "Salzburg Hbf → 聖吉爾根 → 十二角峰 → 聖沃夫岡 → Strobl",
+      "08:10 出門，09:15 搭 150。船選 13:30 或 15:00，17:15 搭 546，18:41 轉 150。",
+      "公車平日表已列・纜車營運與船班待確認"
     ],
     "source": null,
     "meals": []
@@ -1053,7 +1053,7 @@ export const MEALS = {
     "venuePhoto": "./images/salzburg.webp",
     "url": "https://www.gay.salzburg.info/de/kulinarik-shopping/traditionsbetriebe/balkan-grill",
     "when": "其他日期備選 · 約 NT$250–350",
-    "info": "觀光局列每天 11–18:30。要塞日直接回總站吃自備餐，不繞行。",
+    "info": "觀光局列每天 11–18:30。湖區日帶自備餐，不繞行。",
     "dishes": [
       {
         "name": "Original Bosna Nr. 1（招牌 1 號咖哩烤腸堡）",
@@ -1333,33 +1333,33 @@ export const HOURLY = {
   ],
   "2027-04-27": [
     {
-      "time": "08:00",
+      "time": "07:30",
       "title": "前往美泉宮",
-      "detail": "U1 轉 U4 約 39 分，另留找月台及等車時間。前晚複查施工。",
+      "detail": "U1 轉 U4 至 Schönbrunn，交通約 39 分，找月台與等車再留 15 分。",
       "meals": []
     },
     {
-      "time": "09:30",
-      "title": "抵達正門",
-      "detail": "只走一般花園，特殊庭園與觀景台另計。",
+      "time": "08:24",
+      "title": "正門與寄物",
+      "detail": "核對票面入口，先留 15 分找入口、寄物。提早抵達可在外拍照。",
       "meals": []
     },
     {
       "time": "10:00",
+      "title": "美泉宮短版 State Apartments｜時段待確認",
+      "detail": "成人預估 €30，參觀約 40 分，另留 10 分出場。未取得合適時段就只逛一般花園。",
+      "meals": []
+    },
+    {
+      "time": "10:50",
       "title": "巴洛克花園",
-      "detail": "沿海神噴泉往上走。",
+      "detail": "平面花壇拍照 20 分，不上坡。入場延誤或下雨就縮短。",
       "meals": []
     },
     {
-      "time": "11:00",
-      "title": "凱旋門草坡",
-      "detail": "留意回程下坡，雨天可折返。",
-      "meals": []
-    },
-    {
-      "time": "11:20",
-      "title": "下坡搭 U4 赴午餐",
-      "detail": "全程步行約 55 分，大眾運輸約 37 分。",
+      "time": "11:10",
+      "title": "搭 U4 赴午餐",
+      "detail": "往 Pilgramgasse，出站步行約 7 分。連同等車、找店共抓 49 分。",
       "meals": []
     },
     {
@@ -2294,62 +2294,80 @@ export const HOURLY = {
   "2027-05-12": [
     {
       "time": "08:10",
-      "title": "往要塞纜車下站",
-      "detail": "步行約 24 分，先查開放時間。",
+      "title": "Hotel Modus 出發",
+      "detail": "前晚備好午晚餐和水。走 10 分到 Salzburg Hbf，另留 15 分找 F 站。",
       "meals": []
     },
     {
       "time": "09:15",
-      "title": "要塞觀景",
-      "detail": "只看觀景平台，票種需含纜車。若上山隊伍太長就留老城，優先保留湖區。",
+      "title": "搭 150 直達聖吉爾根",
+      "detail": "平日表 Salzburg Hbf F → St. Gilgen Busbahnhof 10:08。上車前核對方向與當日異動。",
       "meals": []
     },
     {
-      "time": "09:35",
-      "title": "下山回程",
-      "detail": "開始排下山纜車，直接往總站，不繞墓園、教堂。",
+      "time": "10:08",
+      "title": "步行至十二角峰纜車站",
+      "detail": "走 10 分，買票排隊估 10 分。濃霧、強風、停駛或太晚抵達就留在湖畔。",
       "meals": []
     },
     {
-      "time": "10:40",
-      "title": "下站直接赴總站",
-      "detail": "從纜車下站搭車到 Salzburg Hbf，先找 F 站，再用自備午餐。11:00 仍未下山就重查班次。",
+      "time": "10:28",
+      "title": "十二角峰纜車上山｜營運待確認",
+      "detail": "Zwölferhorn Seilbahn 來回估 €37，單程約 11 分。先查下山末班，別買成 Schafbergbahn。",
+      "meals": []
+    },
+    {
+      "time": "10:39",
+      "title": "山頂觀景",
+      "detail": "留 30 分看湖景，不走長程步道。",
+      "meals": []
+    },
+    {
+      "time": "11:10",
+      "title": "自備簡餐",
+      "detail": "用餐約 20 分，不排山頂餐廳。",
+      "meals": []
+    },
+    {
+      "time": "11:30",
+      "title": "纜車下山",
+      "detail": "候車估 10 分、搭乘 11 分。13:50 還沒回到山下，就放棄追船。",
       "meals": []
     },
     {
       "time": "12:15",
-      "title": "搭 150 到 Strobl",
-      "detail": "Salzburg Hbf F → Strobl Busbahnhof A 13:26。錯過可查 12:45 → 13:56，再核對 546。",
+      "title": "聖吉爾根碼頭候船",
+      "detail": "下站步行約 10 分，購票登船另留 15 分。兩班均為 2026 五月平日參考。停航或滿座就回 St. Gilgen Busbahnhof 搭 150，查 18:57 回程。",
       "meals": []
     },
     {
-      "time": "14:56",
-      "title": "546 往 St. Wolfgang i.S. Markt",
-      "detail": "15:06 到 Markt。若提早抵站可搭 14:36，錯過主班查 15:36 → 15:46。再晚留在 Strobl。",
+      "time": "13:30",
+      "title": "優先船班｜待確認",
+      "detail": "St. Gilgen → St. Wolfgang Markt，預計 14:15 抵達。搭上就略過 15:00，散步至白馬飯店和朝聖教堂。",
       "meals": []
     },
     {
-      "time": "15:20",
-      "title": "聖沃夫岡湖畔彈性散步",
-      "detail": "Markt 走約 7 分至白馬飯店，再走 3 分到朝聖教堂，不排登山車。",
+      "time": "15:00",
+      "title": "聖沃夫岡湖遊船備班｜待確認",
+      "detail": "只搭一班。預計 15:45 到 Markt 碼頭，單程估 €11.80。以此班試算，晚到直接找 546 站牌。",
       "meals": []
     },
     {
       "time": "16:05",
       "title": "結束湖畔散步",
-      "detail": "走回 Markt，先確認往 Strobl 的站牌，再上洗手間。",
+      "detail": "早船旅客此時折返。晚船旅客優先到 Markt 站，預留洗手間與找站時間。",
       "meals": []
     },
     {
       "time": "16:40",
-      "title": "回 Markt 站候車",
-      "detail": "核對往 Strobl 的站牌。",
+      "title": "Markt 候車目標",
+      "detail": "核對往 Strobl 方向。船晚到就取消散步，直接候車。",
       "meals": []
     },
     {
       "time": "17:15",
       "title": "546 往 Strobl",
-      "detail": "17:24 到 Strobl，找 B 站。若搭備班 17:32 → 17:41，仍以 18:41 為回程目標。",
+      "detail": "17:24 到 Strobl，找 B 站。若搭備班 17:32 → 17:41，可能錯過 18:41，改查 19:11，不追車。",
       "meals": []
     },
     {

@@ -19,7 +19,7 @@ function DayMargins({ plan }) {
     <details className="time-margins">
       <summary>
         <span>延誤試算 · 每次 30 分鐘</span>
-        <strong>{risk ? risk.label + (risk.missed ? ' 可能錯過' : ' 可能延後') : '可按計畫抵達'}</strong>
+        <strong>{risk ? risk.label + (risk.missed ? ' 可能錯過' : ' 可能延後') : [2, 17].includes(plan) ? '試算可銜接 · 時段待確認' : '可按計畫抵達'}</strong>
       </summary>
       <p><b>先做這件事</b>　{decisions[plan]}</p>
       <label>模擬情境
@@ -30,7 +30,7 @@ function DayMargins({ plan }) {
           <option value="queue">只有其他排隊</option>
         </select>
       </label>
-      <p>按兩人同行估算。每個列出的延誤各加 30 分，同日保留中間活動，超時累加。下方顯示未採備案的結果。若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
+      <p>按兩人同行估算。每個列出的延誤各加 30 分，同日保留中間活動，超時累加。{plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : '下方顯示未採備案的結果。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
       {rows.map(row => (
         <div key={row.from}>
           <b>{row.from}–{row.to}　{row.label}</b>
