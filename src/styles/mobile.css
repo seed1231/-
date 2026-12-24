@@ -169,3 +169,175 @@
   .site-header .header-inner { gap: 4px; }
   .mobile-date label { font-size: 14px; }
 }
+
+/* Keep monetary values paired with their labels on narrow phones. */
+@media screen and (max-width: 980px) {
+  .budget-viz-grid, .budget-legend-list, .budget-optional-grid { grid-template-columns: minmax(0, 1fr); }
+  .budget-ring-wrap { width: min(100%, 240px); height: auto; aspect-ratio: 1; }
+  .budget-analysis-shell :is(.bll-copy, .budget-viz-grid, .blr-main, .blr-amt, .budget-cat-title-wrap > div) { min-width: 0; }
+  .budget-analysis-shell :is(.bll-copy small, .blr-amt small, .blr-tag, .budget-cash-pill, .boc-fx) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .budget-analysis-shell .city-filter-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 6px;
+    overflow: visible;
+    padding: 0;
+  }
+  .budget-analysis-shell .filter-chip { padding: 5px 2px; white-space: normal; min-height: 44px; font-size: 13px; }
+  .budget-ledger-section { scroll-margin-top: calc(var(--header-h) + 10px); }
+  .budget-party-toggle button { min-height: 44px; }
+}
+@media screen and (max-width: 820px) {
+  .budget-analysis-shell .sp-en-kicker { display: none; }
+  .budget-analysis-shell .budget-viz-card { padding: 16px 12px; }
+  .budget-viz-head { gap: 12px; margin-bottom: 8px; }
+  .budget-party-toggle { width: 100%; }
+  .budget-party-toggle button { flex: 1; font-size: 14px; }
+  .budget-ring-center strong { font-size: clamp(18px,5.2vw,22px); }
+  .budget-legend-list li { padding: 10px 8px; gap: 7px; }
+  .budget-line-row {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.2fr);
+    gap: 7px;
+    padding: 14px;
+  }
+  .budget-line-row .blr-tag { grid-column: 1; }
+  .budget-line-row .blr-amt { grid-area: 1 / 2; }
+  .budget-line-row .blr-main { grid-column: 1/-1; overflow-wrap: anywhere; }
+  .blr-main small, .blr-amt small { font-size: 13px; }
+  .budget-cat-total { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
+  .budget-cat-foot, .boc-top { flex-wrap: wrap; gap: 6px; }
+  .michelin-panel, .meals-panel { scroll-margin-top: var(--header-h); }
+  .food-cities {
+    position: sticky;
+    z-index: 12;
+    top: var(--header-h);
+    background: var(--paper);
+    padding-block: 8px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 5px;
+    transition: top .28s ease;
+  }
+  html.header-is-hidden .food-cities { top: 0; }
+  .food-cities button {
+    min-height: 44px;
+    padding: 3px 0;
+    color: var(--forest);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .food-cities button span { font-size: 12px; opacity: .85; font-variant-numeric: tabular-nums; }
+  .food-cities button[aria-pressed=true] { color: white; background: var(--forest); border-color: var(--forest); }
+  .michelin-panel .food-cities button:first-child { grid-column: span 2; }
+  .dossier-header { gap: 14px; margin-bottom: 12px; }
+  .dossier-header .section-title { font-size: clamp(19px,5.5vw,25px); }
+  .dossier-header .section-sub { font-size: 14px; line-height: 1.55; }
+}
+
+html:has(.cmd-backdrop[open]) { overflow: hidden; }
+dialog.cmd-backdrop { margin: 0; border: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+.cmd-backdrop::backdrop { background: transparent; }
+.cmd-modal > :not(.cmd-results) { flex-shrink: 0; }
+.cmd-input { min-width: 0; }
+.cmd-input::-webkit-search-cancel-button { display: none; }
+.cmd-clear { color: var(--pine); min-height: 44px; min-width: 44px; font-size: 14px; }
+.cmd-filters { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); padding-inline: 8px; border-bottom: 1px solid var(--line); }
+.cmd-filters button { font-size: 14px; color: var(--muted); padding: 0; min-height: 44px; }
+.cmd-filters button[aria-pressed=true] { box-shadow: inset 0 -3px var(--pine); color: var(--forest); font-weight: 700; }
+.cmd-count { padding: 10px 16px 4px; font-size: 13px; color: var(--muted); }
+.cmd-results { overscroll-behavior: contain; }
+.cmd-results .cmd-result-item { flex-shrink: 0; }
+.cmd-item-ico:is(.is-ticket,.is-budget,.is-other) { background: var(--pine); }
+
+@media screen and (max-width: 820px) {
+  .pocket-cover {
+    padding: calc(var(--header-h) + clamp(34px, 8svh, 84px)) 0 20px;
+    color: white;
+    background: linear-gradient(180deg, #081e1ac9, #0c241e28 32%, #071e1aca 84%), url('/images/hallstatt.webp') center 56%/cover;
+  }
+  .pocket-cover p { display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: 14px; color: white; }
+  .pocket-cover p:first-child { font-variant-numeric: tabular-nums; letter-spacing: .04em; color: var(--accent-bright); font-weight: 700; }
+  .pocket-cover h1 { font: 800 clamp(31px,9vw,48px)/1.38 var(--font-serif); color: white; margin: 7px 0; letter-spacing: .06em; }
+  .pocket-search {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; min-height: 52px; margin-top: 20px; padding: 0 16px;
+    background: var(--surface); color: var(--forest-mid); font-size: 16px; border-radius: 28px;
+  }
+  .pocket-tools { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 14px 0; }
+  .pocket-tools button { display: grid; justify-items: center; gap: 6px; padding: 4px 0; color: var(--forest); font-weight: 600; font-size: 14px; }
+  .pocket-tools svg { width: 50px; height: 36px; padding: 6px 12px; border-radius: 22px; background: #dee9da; }
+  .pocket-tools button:active svg { background: var(--accent); }
+  .pocket-day { border: 1px solid var(--line); background: var(--surface); border-radius: 18px; padding: 4px 16px 16px; }
+  .pocket-day label, .pocket-day label span, .pocket-day button { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+  .pocket-day label { position: relative; min-height: 48px; color: var(--pine); border-bottom: 1px dashed var(--line-strong); font-size: 15px; }
+  .pocket-day label:focus-within { outline: 2px solid var(--pine); }
+  .pocket-day label span { margin-left: auto; font-size: 14px; }
+  .pocket-day select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
+  .pocket-day h2 { font: 800 21px/1.45 var(--font-serif); margin: 12px 0 4px; }
+  .pocket-day p { font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .pocket-day > div { display: flex; gap: 8px; margin-top: 14px; }
+  .pocket-day button { flex: 1; justify-content: center; min-height: 46px; border-radius: 12px; color: var(--forest); background: var(--sage-soft); padding: 0; font-size: 15px; }
+  .pocket-day button:first-child { background: var(--forest); color: white; }
+  .pocket-day button svg { width: 19px; height: 19px; }
+  .pocket-home + .master-section { padding: 24px 0; margin-top: 20px; }
+  .master-header .section-title { font-size: 21px; line-height: 1.5; }
+  .master-header .section-sub { font-size: 14px; }
+  .master-header .master-tabs { width: 100%; gap: 5px; flex-wrap: nowrap; }
+  .master-tabs .dossier-tab { flex: 1; padding: 0 4px; min-height: 44px; font-size: 14px; justify-content: center; }
+  dialog.cmd-backdrop { padding: 0; top: var(--search-top,0px); bottom: auto; height: var(--search-height,100dvh); }
+  .cmd-backdrop .cmd-modal {
+    height: 100%; max-height: none; width: 100%; border-radius: 0; border: 0; animation: none;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .cmd-modal .cmd-input-row { gap: 4px; padding: 7px 10px 7px 15px; }
+  .cmd-modal .cmd-input { font-size: 16px; min-height: 44px; padding: 0 5px; }
+  .cmd-modal .cmd-close-btn { width: 44px; height: 44px; }
+  .cmd-modal .cmd-footer { display: none; }
+  .cmd-modal .cmd-quick-tags { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; padding: 8px 12px; }
+  .cmd-quick-tags .cmd-tag-btn { font-size: 14px; min-height: 44px; padding: 0; }
+  .cmd-modal .cmd-results { flex: 1; padding: 5px 10px 16px; }
+  .cmd-modal .cmd-result-item { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 3px 10px; padding: 11px 8px; border-bottom-color: var(--line); }
+  .cmd-result-item .cmd-item-ico { grid-area: 1 / 1 / 3 / 2; align-self: start; }
+  .cmd-result-item .cmd-item-badge { grid-area: 1 / 2; justify-self: start; font-size: 13px; color: var(--pine); background: none; padding: 0; }
+  .cmd-result-item .cmd-item-copy { grid-area: 2 / 2; }
+  .cmd-item-copy strong { white-space: normal; font-size: 16px; line-height: 1.45; }
+  .cmd-item-copy small { font-size: 14px; }
+}
+@media screen and (max-width: 360px) {
+  .pocket-search { padding: 0 11px; font-size: 14px; }
+  .pocket-day { padding-inline: 10px; }
+  .pocket-cover p { font-size: 13px; }
+}
+.cmd-clear, .cmd-filters button, .cmd-empty button, .pocket-home button { border: 0; cursor: pointer; }
+.cmd-clear, .cmd-filters button, .cmd-empty button, .pocket-tools button { background: transparent; }
+.cmd-empty button { color: var(--pine); text-decoration: underline; min-height: 44px; }
+.cmd-filters button[aria-pressed=true] { background: var(--sage-soft); }
+@media screen and (max-width: 820px) {
+  .pocket-cover { text-shadow: 0 1px 5px #0b221dc9; }
+  .pocket-cover .pocket-search { text-shadow: none; }
+  .pocket-home button:active { opacity: .78; }
+  .cmd-backdrop .cmd-filters { gap: 2px; }
+  .cmd-backdrop .cmd-item-copy small {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+  }
+  .budget-analysis-shell .city-filter-bar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+}
+
+@media screen and (max-width: 820px) and (max-height: 710px) {
+  .pocket-cover { padding-block: calc(var(--header-h) + 21px) 14px; }
+  .pocket-search { margin-top: 12px; min-height: 46px; }
+  .pocket-tools { padding: 8px 0; }
+  .pocket-day h2 { font-size: 19px; margin-top: 7px; }
+  .pocket-day > div { margin-top: 10px; }
+}

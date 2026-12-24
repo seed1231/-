@@ -1,3 +1,4 @@
+import { SINGLE_TOTAL } from './BudgetVisualizer';
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -12,7 +13,7 @@ const PILLARS = [
     en: 'ACCOMMODATION',
     title: '高分精選・連鎖旅宿',
     metric: '19 晚含稅約 NT$59,869 · 全訂 ✅',
-    desc: '全趟 6 間精選住宿（房價 €1,621＋現場城市稅約 €91.5，含稅均 NT$3,151／晚）已 100% 鎖定完成！22 天基本總旅費精算約 NT$11.3 萬／人。',
+    desc: `全趟 6 間精選住宿（房價 €1,621＋現場城市稅約 €91.5，含稅均 NT$3,151／晚）已 100% 鎖定完成！22 天基本旅費估計每人 NT$${SINGLE_TOTAL.toLocaleString()}。`,
     Icon: Bed,
     actionLabel: '查雙人房與訂房連結',
     target: 'dossier',

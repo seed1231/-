@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { searchTrip } from '../utils/search';
+import { useLayoutEffect, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Bed,
+  Bed, Ticket, Wallet, SuitcaseRolling,
   CalendarDots,
   ForkKnife,
   MagnifyingGlass,
@@ -10,13 +11,14 @@ import {
 import { TICKETS } from '../data/tickets';
 import { DAYS, MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
 import { MICHELIN_RESTAURANTS } from '../data/michelin';
-import { EXTRA_MEALS } from '../data/extraMeals';
+import { EXTRA_MEALS, OTHER_VENUES } from '../data/extraMeals';
 import { ALL_GEO_PLACES } from '../data/geoPlaces';
 import { ALL_PACKING_ITEMS, PACKING_IMPORTANT_NOTES } from '../data/packing';
 import { SLOT_PHOTO_GUIDES } from '../data/photoSpots';
 import { LUXURY_BAGS, SCENIC_MAGNETS } from '../data/souvenirs';
 
-const QUICK_TAGS = ['旅拍', 'Vlog', '鹽礦', '塞切尼溫泉', '訂票', '攜帶物品', '哈修塔特', '藍調夜景'];
+const QUICK_TAGS = ['訂票', '旅費', '行李', '鹽礦', '炸豬排', '旅拍'];
+const FILTERS = [['all','全部'], ['day','行程'], ['place','地點'], ['meal','餐廳'], ['stay','住宿'], ['ticket','票券']];
 
 export function CommandSearch({
   getCurrentDay,
@@ -30,16 +32,35 @@ export function CommandSearch({
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef(null);
 
-  useEffect(() => {
-    if (isOpen) {
-      setQuery('');
-      setActiveIdx(0);
-      window.setTimeout(() => inputRef.current?.focus(), 40);
+  const dialogRef = useRef(null);
+  const listRef = useRef(null);
+  const [filter, setFilter] = useState('all');
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    setQuery('');
+    setFilter('all');
+    setActiveIdx(0);
+    const dialog = dialogRef.current;
+    dialog.showModal();
+    inputRef.current.focus({ preventScroll: true });
+    const viewport = window.visualViewport;
+    function fitKeyboard() {
+      dialog.style.setProperty('--search-height', (viewport?.height ?? window.innerHeight) + 'px');
+      dialog.style.setProperty('--search-top', (viewport?.offsetTop ?? 0) + 'px');
     }
+    fitKeyboard();
+    viewport?.addEventListener('resize', fitKeyboard);
+    viewport?.addEventListener('scroll', fitKeyboard);
+    return () => {
+      viewport?.removeEventListener('resize', fitKeyboard);
+      viewport?.removeEventListener('scroll', fitKeyboard);
+      dialog.close();
+    };
   }, [isOpen]);
 
-  // Build unified search index across 22 days, 16 restaurants + 48 dishes, 6 stays, and 91 GPS places
   const index = useMemo(() => {
+    if (!isOpen) return [];
     const items = [];
 
     DAYS.forEach((_, idx) => {
@@ -53,7 +74,15 @@ export function CommandSearch({
         title: `${d.city}｜${d.title}`,
         sub: d.summary?.[2] || d.summary?.[1] || '',
         haystack: `day ${idx + 1} ${d.day} ${d.city} ${d.title} ${slotText} ${d.summary.join(" ")} ${(TICKETS[d.plan] || []).map(([kind,label]) => kind + label).join(" ")}`.toLowerCase(),
-        action: () => onJumpToDay(idx),
+        action: () => onJumpToDay(idx, 'hourly'),
+      });
+      if (TICKETS[d.plan]) items.push({
+        id: `ticket-${idx}`, type: 'ticket',
+        badge: `Day ${idx+1} · ${d.day} · 票券`,
+        title: `${d.city}｜交通與訂票`,
+        sub: TICKETS[d.plan].map(([, name]) => name).join(' · '),
+        haystack: `票務 門票 車票 班次 ${d.title} ${TICKETS[d.plan].map(([kind, name]) => kind + name).join(' ')}`,
+        action: () => onJumpToDay(idx, 'notes'),
       });
     });
 
@@ -66,8 +95,8 @@ export function CommandSearch({
         badge: `美食 · ${city}`,
         title: m.name,
         sub: m.dishes?.[0]?.name ? `必點：${m.dishes.map((d) => d.name.split('（')[0]).join(' / ')}` : m.when,
-        haystack: `${code} ${city} ${m.name} ${m.when} ${m.info} ${dishNames} ${m.orderTip || ''}`.toLowerCase(),
-        action: () => onOpenDossierTab('meals'),
+        haystack: `餐廳 ${code} ${city} ${m.name} ${m.when} ${m.info} ${dishNames} ${m.orderTip || ''}`.toLowerCase(),
+        action: () => onOpenDossierTab('meals', `meal-${code}`),
       });
     });
 
@@ -79,8 +108,18 @@ export function CommandSearch({
         badge: `沿線餐館 · ${m.city}`,
         title: m.name,
         sub: m.when,
-        haystack: `${code} ${m.city} ${m.name} ${m.when} ${m.info} ${dishNames}`.toLowerCase(),
-        action: () => onOpenDossierTab('meals'),
+        haystack: `餐廳 ${code} ${m.city} ${m.name} ${m.when} ${m.info} ${dishNames}`.toLowerCase(),
+        action: () => onOpenDossierTab('meals', `meal-${code}`),
+      });
+    });
+
+    OTHER_VENUES.forEach(venue => {
+      items.push({
+        id: `venue-${venue.i}`, type: 'meal',
+        badge: `甜點與備案 · ${venue.day}`,
+        title: venue.name, sub: venue.note,
+        haystack: `甜點 咖啡 備案 ${venue.note}`,
+        action: () => onOpenDossierTab('meals', `venue-${venue.i}`),
       });
     });
 
@@ -92,8 +131,8 @@ export function CommandSearch({
         badge: `精選餐廳 · ${m.city}`,
         title: m.name,
         sub: `${m.award} · ${m.price}`,
-        haystack: `${m.id} ${m.city} ${m.name} ${m.subtitle} ${m.award} ${m.price} ${m.tip} ${dishNames}`.toLowerCase(),
-        action: () => onOpenDossierTab('michelin'),
+        haystack: `${m.dayHint} ${m.id} ${m.city} ${m.name} ${m.subtitle} ${m.award} ${m.price} ${m.tip} ${dishNames}`.toLowerCase(),
+        action: () => onOpenDossierTab('michelin', `mich-${m.id}`),
       });
     });
 
@@ -104,8 +143,8 @@ export function CommandSearch({
         badge: `住宿 · ${s.city}`,
         title: s.name,
         sub: `${s.dates} · ${s.price}`,
-        haystack: `${code} ${s.city} ${s.name} ${s.dates} ${s.station} ${s.price} ${s.info}`.toLowerCase(),
-        action: () => onOpenDossierTab('stays'),
+        haystack: `飯店 旅館 ${code} ${s.city} ${s.name} ${s.dates} ${s.station} ${s.price} ${s.info}`.toLowerCase(),
+        action: () => onOpenDossierTab('stays', `stay-${code}`),
       });
     });
 
@@ -125,24 +164,24 @@ export function CommandSearch({
     ALL_PACKING_ITEMS.forEach((p) => {
       items.push({
         id: `pack-${p.id}`,
-        type: 'stay',
+        type: 'other',
         badge: `攜帶物品 · ${p.carry}`,
         title: p.name,
         sub: `${p.groupTitle}｜${p.note}`,
-        haystack: `攜帶 物品 清單 行李 備註 打包 ${p.groupTitle} ${p.name} ${p.carry} ${p.priority} ${p.note}`.toLowerCase(),
-        action: () => onOpenDossierTab('packing'),
+        haystack: `攜帶物品 攜帶 物品 清單 行李 備註 打包 ${p.groupTitle} ${p.name} ${p.carry} ${p.priority} ${p.note}`.toLowerCase(),
+        action: () => onOpenDossierTab('packing', `pack-${p.id}`),
       });
     });
 
     PACKING_IMPORTANT_NOTES.forEach((n) => {
       items.push({
         id: `note-${n.id}`,
-        type: 'stay',
+        type: 'other',
         badge: `行前備註 · ${n.tag}`,
         title: n.title,
         sub: n.body,
         haystack: `備註 提醒 注意 攜帶 物品 ${n.tag} ${n.title} ${n.body}`.toLowerCase(),
-        action: () => onOpenDossierTab('packing'),
+        action: () => onOpenDossierTab('packing', `note-${n.id}`),
       });
     });
 
@@ -160,83 +199,68 @@ export function CommandSearch({
         title: `${d.city}｜${slot.title}`,
         sub: guide.spot ? `機位：${guide.spot}` : guide.tip,
         haystack: `拍攝 攝影 旅拍 vlog 機位 打卡 拍照 ${guide.tags.join(' ')} ${d.day} ${d.city} ${slot.title} ${guide.spot || ''} ${guide.tip}`.toLowerCase(),
-        action: () => onJumpToDay(dayIdx),
+        action: () => onJumpToDay(dayIdx, 'hourly', time),
       });
     });
 
     items.push({
       id: 'dossier-budget',
-      type: 'stay',
+      type: 'budget',
       badge: '旅費結構分析',
       title: '22 天總旅費互動結構分析（單人／雙人精算）',
       sub: '機票、19 晚住宿、餐飲、跨國交通、門票與城市稅完整拆解',
       haystack: '旅費 預算 總旅費 費用 花費 結構 分析 機票 budget cost'.toLowerCase(),
-      action: () => onOpenDossierTab('budget'),
+      action: () => onOpenDossierTab('budget', `dossier-budget`),
     });
 
     LUXURY_BAGS.forEach((b) => {
       const modelsStr = b.models.map((m) => `${m.name} ${m.eur} ${m.twdAfterTax}`).join(' ');
       items.push({
         id: `bag-${b.id}`,
-        type: 'stay',
+        type: 'other',
         badge: `維也納買包 · ${b.tier}`,
         title: b.brand,
         sub: `${b.models[0].name}（${b.models[0].eur}｜${b.models[0].twdAfterTax}）`,
         haystack: `精品 包 包款 買包 退稅 維也納 kohlmarkt graben ${b.tier} ${b.brand} ${b.address} ${modelsStr} ${b.tip}`.toLowerCase(),
-        action: () => onOpenDossierTab('souvenirs'),
+        action: () => onOpenDossierTab('souvenirs', `bag-${b.id}`),
       });
     });
 
     SCENIC_MAGNETS.forEach((m) => {
       items.push({
         id: `mag-${m.id}`,
-        type: 'stay',
+        type: 'other',
         badge: `風景磁鐵 · ${m.spot.split('｜')[0]}`,
         title: m.title,
         sub: `${m.material}｜${m.price}`,
         haystack: `磁鐵 冰箱磁鐵 紀念品 風景區 ${m.spot} ${m.title} ${m.material} ${m.where} ${m.tip}`.toLowerCase(),
-        action: () => onOpenDossierTab('souvenirs'),
+        action: () => onOpenDossierTab('souvenirs', `mag-${m.id}`),
       });
     });
 
     return items;
-  }, [getCurrentDay, onJumpToDay, onOpenDossierTab, onOpenPlaceInGoogleMap]);
+  }, [isOpen, getCurrentDay, onJumpToDay, onOpenDossierTab, onOpenPlaceInGoogleMap]);
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) {
-      // Curated starter highlights when empty
-      return [
-        index[1], // Day 2 Vienna
-        index[5], // Day 6 Széchenyi
-        index[9], // Day 10 Königssee + Salt Mine
-        index[10], // Day 11 Hallstatt
-        index[14], // Day 15 Prague Charles Bridge
-        index[19], // Day 20 Wachau
-      ].filter(Boolean);
-    }
-    const tokens = q.split(/\s+/).filter(Boolean);
-    return index
-      .filter((item) => tokens.every((t) => item.haystack.includes(t)))
-      .slice(0, 12);
-  }, [query, index]);
+    const pool = filter === 'all' ? index : index.filter(item => item.type === filter);
+    if (query.trim()) return searchTrip(pool, query);
+    return filter === 'all' || filter === 'day' ? pool.filter(item => item.id.startsWith('day-')) : pool;
+  }, [query, index, filter]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setActiveIdx(0);
-  }, [query]);
+    if (listRef.current) listRef.current.scrollTop = 0;
+  }, [query, filter]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKey = (e) => {
-      if (e.key === 'Escape') {
+      if (e.isComposing || e.keyCode === 229 || e.target !== inputRef.current) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
-        onClose();
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        setActiveIdx((i) => (results.length ? (i + 1) % results.length : 0));
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        setActiveIdx((i) => (results.length ? (i - 1 + results.length) % results.length : 0));
+        const next = (activeIdx + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % (results.length || 1);
+        listRef.current?.children[next]?.scrollIntoView({ block: 'nearest' });
+        setActiveIdx(next);
       } else if (e.key === 'Enter' && results[activeIdx]) {
         e.preventDefault();
         results[activeIdx].action();
@@ -250,6 +274,9 @@ export function CommandSearch({
   if (!isOpen) return null;
 
   const renderIcon = (type) => {
+    if (type === 'ticket') return <Ticket size={18} />;
+    if (type === 'budget') return <Wallet size={18} />;
+    if (type === 'other') return <SuitcaseRolling size={18} />;
     if (type === 'meal') return <ForkKnife size={16} weight="bold" aria-hidden="true" />;
     if (type === 'stay') return <Bed size={16} weight="bold" aria-hidden="true" />;
     if (type === 'place') return <MapPin size={16} weight="bold" aria-hidden="true" />;
@@ -257,7 +284,7 @@ export function CommandSearch({
   };
 
   return (
-    <div
+    <dialog ref={dialogRef} onCancel={onClose}
       className="cmd-backdrop"
       role="dialog"
       aria-modal="true"
@@ -274,29 +301,38 @@ export function CommandSearch({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜景點、餐廳、必點菜、飯店、車票或日期（例如：鹽礦、炸豬排、退稅）..."
+            placeholder="日期、景點、餐廳或票券"
+            enterKeyHint="search" autoComplete="off"
             className="cmd-input"
             aria-label="輸入搜尋關鍵字"
           />
+          {query && <button type="button" className="cmd-clear" onClick={() => {
+            setQuery(''); setFilter('all'); inputRef.current.focus();
+          }}>清除</button>}
           <button type="button" className="cmd-close-btn" onClick={onClose} aria-label="關閉搜尋">
             <X size={17} weight="bold" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="cmd-quick-tags" role="group" aria-label="熱門搜尋建議">
+        <div className="cmd-filters" role="group" aria-label="搜尋分類">
+          {FILTERS.map(([id, label]) => (
+            <button type="button" key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
+          ))}
+        </div>
+        {!query && filter === 'all' && <div className="cmd-quick-tags" role="group" aria-label="熱門搜尋建議">
           {QUICK_TAGS.map((tag) => (
             <button
               key={tag}
               type="button"
               className="cmd-tag-btn"
-              onClick={() => setQuery(tag)}
+              onClick={() => { setQuery(tag); setFilter(tag === '訂票' ? 'ticket' : 'all'); }}
             >
               {tag}
             </button>
           ))}
-        </div>
-
-        <div className="cmd-results" role="listbox">
+        </div>}
+        <div className="cmd-count" role="status">{!query && filter === 'all' ? '依日期找行程' : '搜尋結果'} · {results.length} 筆</div>
+        <div ref={listRef} className="cmd-results" role="listbox" aria-label="搜尋結果">
           {results.length > 0 ? (
             results.map((item, idx) => (
               <button
@@ -320,7 +356,8 @@ export function CommandSearch({
               </button>
             ))
           ) : (
-            <p className="cmd-empty">找不到「{query}」相關行程，試試搜尋城市、景點或菜名。</p>
+            <p className="cmd-empty">找不到「{query}」的結果。{filter === 'all' ? '試試城市、菜名或日期，例如 5/10。' :
+              <button type="button" onClick={() => setFilter('all')}>搜尋全部分類</button>}</p>
           )}
         </div>
 
@@ -330,6 +367,6 @@ export function CommandSearch({
           <span>ESC 關閉</span>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

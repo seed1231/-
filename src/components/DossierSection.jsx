@@ -1,6 +1,6 @@
 import { useCompactLayout } from '../hooks/useCompactLayout';
 import { EXTRA_MEALS, OTHER_VENUES } from '../data/extraMeals';
-import { useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import {
@@ -70,7 +70,27 @@ function googleMapSearch(query) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
+function CityPicker({ entries, value, onChange, label }) {
+  const cities = [...new Set(entries.map(entry => entry.city).filter(Boolean))];
+  return (
+    <div className="food-cities" role="group" aria-label={label}>
+      {['全部', ...cities].map(city => (
+        <button type="button" key={city} aria-pressed={city === value}
+          onClick={event => {
+            const group = event.currentTarget.parentElement;
+            const start = group.parentElement.getBoundingClientRect().top;
+            if (start < 0) group.parentElement.scrollIntoView({ block: 'start' });
+            onChange(city);
+          }}>
+          {city} <span>{city === '全部' ? entries.length : entries.filter(e => e.city === city).length}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function DossierSection({
+  targetId,
   activeTab: controlledTab,
   onTabChange,
   onJumpToDay,
@@ -90,16 +110,27 @@ export function DossierSection({
   const [souvenirCountry, setSouvenirCountry] = useState('全部');
   const sectionRef = useRef(null);
 
+  useLayoutEffect(() => {
+    const target = targetId && document.getElementById(targetId);
+    if (!target) return;
+    const details = target.closest('details');
+    if (details) details.open = true;
+    const picker = sectionRef.current.querySelector('.food-cities');
+    const header = document.querySelector('.site-header');
+    const offset = (header?.offsetHeight || 0) + (picker?.offsetHeight || 0) + 12;
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'instant' });
+  }, [targetId]);
+
   const stayEntries = useMemo(() => Object.entries(STAYS), []);
-  const mealEntries = useMemo(() => {
+  const allMeals = useMemo(() => {
     return Object.entries({ ...MEALS, ...EXTRA_MEALS })
       .map(([code, meal]) => ({
         code,
         city: MEAL_CITIES[code[0]] || '',
         ...meal,
-      }))
-      .filter((m) => cityFilter === '全部' || m.city === cityFilter);
-  }, [cityFilter]);
+      }));
+  }, []);
+  const mealEntries = allMeals.filter(m => cityFilter === '全部' || m.city === cityFilter);
 
   const michelinEntries = useMemo(
     () =>
@@ -220,7 +251,7 @@ export function DossierSection({
               const isNonRefundable = stay.info.includes('不可退款');
               const placeId = STAY_TO_PLACE_ID[code];
               return (
-                <article key={code} className="stay-ledger-card dossier-item">
+                <article id={`stay-${code}`} key={code} className="stay-ledger-card dossier-item">
                   {stay.photo && (
                     <figure className="dossier-card-media">
                       <img
@@ -321,7 +352,8 @@ export function DossierSection({
           </div>
         ) : activeTab === 'meals' ? (
           <div className="meals-panel">
-            <div className="city-filter-bar" role="group" aria-label="依城市篩選餐廳">
+            {compact && <CityPicker entries={allMeals} value={cityFilter} onChange={setCityFilter} label="依城市篩選順路餐桌" />}
+            {!compact && <div className="city-filter-bar" role="group" aria-label="依城市篩選餐廳">
               {CITY_FILTERS.map((city) => (
                 <button
                   key={city}
@@ -333,17 +365,17 @@ export function DossierSection({
                   {city}
                 </button>
               ))}
-            </div>
+            </div>}
 
             <details className="trip-tickets">
               <summary>甜點、咖啡與備選地點（8）</summary>
-              {OTHER_VENUES.map(v => <p key={v.name}><a href={v.url} target="_blank" rel="noopener noreferrer">{v.name} ↗</a> {v.note}</p>)}
+              {OTHER_VENUES.map(v => <p id={`venue-${v.i}`} key={v.name}><a href={v.url} target="_blank" rel="noopener noreferrer">{v.name} ↗</a> {v.note}</p>)}
             </details>
             <div className="meals-grid">
               {mealEntries.map((meal) => {
                 const placeId = MEAL_TO_PLACE_ID[meal.code];
                 return (
-                  <article key={meal.code} className="meal-ledger-card dossier-item">
+                  <article id={`meal-${meal.code}`} key={meal.code} className="meal-ledger-card dossier-item">
                     {(meal.dishPhoto || meal.venuePhoto) && (
                       <div className="meal-dual-media">
                         {meal.dishPhoto && (
@@ -434,6 +466,7 @@ export function DossierSection({
           </div>
         ) : activeTab === 'michelin' ? (
           <div className="michelin-panel">
+            {compact && <CityPicker entries={MICHELIN_RESTAURANTS} value={michelinCity} onChange={setMichelinCity} label="依城市篩選精選餐廳" />}
             <div className="souvenir-guide-grid">
               {MICHELIN_GUIDES.map((g) => (
                 <div key={g.title} className="souvenir-guide-box michelin-guide-box">
@@ -446,7 +479,7 @@ export function DossierSection({
               ))}
             </div>
 
-            <div className="city-filter-bar" role="group" aria-label="依城市篩選米其林餐廳">
+            {!compact && <div className="city-filter-bar" role="group" aria-label="依城市篩選米其林餐廳">
               {MICHELIN_CITIES.map((city) => (
                 <button
                   key={city}
@@ -458,11 +491,11 @@ export function DossierSection({
                   {city}
                 </button>
               ))}
-            </div>
+            </div>}
 
             <div className="michelin-grid">
               {michelinEntries.map((item) => (
-                <article key={item.id} className="michelin-card dossier-item">
+                <article id={`mich-${item.id}`} key={item.id} className="michelin-card dossier-item">
                   {(item.photo || item.venuePhoto) && (
                     item.photo && item.venuePhoto ? (
                       <div className="meal-dual-media">
@@ -577,7 +610,7 @@ export function DossierSection({
             </div>
           </div>
         ) : activeTab === 'budget' ? (
-          <div className="budget-tab-panel dossier-item">
+          <div id="dossier-budget" className="budget-tab-panel dossier-item">
             <BudgetVisualizer reducedMotion={reducedMotion} />
           </div>
         ) : activeTab === 'packing' && packingState ? (
@@ -695,7 +728,7 @@ export function DossierSection({
 
               <div className="luxury-bags-grid">
                 {LUXURY_BAGS.map((b) => (
-                  <article key={b.id} className="luxury-bag-card dossier-item">
+                  <article id={`bag-${b.id}`} key={b.id} className="luxury-bag-card dossier-item">
                     {b.photo && (
                       <figure className="dossier-card-media bag-photo">
                         <img
@@ -787,7 +820,7 @@ export function DossierSection({
 
               <div className="souvenirs-grid">
                 {SCENIC_MAGNETS.map((m) => (
-                  <article key={m.id} className="souvenir-card dossier-item">
+                  <article id={`mag-${m.id}`} key={m.id} className="souvenir-card dossier-item">
                     {m.photo && (
                       <figure className="dossier-card-media magnet-photo">
                         <img

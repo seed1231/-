@@ -615,7 +615,12 @@ export function BudgetVisualizer({ reducedMotion }) {
     [selectedCat, arcs]
   );
 
+  const ledgerRef = useRef(null);
   const handleToggleSelect = (id) => {
+    setHoveredId(null);
+    if (window.matchMedia('(max-width: 820px)').matches) {
+      ledgerRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
     setSelectedCat((prev) => (prev === id ? 'all' : id));
   };
 
@@ -635,6 +640,7 @@ export function BudgetVisualizer({ reducedMotion }) {
           <div className="budget-party-toggle" role="group" aria-label="切換單人或雙人預算">
             <button
               type="button"
+              aria-pressed={party === 1}
               className={party === 1 ? 'is-active' : ''}
               onClick={() => setParty(1)}
             >
@@ -642,6 +648,7 @@ export function BudgetVisualizer({ reducedMotion }) {
             </button>
             <button
               type="button"
+              aria-pressed={party === 2}
               className={party === 2 ? 'is-active' : ''}
               onClick={() => setParty(2)}
             >
@@ -672,8 +679,8 @@ export function BudgetVisualizer({ reducedMotion }) {
                     transform={`translate(${isHot ? a.dx.toFixed(1) : 0} ${isHot ? a.dy.toFixed(1) : 0}) rotate(-90 ${cx} ${cy})`}
                     className="budget-arc-seg"
                     style={{ opacity: isDim ? 0.32 : 1 }}
-                    onMouseEnter={() => setHoveredId(a.id)}
-                    onMouseLeave={() => setHoveredId(null)}
+                    onPointerEnter={e => e.pointerType === 'mouse' && setHoveredId(a.id)}
+                    onPointerLeave={() => setHoveredId(null)}
                     onClick={() => handleToggleSelect(a.id)}
                   />
                 );
@@ -704,9 +711,18 @@ export function BudgetVisualizer({ reducedMotion }) {
               return (
                 <li
                   key={item.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={selectedCat === item.id}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      handleToggleSelect(item.id);
+                    }
+                  }}
                   className={isHot ? 'is-hot' : ''}
-                  onMouseEnter={() => setHoveredId(item.id)}
-                  onMouseLeave={() => setHoveredId(null)}
+                  onPointerEnter={e => e.pointerType === 'mouse' && setHoveredId(item.id)}
+                  onPointerLeave={() => setHoveredId(null)}
                   onClick={() => handleToggleSelect(item.id)}
                 >
                   <span className="bll-dot" style={{ background: item.color }} />
@@ -726,7 +742,7 @@ export function BudgetVisualizer({ reducedMotion }) {
       </section>
 
       {/* 2. Filter Bar + Detailed Line-by-Line Itemized Breakdown */}
-      <section className="budget-ledger-section" aria-labelledby="budget-ledger-title">
+      <section ref={ledgerRef} className="budget-ledger-section" aria-labelledby="budget-ledger-title">
         <div className="budget-ledger-head">
           <div>
             <span className="sp-en-kicker">ITEMIZED 22-DAY COST LEDGER</span>

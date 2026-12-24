@@ -89,7 +89,7 @@ export function PackingPanel({ packingState }) {
 
         <div className="packing-important-grid">
           {PACKING_IMPORTANT_NOTES.map((n) => (
-            <article key={n.id} className="packing-note-box dossier-item">
+            <article id={`note-${n.id}`} key={n.id} className="packing-note-box dossier-item">
               <div className="pnb-head">
                 <Info size={15} weight="bold" aria-hidden="true" />
                 <span className="pnb-tag">{n.tag}</span>
@@ -256,7 +256,7 @@ export function PackingPanel({ packingState }) {
                     {group.items.map((item) => {
                       const checked = Boolean(packedMap[item.id]);
                       return (
-                        <li key={item.id} className="pgc-row-wrap">
+                        <li id={`pack-${item.id}`} key={item.id} className="pgc-row-wrap">
                           <button
                             type="button"
                             role="checkbox"

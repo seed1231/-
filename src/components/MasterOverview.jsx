@@ -24,6 +24,7 @@ function ModeIcon({ mode }) {
 }
 
 export function MasterOverview({
+  compact = false,
   getCurrentDay,
   onJumpToDay,
   onOpenPlaceInGoogleMap,
@@ -37,10 +38,10 @@ export function MasterOverview({
         <div className="master-header">
           <div>
             <h2 id="master-title" className="section-title">
-              一眼看懂：交通班次與 22 天行程總覽
+              {compact ? '交通與行程總覽' : '一眼看懂：交通班次與 22 天行程總覽'}
             </h2>
             <p className="section-sub">
-              整理全旅程 {legs.length} 段跨城／國際／瓦豪遊船移動班次與完整 22 天每日重點，點選任一天直接進入逐時行程與 Google 地圖導覽。
+              {compact ? '班次與預訂狀態請以當日票券及官方公告為準。' : <>整理全旅程 {legs.length} 段跨城／國際／瓦豪遊船移動班次與完整 22 天每日重點，點選任一天直接進入逐時行程與 Google 地圖導覽。</>}
             </p>
           </div>
 
@@ -53,7 +54,7 @@ export function MasterOverview({
               onClick={() => setView('transit')}
             >
               <Train size={16} weight="regular" aria-hidden="true" />
-              <span>關鍵交通與班次時刻（{legs.length} 段）</span>
+              <span>{compact ? '交通班次' : <>關鍵交通與班次時刻（{legs.length} 段）</>}</span>
             </button>
             <button
               type="button"

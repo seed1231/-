@@ -40,7 +40,7 @@ const HERO_SLIDES = [
 
 const SLIDE_MS = 7000;
 
-function getCountdownDays() {
+export function getCountdownDays() {
   const depart = new Date('2027-04-25T23:35:00+08:00').getTime();
   const diff = Math.ceil((depart - Date.now()) / (1000 * 60 * 60 * 24));
   return diff > 0 ? diff : null;

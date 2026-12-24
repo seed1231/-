@@ -52,6 +52,7 @@ function googleMapSearch(query) {
 }
 
 export function ItinerarySection({
+  initialPanel, initialTime,
   dayIndex,
   activeDay,
   activeBodyIndex,
@@ -73,13 +74,21 @@ export function ItinerarySection({
   const [mapStepIdx, setMapStepIdx] = useState(0);
   const [mapViewMode, setMapViewMode] = useState('pin'); // 'pin' | 'route'
   const compact = useCompactLayout();
-  const [preferredPanel, setActivePanel] = useState(null);
+  const [preferredPanel, setActivePanel] = useState(initialPanel ?? null);
   const activePanel = compact ? preferredPanel ?? 'hourly'
     : !preferredPanel || preferredPanel === 'map' ? 'route' : preferredPanel;
 
   useLayoutEffect(() => {
     if (compact) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [compact, activePanel, dayIndex]);
+
+  useLayoutEffect(() => {
+    if (!initialTime) return;
+    const slot = [...stageRef.current.querySelectorAll('.hourly-time')].find(el => el.dateTime === initialTime);
+    const guide = slot?.parentElement.querySelector('details');
+    if (guide) guide.open = true;
+    slot?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, [initialTime]);
 
   useEffect(() => {
     setMapStepIdx(0);

@@ -1,3 +1,5 @@
+import { MobileHome } from './components/MobileHome';
+import { useCompactLayout } from './hooks/useCompactLayout';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowUp } from '@phosphor-icons/react';
@@ -43,6 +45,8 @@ function parsePageFromHash() {
 }
 
 export default function App() {
+  const compact = useCompactLayout();
+  const [destination, setDestination] = useState({ serial: 0 });
   const reducedMotion = useReducedMotion();
   const mainRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(parsePageFromHash);
@@ -188,6 +192,7 @@ export default function App() {
   useEffect(() => {
     const onHashChange = () => {
       const next = parsePageFromHash();
+      setDestination(prev => ({ serial: prev.serial + 1 }));
       setCurrentPage(next);
     };
     window.addEventListener('hashchange', onHashChange);
@@ -200,6 +205,9 @@ export default function App() {
       if (target === 'dossier' && options.tab) {
         setDossierTab(options.tab);
       }
+      if (target !== currentPage || options.panel || options.tab) {
+        setDestination(prev => ({ serial: prev.serial + 1, ...options }));
+      }
       setCurrentPage(target);
       const nextHash = target === 'home' ? '#/' : `#/${target}`;
       if (window.location.hash !== nextHash) {
@@ -207,7 +215,7 @@ export default function App() {
       }
       window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'instant' });
     },
-    [reducedMotion]
+    [reducedMotion, currentPage]
   );
 
   const handleSelectChapter = useCallback(
@@ -237,9 +245,9 @@ export default function App() {
   );
 
   const handleJumpToDay = useCallback(
-    (idx) => {
+    (idx, panel, time) => {
       selectDay(idx);
-      navigateTo('itinerary');
+      navigateTo('itinerary', { panel, time });
     },
     [selectDay, navigateTo]
   );
@@ -253,7 +261,7 @@ export default function App() {
 
   return (
     <div className="page-shell">
-      <IntroPreloader reducedMotion={reducedMotion} />
+      {!compact && <IntroPreloader reducedMotion={reducedMotion} />}
       <LuxuryCursor reducedMotion={reducedMotion} />
 
       <a className="skip-link" href="#main-content">
@@ -262,6 +270,7 @@ export default function App() {
 
       <Header
         currentPage={currentPage}
+        keepVisible={compact && currentPage === 'dossier'}
         onNavigate={navigateTo}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenChecklist={() => setChecklistOpen(true)}
@@ -272,12 +281,18 @@ export default function App() {
       <main id="main-content" ref={mainRef} className="page-main">
         {currentPage === 'home' && (
           <>
-            <Hero
-              reducedMotion={reducedMotion}
-              onOpenItinerary={() => navigateTo('itinerary')}
-              onOpenFullBrochure={() => navigateTo('full')}
-              onOpenGoogleMap={handleOpenGoogleMap}
-            />
+            {compact ? <MobileHome dayIndex={dayIndex} getCurrentDay={getCurrentDay}
+              selectDay={selectDay} onSearch={() => setSearchOpen(true)} onDay={handleJumpToDay}
+              onNavigate={tab => navigateTo('dossier', { tab })} /> : (
+              <Hero
+                reducedMotion={reducedMotion}
+                onOpenItinerary={() => navigateTo('itinerary')}
+                onOpenFullBrochure={() => navigateTo('full')}
+                onOpenGoogleMap={handleOpenGoogleMap}
+              />
+            )}
+            {compact && <MasterOverview compact getCurrentDay={getCurrentDay} tripState={tripState}
+              onJumpToDay={handleJumpToDay} onOpenPlaceInGoogleMap={handleOpenPlaceInGoogleMap} />}
             <InteractivePassportStage tripState={tripState}
               onJumpToDay={handleJumpToDay}
               onStartAtlasTour={handleOpenGoogleMap}
@@ -293,12 +308,12 @@ export default function App() {
               onStartAtlasTour={handleOpenGoogleMap}
               reducedMotion={reducedMotion}
             />
-            <MasterOverview
+            {!compact && <MasterOverview
               getCurrentDay={getCurrentDay}
               tripState={tripState}
               onJumpToDay={handleJumpToDay}
               onOpenPlaceInGoogleMap={handleOpenPlaceInGoogleMap}
-            />
+            />}
           </>
         )}
 
@@ -322,7 +337,7 @@ export default function App() {
         )}
 
         {currentPage === 'itinerary' && (
-          <ItinerarySection
+          <ItinerarySection key={destination.serial} initialPanel={destination.panel} initialTime={destination.time}
             dayIndex={dayIndex}
             activeDay={activeDay}
             activeBodyIndex={activeBodyIndex}
@@ -351,7 +366,7 @@ export default function App() {
         )}
 
         {currentPage === 'dossier' && (
-          <DossierSection
+          <DossierSection key={destination.serial} targetId={destination.targetId}
             activeTab={dossierTab}
             onTabChange={setDossierTab}
             onJumpToDay={handleJumpToDay}
@@ -381,7 +396,7 @@ export default function App() {
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
         onJumpToDay={handleJumpToDay}
-        onOpenDossierTab={(tab) => navigateTo('dossier', { tab })}
+        onOpenDossierTab={(tab, targetId) => navigateTo('dossier', { tab, targetId })}
         onOpenPlaceInGoogleMap={handleOpenPlaceInGoogleMap}
       />
 

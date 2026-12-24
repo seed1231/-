@@ -21,6 +21,7 @@ export const PAGES = [
 
 export function Header({
   currentPage,
+  keepVisible,
   onNavigate,
   onOpenSearch,
   onOpenChecklist,
@@ -36,7 +37,7 @@ export function Header({
     setHidden(false);
     document.documentElement.classList.remove('header-is-hidden');
     lastYRef.current = window.scrollY;
-  }, [currentPage]);
+  }, [currentPage, keepVisible]);
 
   useEffect(() => {
     let rafId = 0;
@@ -47,7 +48,7 @@ export function Header({
       setScrolled(y > 36);
 
       // Material Design 3 Headroom auto-hide: hide on scroll down, reveal cleanly on scroll up
-      if (y <= 48) {
+      if (y <= 48 || keepVisible) {
         setHidden(false);
         document.documentElement.classList.remove('header-is-hidden');
       } else if (delta > 8 && y > 84) {
@@ -77,7 +78,7 @@ export function Header({
       window.removeEventListener('resize', onScroll);
       document.documentElement.classList.remove('header-is-hidden');
     };
-  }, [currentPage]);
+  }, [currentPage, keepVisible]);
 
   const isSolid = currentPage !== 'home' || scrolled;
 
