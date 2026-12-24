@@ -198,9 +198,9 @@ export const SLOT_PHOTO_GUIDES = {
   '2027-05-11|13:45': {
     tags: ['旅拍首選'],
     photo: './images/photospots/hallstatt_lakefront.jpg',
-    spot: 'Seestraße 南側木船屋與湖岸斜坡步道（教堂南側往 Lahn 方向），拍彩色花窗與湖面天鵝',
-    mapQuery: '47.5608,13.6487',
-    tip: '避開主街人潮往南側或天鵝湖岸散步，木屋窗台天竺葵與湖面游天鵝超適合拍自然互動旅拍。',
+    spot: 'Markt 碼頭旁看湖，不往南繞行',
+    mapQuery: 'Hallstatt Markt Schiffstation',
+    tip: '午餐準時結束才在 Markt 碼頭旁拍湖景，13:55 開始準備搭船。',
   },
 
   // === D18 5/12 要塞＆聖沃夫岡 ===
@@ -213,7 +213,7 @@ export const SLOT_PHOTO_GUIDES = {
     photo: './images/photospots/st_wolfgang.jpg',
     spot: '聖沃夫岡 Schafbergbahn 渡船碼頭木棧橋＋白馬飯店（Weisses Rössl）前彩繪木屋湖岸',
     mapQuery: '47.7372,13.4480',
-    tip: '聖沃夫岡白馬飯店湖畔棧橋＋百年彩繪木屋超夢幻，搭沃夫岡湖渡船拍湖光山色鬆弛感滿分。',
+    tip: '聖沃夫岡白馬飯店湖畔棧橋＋百年彩繪木屋超夢幻，沿岸拍攝即可，16:05 返回站牌。',
   },
 
   // === D14 5/8 庫倫洛夫 CK ===

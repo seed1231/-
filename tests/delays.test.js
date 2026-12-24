@@ -1,10 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { simulateDay } from '../src/data/delays.js';
+import { simulateDay, simulateWindows } from '../src/data/delays.js';
 import { timeMargins } from '../src/data/timeMargins.js';
 
 test('restaurant delay carries into the next transfer and stops at a missed service', () => {
-  const rows = simulateDay(17);
+  // Replay the former tight timings as a regression fixture.
+  const rows = simulateWindows([
+    {label:'午餐外帶', from:'11:05', duration:25, spare:20, events:'M'},
+    {label:'赴總站搭 150', from:'11:50', duration:50, spare:35, events:'T!'},
+    {label:'Strobl 轉 546', from:'13:15', duration:76, spare:25, events:'T!'},
+  ]);
   const lunch = rows.find(x => x.label === '午餐外帶');
   const bus = rows.find(x => x.label === '赴總站搭 150');
   assert.equal(bus.carry, Math.max(0, 30 - lunch.spare));
@@ -31,11 +36,29 @@ test('earlier checkout protects main departures, Linz allows two delays', () => 
 });
 
 test('delays stop at a missed train, alternate windows remain conditional', () => {
-  const [train, boat] = simulateDay(16);
+  const [train, boat] = simulateWindows([
+    {from:'07:45', duration:100, spare:39, events:'AT!'},
+    {from:'10:25', duration:15, spare:20, events:'T!'},
+  ]);
   assert.equal(train.finish,'10:25');
   assert.equal(train.missed,true);
   assert.equal(boat.carry,0);
   assert.equal(boat.conditional,true);
   assert.equal(boat.finish,'11:10');
   assert.equal(simulateDay(19,'queue').find(x=>x.label==='DDSG 登船').missed,false);
+});
+
+test('all targeted connections keep their full delay penalties and at least ten minutes after stress', () => {
+  for (const [plan, label, extra] of [
+    [6,'夜船驗票',30], [15,'抵湖至去程船',60], [15,'鹽礦到回程站牌',30],
+    [16,'Bad Ischl 轉火車',60], [16,'下火車轉船',30], [16,'火車轉 150',30],
+    [17,'赴總站搭 150',30], [17,'Strobl 轉 546',30], [17,'Strobl 轉 150',30],
+    [19,'DDSG 登船',30], [22,'咖啡店到回程客運',60],
+  ]) {
+    const r = simulateDay(plan).find(r => r.label === label);
+    assert.ok(r.fixed && r.extra >= extra && !r.conditional && r.spare - r.extra - r.carry >= 10, label);
+  }
+  for (let plan=0;plan<24;plan++) for (const mode of ['all','meal','queue','transit']) {
+    assert.deepEqual(simulateDay(plan,mode).filter(r=>r.missed || r.conditional).map(r=>r.label),[]);
+  }
 });

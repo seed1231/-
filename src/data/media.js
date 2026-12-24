@@ -233,7 +233,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Salzburg',
     coords: '47.80° N, 13.05° E',
-    note: "搭要塞纜車俯瞰老城，13:15 搭 150 轉 546，17:15 從 Markt 回程。",
+    note: "搭要塞纜車俯瞰老城，12:15 搭 150 轉 546，17:15 從 Markt 回程，18:41 轉 150。",
   },
   庫倫洛夫: {
     photoIndex: 6,
@@ -257,7 +257,7 @@ export const LANDMARKS = {
     country: '德國',
     en: 'Königssee',
     coords: '47.5892° N, 12.9890° E',
-    note: "5/10 搭 840 直達國王湖，11:00 排回船，實際船班待確認。13:10 回站，轉往鹽礦。",
+    note: "5/10 07:10 搭 840 直達國王湖，11:00 排回船，實際船班待確認。13:10 回站，轉往鹽礦。",
   },
   哈修塔特: {
     photoIndex: 0,

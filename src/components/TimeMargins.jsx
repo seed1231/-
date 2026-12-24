@@ -36,7 +36,7 @@ function DayMargins({ plan }) {
           <b>{row.from}–{row.to}　{row.label}</b>
           <p>{row.conditional && '若已接回原行程，'}{row.carry > 0 && '前段晚 ' + row.carry + ' 分，'}
             {row.extra ? row.delays.join('＋') + ' 多 ' + row.extra + ' 分' : '本段無新增延誤'}。</p>
-          <p><strong>{row.finish} {row.missed ? '可能錯過，晚' : row.late ? '晚於目標' : '可達標'}{row.late > 0 && ' ' + row.late + ' 分'}</strong></p>
+          <p><strong>{row.finish} {row.missed ? '可能錯過，晚' : row.late ? '晚於目標' : '可達標'}{row.late > 0 ? ' ' + row.late + ' 分' : '，' + marginText(row.spare - row.carry - row.extra)}</strong></p>
           <p>{row.fallback}</p>
           <small>{Object.entries(row.parts).map(([key, n]) => key + ' ' + n + ' 分').join('、')}，共 {row.duration} 分。單段緩衝 {row.spare} 分，多等 15 分後{marginText(row.delayed)}。</small>
         </div>

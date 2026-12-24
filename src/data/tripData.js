@@ -203,14 +203,14 @@ export const DAYS = [
     "stay": "B1",
     "blocks": [
       {
-        "text": "5/1 兩家餐廳先問假日營業。累了略過島上行程，下雨可改搭 2 號電車。",
+        "text": "5/1 兩家餐廳先確認假日營業。不繞瑪格麗特島，過河後在晚餐店附近休息。",
         "sources": []
       }
     ],
     "summary": [
       "06:05",
-      "漁人堡 → 城堡 → 瑪格麗特島 → 夜船",
-      "勞動節另核對餐廳、交通及船票碼頭。",
+      "漁人堡 → 布達城堡 → 佩斯晚餐 → 夜船",
+      "午餐後直接過河，15:45 用餐，17:40 離席，19:00 前到票面碼頭。",
       "夜船待確認"
     ],
     "source": null,
@@ -481,15 +481,13 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "08:10",
-      "搭乘 840 直達 → St. Bartholomä → 鹽礦",
-      "08:10 搭 840，11:00 排回船，13:10 回站，14:45 鹽礦報到。",
+      "07:10",
+      "840 直達 → St. Bartholomä → 鹽礦",
+      "07:10 搭 840，11:00 排回船，13:10 回站，14:45 鹽礦報到，18:22 回程。",
       "840 與船班間隔已公布・實際開船及鹽礦場次待確認"
     ],
     "source": null,
-    "meals": [
-      "EX-S1"
-    ]
+    "meals": []
   },
   {
     "id": "2027-05-11",
@@ -500,7 +498,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "150 至 Bad Ischl 可用住宿票，火車另購，渡船只收歐元現金。去程轉船留 35 分，回程靠岸後留 45 分找月台。",
+        "text": "前晚備歐元現金與餐點。住宿票可搭 150，火車與渡船另付。去程有 71 分鐘轉船，回程靠岸後有 45 分鐘找月台。",
         "sources": [
           {
             "name": "150 平日表",
@@ -522,9 +520,9 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "07:45",
+      "06:15",
       "150 → Bad Ischl → 火車 → 渡船",
-      "07:45 去程，11:00 搭船進村，15:15 回船接 16:07 火車，18:56 回總站。",
+      "06:15 出發，09:10 火車，11:00 進村，15:15 回船接 16:07 火車，17:54 搭 150。",
       "平日表已列・前晚複查"
     ],
     "source": null,
@@ -541,7 +539,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "有效 Guest Mobility Ticket 涵蓋 150 與 546，可在 Strobl 換車。下雨就留市區，趕不上 15:36 就在 Strobl 散步。",
+        "text": "有效住宿交通票涵蓋 150 與 546。前晚備餐，下山直接回總站，取消墓園、教堂和排隊午餐。去回程都在 Strobl 換車。",
         "sources": [
           {
             "name": "Salzburg Verkehr",
@@ -551,16 +549,13 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "13:15",
+      "12:15",
       "要塞 → Salzburg Hbf → Strobl → St. Wolfgang",
-      "13:15 搭 150，14:56 轉 546。17:15 從 Markt 回程，17:45 轉 150。",
-      "平日表已列・當日異動與晚餐訂位待確認"
+      "12:15 搭 150，14:56 轉 546。17:15 從 Markt 回程，18:41 轉 150。",
+      "平日表已列・當日異動待確認"
     ],
     "source": null,
-    "meals": [
-      "S-R2",
-      "EX-S2"
-    ]
+    "meals": []
   },
   {
     "id": "2027-05-13",
@@ -621,12 +616,11 @@ export const DAYS = [
     "summary": [
       "13:50",
       "Melk → Dürnstein → Krems",
-      "08:35–08:45 目標抵 Melk，13:00 報到，13:50 DDSG → 15:10 下船，16:15 到 P2 候車。",
+      "08:35–08:45 目標到 Melk，12:45 報到，13:50 DDSG → 15:10 下船，16:50 前到 P2。",
       "船表已列・火車及 715 待確認"
     ],
     "source": null,
     "meals": [
-      "EX-W1",
       "V-R4"
     ]
   },
@@ -945,8 +939,8 @@ export const MEALS = {
     "dishPhoto": "./images/food/leberkaese.jpg",
     "venuePhoto": "./images/venues/leberkas_pepi.jpg",
     "url": "https://www.leberkaspepi.at/standorte.php",
-    "when": "5/14 18:45 彈性外帶 · 約 NT$150–300",
-    "info": "Wien Hbf 店每天 09–22，不要套用林茲或歌劇院店。18:45 可。",
+    "when": "5/14 20:30 彈性外帶 · 約 NT$150–300",
+    "info": "Wien Hbf 店每天 09–22，不要套用林茲或歌劇院店。20:30 只作估算，晚到改吃預備餐。",
     "dishes": [
       {
         "name": "Käse-Chili Leberkäse（起司辣味熱肉餅堡）",
@@ -1060,8 +1054,8 @@ export const MEALS = {
     "dishPhoto": "./images/food/bosna.jpg",
     "venuePhoto": "./images/salzburg.webp",
     "url": "https://www.gay.salzburg.info/de/kulinarik-shopping/traditionsbetriebe/balkan-grill",
-    "when": "要塞日 11:05 · 約 NT$250–350",
-    "info": "觀光局列每天 11–18:30。11:05 可，排到 11:15 還沒點就吃自備餐。",
+    "when": "其他日期備選 · 約 NT$250–350",
+    "info": "觀光局列每天 11–18:30。要塞日直接回總站吃自備餐，不繞行。",
     "dishes": [
       {
         "name": "Original Bosna Nr. 1（招牌 1 號咖哩烤腸堡）",
@@ -1629,29 +1623,29 @@ export const HOURLY = {
       ]
     },
     {
-      "time": "14:30",
-      "title": "瑪格麗特島",
-      "detail": "搭車約 30 分。15:05 離島，延誤就跳過島上行程，另留假日等車時間。",
+      "time": "15:15",
+      "title": "抵達晚餐街區的目標",
+      "detail": "Stand25 用餐後直接搭車往 Két Szerecsen，含候車找路估 40 分。到得早就在附近休息。",
       "meals": []
     },
     {
-      "time": "16:10",
+      "time": "15:45",
       "title": "Két Szerecsen",
-      "detail": "勞動節營業及訂位待確認。若搭 20:00 船，16:30 仍未入座就改簡餐，17:40 結帳，17:55 離席。",
+      "detail": "勞動節營業及訂位待確認。先問早晚餐供應，16:05 未入座就改簡餐，17:25 結帳、17:40 離席。",
       "meals": [
         "EX-B4"
       ]
     },
     {
-      "time": "17:55",
+      "time": "17:40",
       "title": "離席前往碼頭",
-      "detail": "結完帳直接去票面碼頭，19:05 前到。若訂到其他船班，按票面報到時間倒推晚餐。",
+      "detail": "直接去票面碼頭，19:00 前到。船若提前，按報到時間倒推，必要時取消內用。",
       "meals": []
     },
     {
-      "time": "19:05",
+      "time": "19:00",
       "title": "到船票指定碼頭",
-      "detail": "Vigadó tér 僅作示意，核對船公司、碼頭編號及報到時間。",
+      "detail": "Vigadó tér 僅示意。核對公司、碼頭編號及報到截止，先驗票再拍照。",
       "meals": []
     },
     {
@@ -2135,21 +2129,21 @@ export const HOURLY = {
   ],
   "2027-05-10": [
     {
-      "time": "06:55",
+      "time": "05:55",
       "title": "帶護照正本離店",
-      "detail": "走 10 分到 Salzburg Hbf，帶乾糧。住宿卡只到邊境，向司機確認德國段與鹽礦中停票。",
+      "detail": "走 10 分到 Salzburg Hbf。前晚先備早餐、簡餐與回房晚餐。住宿卡只到邊境，向司機確認德國段與鹽礦中停票。",
       "meals": []
     },
     {
-      "time": "08:10",
+      "time": "07:10",
       "title": "J 月台搭 840 直達",
-      "detail": "09:17 到 Königssee，備班 08:40 → 09:47。",
+      "detail": "08:17 到 Königssee。錯過可查 08:10 → 09:17，但須重新評估排船時間。",
       "meals": []
     },
     {
-      "time": "09:17",
+      "time": "08:17",
       "title": "Königssee Parkplatz",
-      "detail": "走 550 公尺約 8 分到 Seelände，先問回船隊伍。10:10 仍未上船就留在岸邊。",
+      "detail": "走約 8 分到 Seelände，先問回船隊伍。提早到就搭較早的船，10:10 仍未上船就留岸邊。",
       "meals": []
     },
     {
@@ -2201,49 +2195,47 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "16:55",
-      "title": "回 Salzbergwerk 站",
-      "detail": "先確認往 Salzburg 的方向，再等 17:22 直達車。",
+      "time": "17:25",
+      "title": "回到 Salzbergwerk 站的目標",
+      "detail": "離場後先認往 Salzburg 的站牌。若已在站上且有餘裕可搭 17:22，不為此趕路。",
       "meals": []
     },
     {
-      "time": "17:22",
+      "time": "18:22",
       "title": "840 回程",
-      "detail": "18:04 到 Salzburg Hbf，轉車約 11 分或走 19 分。17:52 未列抵達總站，錯過主班搭 18:22 → 19:04，先延後晚餐。",
+      "detail": "19:04 到 Salzburg Hbf。不要用 17:52 當直達班次。錯過再查 19:22 → 20:04。",
       "meals": []
     },
     {
-      "time": "18:45",
-      "title": "Bärenwirt",
-      "detail": "延誤聯絡餐廳，飯後走約 17 分回房。",
-      "meals": [
-        "EX-S1"
-      ]
+      "time": "19:20",
+      "title": "回房簡餐與早休",
+      "detail": "抵站後走約 10 分回住宿，吃預備餐，不訂餐廳。明早提早出門，今晚先備妥現金和早餐。",
+      "meals": []
     }
   ],
   "2027-05-11": [
     {
-      "time": "06:40",
+      "time": "05:10",
       "title": "離店",
-      "detail": "步行約 10 分，07:00 在 Salzburg Hbf F 月台候車。備歐元現金。",
+      "detail": "走約 10 分至 Salzburg Hbf F 站，帶早餐與歐元現金，留找站和等車時間。",
       "meals": []
     },
     {
-      "time": "07:45",
+      "time": "06:15",
       "title": "150 往 Bad Ischl",
-      "detail": "09:15 到，備班 08:15 → 09:45。住宿卡可搭這段，火車與渡船另付。",
+      "detail": "07:38 到 Bad Ischl，先找月台再吃早餐。錯過查 06:45 → 08:15，改查 10:04 火車與 12:00 船。",
       "meals": []
     },
     {
-      "time": "10:04",
+      "time": "09:10",
       "title": "火車往 Hallstatt Bahnhof",
-      "detail": "10:25 到站。若 10:25 才找到月台就別趕車，直接查下一組車船。若改搭 10:28 → 10:56，不趕 11:00 船，查 12:00 船並聯絡午餐店改時間。",
+      "detail": "09:49 抵站。前晚確認 ÖBB 170 表當日運行。若改 10:04 → 10:25，就搭 12:00 船並延後午餐。",
       "meals": []
     },
     {
-      "time": "10:25",
+      "time": "09:49",
       "title": "Hallstatt Bahnhof 下車轉船",
-      "detail": "預留 35 分鐘下車、走到碼頭、準備現金及排隊。略過 10:30 船。",
+      "detail": "走往碼頭，準備現金。10:30 若已在碼頭可搭，否則等 11:00。",
       "meals": []
     },
     {
@@ -2268,14 +2260,14 @@ export const HOURLY = {
     },
     {
       "time": "13:45",
-      "title": "湖畔散步",
-      "detail": "留在村內，不排纜車及 Skywalk，封閉的高谷步道不可通行。",
+      "title": "碼頭旁休息",
+      "detail": "只在 Markt 碼頭旁看湖。午餐晚就直接去排船，不往南繞行。",
       "meals": []
     },
     {
-      "time": "14:05",
+      "time": "13:55",
       "title": "從村內回碼頭",
-      "detail": "保持在步行 15 分範圍內。先上洗手間、備好船票或現金。",
+      "detail": "先上洗手間、備現金和票，留在碼頭附近。",
       "meals": []
     },
     {
@@ -2297,15 +2289,15 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "17:24",
+      "time": "17:54",
       "title": "150 回薩爾茲堡",
-      "detail": "約 18:56 到 Salzburg Hbf。",
+      "detail": "Bad Ischl 搭 150，預計 19:14 抵 Salzburg Hbf。若 17:24 前已就緒可搭早班，錯過主班就查下一班。",
       "meals": []
     },
     {
-      "time": "19:15",
-      "title": "車站超市",
-      "detail": "買簡餐回房。",
+      "time": "19:30",
+      "title": "回住宿簡餐",
+      "detail": "按實際抵站時間回房，吃備妥的餐點，先備隔天簡餐。",
       "meals": []
     }
   ],
@@ -2319,39 +2311,31 @@ export const HOURLY = {
     {
       "time": "09:15",
       "title": "要塞觀景",
-      "detail": "10:00 開始排下山纜車，票種要含纜車。10:30 尚未下山就省略墓園。",
+      "detail": "只看觀景平台，票種需含纜車。若上山隊伍太長就留老城，優先保留湖區。",
       "meals": []
     },
     {
-      "time": "10:30",
-      "title": "大教堂外觀，墓園選去",
-      "detail": "下站步行約 2 分看教堂外觀。若晚下山就略過墓園，直接走去買午餐。",
+      "time": "09:45",
+      "title": "下山回程",
+      "detail": "開始排下山纜車，直接往總站，不繞墓園、教堂。",
       "meals": []
     },
     {
-      "time": "11:05",
-      "title": "Balkan Grill Walter",
-      "detail": "走約 9 分到店，選外帶。11:15 前未點到就吃自備簡餐，11:50 前往總站。",
-      "meals": [
-        "S-R2"
-      ]
-    },
-    {
-      "time": "11:50",
-      "title": "前往中央車站",
-      "detail": "預留市區接駁、等車及找 F 站牌時間。12:55 前到總站，不在中途站照抄總站時刻。",
+      "time": "10:40",
+      "title": "下站直接赴總站",
+      "detail": "從纜車下站搭車到 Salzburg Hbf，先找 F 站，再用自備午餐。11:00 仍未下山就重查班次。",
       "meals": []
     },
     {
-      "time": "13:15",
+      "time": "12:15",
       "title": "搭 150 到 Strobl",
-      "detail": "Salzburg Hbf F → Strobl Busbahnhof A 14:26，留 30 分找 546。",
+      "detail": "Salzburg Hbf F → Strobl Busbahnhof A 13:26。錯過可查 12:45 → 13:56，再核對 546。",
       "meals": []
     },
     {
       "time": "14:56",
       "title": "546 往 St. Wolfgang i.S. Markt",
-      "detail": "15:06 抵達。錯過查 15:36 → 15:46，縮短散步，仍搭 17:15 回程。再晚就留在 Strobl。",
+      "detail": "15:06 到 Markt。若提早抵站可搭 14:36，錯過主班查 15:36 → 15:46。再晚留在 Strobl。",
       "meals": []
     },
     {
@@ -2361,9 +2345,9 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "16:10",
+      "time": "16:05",
       "title": "結束湖畔散步",
-      "detail": "走回 Markt，預留找回程站牌和上洗手間時間。",
+      "detail": "走回 Markt，先確認往 Strobl 的站牌，再上洗手間。",
       "meals": []
     },
     {
@@ -2375,22 +2359,20 @@ export const HOURLY = {
     {
       "time": "17:15",
       "title": "546 往 Strobl",
-      "detail": "17:24 到，找 B 站牌。備班 17:32 → 17:41 只剩 4 分，別奔跑轉車。",
+      "detail": "17:24 到 Strobl，找 B 站。若搭備班 17:32 → 17:41，仍以 18:41 為回程目標。",
       "meals": []
     },
     {
-      "time": "17:45",
+      "time": "18:41",
       "title": "150 回 Salzburg Hbf",
-      "detail": "18:56 到，搭車約 11 分赴晚餐。錯過搭 18:11 → 19:14，先延後訂位。",
+      "detail": "預計 19:44 抵 Salzburg Hbf。若 18:11 前已在 B 站可搭早班，不追車。若再延誤查當日後續車。",
       "meals": []
     },
     {
-      "time": "19:30",
-      "title": "Zwettler’s Wirtshaus",
-      "detail": "先選可取消訂位。若搭備班，轉車及步行時間不足，先問廚房或改車站簡餐。",
-      "meals": [
-        "EX-S2"
-      ]
+      "time": "20:45",
+      "title": "回房晚餐",
+      "detail": "19:44 抵站後直接走回住宿吃預備餐，20:45 為延誤時的目標。晚到順延，不預約老城餐廳。",
+      "meals": []
     }
   ],
   "2027-05-13": [
@@ -2481,7 +2463,7 @@ export const HOURLY = {
     {
       "time": "08:35",
       "title": "Melk 抵站目標",
-      "detail": "目標 08:35–08:45，火車待確認。走 10–15 分到入口。沒有合適車次就縮短參觀或改帶簡餐，保留報到時間。",
+      "detail": "目標 08:35–08:45，火車待確認。走 10–15 分到入口。沒有合適車次就縮短參觀，保留報到時間。",
       "meals": []
     },
     {
@@ -2492,28 +2474,20 @@ export const HOURLY = {
     },
     {
       "time": "10:45",
-      "title": "離開修道院",
-      "detail": "大門下坡到市區餐廳留 10–15 分，找不到樓梯就走一般道路。",
+      "title": "離開修道院直往碼頭",
+      "detail": "直接下坡往 Hafenspitz，步行與找船席估 40 分。前晚買午餐，不排餐廳。若天候不佳走一般道路。",
       "meals": []
     },
     {
-      "time": "11:05",
-      "title": "Rathauskeller Melk",
-      "detail": "先說 12:20 必須離席。11:15 未入座就改自備簡餐，11:40 未上菜就問外帶，12:05 結帳。列車晚到或遇改道就改簡餐，11:55 直接往船席。",
-      "meals": [
-        "EX-W1"
-      ]
-    },
-    {
-      "time": "12:20",
-      "title": "離開餐廳赴 Hafenspitz",
-      "detail": "步行約 1 公里，原估 13 分，另留找船席時間。往 Kolomaniau 1，依票面確認。",
+      "time": "12:15",
+      "title": "碼頭附近簡餐",
+      "detail": "先核對 Kolomaniau 1 與票面船席，再吃自備餐。若晚到先報到，依船公司規定安排用餐。",
       "meals": []
     },
     {
-      "time": "13:00",
+      "time": "12:45",
       "title": "碼頭報到",
-      "detail": "依票面確認船席。停航改從 Melk 返維也納。",
+      "detail": "先驗票並確認登船時間。若票面要求更早報到，提早離開修道院。停航改從 Melk 返城。",
       "meals": []
     },
     {
@@ -2531,17 +2505,17 @@ export const HOURLY = {
     {
       "time": "15:25",
       "title": "離開藍塔往 Parkplatz P2",
-      "detail": "走約 7 分，晚靠岸只看外觀，不爬城堡。",
+      "detail": "走約 7 分，晚靠岸直接去站牌，不爬城堡。",
       "meals": []
     },
     {
-      "time": "16:15",
+      "time": "16:50",
       "title": "P2 候車規劃時段",
-      "detail": "這是候車目標。715 往 Krems an der Donau Bahnhof 班次待確認，估 19 分。留 20 分轉車，火車班次及維也納到站待確認。",
+      "detail": "16:50 是最晚候車目標。前晚查 17:05 以後的 715 往 Krems an der Donau Bahnhof，車程估 19 分。到站後再留至少 45 分轉火車。兩段班次待確認，無合適銜接就改船到 Krems/Stein。",
       "meals": []
     },
     {
-      "time": "18:45",
+      "time": "20:30",
       "title": "Leberkas-Pepi 彈性外帶",
       "detail": "依回程調整，Wien Hbf 店，回房整理退稅物品。",
       "meals": [
@@ -2643,7 +2617,7 @@ export const HOURLY_ALTERNATE = [
   {
     "time": "18:45",
     "title": "Bärenwirt",
-    "detail": "沿用晚餐預約時段。",
+    "detail": "只在雨備版安排，確認訂位後再去。",
     "meals": [
       "EX-S1"
     ]
@@ -2683,9 +2657,9 @@ export const HOURLY_KARLOVY_VARY = [
     "meals": []
   },
   {
-    "time": "14:15",
+    "time": "13:30",
     "title": "Café Pupp",
-    "detail": "14:25 未入座就取消咖啡，14:55 前離開返回票面車站。",
+    "detail": "13:40 未入座就取消咖啡，14:40 前出發回票面車站。",
     "meals": []
   },
   {

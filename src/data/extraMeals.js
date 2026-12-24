@@ -80,8 +80,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/ket_szerecsen_dish.jpg",
     "venuePhoto": "./images/venues/ket_szerecsen.jpg",
     "url": "https://www.ketszerecsen.hu/",
-    "when": "5/1 16:10 · 約 9,500–12,500 HUF（NT$880–1,160）",
-    "info": "一般週末 09–23:30。勞動節另確認，16:10 先訂。若訂 20:00 船，16:30 未入座就換簡餐，17:40 結帳，17:55 離席，19:05 前抵票面碼頭。",
+    "when": "5/1 15:45 · 約 9,500–12,500 HUF（NT$880–1,160）",
+    "info": "一般週末 09–23:30。勞動節另確認，15:45 先訂並確認供餐。若訂 20:00 船，16:05 未入座就換簡餐，17:25 結帳，17:40 離席，19:00 前抵票面碼頭。",
     "dishes": [
       {
         "name": "Pan-seared Duck Breast（季節嫩煎粉紅鴨胸）",
@@ -130,8 +130,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/sbg_baerenwirt.jpg",
     "venuePhoto": "./images/venues/baerenwirt.jpg",
     "url": "https://felleis-knittelfelder.at/baerenwirt/",
-    "when": "5/10 18:45 · 約 €17–24（NT$595–840）",
-    "info": "官網每日，熱食 11:30–14、17:30–21:30。搭 17:22 的 840 可約 18:45，改搭 18:22 先延後訂位。",
+    "when": "國王湖雨備版 18:45 · 約 €17–24（NT$595–840）",
+    "info": "官網每日，熱食 11:30–14、17:30–21:30。僅在薩爾茲堡雨備版安排，國王湖主線回房吃預備餐。",
     "dishes": [
       {
         "name": "Steirisches Backhendl（史泰爾黃金酥炸嫩雞）",
@@ -155,8 +155,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/sbg_zwettlers.jpg",
     "venuePhoto": "./images/venues/zwettlers.jpg",
     "url": "https://www.zwettlers.com/zh-hans/%E8%81%94%E7%B3%BB%E6%88%91%E4%BB%AC/",
-    "when": "要塞日 19:30 · 約 €18–25（NT$630–875）",
-    "info": "17:15 從 Markt 回程，19:30 預約可取消時段。若改搭 18:11 的 150，先延後晚餐。",
+    "when": "另日備選 · 約 €18–25（NT$630–875）",
+    "info": "要塞日回住宿吃預備餐，不排老城訂位。",
     "dishes": [
       {
         "name": "Zwiebelrostbraten（焦糖洋蔥嫩烤牛排）",
@@ -255,8 +255,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/melk_apricot.jpg",
     "venuePhoto": "./images/venues/melk_rathauskeller.jpg",
     "url": "https://rs-gastro.at/rathauskeller-kontakt/",
-    "when": "5/14 11:05 · 約 €16–22（NT$560–770）",
-    "info": "Melk 店每日 09–23，廚房 11–21。11:05 吃，11:15 未入座改簡餐，11:40 未上菜就問外帶，12:20 前離開，若晚到改簡餐、11:55 往碼頭，先認 Hafenspitz 碼頭。",
+    "when": "另日備選 · 約 €16–22（NT$560–770）",
+    "info": "Melk 店每日 09–23，廚房 11–21。5/14 直接走到 Hafenspitz，吃自備餐，不排此店。",
     "dishes": [
       {
         "name": "Wachauer Marillenknödel（瓦豪手作杏桃餃）",
@@ -328,7 +328,7 @@ export const OTHER_VENUES = [
   },
   {
     "day": "5/7 備",
-    "note": "Café Pupp 每日 11–19，14:15 可。若搭 16:30 巴士，14:25 未入座就取消咖啡，14:55 前離開回車站。",
+    "note": "Café Pupp 每日 11–19，13:30 可。若搭 16:30 巴士，13:40 未入座就取消咖啡，14:40 前離開回車站。",
     "url": "https://www.pupp.cz/cafe-pupp",
     "name": "Café Pupp",
     "i": 48

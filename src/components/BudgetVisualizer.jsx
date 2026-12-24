@@ -119,7 +119,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '午 Stand25 Bisztró ＋ 晚 Két Szerecsen 嫩煎鴨胸餐酒館',
         fx: '10,750 + 11,100 HUF',
         single: 2010,
-        note: "勞動節兩家餐廳皆須先確認。",
+        note: "勞動節兩家餐廳先確認。15:45 用餐，17:40 離席。",
       },
       {
         tag: '5/2 布達佩斯',
@@ -137,10 +137,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/10 國王湖',
-        name: '午 自備簡餐 ＋ 晚 1663 Bärenwirt 百年炸烤雞',
-        fx: '簡餐預留 €5 + 晚餐估 €20.5',
+        name: '午 自備簡餐 ＋ 晚 回房簡餐（雨備才去 Bärenwirt）',
+        fx: '簡餐 €5 + 晚餐上限 €20.5（含雨備預留）',
         single: 893,
-        note: "11:00 排回船，晚餐 18:45，錯過 17:22 公車先改訂位",
+        note: "11:00 排回船，18:22 搭 840。雨備版晚餐 18:45",
       },
       {
         tag: '哈修塔特日',
@@ -151,10 +151,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '要塞日',
-        name: '午 Balkan Grill Walter Bosna 烤腸 ＋ 晚 Zwettler’s Wirtshaus 老城酒館',
-        fx: '€6（只收現金）+ €21.5',
+        name: '午 車站自備簡餐 ＋ 晚 回住宿吃預備餐',
+        fx: '兩餐及臨時採買上限 €27.5',
         single: 960,
-        note: "要塞日 11:05 午餐，湖區晚回先通知餐廳",
+        note: "前晚備餐，下山直赴總站。保留原餐費作備用",
       },
       {
         tag: '5/8 庫倫洛夫',
@@ -207,10 +207,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/14 瓦豪',
-        name: '午 Rathauskeller Melk 杏桃餃鱒魚 ＋ 晚 Leberkas-Pepi 熱肉餅堡（泡麵清空夜 5/5）',
-        fx: '€19 + €8',
+        name: '午 碼頭自備餐 ＋ 晚 Leberkas-Pepi 熱肉餅堡（泡麵清空夜 5/5）',
+        fx: '備餐與應急上限 €19 + €8',
         single: 945,
-        note: '瓦豪河谷百年老店＋最後一晚清空自備泡麵騰出行李箱',
+        note: '前晚買簡餐，修道院直達船席，12:45 報到',
       },
       {
         tag: '5/15 離境',
@@ -331,7 +331,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: "聖沃夫岡 150 轉 546 往返",
         fx: "€0（持有效住宿交通票）",
         single: 0,
-        note: "Strobl 轉車。14:56 往 Markt，17:15 回程，17:45 接 150",
+        note: "Strobl 轉車。14:56 往 Markt，17:15 回程，18:41 接 150",
       },
       {
         tag: '5/13 跨城',
