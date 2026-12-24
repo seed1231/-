@@ -4,7 +4,7 @@ export const SOUVENIR_COUNTRIES = ['全部', '奧地利', '匈牙利', '德國',
 export const SOUVENIR_GUIDES = [
   {
     title: '歐盟離境退稅一次辦（5/15 維也納機場）',
-    text: "結帳時向店家確認退稅門檻，核對護照資料及單據。5/15 托運品先辦 DEV 再交運，10:05 前進安檢才安排手提品驗證，11:30 前到登機門。",
+    text: "結帳時向店家確認退稅門檻，核對護照資料及單據。5/15 托運品先辦 DEV 再交運，09:45 前進安檢才安排手提品驗證，11:30 前到登機門。",
   },
   {
     title: '台灣海關檢疫紅線（切勿誤踩）',
@@ -97,7 +97,7 @@ export const SOUVENIRS = [
     en: 'Jellycat Official Stockist · STEFFL Marketplace (Floor 1)',
     price: '吊飾／小款約 €18–32；中大型約 €35–60（NT$630–2,100）',
     where: 'STEFFL 百貨 1F Marketplace（Kärntner Straße 19，週一–五開至 20:00）',
-    dayHint: '5/13 17:30 視時間逛 STEFFL，17:50 離開。若車站寄物就略過。',
+    dayHint: '4/26 12:45 早到才逛，13:00 離開。',
     luggage: '蓬鬆輕量・建議回程裝登機袋或壓縮防塵袋',
     tip: '中歐無獨立 Jellycat Diner 旗艦店，維也納 STEFFL 1F 是最順路的官方授權專區！同棟可與 Sandro / Maje / A.P.C. 合併發票湊 €75.01 退稅（沿線備選：布達佩斯 Odu Store，Dorottya utca 2）。',
     mapQuery: 'STEFFL Department Store Karntner Strasse 19 Vienna',
@@ -269,12 +269,12 @@ export const SOUVENIRS = [
 // 奧地利退稅門檻 €75.01，實退約 11%–13.5%（依單筆級距與 Global Blue / Planet 手續費略有浮動）
 export const LUXURY_BAG_NOTES = [
   {
-    title: '買包＆Jellycat 黃金節奏：4/26 先看款，5/13 回程分時段結帳！',
-    text: '4/26 寄好行李才看款，5/13 16:00 離館，地圖主線選 SAGAN。若想去 Polène 就替換，不連逛。17:05 前結束，17:30 到 STEFFL，17:50 前離開。行李若在車站就放棄百貨，17:00 先去取箱。',
+    title: '4/26 早到才看 STEFFL，其他店家留作備選',
+    text: '4/26 先寄行李，12:45 有空只逛一處，13:00 離開。5/13 離館就回住宿，不安排購物。',
   },
   {
     title: '維也納機場退稅與行李交運',
-    text: '先確認歐盟離境點。維也納出境時，託運商品先在 DEV 區用指定 Wi-Fi 或機台驗證，遇人工查驗先出示商品再交運。手提商品過安檢後到登機門區 DEV 櫃檯。若未能在 10:05 前進安檢，建議放棄手提品退稅，優先登機。驗證完成再依單據辦理退款。',
+    text: '先確認歐盟離境點。維也納出境時，託運商品先在 DEV 區用指定 Wi-Fi 或機台驗證，遇人工查驗先出示商品再交運。手提商品過安檢後到登機門區 DEV 櫃檯。若未能在 09:45 前進安檢，建議放棄手提品退稅，優先登機。驗證完成再依單據辦理退款。',
   },
   {
     title: '結帳退稅防雷 3 件事',
@@ -400,7 +400,7 @@ export const LUXURY_BAGS = [
       { name: 'Viennese Cane Small Bag（招牌維也納藤編皮革包）', eur: '€480–590', twdAfterTax: '退稅後約 NT$14,600–18,000', twdTaiwan: '台灣無專櫃（歐陸限量手工）', diff: '維也納紀念首選' },
       { name: 'Pazar Nano / 小皮件卡片夾', eur: '€180–260', twdAfterTax: '退稅後約 NT$5,500–7,900', twdTaiwan: '維也納設計・義大利手工製', diff: '高質感低調送禮' },
     ],
-    tip: '5/13（週四）正好遇上開放日（14:00–18:00）！就在 KHM 藝術史博物館旁走 7 分鐘的文青街區，把維也納百年藤編椅子工藝融入小牛皮包，台灣完全不撞包！',
+    tip: '工坊另日有空再訪，先確認營業時間。',
     mapQuery: 'SAGAN Vienna Gutenberggasse 1 Vienna',
   },
   {

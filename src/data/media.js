@@ -313,7 +313,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Prunksaal Vienna',
     coords: '48.2052° N, 16.3685° E',
-    note: "4/26 先在中央車站寄物，逛聖史蒂芬大教堂及 STEFFL，圖書館排 4/28。",
+    note: "4/26 先在中央車站寄物，逛聖史蒂芬大教堂，早到才逛 STEFFL，4/28 看圖書館外觀。",
   },
   布達佩斯鏈橋: {
     photoIndex: 13,
@@ -321,7 +321,7 @@ export const LANDMARKS = {
     country: '匈牙利',
     en: 'Széchenyi Chain Bridge',
     coords: '47.4990° N, 19.0437° E',
-    note: '4/29 抵布達佩斯先逛中央市場，傍晚搭 2 號電車賞鏈橋與多瑙河夕陽。',
+    note: '4/29 抵布達佩斯先寄行李，時間允許才逛中央市場，傍晚搭 2 號電車賞鏈橋與多瑙河夕陽。',
   },
   漁人堡: {
     photoIndex: 14,
@@ -377,7 +377,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Kunsthistorisches Museum',
     coords: '48.2038° N, 16.3618° E',
-    note: "5/13 14:00–16:00 藝術史博物館，下午購物。",
+    note: "5/13 15:15–16:45 藝術史博物館，離館取箱入住。",
   },
   維也納告別啟程: {
     photoIndex: 21,
@@ -385,7 +385,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Vienna Farewell',
     coords: '48.1984° N, 16.3718° E',
-    note: "5/15 06:10 退房、06:30 離店，機場車次待確認。最晚 08:25 抵達，核對航廈與 DEV。",
+    note: "5/15 05:35 退房、05:55 離店，機場車次待確認。最晚 07:50 抵達，核對航廈與 DEV。",
   },
   雲海返抵台灣: {
     photoIndex: 22,
@@ -464,7 +464,7 @@ export const CHAPTERS = [
     startIndex: 0,
     endIndex: 3,
     photo: './images/vienna_spring.jpg',
-    summary: '桃園啟程直飛維也納，走訪霍夫堡國家圖書館大廳、美泉宮巴洛克花園與美景宮鏡面水池。',
+    summary: '桃園啟程直飛維也納，欣賞霍夫堡與國家圖書館外觀、美泉宮巴洛克花園與美景宮鏡面水池。',
   },
   {
     code: '02',

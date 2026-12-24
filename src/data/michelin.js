@@ -22,7 +22,7 @@ export const MICHELIN_RESTAURANTS = [
     "rating": "4.6★",
     "price": "約 €22–32／人（NT$770–1,120）",
     "bookingEase": "訂位與營業日請先向店家確認",
-    "hoursNote": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。17:50 前離開百貨，19:25 前從住宿出門。",
+    "hoursNote": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。16:45 離館取箱，19:25 前從住宿出門。",
     "transitTip": "走 14 分至 Buchengasse 64，先確認最後點餐。",
     "dayHint": "5/13 20:00",
     "dayNumber": 18,
@@ -40,7 +40,7 @@ export const MICHELIN_RESTAURANTS = [
         "note": "招牌飯後甜點，香氣細緻不膩｜約 €7.5"
       }
     ],
-    "tip": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。17:50 前離開百貨，19:25 前從住宿出門。",
+    "tip": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。16:45 離館取箱，19:25 前從住宿出門。",
     "url": "https://meixners-gastwirtschaft.at/kontakt/",
     "mapQuery": "Meixners Gastwirtschaft Buchengasse 64 Vienna"
   },
@@ -391,9 +391,9 @@ export const MICHELIN_RESTAURANTS = [
     "rating": "4.6★",
     "price": "約 245–340 CZK／人（NT$345–480）",
     "bookingEase": "訂位與營業日請先向店家確認",
-    "hoursNote": "Nádražní 300/100，平日 11–21，最後點餐 20:30。12:30 可，從鹿壕繞到 Smíchov 再去火藥塔多花交通時間。",
+    "hoursNote": "Nádražní 300/100，平日 11–21，最後點餐 20:30。11:30 可，從新世界巷直赴 Smíchov。",
     "transitTip": "Nádražní 300/100，若不想繞路改老城用餐。",
-    "dayHint": "5/7 12:30",
+    "dayHint": "5/7 11:30",
     "dayNumber": 12,
     "dishes": [
       {
@@ -409,7 +409,7 @@ export const MICHELIN_RESTAURANTS = [
         "note": "在地老饕必加點，沾牛骨熱湯吃絕配｜約 45 CZK"
       }
     ],
-    "tip": "Nádražní 300/100，平日 11–21，最後點餐 20:30。12:30 可，從鹿壕繞到 Smíchov 再去火藥塔多花交通時間。",
+    "tip": "Nádražní 300/100，平日 11–21，最後點餐 20:30。11:30 可，從新世界巷直赴 Smíchov。",
     "url": "https://www.pho100.cz/contact-us",
     "mapQuery": "PHO 100 Nadrazni 300/100 Prague"
   },
@@ -459,8 +459,8 @@ export const MICHELIN_RESTAURANTS = [
     "rating": "4.7★",
     "price": "約 340–480 CZK／人（NT$475–670）",
     "bookingEase": "訂位與營業日請先向店家確認",
-    "hoursNote": "Karlín 店平日 11–15、17–22:30，18:00 可。若晚餐後一定要拍橋，19:15 前結帳。",
-    "transitTip": "往 Karlín 搭車約 26 分，19:15 前離開。",
+    "hoursNote": "Karlín 店平日 11–15、17–22:30，18:00 可。若晚餐後一定要拍橋，19:50 前結帳。",
+    "transitTip": "往 Karlín 搭車約 26 分，19:50 前離開。",
     "dayHint": "5/6 18:00",
     "dayNumber": 11,
     "dishes": [
@@ -477,7 +477,7 @@ export const MICHELIN_RESTAURANTS = [
         "note": "口感綿密輕盈，雙人合點一份收尾滿分｜約 155 CZK"
       }
     ],
-    "tip": "Karlín 店平日 11–15、17–22:30，18:00 可。若晚餐後一定要拍橋，19:15 前結帳。",
+    "tip": "Karlín 店平日 11–15、17–22:30，18:00 可。若晚餐後一定要拍橋，19:50 前結帳。",
     "url": "https://www.sugopastabar.cz/",
     "mapQuery": "Sugo Pasta Bar Sokolovska 715/107 Prague"
   }

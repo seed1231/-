@@ -68,7 +68,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '維也納 V2｜B&B Hotel Wien-Hbf（2 晚回程・已訂 ✅）',
         fx: 'Booking 實付 €202.97（約 NT$7,104｜均 NT$3,552／晚・免費取消）',
         single: 3552,
-        note: "5/15 06:10 退房、06:30 離店，拖箱到站留 20 分。",
+        note: "5/15 05:35 退房、05:55 離店，拖箱到站留 20 分。",
       },
     ],
   },
@@ -102,7 +102,7 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '4/29 布達佩斯',
-        name: '午 中央市場二樓 Lángos ＋ Pichler 開心果煙囪捲 ＋ 晚泡麵夜 2/5',
+        name: '午 車上自備餐 ＋ 市場點心選去 ＋ Pichler 開心果煙囪捲 ＋ 晚泡麵夜 2/5',
         fx: '4,450 + 1,100 + 2,100 HUF',
         single: 705,
         note: '煙囪捲雙人分食 1 捲；晚間 ALDI / SPAR 買烤雞腿加菜',
@@ -123,7 +123,7 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/2 布達佩斯',
-        name: "午 Hungarikum ＋ Gelarto Rosa ＋ 晚 94’ Konyha",
+        name: "午 Hungarikum ＋ 點心預備金 ＋ 晚 94’ Konyha",
         fx: '1,800 + 13,350 + 5,000 HUF',
         single: 1855,
         note: '三道式脆皮烤鴨腿必提前 3–4 週訂位；晚間亞洲河粉炒飯解膩',
@@ -165,10 +165,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/3 布拉格',
-        name: '午 EC 278 火車簡餐 ＋ 晚 Lokál Dlouhááá 現煮捷克奶油燉牛肉',
+        name: '午 EC 278 火車簡餐 ＋ 晚 住宿附近外帶',
         fx: '180 + 320 CZK',
         single: 695,
-        note: 'EC 278 餐車或自備簡餐＋Ambiente 集團 4.6★ 現煮正統捷克餐酒館',
+        note: 'EC 278 餐車或自備簡餐＋原晚餐預算保留作外帶與備糧',
       },
       {
         tag: '5/4 布拉格',
@@ -203,7 +203,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '午 Nordsee 車站現煎鮭魚 ＋ 晚 Meixners Gastwirtschaft',
         fx: '€12 + €26',
         single: 1330,
-        note: "17:50 前離開百貨，先回飯店。19:25 前出發赴晚餐。",
+        note: "16:45 離館取箱，先回飯店。19:25 前出發赴晚餐。",
       },
       {
         tag: '5/14 瓦豪',
@@ -247,7 +247,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: 'Wien Hbf 車站數位寄物櫃（smartments 15:00 入住前）',
         fx: '暫留 €5／人，按櫃型另補，5/13 備案另計',
         single: 175,
-        note: 'smartments 無現場行李房，09:30 目標寄物，數位櫃可預約，實價依尺寸與時長',
+        note: 'smartments 無現場行李房，11:00 目標寄物，數位櫃可預約，實價依尺寸與時長',
       },
       {
         tag: '4/26–4/29',
@@ -352,7 +352,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: "瓦豪河谷火車、DDSG 與 715 公車",
         fx: "沿用預留額，依實際選車與票種重算",
         single: 1840,
-        note: "目標 08:35–08:45 到 Melk，13:50–15:10 遊船，火車與 715 待確認",
+        note: "目標 08:05–08:15 到 Melk，13:50–15:10 遊船，火車與 715 待確認",
       },
     ],
   },
@@ -365,10 +365,10 @@ const RAW_BUDGET_CATEGORIES = [
     items: [
       {
         tag: '4/28 維也納',
-        name: '奧地利國家圖書館大廳（Prunksaal）門票',
+        name: '預備金（原圖書館門票）',
         fx: '€11',
         single: 385,
-        note: '世界最美巴洛克穹頂圖書館（避開週一公休，排 4/28 週三）',
+        note: '4/28 只看外觀，不需購票',
       },
       {
         tag: '4/28 維也納',
@@ -540,11 +540,11 @@ const OPTIONAL_BUDGETS = [
     title: '17 項四國伴手禮＋9 處風景磁鐵＋STEFFL 1F Jellycat',
     range: '單人約 NT$5,000–12,000',
     fx: '磁鐵約 NT$2,000｜Jellycat €18–60／隻',
-    detail: '含莫札特巧克力、菠丹妮、貴腐酒、Manner、藥妝與 5/13 STEFFL 1F Jellycat；同棟滿 €75.01 可合併退稅。',
+    detail: '含莫札特巧克力、菠丹妮、貴腐酒、Manner、藥妝與 4/26 選購 STEFFL 1F Jellycat；同棟滿 €75.01 可合併退稅。',
   },
   {
     tag: '維也納買包',
-    title: '9 大輕奢品牌退稅後實買預算（5/13 回程結帳）',
+    title: '9 大輕奢品牌退稅後實買預算（選購備用）',
     range: '約 NT$3,500–21,200／顆',
     fx: '歐盟實退約 11–13.5%',
     detail: 'Longchamp 折疊包退稅後約 NT$3,500–7,900；Polène／Furla／Coccinelle／Sandro／Maje／A.P.C.／SAGAN Vienna／Tory Burch 多落在 NT$9,000–18,000。',

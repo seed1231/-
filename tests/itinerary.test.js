@@ -21,7 +21,7 @@ test('22 days, chronological timelines and valid linked stops and meals', () => 
   }
 });
 test('changes to bookings and transport are visible in both timeline and summary', () => {
-  for (const [i,time] of [[3,'20:15'],[4,'12:35'],[7,'13:45'],[15,'07:10'],[16,'15:15'],[17,'12:15'],[19,'15:10'],[20,'06:30']]) {
+  for (const [i,time] of [[3,'20:15'],[4,'12:35'],[7,'14:05'],[15,'07:10'],[16,'15:15'],[17,'12:15'],[19,'15:10'],[20,'05:55']]) {
     assert.ok(HOURLY[DAYS[i].id].some(s => s.time === time), time);
     assert.ok(DAYS[i].summary.join(' ').includes(time), time);
   }
@@ -86,7 +86,7 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
   for (const [i, time, edge] of [
     [15,'11:00','st-bartholomae->lake-pier-back'],
     [17,'14:56','strobl->st-wolfgang'], [17,'17:15','troop->strobl-back'],
-    [17,'18:41','strobl-back->s-back'], [19,'08:35','wien-hbf->melk']
+    [17,'18:41','strobl-back->s-back'], [19,'08:15','wien-hbf->melk']
   ]) {
     const day = resolveDay(i);
     assert.ok(day.schedule.some(s => s.time === time), time);
@@ -98,7 +98,7 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
 });
 
 test('allow for checkout, luggage and boarding before onward travel', () => {
-  for (const [i, time] of [[4,'08:05'],[8,'07:40'],[13,'06:50'],[14,'07:35'],[18,'07:25'],[20,'06:10']]) {
+  for (const [i, time] of [[4,'08:05'],[8,'07:40'],[13,'06:50'],[14,'07:35'],[18,'07:25'],[20,'05:35']]) {
     assert.ok(resolveDay(i).schedule.some(s => s.time === time), DAYS[i].day);
   }
   assert.deepEqual(DAY_PLACE_IDS[18].slice(2,5), ['wien-hbf','nordsee-hbf','stay-v2']);
@@ -136,8 +136,9 @@ test('Prague routes and park photo follow the city day only', () => {
   assert.ok(!DAY_PLACE_IDS[8].includes('letna-park'));
   assert.ok(!DAY_PLACE_IDS[22].includes('letna-park'));
   assert.ok(SLOT_PHOTO_GUIDES['2027-05-07|16:05']);
-  for (const [from, to] of [['stay-p1','meal-p1'], ['powder','letna-park'], ['letna-park','cafe-imperial']]) {
-    const ids = DAY_PLACE_IDS[from === 'stay-p1' ? 8 : 12];
+  assert.equal(DAY_PLACE_IDS[8].at(-1), 'stay-p1');
+  for (const [from, to] of [['novy','mich-pho100'], ['powder','letna-park'], ['letna-park','cafe-imperial']]) {
+    const ids = DAY_PLACE_IDS[12];
     assert.equal(ids[ids.indexOf(from)+1], to);
     const url = new URL(buildGoogleDirectionsUrl(GEO_PLACES[to], GEO_PLACES[from]));
     assert.equal(url.searchParams.get('travelmode'), 'transit');

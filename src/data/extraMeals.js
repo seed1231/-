@@ -30,8 +30,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/bp_langos_dish.jpg",
     "venuePhoto": "./images/food/bp_langos.jpg",
     "url": "https://piaconline.hu/en/opening-hours/",
-    "when": "4/29 14:15 · 約 3,500–5,500 HUF（NT$320–500）",
-    "info": "中央市場週四到 18，二樓各攤自行收攤。14:15 到優先吃飯，不保證每攤開到閉市。",
+    "when": "4/29 15:05 · 約 3,500–5,500 HUF（NT$320–500）",
+    "info": "中央市場週四到 18，二樓各攤自行收攤。車上先吃午餐，市場點心選去，不保證每攤開到閉市。",
     "dishes": [
       {
         "name": "Sajtos-tejfölös Lángos（起司酸奶蒜香炸餅）",
@@ -230,8 +230,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/wien_nordsee.jpg",
     "venuePhoto": "./images/venues/nordsee_wien.jpg",
     "url": "https://hauptbahnhofcity.oebb.at/de/gastronomie/nordsee",
-    "when": "5/13 11:50 · 約 €10–14（NT$350–490）",
-    "info": "ÖBB 商場頁列每日 09–23，車站午餐可用。先買外帶再去 B&B。若住宿不收箱子，先用站內櫃再用餐，17:30 回站取箱。",
+    "when": "5/13 12:20 · 約 €10–14（NT$350–490）",
+    "info": "ÖBB 商場頁列每日 09–23，車站午餐可用。先買外帶再去 B&B。若住宿不收箱子，先用站內櫃再用餐，16:45 離館回站取箱。",
     "dishes": [
       {
         "name": "Bremer / Backfisch Baguette（酥炸鮮魚排塔塔醬堡）",
@@ -286,7 +286,7 @@ export const OTHER_VENUES = [
   },
   {
     "day": "5/2",
-    "note": "Szent István tér 3 店週日 11–22，10:45 太早。改下午，或去 10 點開的 Grande 店（Hercegprímás 9）。",
+    "note": "Szent István tér 3 店週日 11–22，只作備選，主線從聖殿直走國會。",
     "url": "https://gelartorosa.com/en/",
     "name": "Gelarto Rosa",
     "i": 42

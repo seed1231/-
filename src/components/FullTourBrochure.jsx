@@ -261,7 +261,7 @@ export function FullTourBrochure({
               <span className="flight-leg-badge">去程</span>
               <div className="flight-port">
                 <strong>台北桃園 TPE（T2）</strong>
-                <small>建議 19:50 抵達航廈</small>
+                <small>建議 19:15 抵達航廈</small>
               </div>
               <div className="flight-clock">
                 <strong>2027/04/25（日）</strong>
@@ -285,7 +285,7 @@ export function FullTourBrochure({
               <span className="flight-leg-badge is-return">回程</span>
               <div className="flight-port">
                 <strong>維也納 VIE（航廈依機票）</strong>
-                <small>08:25 前抵航廈先辦歐盟退稅</small>
+                <small>07:50 前抵航廈先辦歐盟退稅</small>
               </div>
               <div className="flight-clock">
                 <strong>2027/05/15（六）</strong>
@@ -793,7 +793,7 @@ export function FullTourBrochure({
               <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
               <h3>防假日人潮＆離境退稅提醒</h3>
               <p>
-                5/15 06:10 退房、06:30 離店，目標 07:40 到機場站、最晚 08:25 進航廈。托運品先辦 DEV 再交運，手提品依安檢後指示辦理。
+                5/15 05:35 退房、05:55 離店，目標 07:05 到機場站、最晚 07:50 進航廈。托運品先辦 DEV 再交運，手提品依安檢後指示辦理。
               </p>
             </div>
             <div className="brochure-note-card">

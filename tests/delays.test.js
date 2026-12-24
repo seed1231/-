@@ -62,3 +62,18 @@ test('all targeted connections keep their full delay penalties and at least ten 
     assert.deepEqual(simulateDay(plan,mode).filter(r=>r.missed || r.conditional).map(r=>r.label),[]);
   }
 });
+
+test('all planned goals, including flexible stops, absorb consecutive 30-minute delays', () => {
+  for (const mode of ['all','meal','transit','queue']) {
+    const rows = Array.from({length:24}, (_,i)=>simulateDay(i,mode)).flat();
+    assert.ok(rows.length >= 75);
+    assert.deepEqual(rows.filter(r=>r.late || r.conditional).map(r=>r.label),[]);
+  }
+});
+
+test('waiting for the manual counter instead of self bag drop puts the gate goal at risk', () => {
+  const [drop, gate] = timeMargins(20).slice(-2);
+  const manual = simulateWindows([{...drop,from:'09:30',spare:drop.spare-30}, gate]);
+  assert.equal(manual[1].finish,'11:50');
+  assert.equal(manual[1].late,20);
+});

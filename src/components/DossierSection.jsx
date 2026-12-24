@@ -709,7 +709,7 @@ export function DossierSection({
                   <span className="sp-en-kicker">VIENNA KOHLMARKT · GRABEN · STEFFL · SPITTELBERG</span>
                   <h2 id="luxury-bags-title">維也納輕奢包款推薦（{LUXURY_BAGS.length} 品牌）・歐元定價＆退稅備註</h2>
                   <p>
-                    鎖定與 Polène、Longchamp 同價位帶（約 €115–650）的法義輕奢與維也納在地設計師品牌！街邊獨立專櫃與開至 20:00 的 STEFFL 百貨（含 1F Jellycat 專區）皆在 4/26 先試揹＆5/13 回程結帳的步行圈內；以下退稅估算以 1 EUR ≈ NT$35、奧地利實退約 11–13% 試算，實際依 2027 現場標價為準。
+                    鎖定與 Polène、Longchamp 同價位帶（約 €115–650）的法義輕奢與維也納在地設計師品牌！街邊獨立專櫃與開至 20:00 的 STEFFL 百貨（含 1F Jellycat 專區）皆在 4/26 先試揹＆選購備用的步行圈內；以下退稅估算以 1 EUR ≈ NT$35、奧地利實退約 11–13% 試算，實際依 2027 現場標價為準。
                   </p>
                 </div>
               </div>
@@ -784,7 +784,7 @@ export function DossierSection({
                           className="ledger-jump-btn"
                           onClick={() => onJumpToDay(18)}
                         >
-                          <span>5/13 採買日</span>
+                          <span>備選店家</span>
                           <ArrowRight size={13} weight="regular" aria-hidden="true" />
                         </button>
                       )}

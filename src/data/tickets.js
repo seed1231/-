@@ -11,12 +11,12 @@ const city = ['票務', '維也納 7 日票', 'https://www.wienerlinien.at/de/7-
 const lockers = ['查寄物', 'Wien Hbf 地下層數位櫃', 'https://hauptbahnhofcity.oebb.at/de/services/schliessfaecher'];
 
 export const TICKETS = {
-  0: [['查規定', 'ETIAS 適用日期', 'https://travel-europe.europa.eu/etias']],
+  0: [['查規定', '長榮桃園站報到與自助託運', 'https://www.evaair.com/zh-tw/fly-prepare/at-the-airport/worldwide-airports/?countryCode=TPE'], ['查規定', 'ETIAS 適用日期', 'https://travel-europe.europa.eu/etias']],
   1: [rail, timetable, lockers, city],
   2: [['選購', '美泉宮付費庭園（一般花園免買）', 'https://www.schoenbrunn.at/en/all-tickets/exclusive-gardens-at-schoenbrunn']],
   3: [
     ['訂票', '4/28 金色大廳 20:15', 'https://musikverein.at/en/konzert/wiener-mozart-orchester-000670e0'],
-    ['選購', '國家圖書館 Prunksaal', 'https://ticket.onb.ac.at/eintritt_prunksaal'],
+    ['備選', '圖書館入館（主線只看外觀）', 'https://ticket.onb.ac.at/eintritt_prunksaal'],
   ],
   4: [rail, mav, ['票務', 'BKK 72 小時票', 'https://bkk.hu/en/tickets-and-passes/prices/72-hour-budapest-travelcard/']],
   5: [
@@ -57,6 +57,7 @@ export const TICKETS = {
     rail, timetable, ['查班次', 'VOR 715・指定日待確認', 'https://www.vor.at/'],
   ],
   20: [rail, timetable,
+    ['查規定', '長榮維也納站自助託運資格與時段', 'https://www.evaair.com/zh-tw/fly-prepare/at-the-airport/worldwide-airports/?countryCode=VIE'],
     ['查規定', '維也納機場航廈與報到櫃檯', 'https://viennaairport.com/en/passengers/airport/airlines'], ['查班次', '機場巴士 VAB1', 'https://viennaairport.com/en/passengers/arrival__parking/bus_connections'],
     ['查規定', '機場退稅 DEV', 'https://viennaairport.com/en/passengers/airport/vat_refund']],
   22: [regio, pid],
