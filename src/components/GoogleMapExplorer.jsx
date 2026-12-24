@@ -240,9 +240,9 @@ export function GoogleMapExplorer({
   const streetEmbedUrl = useMemo(() => buildGoogleEmbedUrl(selectedPlace, 'm'), [selectedPlace]);
 
   const beginnerTip = isAltSalzburg
-    ? '5/4 已切換薩爾茲堡雨天備案，所有站點從飯店搭公車／步行皆可輕鬆串連。'
+    ? '5/10 已切換薩爾茲堡雨天備案，所有站點從飯店搭公車／步行皆可輕鬆串連。'
     : isKarlovyVary
-      ? '5/12 已切換卡羅維瓦利溫泉小鎮方案！RegioJet 由 Florenc 直達約 2h15m。'
+      ? '5/7 已切換卡羅維瓦利溫泉小鎮方案！從 Hotel Legie 搭地鐵 C 線 2 站至 Florenc 轉 RegioJet 直達約 2h15m。'
       : DAY_BEGINNER_TIPS[effectiveBodyIndex];
 
   // Helper: fit Leaflet map cleanly to a list of places

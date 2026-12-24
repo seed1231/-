@@ -233,7 +233,7 @@ const RAW_BUDGET_CATEGORIES = [
     shortLabel: '交通遊船',
     label: '全程 100% 大眾運輸＆遊船',
     color: '#1d4d6b',
-    note: '跨國早鳥火車（提前 60–90 天訂）、城市通票、國王湖＆瓦豪河谷遊船、跨境接駁全包',
+    note: '跨國早鳥火車（提前 60–90 天訂）、城市通票、國王湖＆瓦豪河谷遊船、跨國巴士全包',
     items: [
       {
         tag: '4/26・5/15',
@@ -286,10 +286,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/3–5/8',
-        name: '布拉格 72h 票（含佩特任纜車）＋ 24h 票 ＋ 5/8 單程地鐵',
+        name: '布拉格 72h 票（含佩特任纜車）＋ 24h 票 ＋ 5/8 單程電車',
         fx: '330 + 120 + 30 CZK（PID Lítačka）',
         single: 675,
-        note: '5/8 搭 B 線免轉車直達 Na Knížecí 巴士站往庫倫洛夫',
+        note: '5/8 從 Hotel Legie 門口搭 10／16 號電車 10 分直達 Na Knížecí 巴士站往庫倫洛夫',
       },
       {
         tag: '5/8 移城',

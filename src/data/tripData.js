@@ -1302,7 +1302,7 @@ export const MEALS = {
         "note": "熱騰騰現盛配手工鬆軟麵團｜約 NT$330"
       }
     ],
-    "orderTip": "官網可直接線上訂位！位在老城往 Florenc 飯店路上，吃完散步 8 分就回 B&B Hotel Prague-City。"
+    "orderTip": "官網可直接線上訂位！位在老城鬧區，吃完搭地鐵 C 線 2 站（約 8 分）直回 Hotel Legie。"
   },
   "P-R2": {
     "name": "Kantýna（布拉格傳奇肉舖大食堂）",
@@ -1356,7 +1356,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/alma_prague.jpg",
     "url": "https://www.almaprague.cz/en/",
     "when": "5/6 週四午餐 · 約 NT$450–630",
-    "info": "【米其林必比登 · 吧台現場位 · 老城順路】週一～週六 11:30–15:00 午間菜單主餐僅 315–415 CZK（約 NT$440–580），吧台區歡迎現場入座！5/11 逛完高堡回市中心順吃，輕鬆解鎖歐洲必比登。",
+    "info": "【米其林必比登 · 吧台現場位 · 老城順路】週一～週六 11:30–15:00 午間菜單主餐僅 315–415 CZK（約 NT$440–580），吧台區歡迎現場入座！5/6 逛完高堡回市中心順吃，輕鬆解鎖歐洲必比登。",
     "dishes": [
       {
         "name": "Polední menu 主餐（每日主廚當季捷克主菜）",
@@ -2649,7 +2649,7 @@ export const HOURLY_KARLOVY_VARY = [
   {
     "time": "08:10",
     "title": "步行 3 分直達 Florenc 客運總站",
-    "detail": "住 B&B Prague-City 最大優勢！步行 3 分鐘即抵 Florenc 巴士站，免轉車多睡 20 分鐘！",
+    "detail": "從 Hotel Legie 門口搭地鐵 C 線僅 2 站（5 分鐘直達）即抵 Florenc 巴士站，免轉車輕鬆上車！",
     "meals": []
   },
   {

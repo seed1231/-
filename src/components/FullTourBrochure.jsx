@@ -80,7 +80,7 @@ const TRANSIT_PASS_CARDS = [
   { city: '維也納市區', pass: 'WienMobil App（48h / 72h 交通卡，上車前啟用）' },
   { city: '布達佩斯市區', pass: 'BudapestGO App（72h 交通卡，含 M1/M2/2 號電車/16 號公車）' },
   { city: '國王湖＆百年鹽礦', pass: 'RVO 840 跨境公車一日券（上車現金向司機購買最划算）' },
-  { city: '庫倫洛夫↔布拉格', pass: 'Bean Shuttle / FlixBus＋RegioJet 巴士（提前 3–4 週訂座）' },
+  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 RegioJet 巴士（提前 3–4 週訂座）＋ 5/9 FlixBus 經 Linz Wissensturm 轉 ÖBB' },
   { city: '布拉格市區', pass: 'PID Lítačka App（72h 交通卡，免費搭全新玻璃車頂佩特任山纜車）' },
 ];
 
@@ -166,7 +166,7 @@ export function FullTourBrochure({
 
             <h1>中歐四國經典慢旅 22 日</h1>
             <p className="brochure-subtitle">
-              維也納宮殿・布達佩斯平日溫泉＆多瑙河夜景・德國國王湖與百年鹽礦・哈修塔特・庫倫洛夫・布拉格全景纜車・瓦豪河谷遊船
+              維也納宮殿・布達佩斯平日溫泉＆多瑙河夜景・布拉格全景纜車・庫倫洛夫童話小鎮・德國國王湖與百年鹽礦・哈修塔特・瓦豪河谷遊船
             </p>
 
             <div className="brochure-date-bar">
@@ -780,21 +780,21 @@ export function FullTourBrochure({
               <Train size={18} weight="regular" aria-hidden="true" />
               <h3>100% 純大眾運輸＆早鳥購票時程</h3>
               <p>
-                跨國長程火車（維也納↔布達佩斯、布達佩斯→薩爾茲堡、布拉格→維也納）於出發前 <strong>60–90 天</strong>在 ÖBB／ČD 官網搶早鳥票最省；5/8 國定假日 CK→布拉格 RegioJet 巴士建議提前 <strong>3–4 週</strong>訂座。
+                跨國長程火車（維也納→布達佩斯、布達佩斯→布拉格、薩爾茲堡→維也納）於出發前 <strong>60–90 天</strong>在 ÖBB／ČD 官網搶早鳥票最省；5/8 國定假日布拉格→CK RegioJet 巴士與 5/9 CK→Linz Wissensturm FlixBus 建議提前 <strong>3–4 週</strong>訂座。
               </p>
             </div>
             <div className="brochure-note-card">
               <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
               <h3>防假日人潮＆離境退稅提醒</h3>
               <p>
-                塞切尼溫泉已排 4/30 週五平日（兩人合買 1 Cabin＋1 Locker）、哈修塔特排 5/5 週三平日；5/15 維也納 T3 離境退稅採分流辦理：<strong>託運退稅品</strong>先於大廳海關蓋章再託運，<strong>手提輕奢包款（Polène / Longchamp / Furla / Sandro 等）</strong>切勿拆標，過安檢出境後於禁區內海關蓋章退稅！
+                塞切尼溫泉已排 4/30 週五平日（兩人合買 1 Cabin＋1 Locker）、哈修塔特排 5/11 週二純平日（Zauner 湖魚正常營業）；5/15 維也納 T3 離境退稅採分流辦理：<strong>託運退稅品</strong>先於大廳海關蓋章再託運，<strong>手提輕奢包款（Polène / Longchamp / Furla / Sandro 等）</strong>切勿拆標，過安檢出境後於禁區內海關蓋章退稅！
               </p>
             </div>
             <div className="brochure-note-card">
               <MapPin size={18} weight="regular" aria-hidden="true" />
               <h3>德語區週日／國定假日商店公休＆車站例外補貨</h3>
               <p>
-                依奧地利、德國法規，<strong>星期日與國定假日（如 5/6 基督升天節）多數一般商店、百貨與超市皆不營業</strong>（5/8 捷克解放日 200㎡ 以上賣場亦休市）。伴手禮請提前於平日（5/4–5/5 薩爾茲堡、5/11–5/12 布拉格、5/14 維也納）買齊；假日緊急採買可善用我們飯店旁 3–4 分鐘的例外營業站內超市：<strong>Salzburg Hbf SPAR（06:00–23:00）</strong>、<strong>Wien Hbf INTERSPAR pronto（06:00–23:00）</strong>與機場 T3 免稅店。
+                依奧地利、德國法規，<strong>星期日與國定假日多數一般商店、百貨與超市皆不營業</strong>（反轉路線已完美閃過 5/6 奧地利升天節！5/8 捷克解放日 200㎡ 以上賣場休市）。伴手禮請提前於平日（5/7 布拉格、5/12 週三薩爾茲堡糧食街、5/13–5/14 維也納）買齊；假日緊急採買可善用我們飯店旁 4–9 分鐘的例外營業站內超市：<strong>Salzburg Hbf SPAR（06:00–23:00）</strong>、<strong>Wien Hbf INTERSPAR pronto（06:00–23:00）</strong>與機場 T3 免稅店。
               </p>
             </div>
           </div>

@@ -187,7 +187,7 @@ export const MICHELIN_RESTAURANTS = [
     bookingEase: '官網線上訂位表單／Email 預約',
     hoursNote: '每日營業為主（5/9–5/12 純平日皆正常營業）',
     transitTip: '從薩爾茲堡中央車站搭市區公車 4 號／S-Bahn 約 12 分抵達 Liefering',
-    dayHint: '推薦 5/9（週日）或 5/6（週四）哈修塔特返抵慶功晚餐',
+    dayHint: '推薦 5/9（週日）或 5/11（週二）哈修塔特返抵慶功晚餐',
     dayNumber: 11,
     dishes: [
       { name: 'Salzburger Tafelspitz（薩爾茲堡清燉牛肉）', note: '湯清肉嫩，經典奧地利家傳手藝｜約 €26' },
@@ -284,9 +284,9 @@ export const MICHELIN_RESTAURANTS = [
     award: '米其林指南推薦 Selected',
     rating: '4.6★',
     price: '約 600–850 CZK／人（NT$850–1,190）',
-    bookingEase: '官網即時線上預約（逢 5/12 布拉格之春開幕夜，務必提前 3–4 週訂位！）',
+    bookingEase: '官網即時線上預約（建議提前 2–3 週預訂 5/7 週五晚餐！）',
     hoursNote: '每日 07:00–23:00 營業（午晚餐全時段供應熱食）',
-    transitTip: '就在 Na Poříčí 15！從 B&B Hotel Prague-City 步行僅 6 分鐘、市民會館走 3 分',
+    transitTip: '就在 Na Poříčí 15！從市民會館走 3 分即達，餐後搭地鐵 C 線 2 站直回 Hotel Legie',
     dayHint: '已排入 5/7（週五）18:00 布拉格告別晚餐！',
     dayNumber: 12,
     dishes: [
@@ -361,7 +361,7 @@ export const MICHELIN_RESTAURANTS = [
     price: '約 340–480 CZK／人（NT$475–670）',
     bookingEase: '官網即時線上預約（週一至週六營業）',
     hoursNote: '週一至五 11:00–15:00 / 17:00–22:30｜週六 11:00–22:00（週日公休！）',
-    transitTip: '就在 Karlín 區 Sokolovská 715/107！離 B&B Hotel Prague-City 搭電車 1 站（3 分）或步行 10 分！',
+    transitTip: '就在 Karlín 區 Sokolovská 715/107！從 Hotel Legie 搭地鐵 C 線 2 站至 Florenc 轉電車 1 站（約 12 分）即達！',
     dayHint: '已排入 5/6（週四）18:00 布拉格必比登手工義大利麵晚餐！',
     dayNumber: 11,
     dishes: [
@@ -369,7 +369,7 @@ export const MICHELIN_RESTAURANTS = [
       { name: 'Casarecce con Guanciale（義式風乾豬頰羊奶起司麵）', note: '鹹香濃郁、正統羅馬手法｜約 315 CZK' },
       { name: 'Tiramisugo（主廚招牌手作提拉米蘇）', note: '口感綿密輕盈，雙人合點一份收尾滿分｜約 155 CZK' },
     ],
-    tip: '離我們住的布拉格飯店超級近！務必避開週日公休，排在 5/11 週二晚間剛剛好，吃完散步回房超輕鬆，手工鮮麵主餐不到五百台幣就能摘必比登！',
+    tip: '務必避開週日公休，排在 5/6 週四晚間剛剛好，吃完搭地鐵 C 線 2 站直回 Hotel Legie 超輕鬆，手工鮮麵主餐不到五百台幣就能摘必比登！',
     url: 'https://www.sugopastabar.cz/',
     mapQuery: 'Sugo Pasta Bar Sokolovska 715/107 Prague',
   },

@@ -192,7 +192,7 @@ export function Hero({
           </h1>
 
           <p className="hero-lead">
-            維也納、布達佩斯、國王湖、哈修塔特、庫倫洛夫、布拉格與瓦豪河谷——結合真實 Google 互動路線地圖與 22 天實景手冊。
+            維也納、布達佩斯、布拉格、庫倫洛夫、國王湖、哈修塔特與瓦豪河谷——結合真實 Google 互動路線地圖與 22 天實景手冊。
           </p>
 
           <div className="hero-actions">

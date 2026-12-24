@@ -150,7 +150,7 @@ export function useTripState() {
       const nextAlternate = !prev.alternate;
       const next = { ...prev, alternate: nextAlternate };
       persist(next);
-      announce(nextAlternate ? '5/4 已切換為薩爾茲堡雨天備案。' : '5/4 已恢復德國國王湖一日遊。');
+      announce(nextAlternate ? '5/10 已切換為薩爾茲堡雨天備案。' : '5/10 已恢復德國國王湖一日遊。');
       return next;
     });
   }, [persist, announce]);
@@ -162,8 +162,8 @@ export function useTripState() {
       persist(next);
       announce(
         nextKv
-          ? '5/12 已切換為「卡羅維瓦利溫泉小鎮一日遊」方案。'
-          : '5/12 已切回「布拉格新世界秘境巷與老城採買」方案。'
+          ? '5/7 已切換為「卡羅維瓦利溫泉小鎮一日遊」方案。'
+          : '5/7 已切回「布拉格新世界秘境巷與老城採買」方案。'
       );
       return next;
     });
