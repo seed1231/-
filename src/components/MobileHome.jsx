@@ -11,8 +11,8 @@ export function MobileHome({ dayIndex, getCurrentDay, selectDay, onSearch, onDay
       <div className="pocket-cover">
         <div className="shell">
           <p>2027.04.25 — 05.16 {remaining && <span>距出發 {remaining} 天</span>}</p>
-          <h1 id="hero-title">中歐四國慢旅</h1>
-          <p>奧地利・匈牙利・捷克・德國</p>
+          <h1 id="hero-title">中歐{getCurrentDay(15).plan === 23 ? '三' : '四'}國慢旅</h1>
+          <p>奧地利・匈牙利・捷克{getCurrentDay(15).plan !== 23 && '・德國'}</p>
           <button className="pocket-search" onClick={onSearch}>
             <MagnifyingGlass size={22} weight="bold" />搜尋日期、景點、餐廳或票券
           </button>

@@ -12,7 +12,7 @@ export function Footer({ onHome }) {
             </span>
             <span>中歐旅行手冊 · 2027</span>
           </a>
-          <p className="footer-meta">2027 春季專版 · 四國假日與交通施工實測校對</p>
+          <p className="footer-meta">2027 春季專版 · 班次與施工請於出發前複查</p>
         </div>
 
         <details className="footer-credits">

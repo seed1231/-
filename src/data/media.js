@@ -305,7 +305,7 @@ export const LANDMARKS = {
     country: '台灣',
     en: 'Taoyuan Departure',
     coords: '25.0777° N, 121.2328° E',
-    note: '4/25 23:35 桃園 T2 晚班直飛，展開 22 天奧匈德捷純大眾運輸慢旅。',
+    note: '4/25 23:35 桃園 T2 起飛，展開 22 天中歐慢旅。',
   },
   國家圖書館大廳: {
     photoIndex: 12,
@@ -369,7 +369,7 @@ export const LANDMARKS = {
     country: '捷克',
     en: 'Powder Tower & Nový Svět',
     coords: '50.0876° N, 14.4281° E',
-    note: '5/7 週五漫步零團客新世界童話靜巷、火藥塔與市民會館老城採買。',
+    note: '5/7 市區版走新世界巷與火藥塔，略過公園才安排採買。',
   },
   維也納藝術史博物館: {
     photoIndex: 20,
@@ -393,7 +393,7 @@ export const LANDMARKS = {
     country: '台灣',
     en: 'Return to Taipei',
     coords: '25.0777° N, 121.2328° E',
-    note: '5/16 06:30 晨光返抵桃園 T2，圓滿結束 22 天中歐四國經典慢旅。',
+    note: '5/16 06:30 晨光返抵桃園 T2，圓滿結束 22 天中歐慢旅。',
   },
 };
 
@@ -464,7 +464,7 @@ export const CHAPTERS = [
     startIndex: 0,
     endIndex: 3,
     photo: './images/vienna_spring.jpg',
-    summary: '桃園啟程直飛維也納，欣賞霍夫堡與國家圖書館外觀、美泉宮巴洛克花園與美景宮鏡面水池。',
+    summary: '桃園啟程前往維也納，欣賞霍夫堡與國家圖書館外觀、美泉宮巴洛克花園與美景宮鏡面水池。',
   },
   {
     code: '02',
@@ -486,7 +486,7 @@ export const CHAPTERS = [
     startIndex: 8,
     endIndex: 12,
     photo: './images/prague_charles_bridge.jpg',
-    summary: '週一～週五純平日漫遊萊特納公園、清晨空景查理大橋、全景玻璃纜車佩特任山、布拉格城堡、高堡與新世界秘境巷。',
+    summary: '走訪查理大橋、布拉格城堡、高堡與新世界巷。佩特任山及萊特納公園視時間選去。',
   },
   {
     code: '04',
@@ -519,6 +519,6 @@ export const CHAPTERS = [
     startIndex: 18,
     endIndex: 21,
     photo: './images/wachau.jpg',
-    summary: '週四夜場藝術史博物館、週五瓦豪河谷多瑙河順流遊船與杜倫施坦藍塔小鎮，滿載回憶返台。',
+    summary: '週四下午藝術史博物館、週五瓦豪河谷多瑙河順流遊船與杜倫施坦藍塔小鎮，滿載回憶返台。',
   },
 ];

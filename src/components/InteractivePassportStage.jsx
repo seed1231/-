@@ -421,10 +421,10 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
           <div className="passport-col">
             <span className="sp-en-kicker">INTERACTIVE DIGITAL RAIL PASS · 2027</span>
             <h2 id="passport-stage-title" className="passport-stage-title">
-              中歐四國互動護照與 Google 路線圖
+              中歐互動護照與 Google 路線圖
             </h2>
             <p className="passport-stage-sub">
-              點擊四國郵戳或右側 Google 地圖上任一座城市座標，即可查看奧匈德捷 8 大站點的位置、城際鐵道銜接與實景預覽。
+              {tripState.alternate ? '已選薩爾茲堡雨備，德國郵戳和國王湖只供主線參考。' : '點選四國郵戳或地圖上的城市，查看 8 大站點與城際交通。'}
             </p>
 
             <div

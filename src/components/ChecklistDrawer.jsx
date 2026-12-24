@@ -16,7 +16,7 @@ import { PACKING_GROUPS } from '../data/packing';
 
 export const CHECKLIST_GROUPS = [
   {
-    stage: '階段 1 · 即早鎖定住宿（可免費取消）',
+    stage: '階段 1 · 住宿確認（取消條件依訂單）',
     items: [
       { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 ✅）＆ V2 B&B Wien-Hbf（5/13–15 已訂 ✅）', hint: '兩段皆已訂房！V1 存入住碼，先量行李含輪尺寸，確認車站數位櫃和感應卡。V2 先問能否寄物' },
       { id: 'stay-budapest', label: '布達佩斯 The Honest Budapest（4/29–5/3 已訂 NT$12,560 ✅）', hint: 'Dohány utca 64｜走 3 分搭 M2 紅線 1 站直達 Keleti 火車站（含 5/1 勞動節）' },
@@ -37,9 +37,9 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 3 · 出發前 2–4 週預訂場次、餐廳、旅拍與巴士',
     items: [
-      { id: 'lake-return', label: '5/10 搭 07:10 的 840，帶護照、簡餐，11:00 排回船', hint: '13:10 回站，搭 13:26 的 840，備班 13:56。' },
+      { id: 'lake-return', label: '5/10 國王湖方案搭 07:10 的 840，帶護照、簡餐，11:00 排回船', hint: '13:10 回站，搭 13:26 的 840，備班 13:56。' },
       { id: 'lake-cash', label: '哈修塔特備歐元現金，聖沃夫岡確認住宿交通票', hint: '哈修塔特日 05:10 出門，渡船只收現金。聖沃夫岡日 17:15 搭 546，18:41 轉 150。' },
-      { id: 'ticket-saltmine', label: '5/10 鹽礦 15:00 門票＆4/30 布達佩斯歌劇院 16:30 導覽票', hint: '場次待確認，鹽礦需 14:45 報到。選雨備時先查退改。' },
+      { id: 'ticket-saltmine', label: '5/10 國王湖方案鹽礦 15:00 門票＆4/30 布達佩斯歌劇院 16:30 導覽票', hint: '場次待確認，鹽礦需 14:45 報到。選雨備時先查退改。' },
       { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK RegioJet 巴士座位（09:00 待確認）', hint: '捷克國定假日，前晚買早餐，確認 Špičák 或 AN。' },
       { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → Linz FlixBus（09:35 待確認）＆ 轉火車赴薩爾茲堡', hint: '核對 CK 上車站，選 Wissensturm 步行 3 分到林茲總站，選 12:45 起、抵站至少 80 分後的車。' },
       {
@@ -53,7 +53,7 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 4 · 出發前 1 週必備 App、交通確認與隨身清單',
     items: [
-      { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（以大眾運輸為主）；5/10 跨境德國務必帶護照正本！' },
+      { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（以大眾運輸為主）；選國王湖方案跨境德國務必帶護照正本！' },
       { id: 'prep-noodles', label: '5 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋摺疊碗＋10 包純粉包袋麵', hint: 'V1 smartments 房內有廚房，其餘多無熱水壺；2 人 5 晚共 10 包袋麵最省行李空間，選無肉無奶製品，或到當地再買。' },
       { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 瓦豪 DDSG 船票＆5/9 領薩爾茲堡免費交通卡', hint: '5/15 05:35 退房、05:55 離店，機場車次待確認，最晚 07:50 到。' },
     ],

@@ -13,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * - Direct 3D Central Europe Flyover showcase banner
  */
 export function ChapterRail({
+  tripState,
   activeDayIndex,
   onSelectChapter,
   onStartAtlasTour,
@@ -130,7 +131,11 @@ export function ChapterRail({
                   <h3>
                     {chapter.city} · {chapter.title}
                   </h3>
-                  <p>{chapter.summary}</p>
+                  <p>{chapter.startIndex === 14 && tripState.alternate
+                    ? '薩爾茲堡改走自然博物館與莫札特出生地，湖區保留哈修塔特及聖沃夫岡。'
+                    : chapter.startIndex === 8 && tripState.karlovyVary
+                      ? '查理大橋晨拍、布拉格城堡與高堡。5/7 從 Florenc 出發，往返卡羅維瓦利。'
+                      : chapter.summary}</p>
                 </div>
               </button>
             );

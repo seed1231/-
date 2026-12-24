@@ -266,7 +266,7 @@ export function DossierSection({
                   <div className="ledger-top">
                     <span className="ledger-index">0{idx + 1} · {stay.city}</span>
                     <span className={`cancel-pill ${isNonRefundable ? 'is-strict' : ''}`}>
-                      {isBooked ? '已確認訂房 ✅' : isNonRefundable ? '不可退款方案' : '可免費取消'}
+                      {isBooked ? '已確認訂房 ✅' : isNonRefundable ? '不可退款方案' : '取消條件依訂單'}
                     </span>
                   </div>
 

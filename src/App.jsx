@@ -295,7 +295,7 @@ export default function App() {
             {compact ? <MobileHome dayIndex={dayIndex} getCurrentDay={getCurrentDay}
               selectDay={selectDay} onSearch={() => setSearchOpen(true)} onDay={handleJumpToDay}
               onNavigate={tab => navigateTo('dossier', { tab })} /> : (
-              <Hero
+              <Hero alternate={tripState.alternate}
                 reducedMotion={reducedMotion}
                 onOpenItinerary={() => navigateTo('itinerary')}
                 onOpenFullBrochure={() => navigateTo('full')}
@@ -313,7 +313,7 @@ export default function App() {
               onNavigate={navigateTo}
               reducedMotion={reducedMotion}
             />
-            <ChapterRail
+            <ChapterRail tripState={tripState}
               activeDayIndex={dayIndex}
               onSelectChapter={handleSelectChapter}
               onStartAtlasTour={handleOpenGoogleMap}

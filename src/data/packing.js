@@ -265,14 +265,14 @@ export const PACKING_GROUPS = [
   {
     id: 'transit',
     title: '長途飛行・跨城火車防盜小物',
-    subtitle: '13h 直飛＋純大眾運輸神助手',
+    subtitle: '長程航班與大眾運輸用品',
     items: [
       {
         id: 'pack-flightkit',
-        name: '頸枕、眼罩、耳塞與壓力襪（台北↔維也納直飛）',
+        name: '頸枕、眼罩、耳塞與壓力襪（台北↔維也納）',
         carry: '隨身',
         priority: '建議',
-        note: '夜班直飛睡得好，4/26 早上抵達維也納就能精力充沛展開行程。',
+        note: '夜班機上先休息，4/26 早上抵達維也納就能精力充沛展開行程。',
       },
       {
         id: 'pack-locks',

@@ -34,7 +34,7 @@ export function AtlasShowcase({
             INTERACTIVE GOOGLE MAPS ATLAS
           </p>
           <h1 id="atlas-title" className="atlas-heading">
-            中歐四國 Google 導覽地圖與座標規劃
+            中歐主線與備案地圖
           </h1>
         </div>
       </div>

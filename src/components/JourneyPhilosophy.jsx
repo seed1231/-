@@ -1,4 +1,4 @@
-import { SINGLE_TOTAL } from './BudgetVisualizer';
+import { SINGLE_TOTAL } from '../data/budget';
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -13,7 +13,7 @@ const PILLARS = [
     en: 'ACCOMMODATION',
     title: '高分精選・連鎖旅宿',
     metric: '19 晚含稅約 NT$59,869 · 全訂 ✅',
-    desc: `全趟 6 間精選住宿（房價 €1,621＋現場城市稅約 €91.5，含稅均 NT$3,151／晚）已 100% 鎖定完成！22 天基本旅費估計每人 NT$${SINGLE_TOTAL.toLocaleString()}。`,
+    desc: `全趟 6 間精選住宿（房價 €1,621＋現場城市稅約 €91.5，含稅均 NT$3,151／晚）已 100% 鎖定完成！22 天主線基本旅費估計每人 NT$${SINGLE_TOTAL.toLocaleString()}。`,
     Icon: Bed,
     actionLabel: '查雙人房與訂房連結',
     target: 'dossier',
@@ -97,7 +97,7 @@ export function JourneyPhilosophy({ onNavigate, reducedMotion }) {
 
           <div className="sp-manifesto-right">
             <p>
-              借鏡高端精品慢旅的節奏與留白美學，將奧地利、匈牙利、德國與捷克四國 22 天精華濃縮成一份真正好讀、好走的純大眾運輸行程。不趕打卡、不排長隊，把時間留給清晨無人的查理大橋、多瑙河晚風與阿爾卑斯湖光。
+              借鏡高端精品慢旅的節奏與留白美學，將中歐 22 天精華濃縮成一份真正好讀、好走的純大眾運輸行程。預留排隊與轉乘時間，留住清晨查理大橋的風景、多瑙河晚風與阿爾卑斯湖光。
             </p>
             <div className="sp-manifesto-actions">
               <button

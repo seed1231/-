@@ -23,7 +23,7 @@ export const GEO_PLACES = {
   },
   "vie-airport": {
     "id": "vie-airport",
-    "name": "維也納國際機場 T3 (Flughafen Wien)",
+    "name": "維也納國際機場（Flughafen Wien，航廈依機票）",
     "en": "Vienna International Airport Terminal 3",
     "city": "維也納",
     "category": "transport",

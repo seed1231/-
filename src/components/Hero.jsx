@@ -47,6 +47,7 @@ export function getCountdownDays() {
 }
 
 export function Hero({
+  alternate,
   reducedMotion,
   onOpenItinerary,
   onOpenFullBrochure,
@@ -184,7 +185,7 @@ export function Hero({
 
           <h1 id="hero-title" className="hero-title sp-hero-title">
             <span className="hero-line">
-              <span className="hero-line-inner">慢閱中歐四國</span>
+              <span className="hero-line-inner">慢閱中歐{alternate ? '三' : '四'}國</span>
             </span>
             <span className="hero-line">
               <span className="hero-line-inner hero-title-accent">二十二日純大眾運輸慢旅</span>
@@ -192,7 +193,7 @@ export function Hero({
           </h1>
 
           <p className="hero-lead">
-            維也納、布達佩斯、布拉格、庫倫洛夫、國王湖、哈修塔特與瓦豪河谷——結合真實 Google 互動路線地圖與 22 天實景手冊。
+            維也納、布達佩斯、布拉格、庫倫洛夫、{alternate ? '薩爾茲堡老城' : '國王湖'}、哈修塔特與瓦豪河谷——結合真實 Google 互動路線地圖與 22 天實景手冊。
           </p>
 
           <div className="hero-actions">

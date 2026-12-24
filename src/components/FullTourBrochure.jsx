@@ -1,3 +1,5 @@
+import { SINGLE_TOTAL } from '../data/budget';
+import { TripRating } from './TripRating';
 import { TimeMargins } from './TimeMargins';
 import { TicketLinks } from './TicketLinks';
 import { useEffect, useRef, useState } from 'react';
@@ -165,13 +167,13 @@ export function FullTourBrochure({
           <div className="brochure-hero-copy">
             <div className="brochure-hero-badges">
               <span className="brochure-days-pill">22 DAYS</span>
-              <span className="brochure-meta-tag">純大眾運輸・奧匈德捷四國</span>
+              <span className="brochure-meta-tag">{tripState.alternate ? '薩爾茲堡雨備・奧匈捷三國' : '大眾運輸・奧匈德捷四國'}</span>
               <span className="brochure-meta-tag">雙人自由行完整手冊</span>
             </div>
 
-            <h1>中歐四國經典慢旅 22 日</h1>
+            <h1>中歐{tripState.alternate ? '三' : '四'}國經典慢旅 22 日</h1>
             <p className="brochure-subtitle">
-              維也納宮殿・布達佩斯平日溫泉＆多瑙河夜景・布拉格城堡與查理大橋・庫倫洛夫童話小鎮・德國國王湖與百年鹽礦・哈修塔特・瓦豪河谷遊船
+              維也納宮殿・布達佩斯平日溫泉＆多瑙河夜景・布拉格城堡與查理大橋・庫倫洛夫童話小鎮・{tripState.alternate ? '薩爾茲堡自然博物館與莫札特出生地' : '德國國王湖與百年鹽礦'}・哈修塔特・瓦豪河谷遊船
             </p>
 
             <div className="brochure-date-bar">
@@ -186,8 +188,8 @@ export function FullTourBrochure({
               </div>
               <div className="brochure-date-divider" aria-hidden="true" />
               <div className="brochure-date-item">
-                <span>含機票 22 日基本總旅費估計</span>
-                <strong>約 NT$11.1 萬／人（雙人 $22.3 萬）</strong>
+                <span>主線基本旅費估計，含機票</span>
+                <strong>每人 NT${SINGLE_TOTAL.toLocaleString()} · 雙人 NT${(SINGLE_TOTAL * 2).toLocaleString()}</strong>
               </div>
             </div>
 
@@ -232,7 +234,7 @@ export function FullTourBrochure({
               height="520"
             />
             <figcaption>
-              <span>奧地利・匈牙利・德國・捷克</span>
+              <span>奧地利・匈牙利・捷克{!tripState.alternate && '・德國'}</span>
               <strong>逐段交通・49 個餐飲地點含備案・官方票務</strong>
             </figcaption>
           </figure>
@@ -269,7 +271,7 @@ export function FullTourBrochure({
               </div>
               <div className="flight-arrow-cell">
                 <AirplaneTilt size={16} weight="fill" aria-hidden="true" />
-                <span>直飛（+1 日抵）</span>
+                <span>隔日抵達</span>
               </div>
               <div className="flight-port">
                 <strong>維也納 VIE（航廈依機票）</strong>
@@ -293,7 +295,7 @@ export function FullTourBrochure({
               </div>
               <div className="flight-arrow-cell">
                 <AirplaneTilt size={16} weight="fill" aria-hidden="true" />
-                <span>直飛（+1 日抵）</span>
+                <span>隔日抵達</span>
               </div>
               <div className="flight-port">
                 <strong>台北桃園 TPE（T2）</strong>
@@ -358,6 +360,7 @@ export function FullTourBrochure({
       {/* 4. All 22 Days Rendered Sequentially on One Editorial Page */}
       <section className="brochure-days-wrap" aria-label="完整 22 天每日行程">
         <div className="shell">
+          <TripRating getCurrentDay={getCurrentDay} />
           <div className="brochure-photo-legend" aria-label="拍攝與 Vlog 標註圖例">
             <span className="bpl-title">
               <Camera size={14} weight="bold" aria-hidden="true" />
@@ -779,7 +782,7 @@ export function FullTourBrochure({
               <ForkKnife size={18} weight="regular" aria-hidden="true" />
               <h3>22 天總旅費精算（含已購機票 NT$33,153）</h3>
               <p>
-                主線初估每人約 NT$11.3 萬。票價、替代行程及餐食另依實際購買調整，旅拍與購物另計。
+                主線初估每人 NT${SINGLE_TOTAL.toLocaleString()}。票價、替代行程及餐食另依實際購買調整，旅拍與購物另計。
               </p>
             </div>
             <div className="brochure-note-card">

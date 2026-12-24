@@ -1,0 +1,16 @@
+.trip-rating {
+  margin: 0 0 1rem;
+  padding: 0 1rem;
+  border: 1px solid #cbdad1;
+  background: #f3f8f5;
+  color: #163e33;
+  border-radius: 14px;
+  font-size: .94rem;
+  line-height: 1.65;
+}
+.trip-rating summary { padding: .8rem 0; cursor: pointer; font-weight: 600; }
+.trip-rating strong { float: right; font-variant-numeric: tabular-nums; }
+.trip-rating dl { margin: .6rem 0; }
+.trip-rating dl > div { padding: .55rem 0; border-top: 1px solid #cbdad1; }
+.trip-rating dt { font-weight: 600; }
+.trip-rating dd { margin: 0; color: #446057; }

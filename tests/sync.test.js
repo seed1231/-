@@ -1,0 +1,29 @@
+import { EXTRA_MEALS } from '../src/data/extraMeals.js';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { resolveDay, MEALS, STAYS } from '../src/data/tripData.js';
+import { MICHELIN_BY_ID } from '../src/data/michelin.js';
+import { BUDGET_CATEGORIES, SINGLE_TOTAL } from '../src/data/budget.js';
+import { tripRating } from '../src/data/tripRating.js';
+
+test('double occupancy and city taxes agree with the six booking cards', () => {
+  const room = BUDGET_CATEGORIES.find(c => c.id === 'stay');
+  const taxes = BUDGET_CATEGORIES.find(c => c.id === 'tax').items.slice(0,5);
+  const cards = Object.values(STAYS).map(stay => [...stay.price.matchAll(/NT\$([\d,]+)/g)].map(m => Number(m[1].replaceAll(',',''))));
+  assert.deepEqual(room.items.map(item => item.single * 2), cards.map(c => c[0]));
+  assert.equal(room.single * 2 + taxes.reduce((sum,item)=>sum+item.single*2,0),cards.reduce((sum,c)=>sum+c[1],0));
+  assert.equal(SINGLE_TOTAL * 2, BUDGET_CATEGORIES.flatMap(c=>c.items).reduce((sum,item)=>sum+item.single*2,0));
+});
+
+test('all eight plan combinations keep meal times and rating breakdowns aligned', () => {
+  for(let mask=0;mask<8;mask++) {
+    const getDay=i=>resolveDay(i,{swapped:mask&1,alternate:mask&2,karlovyVary:mask&4});
+    const rating=tripRating(getDay);
+    assert.equal(rating.rows.reduce((s,r)=>s+r[2],0),100);
+    assert.equal(rating.total,89-(mask&2?1:0)-(mask&4?2:0));
+    for(let i=0;i<22;i++) for(const {time,meals} of getDay(i).schedule) for(const code of meals) {
+      const hint = (MEALS[code] ?? EXTRA_MEALS[code])?.when ?? MICHELIN_BY_ID[code]?.dayHint;
+      assert.ok(hint?.includes(time),code+' '+hint+' '+time);
+    }
+  }
+});
