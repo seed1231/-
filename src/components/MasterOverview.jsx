@@ -175,7 +175,7 @@ export function MasterOverview({
                         </>
                       ) : (
                         <span className="rm-flight-note">
-                          {idx === 0 ? '機上過夜' : '返抵台灣'}
+                          {idx === 21 ? '返抵台灣' : '機上過夜'}
                         </span>
                       )}
                     </div>

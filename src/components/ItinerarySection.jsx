@@ -622,11 +622,13 @@ export function ItinerarySection({
           ) : (
             <div className="flight-stay-card day-animate">
               <span className="stay-badge">機上過夜 / 返抵家園</span>
-              <h3>{dayIndex === 0 ? '長程夜班機飛往維也納' : '平安返抵台灣'}</h3>
+              <h3>{dayIndex === 0 ? '長程夜班機飛往維也納' : dayIndex === 20 ? '機上過夜，隔日抵台' : '平安返抵台灣'}</h3>
               <p>
                 {dayIndex === 0
                   ? '23:35 自桃園機場 T2 起飛，隔日當地時間 07:05 抵達維也納國際機場，航廈依機票。'
-                  : '當地時間 06:30 抵達桃園機場 T2，預留 45–90 分鐘入境與提領行李。'}
+                  : dayIndex === 20
+                    ? '05:35 退房，05:55 離店，目標 07:50 到航廈。12:30 起飛，隔日 06:30 抵台。'
+                    : '06:30 抵達桃園機場 T2，入境領箱後再聯絡，09:15 彈性接送。'}
               </p>
             </div>
           )}

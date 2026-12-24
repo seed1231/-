@@ -164,3 +164,9 @@ test('earlier connections and direct routes stay in sync across maps, summaries 
   }
   assert.ok(resolveDay(15,{alternate:true}).meals.includes('EX-S1'));
 });
+
+test('checkout on the accommodation card matches the airport timeline', () => {
+  const [checkout, leave] = resolveDay(20).schedule;
+  assert.ok(STAYS[DAYS[19].stay].info.includes(checkout.time + ' 退房、' + leave.time + ' 離店'));
+  assert.ok(resolveDay(20).summary.join(' ').includes(leave.time));
+});

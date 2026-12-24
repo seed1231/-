@@ -297,7 +297,7 @@ export function FullTourBrochure({
               </div>
               <div className="flight-port">
                 <strong>台北桃園 TPE（T2）</strong>
-                <small>預留 45–90 分鐘入境領行李</small>
+                <small>領箱後聯絡，09:15 彈性接送</small>
               </div>
               <div className="flight-clock">
                 <strong>2027/05/16（日）</strong>
