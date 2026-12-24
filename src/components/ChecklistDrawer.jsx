@@ -37,17 +37,18 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 3 · 出發前 2–4 週預訂場次、餐廳、旅拍與巴士',
     items: [
-      { id: 'lake-return', label: '5/10 國王湖方案搭 07:10 的 840，帶護照、簡餐，11:00 排回船', hint: '13:10 回站，搭 13:26 的 840，備班 13:56。' },
+      { id: 'lake-return', label: '5/10 國王湖方案搭 07:10 的 840，帶護照、簡餐，11:00 排回船', hint: '13:10 回站，搭 13:26 的 840，13:56 先問鹽礦能否入場。' },
       { id: 'palace-short', label: '美泉宮短版 State Apartments', hint: '4/27 10:00 待確認。先訂時段，07:30 出發。' },
       { id: 'gilgen', label: '十二角峰與聖沃夫岡湖遊船', hint: '查五月纜車營運和天氣，核對 13:30 或 15:00 船班（待確認）。備好午晚餐。' },
       { id: 'lake-cash', label: '哈修塔特備歐元現金，聖沃夫岡確認住宿交通票', hint: '哈修塔特日 05:10 出門，渡船只收現金。聖沃夫岡日 17:15 搭 546，18:41 轉 150。' },
-      { id: 'ticket-saltmine', label: '5/10 國王湖方案鹽礦 15:00 門票＆4/30 布達佩斯歌劇院 16:30 導覽票', hint: '場次待確認，鹽礦需 14:45 報到。選雨備時先查退改。' },
+      { id: 'library-hall', label: '4/28 國家圖書館 Prunksaal', hint: '14:20 目標入館，14:45 尚未入場就略過。' },
+      { id: 'ticket-saltmine', label: '5/10 國王湖方案鹽礦 15:00 門票', hint: '場次待確認，鹽礦需 14:45 報到。選雨備時先查退改。' },
       { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK RegioJet 巴士座位（09:00 待確認）', hint: '捷克國定假日，前晚買早餐，確認 Špičák 或 AN。' },
       { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → Linz FlixBus（09:35 待確認）＆ 轉火車赴薩爾茲堡', hint: '核對 CK 上車站，選 Wissensturm 步行 3 分到林茲總站，選 12:45 起、抵站至少 80 分後的車。' },
       {
         id: 'book-restaurants',
         label: '確認主線餐廳訂位與假日營業',
-        hint: "4/27 Café Gloriette（前晚備三明治，候位最多 20 分）、4/30 Gettó Gulyás、5/1 Stand25＆15:45 Két Szerecsen、5/2 Hungarikum（提前 3–4 週！）＆94' Konyha、5/5 Kuchyň、5/6 Sugo、5/7 帝國咖啡廳（限市區版）、5/8 Depo（未訂到再問 Šatlava）、5/13 Meixners。5/10、湖區日與 5/14 前晚備好簡餐",
+        hint: "4/27 Café Gloriette（前晚備三明治，候位最多 20 分）、4/30 Gettó Gulyás、5/1 Stand25，另備輕食、5/2 Hungarikum（提前 3–4 週！）＆94' Konyha、5/5 Kuchyň、5/6 Sugo、5/7 帝國咖啡廳（限市區版）、5/8 Depo（未訂到再問 Šatlava）、5/13 Meixners。5/10、湖區日與 5/14 前晚備好簡餐",
       },
       { id: 'book-photoshoot', label: '預約 5/4（週二純平日）布拉格清晨 06:15 旅拍攝影師', hint: '查理大橋＋小城 2h 黃金空景（平日人更少）；清晨 8–13°C 備風衣與平底鞋' },
     ],
@@ -57,7 +58,7 @@ export const CHECKLIST_GROUPS = [
     items: [
       { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（以大眾運輸為主）；選國王湖方案跨境德國務必帶護照正本！' },
       { id: 'prep-noodles', label: '5 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋摺疊碗＋10 包純粉包袋麵', hint: 'V1 smartments 房內有廚房，其餘多無熱水壺；2 人 5 晚共 10 包袋麵最省行李空間，選無肉無奶製品，或到當地再買。' },
-      { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 瓦豪 DDSG 船票＆5/9 領薩爾茲堡免費交通卡', hint: '5/15 05:35 退房、05:55 離店，機場車次待確認，最晚 07:50 到。' },
+      { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 梅爾克修道院與 DDSG 至 Krems/Stein 船票＆5/9 領薩爾茲堡免費交通卡', hint: '5/15 05:35 退房、05:55 離店，機場車次待確認，最晚 07:50 到。' },
     ],
   },
 ];

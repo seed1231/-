@@ -4,7 +4,7 @@ export const SOUVENIR_COUNTRIES = ['全部', '奧地利', '匈牙利', '德國',
 export const SOUVENIR_GUIDES = [
   {
     title: '歐盟離境退稅一次辦（5/15 維也納機場）',
-    text: "結帳時向店家確認退稅門檻，核對護照資料及單據。5/15 托運品先辦 DEV 再交運，09:45 前進安檢才安排手提品驗證，11:30 前到登機門。",
+    text: "結帳時向店家確認退稅門檻，核對護照資料及單據。5/15 托運品先辦 DEV 再交運，主線略過手提品退稅與購物，11:30 前到登機門。",
   },
   {
     title: '台灣海關檢疫紅線（切勿誤踩）',
@@ -12,7 +12,7 @@ export const SOUVENIR_GUIDES = [
   },
   {
     title: '避開德語區週日休市（反轉路線已完美閃過 5/6 升天節！）',
-    text: "布拉格市區日與薩爾茲堡抵達日可視時間採買，5/14 回維也納後依抵達時間查車站超市。",
+    text: "布拉格市區日與薩爾茲堡抵達日可視時間採買，5/13 入住後就近採買。",
   },
 ];
 
@@ -27,7 +27,7 @@ export const SOUVENIRS = [
     en: 'Manner Neapolitaner Wafers',
     price: '約 €1.3–1.8／包（NT$45–65）',
     where: 'Wien Hbf 站內 INTERSPAR pronto／Billa 超市',
-    dayHint: '5/14 週五收尾一次掃貨（機場價貴近 2 倍）',
+    dayHint: '5/13 入住後視體力採買',
     luggage: '隨身／託運皆可',
     tip: '認明經典粉紅包裝原味榛果，也有 400g 鐵盒與袋裝迷你包，超適合分送親友同事。',
     mapQuery: 'INTERSPAR pronto Wien Hauptbahnhof',
@@ -54,11 +54,11 @@ export const SOUVENIRS = [
     name: '瓦豪河谷手工杏子果醬＆杏子白蘭地',
     en: 'Wachauer Marillenmarmelade & Schnaps',
     price: '果醬 €6–9／罐；利口酒 €14–22／瓶',
-    where: '杜倫施坦藍塔老街農莊直營店（Wieser 等）',
-    dayHint: '5/14 瓦豪遊船下船散步順買',
+    where: 'Melk 老城商店，供應待確認',
+    dayHint: '5/14 登船前有餘裕才買',
     luggage: '玻璃液體／果醬務必託運',
     tip: '瓦豪河谷受歐盟產地保護的黃金杏子果香濃郁微酸，配吐司或優格極搭，記得包進衣物中放行李箱託運。',
-    mapQuery: 'Dürnstein Hauptstraße Wachau',
+    mapQuery: 'Melk Hauptplatz',
   },
   {
     id: 'at-tea',
@@ -69,7 +69,7 @@ export const SOUVENIRS = [
     en: 'Sonnentor Organic Herbal Tea / Julius Meinl Tea',
     price: '約 €3.5–5.5／盒（NT$120–190）',
     where: '瑪麗亞希爾夫大街／Wien Hbf 超市＆Sonnentor 門市',
-    dayHint: '4/27 逛街或 5/14 維也納車站順買',
+    dayHint: '4/27 逛街或 5/13 維也納車站順買',
     luggage: '輕巧不佔重',
     tip: '特別為不喝咖啡旅人精選！奧地利國民有機品牌 Sonnentor 莓果、蘋果肉桂、洋甘菊茶包包裝可愛又好喝。',
     mapQuery: 'Sonnentor Wien Landstraße',
@@ -215,7 +215,7 @@ export const SOUVENIRS = [
     en: 'Manufaktura Beer Cosmetics & Hand Cream',
     price: '護手霜 185 CZK；洗髮精 245 CZK（NT$260–350）',
     where: '布拉格老城 Melantrichova 街／火藥塔旁直營店',
-    dayHint: '5/7 市區版略過公園才順逛（滿 2,001 CZK 現場開退稅單）',
+    dayHint: '5/7 市區版有餘裕才順逛（滿 2,001 CZK 現場開退稅單）',
     luggage: '洗髮精／乳液務必託運',
     tip: '捷克人自己也愛用的天然保養牌！啤酒花系列洗完蓬鬆柔順不殘留酒味，另有葡萄柚與雛菊護手霜超適合送女生。',
     mapQuery: 'Manufaktura Melantrichova Prague',
@@ -257,7 +257,7 @@ export const SOUVENIRS = [
     en: 'Bohemia Crystal Glass Nail File & Glassware',
     price: '水晶銼刀 120–250 CZK（NT$170–350）',
     where: '布拉格老城工藝店／市民會館周邊',
-    dayHint: '5/7 市區版略過公園才順逛',
+    dayHint: '5/7 市區版有餘裕才順逛',
     luggage: '水晶銼刀與玻璃製品建議放託運',
     tip: '怕水晶杯太佔行李箱，強烈推薦「捷克手工彩繪玻璃指甲銼刀」——耐用好磨、體積超小又極具捷克特色！',
     mapQuery: 'Bohemia Crystal Old Town Prague',
@@ -270,11 +270,11 @@ export const SOUVENIRS = [
 export const LUXURY_BAG_NOTES = [
   {
     title: '4/26 早到才看 STEFFL，其他店家留作備選',
-    text: '4/26 先寄行李，12:45 有空只逛一處，13:00 離開。5/13 離館就回住宿，不安排購物。',
+    text: '4/26 先寄行李，12:45 有空只逛一處，13:00 離開。5/13 只在住宿附近採買。',
   },
   {
     title: '維也納機場退稅與行李交運',
-    text: '先確認歐盟離境點。維也納出境時，託運商品先在 DEV 區用指定 Wi-Fi 或機台驗證，遇人工查驗先出示商品再交運。手提商品過安檢後到登機門區 DEV 櫃檯。若未能在 09:45 前進安檢，建議放棄手提品退稅，優先登機。驗證完成再依單據辦理退款。',
+    text: '先確認歐盟離境點。維也納出境時，託運商品先在 DEV 區用指定 Wi-Fi 或機台驗證，遇人工查驗先出示商品再交運。手提商品過安檢後到登機門區 DEV 櫃檯。本次為保留時間，建議略過手提品退稅，優先登機。驗證完成再依單據辦理退款。',
   },
   {
     title: '結帳退稅防雷 3 件事',
@@ -393,7 +393,7 @@ export const LUXURY_BAGS = [
     photo: './images/bags/bag-sagan.jpg',
     tier: '維也納在地設計師牌',
     brand: 'SAGAN Vienna（斯皮特貝格工坊旗艦店）',
-    address: 'Gutenberggasse 1, 1070 Wien（距 KHM 藝術史博物館走 7 分）',
+    address: 'Gutenberggasse 1, 1070 Wien（主線不繞行）',
     hours: '週四–六 14:00–18:00（週日–三預約制）',
     models: [
       { name: 'Pazar Book Tote（維也納藤編／質感托特）', eur: '€295–390', twdAfterTax: '退稅後約 NT$9,000–11,900', twdTaiwan: '台灣無專櫃（日本選物店約 NT$15,000+）', diff: '在地獨家・零撞包' },
@@ -441,11 +441,11 @@ export const SCENIC_MAGNETS = [
   {
     id: 'mag-vienna',
     photo: './images/belvedere.jpg',
-    spot: '維也納｜美景宮＆藝術史博物館',
+    spot: '維也納｜美景宮',
     title: '克林姆《吻》金箔琺瑯磁鐵／復古紅白電車磁鐵',
     material: '金屬烤漆・金箔浮雕',
     price: '約 €5–9（NT$175–315）',
-    where: '4/28 上美景宮商店／5/13 藝術史博物館商店',
+    where: '4/28 上美景宮商店，另查入店規定',
     tip: '博物館商店出品的克林姆金箔琺瑯磁鐵質感遠勝路邊攤，另有經典維也納紅白電車造型超可愛！',
     dayNumber: 3,
   },
@@ -529,11 +529,11 @@ export const SCENIC_MAGNETS = [
   {
     id: 'mag-wachau',
     photo: './images/wachau.jpg',
-    spot: '瓦豪河谷｜杜倫施坦藍塔小鎮',
+    spot: '瓦豪河谷｜梅爾克',
     title: '夢幻粉藍巴洛克鐘塔＆瓦豪葡萄園彩陶磁鐵',
     material: '藍白釉面小瓷磚',
     price: '約 €4.5–6.5（NT$160–230）',
-    where: '5/14 杜倫施坦主街手工藝與果醬小店',
+    where: '5/14 梅爾克修道院商店，有時間再看',
     tip: '清爽夢幻的粉藍白配色貼在冰箱上超亮眼，剛好替 22 天中歐收藏畫下完美句點！',
     dayNumber: 19,
   },

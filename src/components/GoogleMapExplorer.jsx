@@ -37,7 +37,7 @@ import {
 import { DAYS } from '../data/tripData';
 
 const CATEGORY_KEYS = ['all', 'attraction', 'hotel', 'transport', 'meal'];
-const WACHAU_IDS = ['melk', 'melk-abbey', 'rath', 'melk-pier', 'dock', 'duernstein', 'p2', 'krems-station'];
+const WACHAU_IDS = ['melk', 'melk-abbey', 'melk-pier', 'krems-pier', 'krems-station'];
 
 const TILE_CONFIGS = {
   road: [

@@ -35,7 +35,7 @@ export function MobileDayControls({ dayIndex, getCurrentDay, onSelectDay, panel,
           {panels.map(([id, title, Icon]) => (
             <button key={id} type="button" aria-pressed={panel === id} onClick={() => onPanelChange(id)}>
               <Icon size={18} weight={panel === id ? 'fill' : 'regular'} aria-hidden="true" />
-              {id === 'notes' && dayIndex === DAYS.length - 1 ? '提醒' : title}
+              {title}
             </button>
           ))}
         </div>

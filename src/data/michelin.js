@@ -22,7 +22,7 @@ export const MICHELIN_RESTAURANTS = [
     "rating": "4.6★",
     "price": "約 €22–32／人（NT$770–1,120）",
     "bookingEase": "訂位與營業日請先向店家確認",
-    "hoursNote": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。16:45 離館取箱，19:25 前從住宿出門。",
+    "hoursNote": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。先問能否提前，維持原訂位時 19:20 前出門。",
     "transitTip": "走 14 分至 Buchengasse 64，先確認最後點餐。",
     "dayHint": "5/13 20:00",
     "dayNumber": 18,
@@ -40,7 +40,7 @@ export const MICHELIN_RESTAURANTS = [
         "note": "招牌飯後甜點，香氣細緻不膩｜約 €7.5"
       }
     ],
-    "tip": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。16:45 離館取箱，19:25 前從住宿出門。",
+    "tip": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。先問能否提前，維持原訂位時 19:20 前出門。",
     "url": "https://meixners-gastwirtschaft.at/kontakt/",
     "mapQuery": "Meixners Gastwirtschaft Buchengasse 64 Vienna"
   },

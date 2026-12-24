@@ -235,7 +235,7 @@ export function FullTourBrochure({
             />
             <figcaption>
               <span>奧地利・匈牙利・捷克{!tripState.alternate && '・德國'}</span>
-              <strong>逐段交通・49 個餐飲地點含備案・官方票務</strong>
+              <strong>逐段交通・餐飲與備案・官方票務</strong>
             </figcaption>
           </figure>
         </div>
@@ -275,7 +275,7 @@ export function FullTourBrochure({
               </div>
               <div className="flight-port">
                 <strong>維也納 VIE（航廈依機票）</strong>
-                <small>搭 Railjet 15 分直達 Wien Hbf</small>
+                <small>直達 Wien Hbf 約 15 分，班次待確認</small>
               </div>
               <div className="flight-clock">
                 <strong>2027/04/26（一）</strong>
@@ -299,7 +299,7 @@ export function FullTourBrochure({
               </div>
               <div className="flight-port">
                 <strong>台北桃園 TPE（T2）</strong>
-                <small>領箱後聯絡，09:15 彈性接送</small>
+                <small>領箱後步行至 A13，09:15 機捷返家目標</small>
               </div>
               <div className="flight-clock">
                 <strong>2027/05/16（日）</strong>
@@ -796,7 +796,7 @@ export function FullTourBrochure({
               <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
               <h3>防假日人潮＆離境退稅提醒</h3>
               <p>
-                5/15 05:35 退房、05:55 離店，目標 07:05 到機場站、最晚 07:50 進航廈。托運品先辦 DEV 再交運，手提品依安檢後指示辦理。
+                5/15 05:35 退房、05:55 離店，目標 07:05 到機場站、最晚 07:50 進航廈。托運品先辦 DEV 再交運，主線略過手提品退稅，直接安檢。
               </p>
             </div>
             <div className="brochure-note-card">

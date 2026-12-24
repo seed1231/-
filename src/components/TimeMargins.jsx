@@ -1,3 +1,4 @@
+import { pace } from '../data/pace';
 import { useState } from 'react';
 import { decisions, simulateDay } from '../data/delays';
 import '../styles/timeMargins.css';
@@ -8,7 +9,15 @@ function marginText(value) {
 }
 
 export function TimeMargins({ day }) {
-  return <DayMargins key={day.id + day.plan} plan={day.plan} />;
+  const [joy, fatigue, route] = pace[day.plan];
+  return <>
+    <section className="day-pace" aria-label="每日體力和交通">
+      <b>精彩 {joy}/5　疲勞 {fatigue}/5</b>　{fatigue >= 5 ? '高負荷，晚上早休' : fatigue <= 2 ? '恢復體力' : fatigue === 4 ? '偏累，選去景點可跳過' : '適中'}
+      <p>{route}</p>
+      <small>{day.summary[3]} · 市區交通為估計，出發前查改道</small>
+    </section>
+    <DayMargins key={day.id + day.plan} plan={day.plan} />
+  </>;
 }
 
 function DayMargins({ plan }) {
@@ -18,10 +27,11 @@ function DayMargins({ plan }) {
   return (
     <details className="time-margins">
       <summary>
-        <span>延誤試算 · 每次 30 分鐘</span>
-        <strong>{risk ? risk.label + (risk.missed ? ' 可能錯過' : ' 可能延後') : [2, 17].includes(plan) ? '試算可銜接 · 時段待確認' : '可按計畫抵達'}</strong>
+        <span>延誤試算 · 每次 20 分鐘</span>
+        <strong>{risk ? risk.label + (risk.missed ? ' 可能錯過' : ' 可能延後') : '試算最少剩 ' + Math.min(...rows.map(r => r.spare - r.extra - r.carry)) + ' 分'}</strong>
       </summary>
       <p><b>先做這件事</b>　{decisions[plan]}</p>
+      {plan === 20 && <p><strong>人工櫃檯備案</strong>　09:30 開始交運，含排隊與延誤估 10:25 才能進安檢，比目標晚 15 分。下方主線只適用於符合自助託運資格者。</p>}
       <label>模擬情境
         <select value={scenario} onChange={e => select(e.target.value)}>
           <option value="all">連續誤點、候餐與轉乘</option>
@@ -30,15 +40,16 @@ function DayMargins({ plan }) {
           <option value="queue">只有其他排隊</option>
         </select>
       </label>
-      <p>按兩人同行估算。每個列出的延誤各加 30 分，同日保留中間活動，超時累加。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。市場只逛 20 分、略過購物。晚餐只算到店候位。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : '下方顯示未採備案的結果。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
+      <p>按兩人同行估算。每個列出的延誤各加 20 分，同日保留中間活動，超時累加。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。市場只逛 20 分、略過購物。晚餐只算到店候位。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : '僅試算列出的路段，未含整班取消或客滿。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
       {rows.map(row => (
         <div key={row.from}>
           <b>{row.from}–{row.to}　{row.label}</b>
           <p>{row.conditional && '若已接回原行程，'}{row.carry > 0 && '前段晚 ' + row.carry + ' 分，'}
             {row.extra ? row.delays.join('＋') + ' 多 ' + row.extra + ' 分' : '本段無新增延誤'}。</p>
           <p><strong>{row.finish} {row.missed ? '可能錯過，晚' : row.late ? '晚於目標' : '可達標'}{row.late > 0 ? ' ' + row.late + ' 分' : '，' + marginText(row.spare - row.carry - row.extra)}</strong></p>
+          {row.protection && <p><b>預留時間</b>　{row.protection}</p>}
           <p>{row.fallback}</p>
-          <small>{Object.entries(row.parts).map(([key, n]) => key + ' ' + n + ' 分').join('、')}，共 {row.duration} 分。單段緩衝 {row.spare} 分，多等 15 分後{marginText(row.delayed)}。</small>
+          <small>{Object.entries(row.parts).map(([key, n]) => key + ' ' + n + ' 分').join('、')}，共 {row.duration} 分。單段緩衝 {row.spare} 分，多等 20 分後{marginText(row.delayed)}。</small>
         </div>
       ))}
     </details>

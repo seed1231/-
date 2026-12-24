@@ -1,4 +1,5 @@
 import { ArrowRight, Bed, CalendarDots, CaretDown, ForkKnife, MagnifyingGlass, MapTrifold, Ticket, Wallet } from '@phosphor-icons/react';
+import { pace } from '../data/pace';
 import { DAYS } from '../data/tripData';
 import { TICKETS } from '../data/tickets';
 import { getCountdownDays } from './Hero';
@@ -37,7 +38,8 @@ export function MobileHome({ dayIndex, getCurrentDay, selectDay, onSearch, onDay
             </select>
           </label>
           <h2>{day.title}</h2>
-          <p>{day.city} · {day.summary[3]}</p>
+          <p>{day.city} · 精彩 {pace[day.plan][0]}/5 · 疲勞 {pace[day.plan][1]}/5</p>
+          <p>{day.summary[3]}</p>
           <div>
             <button onClick={() => onDay(dayIndex, 'hourly')}>查看行程 <ArrowRight /></button>
             <button onClick={() => onDay(dayIndex, 'map')}><MapTrifold />當日地圖</button>

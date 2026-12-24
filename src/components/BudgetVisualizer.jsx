@@ -118,7 +118,7 @@ export function BudgetVisualizer({ reducedMotion }) {
             <span className="sp-en-kicker">INTERACTIVE BUDGET TELEMETRY · BASE PLAN ESTIMATE</span>
             <h2 id="budget-viz-title">22 天總旅費互動結構分析</h2>
             <p className="budget-viz-sub">
-              按兩人同房分攤，金額以主線為準，交通、餐食和門票沿用預留金額，未依即時票價、換日或備案重算。點類別查看明細。
+              按兩人同房分攤，金額以主線為準，交通、餐食和門票為估算，台灣機場往返、旅拍、換日與備案另計。點類別查看明細。
             </p>
           </div>
 

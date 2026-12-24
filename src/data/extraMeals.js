@@ -80,8 +80,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/ket_szerecsen_dish.jpg",
     "venuePhoto": "./images/venues/ket_szerecsen.jpg",
     "url": "https://www.ketszerecsen.hu/",
-    "when": "5/1 15:45 · 約 9,500–12,500 HUF（NT$880–1,160）",
-    "info": "一般週末 09–23:30。勞動節另確認，15:45 先訂並確認供餐。若訂 20:00 船，16:05 未入座就換簡餐，17:25 結帳，17:40 離席，19:00 前抵票面碼頭。",
+    "when": "非主線備選 · 約 9,500–12,500 HUF（NT$880–1,160）",
+    "info": "主線在 Deák 廣場吃輕食。此店僅供參考。",
     "dishes": [
       {
         "name": "Pan-seared Duck Breast（季節嫩煎粉紅鴨胸）",
@@ -231,7 +231,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/nordsee_wien.jpg",
     "url": "https://hauptbahnhofcity.oebb.at/de/gastronomie/nordsee",
     "when": "5/13 12:20 · 約 €10–14（NT$350–490）",
-    "info": "ÖBB 商場頁列每日 09–23，車站午餐可用。先買外帶再去 B&B。若住宿不收箱子，先用站內櫃再用餐，16:45 離館回站取箱。",
+    "info": "ÖBB 商場頁列每日 09–23，車站午餐可用。兩人輪流看箱，站內用餐後再步行去 B&B。",
     "dishes": [
       {
         "name": "Bremer / Backfisch Baguette（酥炸鮮魚排塔塔醬堡）",
@@ -286,20 +286,20 @@ export const OTHER_VENUES = [
   },
   {
     "day": "5/2",
-    "note": "Szent István tér 3 店週日 11–22，只作備選，主線從聖殿直走國會。",
+    "note": "Szent István tér 3 店週日 11–22，只作備選，主線從聖殿經鞋履到國會。",
     "url": "https://gelartorosa.com/en/",
     "name": "Gelarto Rosa",
     "i": 42
   },
   {
-    "day": "4/30",
-    "note": "週五晚間可作選項，官方臨時公告優先。未確認旅行日入場限制，排隊長直接回房。",
+    "day": "5/2",
+    "note": "週日市集待確認。未開就略過，10:30 往 Astoria。",
     "url": "https://szimpla.hu/",
     "name": "Szimpla Kert",
     "i": 43
   },
   {
-    "day": "5/5",
+    "day": "備選",
     "note": "名錄列 Hradčanské náměstí 186/1，10–20。露台座位和視野不保證。查路線請加門牌。",
     "url": "https://en.firmy.cz/company/13327578-starbucks-coffee-praha-hradcany.html",
     "name": "Starbucks 城堡店",

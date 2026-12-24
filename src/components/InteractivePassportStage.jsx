@@ -115,8 +115,8 @@ const STOPS = [
     lng: 15.5204,
     dates: '5/14 · 經典多瑙河遊船',
     dayIndex: 19,
-    leg: "DDSG 至杜倫施坦 → 715 與火車待確認",
-    highlight: '梅爾克金色修道院・河谷葡萄梯田・藍塔小鎮',
+    leg: "DDSG 至 Krems/Stein → 火車待確認",
+    highlight: '梅爾克金色修道院・河谷葡萄梯田・船上看藍塔',
     photo: './images/wachau.jpg',
   },
 ];

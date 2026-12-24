@@ -273,7 +273,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Wachau Valley',
     coords: '48.3958° N, 15.5204° E',
-    note: '5/14 搭 ÖBB 區域火車與 DDSG 順流遊船，重點參觀梅爾克修道院主展區與杜倫施坦藍塔小鎮。',
+    note: '5/14 搭 ÖBB 區域火車與 DDSG 順流遊船，重點參觀梅爾克修道院主展區，船上看杜倫施坦藍塔。',
   },
   卡羅維瓦利: {
     photoIndex: 8,
@@ -307,13 +307,17 @@ export const LANDMARKS = {
     coords: '25.0777° N, 121.2328° E',
     note: '4/25 23:35 桃園 T2 起飛，展開 22 天中歐慢旅。',
   },
+  維也納初抵達: {
+    photoIndex: 2, at: 1, country: '奧地利', en: 'Vienna', coords: '48.21° N, 16.37° E',
+    note: '4/26 寄物後搭 U1 到聖史蒂芬大教堂，延誤就先用餐，略過購物。',
+  },
   國家圖書館大廳: {
     photoIndex: 12,
-    at: 1,
+    at: 3,
     country: '奧地利',
     en: 'Prunksaal Vienna',
     coords: '48.2052° N, 16.3685° E',
-    note: "4/26 先在中央車站寄物，逛聖史蒂芬大教堂，早到才逛 STEFFL，4/28 看圖書館外觀。",
+    note: "4/26 先在中央車站寄物，逛聖史蒂芬大教堂，早到才逛 STEFFL，4/28 安排圖書館大廳。",
   },
   布達佩斯鏈橋: {
     photoIndex: 13,
@@ -339,14 +343,6 @@ export const LANDMARKS = {
     coords: '47.8055° N, 13.0422° E',
     note: '5/9 午後抵薩爾茲堡，漫步巴洛克花園遙望霍亨薩爾茲堡要塞。',
   },
-  萊特納公園: {
-    photoIndex: 16,
-    at: 8,
-    country: '捷克',
-    en: 'Letná Park Bridges',
-    coords: '50.0942° N, 14.4158° E',
-    note: "5/7 市區版 16:05 萊特納公園選去，16:35 回市區赴晚餐。",
-  },
   布拉格城堡: {
     photoIndex: 17,
     at: 10,
@@ -369,15 +365,11 @@ export const LANDMARKS = {
     country: '捷克',
     en: 'Powder Tower & Nový Svět',
     coords: '50.0876° N, 14.4281° E',
-    note: '5/7 市區版走新世界巷與火藥塔，略過公園才安排採買。',
+    note: '5/7 市區版走新世界巷與火藥塔，下午安排休息。',
   },
-  維也納藝術史博物館: {
-    photoIndex: 20,
-    at: 18,
-    country: '奧地利',
-    en: 'Kunsthistorisches Museum',
-    coords: '48.2038° N, 16.3618° E',
-    note: "5/13 15:15–16:45 藝術史博物館，離館取箱入住。",
+  維也納休息日: {
+    photoIndex: 2, at: 18, country: '奧地利', en: 'Vienna', coords: '48.18° N, 16.38° E',
+    note: '5/13 入住後休息，視體力散步至 Helmut-Zilk-Park。前晚備妥瓦豪河谷兩餐。',
   },
   維也納告別啟程: {
     photoIndex: 21,
@@ -400,7 +392,7 @@ export const LANDMARKS = {
 // Every single one of the 22 days has its own 100% unique landmark photo (0 duplicates!)
 export const DAILY_LANDMARKS = {
   0: '桃園啟程',
-  1: '國家圖書館大廳',
+  1: '維也納初抵達',
   2: '維也納',
   3: '上美景宮',
   4: '布達佩斯鏈橋',
@@ -417,7 +409,7 @@ export const DAILY_LANDMARKS = {
   15: '國王湖',
   16: '哈修塔特',
   17: '薩爾茲堡',
-  18: '維也納藝術史博物館',
+  18: '維也納休息日',
   19: '瓦豪河谷',
   20: '維也納告別啟程',
   21: '雲海返抵台灣',
@@ -464,7 +456,7 @@ export const CHAPTERS = [
     startIndex: 0,
     endIndex: 3,
     photo: './images/vienna_spring.jpg',
-    summary: '桃園啟程前往維也納，欣賞霍夫堡與國家圖書館外觀、美泉宮短版、凱旋門坡頂與美景宮鏡面水池。',
+    summary: '桃園啟程前往維也納，欣賞霍夫堡與國家圖書館大廳、美泉宮短版、凱旋門坡頂與美景宮鏡面水池。',
   },
   {
     code: '02',
@@ -486,7 +478,7 @@ export const CHAPTERS = [
     startIndex: 8,
     endIndex: 12,
     photo: './images/prague_charles_bridge.jpg',
-    summary: '走訪查理大橋、布拉格城堡、高堡與新世界巷。佩特任山及萊特納公園視時間選去。',
+    summary: '走訪查理大橋、布拉格城堡、高堡與新世界巷。佩特任山視體力選去，市民會館附近休息。',
   },
   {
     code: '04',
@@ -519,6 +511,6 @@ export const CHAPTERS = [
     startIndex: 18,
     endIndex: 21,
     photo: './images/wachau.jpg',
-    summary: '週四下午藝術史博物館、週五瓦豪河谷多瑙河順流遊船與杜倫施坦藍塔小鎮，滿載回憶返台。',
+    summary: '週四入住後休息，週五搭船至 Krems/Stein，船上看藍塔，滿載回憶返台。',
   },
 ];

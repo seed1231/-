@@ -45,7 +45,7 @@ const PILLARS = [
     en: 'CURATED RHYTHM',
     title: '反假日人潮・深度慢遊節奏',
     metric: '平日獨享溫泉・湖區・晨光大橋',
-    desc: "溫泉排週五，會堂與聖殿排週日。湖區可視天候換日，換日後須重查班次與餐廳。",
+    desc: "溫泉排週五，週日走市集、會堂外觀與聖殿。湖區可視天候換日，換日後須重查班次與餐廳。",
     Icon: MapTrifold,
     actionLabel: '開啟一頁 22 日全覽',
     target: 'full',
