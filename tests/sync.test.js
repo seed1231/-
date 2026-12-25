@@ -29,7 +29,7 @@ test('all sixteen plan combinations keep meal times and rating breakdowns aligne
 });
 
 test('main trip includes palace, cable car and boat with provisional times', () => {
-  assert.equal(SINGLE_TOTAL * 2, 228649);
+  assert.equal(SINGLE_TOTAL * 2, 227573);
   for (const [index,pattern] of [[2,/美泉宮.*短版/],[17,/十二角峰.*遊船/]]) {
     const day = resolveDay(index);
     assert.match(day.title, pattern);
@@ -45,7 +45,7 @@ test('changing lake routes changes the boat ticket exactly once and keeps emerge
   for(const cruise of [true,false]) {
     const {categories,total}=budgetForRoute(cruise);
     const items=categories.flatMap(c=>c.items);
-    assert.equal(total*2,cruise ? 228649 : 227823);
+    assert.equal(total*2,cruise ? 227573 : 226747);
     assert.equal(items.filter(x=>x.id==='wolfgangsee').length,Number(cruise));
     assert.equal(items.reduce((s,x)=>s+x.single,0),total);
   }
@@ -58,7 +58,7 @@ test('2026 guide days count the active meals once, excluding excursions and back
   const { guideMeals } = await import('../src/data/guideMeals.js');
   const rows = guideMeals(resolveDay);
   assert.deepEqual(rows.map(r=>[r.day,r.time,r.level]), [
-    [7,'12:00','米其林入選'], [8,'18:30','必比登'], [11,'12:30','米其林入選'],
+    [7,'12:30','必比登'], [8,'18:30','必比登'], [11,'12:30','米其林入選'],
     [12,'12:30','必比登'], [12,'17:30','必比登'], [13,'11:10','必比登'], [13,'17:30','米其林入選'],
   ]);
   assert.equal(new Set(rows.map(r=>r.day)).size,5);
@@ -72,8 +72,8 @@ import { timeMargins } from '../src/data/timeMargins.js';
 test('seven meal budgets, queue limits, booking links and timed meals agree', () => {
   const plans = Object.values(restaurantPlans);
   assert.equal(plans.filter(p => p.booking).length, 6);
-  assert.equal(plans.reduce((sum,p) => sum + allowance(p).twd, 0), 5946);
-  assert.equal(plans.reduce((sum,p) => sum + allowance(p,p.replacement).twd, 0), 4326);
+  assert.equal(plans.reduce((sum,p) => sum + allowance(p).twd, 0), 5408);
+  assert.equal(plans.reduce((sum,p) => sum + allowance(p,p.replacement).twd, 0), 4381);
   for (const [code,p] of Object.entries(restaurantPlans)) {
     const meal = resolveDay(p.plan).schedule.find(s => s.meals.includes(code));
     assert.equal(meal.time, p.time);
@@ -85,4 +85,22 @@ test('seven meal budgets, queue limits, booking links and timed meals agree', ()
     assert.equal((MEALS[code] ?? MICHELIN_BY_ID[code]).url, url);
     assert.ok(TICKETS[p.plan].some(([kind,title,link]) => link === url && title.includes(p.time) && kind === (p.booking ? '訂位' : '現場候位')));
   }
+});
+
+import { reservationTasks } from '../src/data/restaurantPlans.js';
+import { DAY_PLACE_IDS, LEG_TRANSIT_LABELS } from '../src/data/geoPlaces.js';
+test('Cabrio route, fallback and six independent priority reminders', () => {
+  assert.equal(new Set(reservationTasks.map(r => r.id)).size, 6);
+  for (const task of reservationTasks) {
+    const plan = restaurantPlans[task.id.slice(8)];
+    assert.ok(task.label.includes(plan.time) && task.label.includes(plan.name));
+    assert.ok(task.reminder.includes('台灣時間') && task.hint.includes('待確認'));
+    assert.equal(task.url, plan.booking);
+  }
+  assert.deepEqual(DAY_PLACE_IDS[6].slice(2,7),['buda-castle','disz-stop','deak-ferenc-ter','mich-cabrio','deak']);
+  assert.match(LEG_TRANSIT_LABELS['disz-stop->deak-ferenc-ter'],/16 號公車/);
+  assert.match(reservationTasks[2].reminder,/3\/1 07:00/);
+  assert.equal(reservationTasks[2].backupUrl,restaurantPlans['mich-b-cabrio'].site);
+  assert.equal(allowance(restaurantPlans['mich-b-cabrio']).twd,750);
+  assert.doesNotMatch(JSON.stringify(resolveDay(6)), /Stand25|午餐後過河/i);
 });

@@ -585,17 +585,22 @@ export const GEO_PLACES = {
     "note": "Kisharang Étkezde Budapest",
     "query": "Kisharang Étkezde Budapest"
   },
-  "mich-stand25": {
-    "id": "mich-stand25",
-    "name": "Stand25 Bisztró（米其林入選）",
-    "en": "Stand25 Bisztro Budapest",
+  "disz-stop": {
+    "id": "disz-stop", "name": "Dísz tér · 16 號公車往佩斯", "en": "Dísz tér",
+    "city": "布達佩斯", "category": "transport", "lat": 47.4992, "lng": 19.0369,
+    "zoom": 17, "note": "往 Deák Ferenc tér M，假日查 BudapestGO", "query": "Dísz tér bus stop Budapest"
+  },
+  "mich-cabrio": {
+    "id": "mich-cabrio",
+    "name": "Cabrio（必比登）",
+    "en": "Cabrio Budapest",
     "city": "布達佩斯",
     "category": "meal",
-    "lat": 47.4959,
-    "lng": 19.0358,
+    "lat": 47.49483,
+    "lng": 19.05635,
     "zoom": 17,
-    "note": "Stand25 Bisztró, Budapest",
-    "query": "Stand25 Bisztró, Budapest"
+    "note": "Cabrio, Vitkovics Mihály utca 3-5, Budapest",
+    "query": "Cabrio, Vitkovics Mihály utca 3-5, Budapest"
   },
   "salzburg-hbf": {
     "id": "salzburg-hbf",
@@ -2169,7 +2174,7 @@ export const DAY_PLACE_IDS = {
   3: ["stay-v1", "upper-belvedere", "lower", "meal-v3", "staatsoper", "library", "karlskirche", "bitz", "musikverein", "stay-v1-end"],
   4: ["stay-v1", "wien-hbf", "budapest-keleti", "stay-b1", "central-market-bp", "chain-bridge", "pichler-bp", "b-back", "vigado", "b-end"],
   5: ["stay-b1", "szechenyi-bath", "paprika", "music-house", "vajda", "heroes-square", "budapest-opera", "meal-b2", "b-end"],
-  6: ["stay-b1", "fishermans-bastion", "buda-castle", "mich-stand25", "deak", "vigado", "b-end"],
+  6: ["stay-b1", "fishermans-bastion", "buda-castle", "disz-stop", "deak-ferenc-ter", "mich-cabrio", "deak", "vigado", "b-end"],
   7: ["stay-b1", "szimpla-kert", "dohany-synagogue", "hungarikum-bp", "st-stephen-bp", "shoes-danube", "parliament-bp", "bat", "mich-94konyha", "b-end"],
   8: ["stay-b1", "nyugati", "praha-hl-n", "stay-p1"],
   9: ["stay-p1", "charles-bridge", "kampa-island", "wallenstein-garden", "ug", "narodni-divadlo", "meal-p2", "p-back"],
@@ -2301,7 +2306,9 @@ export const LEG_TRANSIT_LABELS = {
   "budapest-opera->meal-b2": "步行含休息留 30 分",
   "stay-b1->fishermans-bastion": "M2 轉 16 或 16A，假日查改道",
   "fishermans-bastion->buda-castle": "步行約 13 分",
-  "buda-castle->mich-stand25": "11:00 步行約 21 分，12:00 用餐",
+  "buda-castle->disz-stop": "11:00 出發，步行約 15 分",
+  "disz-stop->deak-ferenc-ter": "11:15 到站，16 號公車含候車留 25 分，假日待確認",
+  "deak-ferenc-ter->mich-cabrio": "步行找店留 12 分，12:30 用餐",
   "dohany-synagogue->hungarikum-bp": "Astoria 搭 M2 至 Kossuth Lajos tér，含步行留 40 分",
   "hungarikum-bp->st-stephen-bp": "步行約 9 分",
   "bat->mich-94konyha": "M2 回佩斯含步行留 40 分，18:30 用餐",
@@ -2408,7 +2415,7 @@ export const LEG_TRANSIT_LABELS = {
   "music-house->vajda": "步行約 15 分",
   "vajda->heroes-square": "步行約 15 分",
   "meal-b2->b-end": "步行回住宿",
-  "mich-stand25->deak": "大眾運輸含找路約 40 分，假日待確認",
+  "mich-cabrio->deak": "步行約 10 分，15:55 前回廣場",
   "deak->vigado": "步行留 18 分，依船票改目的地",
   "stay-b1->szimpla-kert": "步行約 15 分",
   "szimpla-kert->dohany-synagogue": "步行約 10 分",

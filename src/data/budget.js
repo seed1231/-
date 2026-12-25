@@ -124,8 +124,8 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: "5/1 布達佩斯",
-        name: "午 Stand25 ＋ 佩斯自備晚餐",
-        ...diningCosts('mich-b-stand25', 4000),
+        name: "午 Cabrio ＋ 佩斯自備晚餐",
+        ...diningCosts('mich-b-cabrio', 4000),
       },
       {
         tag: '5/2 布達佩斯',

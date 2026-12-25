@@ -102,35 +102,22 @@ export const MICHELIN_RESTAURANTS = [
     "mapQuery": "MAST Weinbistro Porzellangasse 53 Vienna"
   },
   {
-    "id": "mich-b-stand25",
-    "photo": "./images/michelin/stand25.jpg",
-    "venuePhoto": "./images/venues/stand25.jpg",
+    "id": "mich-b-cabrio",
     "city": "布達佩斯",
     "country": "匈牙利",
-    "name": "Stand25 Bisztró",
-    "subtitle": "Stand25 Bisztró",
-    "award": "精選餐廳",
-    "rating": "4.7★",
-    "hoursNote": "週一到六午餐 12–16，最晚入座 14:30、點餐 14:45。5/1 假日是否開待確認，不要只靠平日表。",
-    "transitTip": "從城堡走 21 分。假日營業待確認，未取得回覆先備簡餐。",
+    "name": "Cabrio",
+    "subtitle": "Cabrio",
+    "hoursNote": "週六通常 12:00–23:00，5/1 勞動節待確認。",
+    "transitTip": "Dísz tér 搭 16 號公車至 Deák Ferenc tér，步行約 10 分。",
     "date": "5/1",
     "dayNumber": 6,
     "dishes": [
-      {
-        "name": "Gulyásleves（主廚版匈牙利燉牛肉湯）",
-        "note": "湯頭濃郁深邃｜約 4,900 HUF"
-      },
-      {
-        "name": "Brassói（嫩煎豬菲力配脆薯）",
-        "note": "布達佩斯名菜天花板，蒜香迷人｜約 8,500 HUF"
-      },
-      {
-        "name": "Somlói Galuska（匈牙利經典三層海綿甜點）",
-        "note": "必點收尾甜點，核桃與巧克力香超絕｜約 3,900 HUF"
-      }
+      { "name": "烤鱈魚佐甜椒味噌醬", "note": "參考價 5,200 HUF" },
+      { "name": "牛排佐香草醬", "note": "參考價 5,800 HUF" },
+      { "name": "巧克力蛋糕", "note": "另點約 2,900 HUF" }
     ],
-    "tip": "週一到六午餐 12–16，最晚入座 14:30、點餐 14:45。5/1 假日是否開待確認，不要只靠平日表。",
-    "mapQuery": "Stand25 Bisztro Attila ut 10 Budapest"
+    "tip": "季節菜單，另加 15% 服務費。勞動節待確認，客滿先查 Marumba。",
+    "mapQuery": "Cabrio Vitkovics Mihály utca 3-5 Budapest"
   },
   {
     "id": "mich-b-n28",

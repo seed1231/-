@@ -188,19 +188,19 @@ export const DAYS = [
     "stay": "B1",
     "blocks": [
       {
-        "text": "前晚買好兩份備餐。查勞動節改道及 Stand25 營業，先認船票碼頭編號。",
+        "text": "前晚買好兩份備餐。確認勞動節 16 號公車改道、Cabrio 與備案 Marumba 營業，先認船票碼頭編號。",
         "sources": []
       }
     ],
     "summary": [
       "06:05",
-      "漁人堡 → 城堡山 → 佩斯備餐 → 夜船",
-      "午餐後過河，16:15 自備晚餐，最晚 17:40 動身，19:00 到碼頭。",
+      "漁人堡 → 城堡山 → 16 號公車 → Cabrio → Deák → 夜船",
+      "11:00 離開城堡，12:30 午餐，16:15 自備晚餐，最晚 17:40 動身，19:00 到碼頭。",
       "假日營業與 20:00 船班待確認"
     ],
     "source": null,
     "meals": [
-      "mich-b-stand25"
+      "mich-b-cabrio"
     ]
   },
   {
@@ -1598,22 +1598,22 @@ export const HOURLY = {
     },
     {
       "time": "11:00",
-      "title": "離開城堡赴 Stand25",
-      "detail": "步行 21 分，另留 4 分找入口。",
+      "title": "離開城堡赴 Cabrio",
+      "detail": "步行約 15 分到 Dísz tér，11:15 到站候車（非固定班次）。搭 16 號往 Deák Ferenc tér M，候車與搭車留 25 分，下車步行找店留 12 分。5/1 班次待確認，改道先查 BudapestGO，可能晚到先聯絡店家。",
       "meals": []
     },
     {
-      "time": restaurantPlans['mich-b-stand25'].time,
-      "title": "Stand25",
-      "detail": "內用 60 分，候餐與結帳另計。從城堡走 21 分。假日營業待確認，未取得回覆先備簡餐。",
+      "time": restaurantPlans['mich-b-cabrio'].time,
+      "title": "Cabrio",
+      "detail": "限桌至 14:30，入座先確認出餐。13:20 前無法上主餐就詢問延桌或打包。預估候位達 15 分先查 Marumba。",
       "meals": [
-        "mich-b-stand25"
+        "mich-b-cabrio"
       ]
     },
     {
       "time": "15:55",
-      "title": "抵達佩斯 Deák 廣場",
-      "detail": "搭車含找路抓 40 分。到站先確認碼頭編號。",
+      "title": "回到 Deák 廣場休息",
+      "detail": "餐後步行約 10 分即可回廣場，15:55 前核對碼頭編號。早到就休息。",
       "meals": []
     },
     {

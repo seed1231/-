@@ -2,7 +2,7 @@ import { DAYS } from './tripData.js';
 
 // Verified scheduled meals only. A featured listing alone carries no distinction.
 export const guideLevels = {
-  'mich-b-stand25': '米其林入選',
+  'mich-b-cabrio': '必比登',
   'mich-b-94konyha': '必比登',
   'P-R3': '米其林入選',
   'P-R4': '必比登',

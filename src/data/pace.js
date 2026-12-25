@@ -6,7 +6,7 @@ export const pace = [
   [5, 4, "美景宮步行到午餐，步行看歌劇院及國家圖書館，金色大廳後 Karlsplatz 搭 U1 回總站"],
   [4, 3, "Wien Hbf 至 Budapest Keleti，M2 一站至 Blaha Lujza tér，市場可查 4/6 轉 M4，河岸散步後由 Deák 搭 M2"],
   [5, 3, "Blaha Lujza tér 搭 M2 到 Deák 轉 M1 至 Széchenyi fürdő，浴場後直走午餐，下午公園步行，英雄廣場 M1 至 Opera，晚餐後步行回房"],
-  [5, 4, "M2 到 Széll Kálmán tér，查 16/16A 上城堡區，午餐後依碼頭查 BKK，夜船若在 Vigadó 附近下船，走至 Deák 搭 M2"],
+  [5, 4, "M2 到 Széll Kálmán tér，查 16/16A 上城堡區，Dísz tér 搭 16 過河至 Deák，步行到 Cabrio 再走回廣場，夜船若在 Vigadó 附近下船，走至 Deák 搭 M2"],
   [4, 3, "市集及會堂外觀步行，Astoria 搭 M2 至 Kossuth，午餐後步行到聖殿、鞋子及國會，M2 至 Batthyány tér 再回佩斯，晚餐後步行回房"],
   [3, 4, "4/6 電車往 Nyugati，跨國列車 Praha hl.n.，地鐵 C 到 I. P. Pavlova"],
   [5, 3.5, "清晨走到指定旅拍橋頭，坎帕島及小城區步行，搭 22 號電車到 Národní divadlo ，河畔自由休息，晚餐後查 PID 回 I. P. Pavlova"],
