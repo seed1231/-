@@ -384,7 +384,7 @@ export function FullTourBrochure({
               ? ALTERNATE_SALZBURG_PLACE_IDS
               : isKarlovyVary
                 ? KARLOVY_VARY_PLACE_IDS
-                : DAY_PLACE_IDS[bodyIndex] || ['wien-hbf'];
+                : DAY_PLACE_IDS[d.plan] || ['wien-hbf'];
             const places = placeIds.map((id) => GEO_PLACES[id]).filter(Boolean);
             const fullDayMapUrl = buildFirstLegUrl(places);
 
@@ -782,7 +782,7 @@ export function FullTourBrochure({
               <ForkKnife size={18} weight="regular" aria-hidden="true" />
               <h3>22 天總旅費精算（含已購機票 NT$33,153）</h3>
               <p>
-                主線初估每人 NT${SINGLE_TOTAL.toLocaleString()}。票價、替代行程及餐食另依實際購買調整，旅拍與購物另計。
+                主線不含選搭湖船（每人另加 NT$413），初估每人 NT${SINGLE_TOTAL.toLocaleString()}。票價、替代行程及餐食另依實際購買調整，旅拍與購物另計。
               </p>
             </div>
             <div className="brochure-note-card">

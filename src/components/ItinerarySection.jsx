@@ -63,6 +63,7 @@ export function ItinerarySection({
   onSelectDay,
   onToggleSwap,
   onToggleAlternate,
+  onToggleLakeCruise,
   onToggleKarlovyVary,
   onTimeChange,
   onFocusCityInAtlas,
@@ -147,9 +148,9 @@ export function ItinerarySection({
       ? ALTERNATE_SALZBURG_PLACE_IDS
       : isKarlovyVary
         ? KARLOVY_VARY_PLACE_IDS
-        : DAY_PLACE_IDS[activeBodyIndex] || ['wien-hbf'];
+        : DAY_PLACE_IDS[activeDay.plan] || ['wien-hbf'];
     return ids.map((id) => GEO_PLACES[id]).filter(Boolean);
-  }, [activeBodyIndex, isAltSalzburg, isKarlovyVary]);
+  }, [activeDay.plan, activeBodyIndex, isAltSalzburg, isKarlovyVary]);
 
   const handleDiagramSelectStop = (idx) => {
     setMapStepIdx(idx);
@@ -287,6 +288,17 @@ export function ItinerarySection({
             </p>
           </section>}
 
+          {activeBodyIndex === 17 && (
+            <div className="weather-notice" role="region" aria-label="湖區回程選擇">
+              <div className="weather-notice-copy">
+                <strong>{tripState.lakeCruise ? '已選搭船・兩人另估 NT$826' : '目前直返・不需船票'}</strong>
+                <p>下山再決定。天晴、體力足且船班已確認才搭船。若下雨、累了或停航，從聖吉爾根搭 15:04 的 150 回薩爾茲堡，備班 15:34。</p>
+              </div>
+              <button type="button" className="btn-secondary" aria-pressed={!!tripState.lakeCruise} onClick={onToggleLakeCruise}>
+                {tripState.lakeCruise ? '改搭 150 直返' : '選搭湖船'}
+              </button>
+            </div>
+          )}
           {(!compact || activePanel === 'hourly') && <TimeMargins day={activeDay} />}
           {(!compact || activePanel === 'notes') && <TicketLinks day={activeDay} />}
           {/* Weather Swap Callout on 5/11 & 5/12 */}

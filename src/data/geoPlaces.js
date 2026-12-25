@@ -2154,6 +2154,7 @@ for (const [id, name, query, lat, lng, city, category = 'transport'] of [
 
 // Return stops need their own route IDs but share the outbound coordinates.
 for (const [id, source, name] of [
+  ['gilgen-back', 'gilgen', '聖吉爾根回程站・往 Salzburg Hbf'],
   ['horn-back', 'horn-base', '十二角峰纜車下站・往碼頭'],
   ['lake-pier-back', 'koenigssee-pier', 'Seelände 回程下船'],
   ['salt-back', 'salt', 'Salzbergwerk 回程站'],
@@ -2179,7 +2180,8 @@ export const DAY_PLACE_IDS = {
   14: ["stay-c1", "ck-bus-station", "linz", "linz-hbf", "salzburg-hbf", "stay-s1", "mirabell", "mullner", "meal-s1", "s-home"],
   15: ["stay-s1", "salzburg-hbf", "park", "koenigssee-pier", "st-bartholomae", "lake-pier-back", "park-back", "salt", "berchtesgaden-saltmine", "salt-back", "s-back", "s-home"],
   16: ["stay-s1", "salzburg-hbf", "bad", "hallstatt-bahnhof", "hallstatt-markt", "hallstatt-viewpoint", "markt-back", "hall-back", "bad-back", "s-back", "s-home"],
-  17: ["stay-s1", "salzburg-hbf", "gilgen", "horn-base", "horn-top", "horn-back", "gilgen-pier", "wolf-pier", "rossl", "kirche", "troop", "strobl-back", "s-back", "s-home"],
+  17: ["stay-s1", "salzburg-hbf", "gilgen", "horn-base", "horn-top", "horn-back", "gilgen-pier", "gilgen-back", "s-back", "s-home"],
+  24: ["stay-s1", "salzburg-hbf", "gilgen", "horn-base", "horn-top", "horn-back", "gilgen-pier", "wolf-pier", "rossl", "kirche", "troop", "strobl-back", "s-back", "s-home"],
   18: ["stay-s1", "salzburg-hbf", "wien-hbf", "nordsee-hbf", "stay-v2", "zilk", "v2-back", "mich-meixners", "v-home"],
   19: ["stay-v2", "wien-hbf", "melk", "melk-abbey", "melk-pier", "krems-pier", "krems-station", "spittelau", "karls-u", "wien-back", "v-home"],
   20: ["stay-v2", "wien-hbf", "vie-airport"],
@@ -2271,7 +2273,7 @@ export const LEG_TRANSIT_LABELS = {
   "gloriette->cafe-gloriette": "步行至中央咖啡廳，含觀景拍照留 25 分",
   "cafe-gloriette->palace-back": "步行下坡約 30 分",
   "palace-back->schonbrunn-u4": "步行約 20 分含找月台",
-  "schonbrunn-u4->ketten-u4": "U4 往 Heiligenstadt，14:10 預估，含候車約 20 分",
+  "schonbrunn-u4->ketten-u4": "U4 往 Heiligenstadt，14:35 預估，含候車約 20 分",
   "ketten-u4->naschmarkt": "步行約 10 分含出站",
   "naschmarkt->maria": "步行約 18 分，15:20 後才到市場就略過購物",
   "maria->meal-v2": "地鐵 U3 到 Stephansplatz 再步行，約 15 分，另留候車找店時間",
@@ -2368,7 +2370,9 @@ export const LEG_TRANSIT_LABELS = {
   "gilgen->horn-base": "步行約 10 分含找入口",
   "horn-base->horn-top": "纜車上山約 11 分・五月營運待確認",
   "horn-top->horn-back": "纜車下山約 11 分・營運待確認，13:50 未下山就不追船",
-  "horn-back->gilgen-pier": "步行約 10 分，另留 15 分購票登船",
+  "horn-back->gilgen-pier": "步行約 10 分到湖畔，選搭時另留 15 分購票",
+  "gilgen-pier->gilgen-back": "步行約 15 分經老街回 Busbahnhof，再留 10 分找站",
+  "gilgen-back->s-back": "150公車 15:04–15:56，備班 15:34–16:26",
   "gilgen-pier->wolf-pier": "遊船 13:30–14:15 或 15:00–15:45・2026 參考，2027 待確認",
   "wolf-pier->rossl": "步行約 7 分・晚到略過散步直赴 Markt 站",
   "rossl->kirche": "步行約 3 分",

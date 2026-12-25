@@ -187,6 +187,7 @@ export default function App() {
     selectDay,
     toggleSwap,
     toggleAlternate,
+    toggleLakeCruise,
     toggleKarlovyVary,
     setTimeValue,
   } = useTripState();
@@ -358,6 +359,7 @@ export default function App() {
             onSelectDay={(idx) => selectDay(idx)}
             onToggleSwap={toggleSwap}
             onToggleAlternate={toggleAlternate}
+            onToggleLakeCruise={toggleLakeCruise}
             onToggleKarlovyVary={toggleKarlovyVary}
             onTimeChange={setTimeValue}
             onFocusCityInAtlas={handleFocusCityInAtlas}

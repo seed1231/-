@@ -109,13 +109,15 @@ const RAW_BUDGET_CATEGORIES = [
         fx: "5,550 + 6,000 HUF",
         single: 1063,
         note: "不另排酒吧，晚餐後步行回住宿。",
-      },      {
+      },
+      {
         tag: "5/1 布達佩斯",
-        name: "午 Stand25 ＋ 佩斯輕食",
+        name: "午 Stand25 ＋ 佩斯自備晚餐",
         fx: "10,750 + 4,000 HUF",
         single: 1357,
-        note: "假日先確認午餐，輕食可前晚備妥。",
-      },      {
+        note: "假日先確認午餐，前晚備妥完整外帶晚餐。",
+      },
+      {
         tag: '5/2 布達佩斯',
         name: "午 Hungarikum ＋ 點心預備金 ＋ 晚 94’ Konyha",
         fx: '1,800 + 13,350 + 5,000 HUF',
@@ -144,8 +146,8 @@ const RAW_BUDGET_CATEGORIES = [
         note: '前晚備午餐，湖畔用餐 20 分，回房吃預備晚餐',
       },
       {
-        tag: '聖沃夫岡日',
-        name: '午 山頂自備簡餐 ＋ 晚 回住宿吃預備餐',
+        tag: '聖吉爾根日',
+        name: '午 山頂自備餐 ＋ 晚 直返回房或 Strobl 備餐',
         fx: '兩餐及臨時採買上限 €27.5',
         single: 960,
         note: "前晚備餐，天候不佳改在湖畔吃。保留原餐費作備用",
@@ -163,7 +165,8 @@ const RAW_BUDGET_CATEGORIES = [
         fx: "沿用兩餐備餐額度",
         single: 695,
         note: "先買好，不為晚餐再出門。",
-      },      {
+      },
+      {
         tag: '5/4 布拉格',
         name: '午 U Glaubiců 小城地窖烤鴨 ＋ Café Slavia ＋ 晚 Kantýna 傳奇肉舖大食堂',
         fx: '400 + 180 + 390 CZK',
@@ -176,7 +179,8 @@ const RAW_BUDGET_CATEGORIES = [
         fx: "500 + 135 CZK",
         single: 889,
         note: "飲料預算移至 5/7。",
-      },      {
+      },
+      {
         tag: '5/6 布拉格',
         name: '午 Alma Prague 午間菜單 ＋ 晚 Sugo Pasta Bar 手工麵',
         fx: '385 + 410 CZK',
@@ -189,12 +193,13 @@ const RAW_BUDGET_CATEGORIES = [
         fx: "295 + 145 + 730 CZK",
         single: 1638,
         note: "市民會館周邊喝飲料，超額就略過。",
-      },      {
+      },
+      {
         tag: '5/13 維也納',
         name: '午 Nordsee 車站現煎鮭魚 ＋ 晚 Meixners Gastwirtschaft',
         fx: '€12 + €26',
         single: 1330,
-        note: "先入住休息，19:20 前出發赴晚餐。",
+        note: "先入住休息，17:25 出發赴 18:30 晚餐，訂位待確認。",
       },
       {
         tag: "5/14 瓦豪",
@@ -202,12 +207,13 @@ const RAW_BUDGET_CATEGORIES = [
         fx: "備餐與應急上限 €19 + €8",
         single: 945,
         note: "前一天備好，回程不排餐廳。",
-      },      {
+      },
+      {
         tag: '5/15 離境',
-        name: '維也納機場 安檢後簡餐（時間充足才買）',
+        name: '維也納機場 預備餐與應急額度',
         fx: '約 €13',
         single: 450,
-        note: '先完成託運、安檢與出境，找到登機門再決定。',
+        note: '帶備餐，登機優先。時間不夠就等機上供餐。',
       },
       {
         tag: '19 天早餐',
@@ -266,7 +272,8 @@ const RAW_BUDGET_CATEGORIES = [
         fx: "暫估 €25",
         single: 875,
         note: "無餐，20:00 班次及票價待確認。",
-      },      {
+      },
+      {
         tag: '5/3 跨國',
         name: 'ČD / MÁV 早鳥直達列車：布達佩斯西站 → 布拉格主站（EC 278）',
         fx: '€20–32（估 €26）',
@@ -316,11 +323,11 @@ const RAW_BUDGET_CATEGORIES = [
         note: "住宿卡搭 150 至 Bad Ischl，火車與渡船另計",
       },
       {
-        tag: '聖沃夫岡日',
-        name: "150 直達聖吉爾根，回程 546 轉 150",
+        tag: '聖吉爾根日',
+        name: "150 直返，選搭船才需 546 轉 150",
         fx: "€0（持有效住宿交通票）",
         single: 0,
-        note: "09:15 出發，17:15 從 Markt 回程，18:41 接 150",
+        note: "09:15 出發，15:04 直返。選搭船才在 17:15 從 Markt 回程",
       },
       {
         tag: '5/13 跨城',
@@ -335,7 +342,8 @@ const RAW_BUDGET_CATEGORIES = [
         fx: "單程預留 €3.10",
         single: 109,
         note: "5/13 住宿周邊步行，5/14 依火車票涵蓋區間補票。",
-      },      {
+      },
+      {
         tag: "5/14 瓦豪",
         name: "瓦豪河谷去回火車與 DDSG 至 Krems/Stein",
         fx: "火車預留 €35 ＋ 遊船預留 €40",
@@ -356,31 +364,36 @@ const RAW_BUDGET_CATEGORIES = [
         fx: "暫估 €12",
         single: 420,
         note: "14:20 目標入館，時段待確認。",
-      },      {
+      },
+      {
         tag: "4/28 維也納",
         name: "金色大廳 Wiener Mozart Orchester",
         fx: "C 區暫估 €69",
         single: 2415,
         note: "20:15 開演，19:00 到入口，依剩餘座位重算。",
-      },      {
+      },
+      {
         tag: "4/30 布達佩斯",
         name: "塞切尼溫泉週五票與更衣間",
         fx: "雙人 15,000 × 2 ＋ 1,000 HUF",
         single: 1426,
         note: "兩人共加購一間，結帳前核對。",
-      },      {
+      },
+      {
         tag: "5/2 布達佩斯",
         name: "聖伊什特萬聖殿中殿",
         fx: "暫估 2,700 HUF",
         single: 249,
         note: "不含登頂，依禮拜時段調整。",
-      },      {
+      },
+      {
         tag: "5/10 德國",
         name: "貝希特斯加登百年鹽礦（Salzbergwerk）導覽門票",
         fx: "暫估 €26.50",
         single: 928,
         note: "16:00 場次待確認，15:45 報到。",
-      },      {
+      },
+      {
         tag: '4/27 維也納',
         name: '美泉宮短版 State Apartments',
         fx: '估 €30',
@@ -388,18 +401,11 @@ const RAW_BUDGET_CATEGORIES = [
         note: '10:00 待確認，約 40 分',
       },
       {
-        tag: '聖沃夫岡日',
+        tag: '聖吉爾根日',
         name: '十二角峰纜車來回',
         fx: '估 €37',
         single: 1295,
         note: '五月營運待確認，濃霧取消',
-      },
-      {
-        tag: '聖沃夫岡日',
-        name: '聖沃夫岡湖遊船單程',
-        fx: '估 €11.80',
-        single: 413,
-        note: 'St. Gilgen 至 Markt，2026 參考價，2027 船班待確認',
       },
       {
         tag: '5/5 布拉格',

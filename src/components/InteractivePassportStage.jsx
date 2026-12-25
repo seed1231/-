@@ -77,7 +77,7 @@ const STOPS = [
     dates: '5/9–5/12 · 4 晚基地',
     dayIndex: 14,
     leg: "840 直達約 67 分 → 德國國王湖",
-    highlight: '十二角峰纜車・聖沃夫岡湖遊船（待確認）・米拉貝爾花園',
+    highlight: '十二角峰纜車・聖沃夫岡湖遊船（選搭）・米拉貝爾花園',
     photo: './images/salzburg.webp',
   },
   {

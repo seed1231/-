@@ -236,9 +236,9 @@ export function DayMiniGoogleMap({
       ? ALTERNATE_SALZBURG_PLACE_IDS
       : isKarlovyVary
         ? KARLOVY_VARY_PLACE_IDS
-        : DAY_PLACE_IDS[activeBodyIndex] || ['wien-hbf'];
+        : DAY_PLACE_IDS[activeDay.plan] || ['wien-hbf'];
     return ids.map((id) => GEO_PLACES[id]).filter(Boolean);
-  }, [activeBodyIndex, isAltSalzburg, isKarlovyVary]);
+  }, [activeDay.plan, activeBodyIndex, isAltSalzburg, isKarlovyVary]);
 
   const stepIdx = typeof controlledStepIdx === 'number' ? controlledStepIdx : 0;
   const viewMode = controlledViewMode || 'pin';
@@ -283,7 +283,7 @@ export function DayMiniGoogleMap({
   useEffect(() => {
     setViewport(fitViewport(places, containerW, MAP_H));
     setScopePreset('all');
-  }, [activeBodyIndex, isAltSalzburg, isKarlovyVary, places]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [activeDay.plan, activeBodyIndex, isAltSalzburg, isKarlovyVary, places]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Sync map focus when user clicks a leg in DayRouteDiagram
   useEffect(() => {

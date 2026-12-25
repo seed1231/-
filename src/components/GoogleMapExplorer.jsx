@@ -119,7 +119,7 @@ export function GoogleMapExplorer({
   const compact = useCompactLayout();
   const effectiveDayIndex = dayIndex;
   const effectiveDay = activeDay;
-  const effectiveBodyIndex = activeBodyIndex;
+  const effectiveBodyIndex = activeDay.plan;
 
   const [scope, setScope] = useState('day'); // 'day' | 'city' | 'all'
   const [categoryFilter, setCategoryFilter] = useState('all');

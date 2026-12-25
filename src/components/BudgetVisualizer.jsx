@@ -6,6 +6,8 @@ import { BUDGET_CATEGORIES, SINGLE_TOTAL } from '../data/budget';
 
 // 彈性選配與採買參考（另計，不納入基本旅費總額）
 const OPTIONAL_BUDGETS = [
+  { tag: '選搭遊船', title: '聖沃夫岡湖單程', range: '每人約 NT$413，雙人另加 NT$826',
+    fx: '€11.80／人，2026 參考價', detail: 'St. Gilgen → Markt。2027 船表待確認，直返免加。選搭後兩人估 NT$226,651。' },
   {
     tag: '選配旅拍',
     title: '5/4 布拉格清晨 2h 旅拍攝影師',
@@ -18,7 +20,7 @@ const OPTIONAL_BUDGETS = [
     title: '卡羅維瓦利一日遊備案',
     range: '單人約 NT$560',
     fx: '往返巴士暫估 €16，票價待確認',
-    detail: "卡羅維瓦利版另計巴士，十二角峰纜車及湖區遊船已列入主方案。",
+    detail: "卡羅維瓦利版另計巴士，主線含十二角峰纜車與瓦豪遊船，聖沃夫岡湖遊船另計。",
   },
   {
     tag: '伴手禮＆Jellycat',
@@ -118,7 +120,7 @@ export function BudgetVisualizer({ reducedMotion }) {
             <span className="sp-en-kicker">INTERACTIVE BUDGET TELEMETRY · BASE PLAN ESTIMATE</span>
             <h2 id="budget-viz-title">22 天總旅費互動結構分析</h2>
             <p className="budget-viz-sub">
-              按兩人同房分攤，金額以主線為準，交通、餐食和門票為估算，台灣機場往返、旅拍、換日與備案另計。點類別查看明細。
+              按兩人同房分攤，金額以聖吉爾根直返為準，選搭湖船另加每人 NT$413，交通、餐食和門票為估算，台灣機場往返、旅拍、換日與備案另計。點類別查看明細。
             </p>
           </div>
 

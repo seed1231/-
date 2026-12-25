@@ -13,9 +13,9 @@ test('95 point route protects rest and keeps the six bookings',()=>{
   assert.ok(DAY_PLACE_IDS[19].includes('spittelau'));
   for(let i=0;i<22;i++) assert.doesNotMatch(JSON.stringify(resolveDay(i)),/叫車|接送|藝術史博物館|歌劇院導覽|715 公車/);
 });
-test('all 78 windows absorb consecutive 20 minute events with 15 minutes left',()=>{
+test('all 77 windows absorb consecutive 20 minute events with 15 minutes left',()=>{
  const rows=Array.from({length:22},(_,i)=>simulateDay(i)).flat();
- assert.equal(rows.length,78);
+ assert.equal(rows.length,77);
  assert.equal(rows.filter(r=>r.protection).length,31);
  for(const r of rows) {
   assert.equal(r.extra,20*r.delays.length);
@@ -37,4 +37,27 @@ test('river break, lake delays and early Hallstatt return protect the booked sta
   for (const i of [2,3,5,6,7,9,10,11,12]) {
     assert.ok(simulateDay(i).some(r=>r.parts.用餐===60 || r.parts.午餐===60), i);
   }
+});
+
+test('meals include service time and both lake routes keep the cable car and Wachau', () => {
+  for (const lakeCruise of [false, true]) {
+    const getDay = i => resolveDay(i, {lakeCruise});
+    const lake = getDay(17);
+    assert.equal(tripRating(getDay).total, 95);
+    assert.ok(DAY_PLACE_IDS[lake.plan].includes('horn-top'));
+    assert.equal(DAY_PLACE_IDS[lake.plan].includes('wolf-pier'), lakeCruise);
+    assert.equal(lake.schedule.some(s => s.time === '15:04'), !lakeCruise);
+    assert.equal(lake.schedule.some(s => s.time === '18:41'), lakeCruise);
+    assert.equal(TICKETS[lake.plan].some(t => t[2].includes('wolfgangsee')), lakeCruise);
+    assert.ok(getDay(19).schedule.some(s => s.time === '13:50' && s.title.includes('DDSG')));
+    for (let i = 0; i < 22; i++) {
+      const meals = getDay(i).schedule.filter(s => s.mealMinutes);
+      assert.equal(meals.length, i === 0 ? 1 : i >= 20 ? 0 : 2, getDay(i).day);
+      for (const meal of meals) {
+        assert.ok(meal.mealMinutes >= 20);
+        if (meal.mealKind === 'table') assert.equal(meal.mealMinutes, 100);
+      }
+    }
+  }
+  assert.equal(Math.min(...simulateDay(24).map(r => r.spare-r.extra-r.carry)),11);
 });

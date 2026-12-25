@@ -21,7 +21,7 @@ test('22 days, chronological timelines and valid linked stops and meals', () => 
   }
 });
 test('changes to bookings and transport are visible in both timeline and summary', () => {
-  for (const [i,time] of [[3,'20:15'],[4,'12:35'],[7,'14:20'],[15,'07:10'],[16,'14:15'],[17,'09:15'],[19,'15:30'],[20,'05:55']]) {
+  for (const [i,time] of [[3,'20:15'],[4,'12:35'],[7,'14:50'],[15,'07:10'],[16,'14:15'],[17,'09:15'],[19,'15:30'],[20,'05:55']]) {
     assert.ok(HOURLY[DAYS[i].id].some(s => s.time === time), time);
     assert.ok(DAYS[i].summary.join(' ').includes(time), time);
   }
@@ -38,8 +38,8 @@ import { buildGoogleDirectionsUrl } from '../src/data/geoPlaces.js';
 import { SLOT_PHOTO_GUIDES, getSlotPhotoGuide } from '../src/data/photoSpots.js';
 
 test('tickets, map legs and restaurants follow all variants, including swapped dates', () => {
-  for (let mask = 0; mask < 8; mask++) {
-    const state = { alternate: mask & 1, swapped: mask & 2, karlovyVary: mask & 4 };
+  for (let mask = 0; mask < 16; mask++) {
+    const state = { alternate: mask & 1, swapped: mask & 2, karlovyVary: mask & 4, lakeCruise: mask & 8 };
     DAYS.forEach((date, index) => {
       const day = resolveDay(index, state);
       assert.equal(day.day, date.day);
@@ -52,7 +52,7 @@ test('tickets, map legs and restaurants follow all variants, including swapped d
         assert.equal(day.city, '薩爾茲堡');
       }
       if (index === 12 && state.karlovyVary) assert.ok(!day.meals.includes('mich-p-imperial'));
-      if (index === 16 && state.swapped) assert.equal(day.plan, 17);
+      if (index === 16 && state.swapped) assert.equal(day.plan, state.lakeCruise ? 24 : 17);
       if (index === 17 && state.swapped) assert.equal(day.plan, 16);
       const ids = DAY_PLACE_IDS[day.plan];
       assert.equal(new Set(ids).size, ids.length);
@@ -85,15 +85,15 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
   assert.ok(TICKETS[15].some(t => t[2].includes('Fahrplan_Sommer')));
   for (const [i, time, edge] of [
     [15,'10:35','st-bartholomae->lake-pier-back'],
-    [17,'15:00','gilgen-pier->wolf-pier'], [17,'17:15','troop->strobl-back'],
-    [17,'18:41','strobl-back->s-back'], [19,'08:15','wien-hbf->melk']
+    [17,'15:04','gilgen-back->s-back'], [24,'15:00','gilgen-pier->wolf-pier'], [24,'17:15','troop->strobl-back'],
+    [24,'18:41','strobl-back->s-back'], [19,'08:15','wien-hbf->melk']
   ]) {
-    const day = resolveDay(i);
+    const day = i === 24 ? resolveDay(17,{lakeCruise:true}) : resolveDay(i);
     assert.ok(day.schedule.some(s => s.time === time), time);
     assert.ok(day.summary.join(' ').includes(time), time);
     assert.ok(LEG_TRANSIT_LABELS[edge]?.includes(time), edge);
   }
-  assert.ok(TICKETS[17].some(t => t[2].endsWith('/546.pdf')));
+  assert.ok(TICKETS[24].some(t => t[2].endsWith('/546.pdf')));
   assert.match(resolveDay(19).schedule.find(s => s.time === '17:52').detail,/待確認/);
 });
 
@@ -108,9 +108,9 @@ test('allow for checkout, luggage and boarding before onward travel', () => {
 import { timeMargins } from '../src/data/timeMargins.js';
 
 test('every simulated window follows real slots, including weather and excursion variants', () => {
-  for (let plan = 0; plan < 24; plan++) {
+  for (let plan = 0; plan < 25; plan++) {
     const day = plan === 22 ? resolveDay(12, { karlovyVary:true })
-      : plan === 23 ? resolveDay(15, { alternate:true }) : resolveDay(plan);
+      : plan === 23 ? resolveDay(15, { alternate:true }) : plan === 24 ? resolveDay(17,{lakeCruise:true}) : resolveDay(plan);
     const times = day.schedule.map(s => s.time);
     const windows = timeMargins(day.plan);
     assert.ok(windows.length);
@@ -122,13 +122,13 @@ test('every simulated window follows real slots, including weather and excursion
     }
   }
   assert.equal(timeMargins(16).find(r => r.label === '下火車轉船').spare, 80);
-  assert.equal(timeMargins(17)[2].delayed, 50);
+  assert.equal(timeMargins(17)[2].delayed, 19);
 });
 
 test('each main and alternate window absorbs an extra 20 minutes', () => {
   const main = DAYS.flatMap((_, i) => timeMargins(i));
   assert.ok(main.length >= 52);
-  const short = [...main, ...timeMargins(22), ...timeMargins(23)].filter(w => w.delayed < 0);
+  const short = [...main, ...timeMargins(22), ...timeMargins(23), ...timeMargins(24)].filter(w => w.delayed < 0);
   assert.deepEqual(short.map(w => w.label), []);
 });
 

@@ -173,7 +173,7 @@ export function CommandSearch({
 
     Object.entries(SLOT_PHOTO_GUIDES).forEach(([key, guide]) => {
       const [dayId, time] = key.split('|');
-      const dayIdx = DAYS.findIndex((_, i) => DAYS[getCurrentDay(i).plan]?.id === dayId);
+      const dayIdx = DAYS.findIndex((_, i) => DAYS[getCurrentDay(i).plan === 24 ? 17 : getCurrentDay(i).plan]?.id === dayId);
       if (dayIdx < 0) return;
       const d = getCurrentDay(dayIdx);
       const slot = d.schedule.find((s) => s.time === time);

@@ -1,6 +1,6 @@
 import { pace } from '../data/pace';
 import { useState } from 'react';
-import { decisions, simulateDay } from '../data/delays';
+import { clock, decisions, simulateDay } from '../data/delays';
 import '../styles/timeMargins.css';
 
 function marginText(value) {
@@ -10,6 +10,7 @@ function marginText(value) {
 
 export function TimeMargins({ day }) {
   const [joy, fatigue, route] = pace[day.plan];
+  const meals = day.schedule.filter(slot => slot.mealMinutes);
   return <>
     <section className="day-pace" aria-label="每日體力和交通">
       <b>精彩 {joy}/5　疲勞 {fatigue}/5</b>　{fatigue >= 5 ? '高負荷，晚上早休' : fatigue <= 2 ? '恢復體力' : fatigue >= 3.5 ? '偏累，選去景點可跳過' : '適中'}
@@ -17,6 +18,14 @@ export function TimeMargins({ day }) {
       <small>{day.summary[3]} · 市區交通為估計，出發前查改道</small>
     </section>
     <DayMargins key={day.id + day.plan} plan={day.plan} />
+    {meals.length > 0 && <details className="time-margins">
+      <summary>午晚餐試算 · 連續兩次各晚 20 分</summary>
+      <p>單餐獨立估算，含排隊、點餐、等餐及結帳等適用時間。備餐按晚開始 40 分算。請依行程截止時間改吃備餐或回房補足，勿把延誤重複加到交通試算。</p>
+      {meals.map(({time, title, mealMinutes}) => <div key={time}>
+        <b>{time}　{title}</b>
+        <p>預留 {mealMinutes} 分，約 {clock(time, mealMinutes)} 結束。延誤後約 {clock(time, mealMinutes + 40)}。</p>
+      </div>)}
+    </details>}
   </>;
 }
 
@@ -40,7 +49,7 @@ function DayMargins({ plan }) {
           <option value="queue">只有其他排隊</option>
         </select>
       </label>
-      <p>按兩人同行估算。每個列出的延誤各加 20 分，同日保留中間活動，超時累加。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。市場只逛 20 分、略過購物。晚餐只算到店候位。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : '僅試算列出的路段，未含整班取消或客滿。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
+      <p>按兩人同行估算。每個列出的延誤各加 20 分，同日保留中間活動，超時累加。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。延誤時略過市場購物，直接往車站。晚餐只算到店候位。' : plan === 24 ? '以 15:00 船班試算，晚到略過小鎮散步。' : '僅試算列出的路段，未含整班取消或客滿。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
       {rows.map(row => (
         <div key={row.from}>
           <b>{row.from}–{row.to}　{row.label}</b>

@@ -22,9 +22,9 @@ export const MICHELIN_RESTAURANTS = [
     "rating": "4.6★",
     "price": "約 €22–32／人（NT$770–1,120）",
     "bookingEase": "訂位與營業日請先向店家確認",
-    "hoursNote": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。先問能否提前，維持原訂位時 19:20 前出門。",
+    "hoursNote": "Buchengasse 64，週一到六 11:30–22。目標 18:30，訂位待確認。17:25 出門，只有晚場就換外帶。",
     "transitTip": "走 14 分至 Buchengasse 64，先確認最後點餐。",
-    "dayHint": "5/13 20:00",
+    "dayHint": "5/13 18:30",
     "dayNumber": 18,
     "dishes": [
       {
@@ -40,7 +40,7 @@ export const MICHELIN_RESTAURANTS = [
         "note": "招牌飯後甜點，香氣細緻不膩｜約 €7.5"
       }
     ],
-    "tip": "Buchengasse 64，週一到六 11:30–22。20:00 可，最後點餐另問。先問能否提前，維持原訂位時 19:20 前出門。",
+    "tip": "Buchengasse 64，週一到六 11:30–22。目標 18:30，訂位待確認。17:25 出門，只有晚場就換外帶。",
     "url": "https://meixners-gastwirtschaft.at/kontakt/",
     "mapQuery": "Meixners Gastwirtschaft Buchengasse 64 Vienna"
   },
@@ -62,7 +62,7 @@ export const MICHELIN_RESTAURANTS = [
       { name: 'Gefülltes Croissant 夾餡可頌', note: '火腿、起司、蛋與生菜。' },
       { name: 'Apfelstrudel 蘋果捲', note: '可兩人分一份，品項與售價依現場。' },
     ],
-    tip: '12:00 輕食，內用 60 分，點餐結帳另留 20 分。候位滿 20 分或雨天不上坡就改吃預備餐。',
+    tip: '12:00 輕食，內用 60 分，排隊、點餐、出餐與結帳另留 45 分。候位滿 20 分或雨天不上坡就改吃預備餐。',
     url: 'https://www.gloriette-cafe.at/kulinarik/',
     mapQuery: 'Café Gloriette, Schönbrunn, Vienna'
   },
@@ -345,9 +345,9 @@ export const MICHELIN_RESTAURANTS = [
     "rating": "4.6★",
     "price": "約 600–850 CZK／人（NT$850–1,190）",
     "bookingEase": "訂位與營業日請先向店家確認",
-    "hoursNote": "每天 07–23。市區版 18:00 可，卡羅維瓦利版取消或改晚。餐後步行回房 31 分。",
+    "hoursNote": "每天 07–23。市區版 17:30 待確認，卡羅維瓦利版取消或改晚。餐後搭 B 轉 C 回房。",
     "transitTip": "火藥塔步行約 7 分，僅市區版訂位。",
-    "dayHint": "5/7 18:00",
+    "dayHint": "5/7 17:30",
     "dayNumber": 12,
     "dishes": [
       {
@@ -363,7 +363,7 @@ export const MICHELIN_RESTAURANTS = [
         "note": "想慶祝可直接升級招牌威靈頓牛排｜約 699 CZK"
       }
     ],
-    "tip": "每天 07–23。市區版 18:00 可，卡羅維瓦利版取消或改晚。餐後步行回房 31 分。",
+    "tip": "每天 07–23。市區版 17:30 待確認，卡羅維瓦利版取消或改晚。餐後搭 B 轉 C 回房。",
     "url": "https://cafeimperial.cz/kontakt/",
     "mapQuery": "Cafe Imperial Na Porici 15 Prague"
   },
@@ -413,7 +413,7 @@ export const MICHELIN_RESTAURANTS = [
     "rating": "4.6★",
     "price": "約 4,200–5,800 HUF／人（NT$390–535）",
     "bookingEase": "訂位與營業日請先向店家確認",
-    "hoursNote": "指南列 Király 39 週二至日 12–23，週一休。18:30 可，餐後去自由橋步行 31 分。",
+    "hoursNote": "指南列 Király 39 週二至日 12–23，週一休。18:30 訂位待確認，餐後直接回房。",
     "transitTip": "Király 39，晚餐後直接回房。",
     "dayHint": "5/2 18:30",
     "dayNumber": 7,
@@ -431,7 +431,7 @@ export const MICHELIN_RESTAURANTS = [
         "note": "雙人分享前菜，清爽酥脆超開胃｜約 3,200 HUF"
       }
     ],
-    "tip": "指南列 Király 39 週二至日 12–23，週一休。18:30 可，餐後去自由橋步行 31 分。",
+    "tip": "指南列 Király 39 週二至日 12–23，週一休。18:30 訂位待確認，餐後直接回房。",
     "url": "https://guide.michelin.com/en/central-hungary/budapest/restaurant/94-konyha-bar",
     "mapQuery": "94' Konyha & Bar Kiraly utca 39 Budapest"
   },

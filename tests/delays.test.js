@@ -19,7 +19,7 @@ test('restaurant delay carries into the next transfer and stops at a missed serv
   assert.equal(simulateDay(17,'meal').find(x => x.label === '赴總站搭 150').extra, 0);
 });
 test('each day and variant has explicit scenarios for each window', () => {
-  for(let plan=0;plan<24;plan++) {
+  for(let plan=0;plan<25;plan++) {
     const rows = simulateDay(plan);
     assert.equal(rows.length, timeMargins(plan).length);
     for(const [i,r] of rows.entries()) {
@@ -52,20 +52,20 @@ test('all targeted connections keep their full delay penalties and at least ten 
   for (const [plan, label, extra] of [
     [6,'夜船驗票',20], [15,'抵湖至去程船',40], [15,'鹽礦到回程站牌',20],
     [16,'Bad Ischl 轉火車',40], [16,'下火車轉船',20], [16,'火車轉 150',20],
-    [17,'赴總站搭 150',20], [17,'十二角峰至登船（待確認）',100], [17,'下船轉 546',40], [17,'Strobl 轉 150',20],
+    [17,'赴總站搭 150',20], [17,'十二角峰往返與湖岸直返',100], [24,'十二角峰至登船（待確認）',100], [24,'下船轉 546',40], [24,'Strobl 轉 150',40],
     [19,'DDSG 登船',20], [22,'咖啡店到回程客運',40],
   ]) {
     const r = simulateDay(plan).find(r => r.label === label);
     assert.ok(r.fixed && r.extra >= extra && !r.conditional && r.spare - r.extra - r.carry >= 10, label);
   }
-  for (let plan=0;plan<24;plan++) for (const mode of ['all','meal','queue','transit']) {
+  for (let plan=0;plan<25;plan++) for (const mode of ['all','meal','queue','transit']) {
     assert.deepEqual(simulateDay(plan,mode).filter(r=>r.missed || r.conditional).map(r=>r.label),[]);
   }
 });
 
 test('all planned goals, including flexible stops, absorb consecutive 20-minute delays', () => {
   for (const mode of ['all','meal','transit','queue']) {
-    const rows = Array.from({length:24}, (_,i)=>simulateDay(i,mode)).flat();
+    const rows = Array.from({length:25}, (_,i)=>simulateDay(i,mode)).flat();
     assert.ok(rows.length >= 75);
     assert.deepEqual(rows.filter(r=>r.late || r.conditional).map(r=>r.label),[]);
   }
@@ -84,6 +84,6 @@ test('manual check-in starts only at 09:30 and keeps two independent queue delay
 
 test('Vienna includes four consecutive daytime delays and another transfer before dinner', () => {
   assert.deepEqual(simulateDay(2).map(r=>[r.extra,r.finish,r.spare-r.extra-r.carry]),[
-    [40,'09:19',41],[80,'16:30',20],[20,'17:25',20],
+    [40,'09:19',41],[80,'16:35',15],[20,'17:25',20],
   ]);
 });

@@ -151,6 +151,13 @@ export function useTripState() {
     });
   }, [persist, announce]);
 
+  const toggleLakeCruise = useCallback(() => {
+    const next = { ...tripState, lakeCruise: !tripState.lakeCruise };
+    persist(next);
+    setTripState(next);
+    announce(next.lakeCruise ? '已選搭聖沃夫岡湖遊船。' : '已改為聖吉爾根直返。');
+  }, [tripState, persist, announce]);
+
   const toggleKarlovyVary = useCallback(() => {
     setTripState((prev) => {
       const nextKv = !prev.karlovyVary;
@@ -235,6 +242,7 @@ export function useTripState() {
     selectDay,
     toggleSwap,
     toggleAlternate,
+    toggleLakeCruise,
     toggleKarlovyVary,
     setTimeValue,
     itineraryLegs,

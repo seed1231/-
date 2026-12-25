@@ -5,8 +5,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/vienna_bitzinger.jpg",
     "venuePhoto": "./images/venues/bitzinger_vienna.jpg",
     "url": "https://bitzinger.wien/de/wuerstelstand",
-    "when": "4/28 17:30 · 約 €8–12（NT$280–420）",
-    "info": "認 Albertina 店，官網列每日營業至凌晨。17:30 可，現場排隊。18:25 前離開。",
+    "when": "4/28 17:00 · 約 €8–12（NT$280–420）",
+    "info": "認 Albertina 店，官網列每日營業至凌晨。17:00 到攤，17:40 未點到改備餐。18:25 前離開。",
     "dishes": [
       {
         "name": "Käsekrainer（維也納爆汁起司烤香腸）",
@@ -156,7 +156,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/zwettlers.jpg",
     "url": "https://www.zwettlers.com/zh-hans/%E8%81%94%E7%B3%BB%E6%88%91%E4%BB%AC/",
     "when": "另日備選 · 約 €18–25（NT$630–875）",
-    "info": "聖沃夫岡日回住宿吃預備餐，不排老城訂位。",
+    "info": "湖區日直返後回房吃，搭船則在 Strobl 吃備餐，不排老城訂位。",
     "dishes": [
       {
         "name": "Zwiebelrostbraten（焦糖洋蔥嫩烤牛排）",
