@@ -2,12 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Info, Sparkle } from '@phosphor-icons/react';
 
-import { BUDGET_CATEGORIES, SINGLE_TOTAL } from '../data/budget';
+import { budgetForRoute } from '../data/budget';
 
 // 彈性選配與採買參考（另計，不納入基本旅費總額）
 const OPTIONAL_BUDGETS = [
-  { tag: '選搭遊船', title: '聖沃夫岡湖單程', range: '每人約 NT$413，雙人另加 NT$826',
-    fx: '€11.80／人，2026 參考價', detail: 'St. Gilgen → Markt。2027 船表待確認，直返免加。選搭後兩人估 NT$226,651。' },
   {
     tag: '選配旅拍',
     title: '5/4 布拉格清晨 2h 旅拍攝影師',
@@ -20,7 +18,7 @@ const OPTIONAL_BUDGETS = [
     title: '卡羅維瓦利一日遊備案',
     range: '單人約 NT$560',
     fx: '往返巴士暫估 €16，票價待確認',
-    detail: "卡羅維瓦利版另計巴士，主線含十二角峰纜車與瓦豪遊船，聖沃夫岡湖遊船另計。",
+    detail: "卡羅維瓦利版另計巴士，主線含十二角峰纜車與瓦豪遊船。",
   },
   {
     tag: '伴手禮＆Jellycat',
@@ -43,14 +41,15 @@ const OPTIONAL_BUDGETS = [
  * - Toggle per-person and two-person estimates with live GSAP count-up physics
  * - Click or hover any radial arc / legend row to inspect and filter detailed line items
  */
-export function BudgetVisualizer({ reducedMotion }) {
+export function BudgetVisualizer({ reducedMotion, lakeCruise }) {
+  const { categories, total } = budgetForRoute(lakeCruise);
   const [party, setParty] = useState(1); // 1 = single, 2 = couple
   const [hoveredId, setHoveredId] = useState(null);
   const [selectedCat, setSelectedCat] = useState('all');
   const totalNumRef = useRef(null);
-  const animValRef = useRef({ val: SINGLE_TOTAL });
+  const animValRef = useRef({ val: total });
 
-  const targetTotal = SINGLE_TOTAL * party;
+  const targetTotal = total * party;
 
   useEffect(() => {
     if (reducedMotion || !totalNumRef.current) {
@@ -72,7 +71,7 @@ export function BudgetVisualizer({ reducedMotion }) {
     return () => tween.kill();
   }, [targetTotal, reducedMotion]);
 
-  const activeItem = BUDGET_CATEGORIES.find((x) => x.id === hoveredId) || null;
+  const activeItem = categories.find((x) => x.id === hoveredId) || null;
   const r = 84;
   const cx = 112;
   const cy = 112;
@@ -80,8 +79,8 @@ export function BudgetVisualizer({ reducedMotion }) {
 
   const arcs = useMemo(() => {
     let acc = 0;
-    return BUDGET_CATEGORIES.map((item) => {
-      const frac = item.single / SINGLE_TOTAL;
+    return categories.map((item) => {
+      const frac = item.single / total;
       const len = Math.max(4, frac * circ - 4);
       const offset = -acc * circ;
       const midAngle = (acc + frac / 2) * Math.PI * 2 - Math.PI / 2;
@@ -95,7 +94,7 @@ export function BudgetVisualizer({ reducedMotion }) {
         dy: Math.sin(midAngle) * 7,
       };
     });
-  }, [circ]);
+  }, [circ, categories, total]);
 
   const visibleCategories = useMemo(
     () => (selectedCat === 'all' ? arcs : arcs.filter((c) => c.id === selectedCat)),
@@ -120,7 +119,7 @@ export function BudgetVisualizer({ reducedMotion }) {
             <span className="sp-en-kicker">INTERACTIVE BUDGET TELEMETRY · BASE PLAN ESTIMATE</span>
             <h2 id="budget-viz-title">22 天總旅費互動結構分析</h2>
             <p className="budget-viz-sub">
-              按兩人同房分攤，金額以聖吉爾根直返為準，選搭湖船另加每人 NT$413，交通、餐食和門票為估算，台灣機場往返、旅拍、換日與備案另計。點類別查看明細。
+              按兩人同房分攤，{lakeCruise ? '搭船主線已含湖船每人 NT$413。' : '直返備案已扣除湖船每人 NT$413。'}交通、餐食和門票為估算，台灣機場往返、旅拍、換日與備案另計。點類別查看明細。
             </p>
           </div>
 
@@ -179,7 +178,7 @@ export function BudgetVisualizer({ reducedMotion }) {
                 <>
                   <span className="brc-tag">{activeItem.shortLabel}</span>
                   <strong>NT${(activeItem.single * party).toLocaleString()}</strong>
-                  <small>{((activeItem.single / SINGLE_TOTAL) * 100).toFixed(1)}%</small>
+                  <small>{((activeItem.single / total) * 100).toFixed(1)}%</small>
                 </>
               ) : (
                 <>
@@ -237,7 +236,7 @@ export function BudgetVisualizer({ reducedMotion }) {
           </div>
           <div className="budget-cash-pill">
             <Info size={14} weight="bold" aria-hidden="true" />
-            <span>依主線預估，換日、備案與實際票價另計。跨境公車與渡船先備現金。</span>
+            <span>依湖區選擇預估，換日、其他備案與實際票價另計。跨境公車與渡船先備現金。</span>
           </div>
         </div>
 
@@ -248,7 +247,7 @@ export function BudgetVisualizer({ reducedMotion }) {
             aria-pressed={selectedCat === 'all'}
             onClick={() => setSelectedCat('all')}
           >
-            全部 7 大類（{BUDGET_CATEGORIES.reduce((s, c) => s + c.items.length, 0)} 項）
+            全部 7 大類（{categories.reduce((s, c) => s + c.items.length, 0)} 項）
           </button>
           {arcs.map((cat) => (
             <button

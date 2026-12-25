@@ -233,7 +233,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Salzburg',
     coords: '47.80° N, 13.05° E',
-    note: "09:15 搭 150 赴聖吉爾根，十二角峰營運待確認。可搭 150 直返，天晴且有體力才選搭遊船。",
+    note: "09:15 搭 150 赴聖吉爾根，十二角峰營運待確認。預計搭船至 Markt，船班待確認，天候不佳搭 150 直返。",
   },
   庫倫洛夫: {
     photoIndex: 6,
@@ -500,7 +500,7 @@ export const CHAPTERS = [
     startIndex: 14,
     endIndex: 17,
     photo: './images/hallstatt.webp',
-    summary: '平日走訪國王湖、哈修塔特與聖吉爾根。十二角峰纜車待確認，遊船選搭。前晚確認湖上天氣、船班及轉車。',
+    summary: '平日走訪國王湖、哈修塔特與聖吉爾根。十二角峰纜車待確認，遊船為主、直返備用。前晚確認湖上天氣、船班及轉車。',
   },
   {
     code: '06',

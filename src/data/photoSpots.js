@@ -251,7 +251,7 @@ export const SLOT_PHOTO_GUIDES = {
     "photo": "./images/photospots/st_wolfgang.jpg",
     "spot": "聖吉爾根碼頭與湖岸山景",
     "mapQuery": "47.7654,13.3644",
-    "tip": "在岸邊以碼頭為前景，拍對岸山稜。直返版 14:00 離開湖畔，選搭版先確認船班。"
+    "tip": "在岸邊以碼頭為前景，拍對岸山稜。直返版 14:00 離開湖畔，搭船版先確認船班。"
   },
   "2027-05-08|15:00": {
     "tags": [

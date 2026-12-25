@@ -291,11 +291,11 @@ export function ItinerarySection({
           {activeBodyIndex === 17 && (
             <div className="weather-notice" role="region" aria-label="湖區回程選擇">
               <div className="weather-notice-copy">
-                <strong>{tripState.lakeCruise ? '已選搭船・兩人另估 NT$826' : '目前直返・不需船票'}</strong>
-                <p>下山再決定。天晴、體力足且船班已確認才搭船。若下雨、累了或停航，從聖吉爾根搭 15:04 的 150 回薩爾茲堡，備班 15:34。</p>
+                <strong>{tripState.lakeCruise ? '主線搭船・預算已含兩人船票 NT$826' : '直返備案・雙人預算已減 NT$826'}</strong>
+                <p>優先搭 13:30 的船，備班 15:00，兩班均待確認。若下雨、累了或停航，從聖吉爾根搭 15:04 的 150 回薩爾茲堡，備班 15:34。</p>
               </div>
               <button type="button" className="btn-secondary" aria-pressed={!!tripState.lakeCruise} onClick={onToggleLakeCruise}>
-                {tripState.lakeCruise ? '改搭 150 直返' : '選搭湖船'}
+                {tripState.lakeCruise ? '改搭 150 直返' : '恢復搭船主線'}
               </button>
             </div>
           )}

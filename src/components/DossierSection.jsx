@@ -91,6 +91,7 @@ function CityPicker({ entries, value, onChange, label }) {
 }
 
 export function DossierSection({
+  lakeCruise,
   targetId,
   activeTab: controlledTab,
   onTabChange,
@@ -612,7 +613,7 @@ export function DossierSection({
           </div>
         ) : activeTab === 'budget' ? (
           <div id="dossier-budget" className="budget-tab-panel dossier-item">
-            <BudgetVisualizer reducedMotion={reducedMotion} />
+            <BudgetVisualizer lakeCruise={lakeCruise} reducedMotion={reducedMotion} />
           </div>
         ) : activeTab === 'packing' && packingState ? (
           <PackingPanel packingState={packingState} />

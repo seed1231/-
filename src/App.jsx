@@ -379,7 +379,7 @@ export default function App() {
         )}
 
         {currentPage === 'dossier' && (
-          <DossierSection key={destination.serial} targetId={destination.targetId}
+          <DossierSection lakeCruise={tripState.lakeCruise} key={destination.serial} targetId={destination.targetId}
             activeTab={dossierTab}
             onTabChange={tab => {
               setDossierTab(tab);

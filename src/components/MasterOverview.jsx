@@ -15,7 +15,7 @@ import { DAYS, STAYS } from '../data/tripData';
 const hubs = {
   0: 'tpe-t2', 1: 'vie-airport', 4: 'wien-hbf', 6: 'vigado', 8: 'nyugati',
   13: 'praha-knizeci', 14: 'linz-hbf', 15: 'salzburg-hbf', 16: 'salzburg-hbf',
-  17: 'salzburg-hbf', 18: 'salzburg-hbf', 19: 'melk-pier', 20: 'wien-hbf', 22: 'florenc-station',
+  17: 'salzburg-hbf', 24: 'salzburg-hbf', 18: 'salzburg-hbf', 19: 'melk-pier', 20: 'wien-hbf', 22: 'florenc-station',
 };
 
 function ModeIcon({ mode }) {

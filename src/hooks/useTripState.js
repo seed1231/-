@@ -3,7 +3,7 @@ import { DAYS, resolveDay } from '../data/tripData';
 import { LANDMARKS } from '../data/media';
 
 const STORAGE_KEY = 'central-europe-guide-v1';
-const EMPTY_STATE = { swapped: false, alternate: false, karlovyVary: false, times: {} };
+const EMPTY_STATE = { lakeCruise: true, swapped: false, alternate: false, karlovyVary: false, times: {} };
 
 function dateIn(timeZone) {
   const fields = new Intl.DateTimeFormat('en-CA', {
@@ -155,7 +155,7 @@ export function useTripState() {
     const next = { ...tripState, lakeCruise: !tripState.lakeCruise };
     persist(next);
     setTripState(next);
-    announce(next.lakeCruise ? '已選搭聖沃夫岡湖遊船。' : '已改為聖吉爾根直返。');
+    announce(next.lakeCruise ? '已恢復聖沃夫岡湖遊船主線。' : '已改為聖吉爾根直返。');
   }, [tripState, persist, announce]);
 
   const toggleKarlovyVary = useCallback(() => {

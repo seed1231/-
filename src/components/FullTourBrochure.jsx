@@ -1,4 +1,4 @@
-import { SINGLE_TOTAL } from '../data/budget';
+import { budgetForRoute } from '../data/budget';
 import { TripRating } from './TripRating';
 import { TimeMargins } from './TimeMargins';
 import { TicketLinks } from './TicketLinks';
@@ -91,6 +91,7 @@ export function FullTourBrochure({
   onJumpToDay,
   onOpenPlaceInGoogleMap,
 }) {
+  const { total: routeTotal } = budgetForRoute(tripState.lakeCruise);
   const [visibleDay, setVisibleDay] = useState(0);
   const railPillsRef = useRef(null);
   const pillRefs = useRef([]);
@@ -173,7 +174,7 @@ export function FullTourBrochure({
 
             <h1>中歐{tripState.alternate ? '三' : '四'}國經典慢旅 22 日</h1>
             <p className="brochure-subtitle">
-              維也納宮殿・布達佩斯平日溫泉＆多瑙河夜景・布拉格城堡與查理大橋・庫倫洛夫童話小鎮・{tripState.alternate ? '薩爾茲堡自然博物館與莫札特出生地' : '德國國王湖與百年鹽礦'}・哈修塔特・瓦豪河谷遊船
+              維也納宮殿・布達佩斯平日溫泉＆多瑙河夜景・布拉格城堡與查理大橋・庫倫洛夫童話小鎮・{tripState.alternate ? '薩爾茲堡自然博物館與莫札特出生地' : '德國國王湖與百年鹽礦'}・哈修塔特・十二角峰・{tripState.lakeCruise ? '聖沃夫岡湖遊船' : '聖吉爾根湖畔'}・瓦豪河谷遊船
             </p>
 
             <div className="brochure-date-bar">
@@ -189,7 +190,7 @@ export function FullTourBrochure({
               <div className="brochure-date-divider" aria-hidden="true" />
               <div className="brochure-date-item">
                 <span>主線基本旅費估計，含機票</span>
-                <strong>每人 NT${SINGLE_TOTAL.toLocaleString()} · 雙人 NT${(SINGLE_TOTAL * 2).toLocaleString()}</strong>
+                <strong>每人 NT${routeTotal.toLocaleString()} · 雙人 NT${(routeTotal * 2).toLocaleString()}</strong>
               </div>
             </div>
 
@@ -782,7 +783,7 @@ export function FullTourBrochure({
               <ForkKnife size={18} weight="regular" aria-hidden="true" />
               <h3>22 天總旅費精算（含已購機票 NT$33,153）</h3>
               <p>
-                主線不含選搭湖船（每人另加 NT$413），初估每人 NT${SINGLE_TOTAL.toLocaleString()}。票價、替代行程及餐食另依實際購買調整，旅拍與購物另計。
+                {tripState.lakeCruise ? '搭船主線已含湖船票' : '直返備案已扣除湖船票'}，初估每人 NT${routeTotal.toLocaleString()}。票價、替代行程及餐食另依實際購買調整，旅拍與購物另計。
               </p>
             </div>
             <div className="brochure-note-card">

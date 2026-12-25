@@ -52,7 +52,7 @@ test('tickets, map legs and restaurants follow all variants, including swapped d
         assert.equal(day.city, '薩爾茲堡');
       }
       if (index === 12 && state.karlovyVary) assert.ok(!day.meals.includes('mich-p-imperial'));
-      if (index === 16 && state.swapped) assert.equal(day.plan, state.lakeCruise ? 24 : 17);
+      if (index === 16 && state.swapped) assert.equal(day.plan, state.lakeCruise ? 17 : 24);
       if (index === 17 && state.swapped) assert.equal(day.plan, 16);
       const ids = DAY_PLACE_IDS[day.plan];
       assert.equal(new Set(ids).size, ids.length);
@@ -85,15 +85,15 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
   assert.ok(TICKETS[15].some(t => t[2].includes('Fahrplan_Sommer')));
   for (const [i, time, edge] of [
     [15,'10:35','st-bartholomae->lake-pier-back'],
-    [17,'15:04','gilgen-back->s-back'], [24,'15:00','gilgen-pier->wolf-pier'], [24,'17:15','troop->strobl-back'],
-    [24,'18:41','strobl-back->s-back'], [19,'08:15','wien-hbf->melk']
+    [24,'15:04','gilgen-back->s-back'], [17,'15:00','gilgen-pier->wolf-pier'], [17,'17:15','troop->strobl-back'],
+    [17,'18:41','strobl-back->s-back'], [19,'08:15','wien-hbf->melk']
   ]) {
-    const day = i === 24 ? resolveDay(17,{lakeCruise:true}) : resolveDay(i);
+    const day = i === 24 ? resolveDay(17,{lakeCruise:false}) : resolveDay(i);
     assert.ok(day.schedule.some(s => s.time === time), time);
     assert.ok(day.summary.join(' ').includes(time), time);
     assert.ok(LEG_TRANSIT_LABELS[edge]?.includes(time), edge);
   }
-  assert.ok(TICKETS[24].some(t => t[2].endsWith('/546.pdf')));
+  assert.ok(TICKETS[17].some(t => t[2].endsWith('/546.pdf')));
   assert.match(resolveDay(19).schedule.find(s => s.time === '17:52').detail,/待確認/);
 });
 
@@ -110,7 +110,7 @@ import { timeMargins } from '../src/data/timeMargins.js';
 test('every simulated window follows real slots, including weather and excursion variants', () => {
   for (let plan = 0; plan < 25; plan++) {
     const day = plan === 22 ? resolveDay(12, { karlovyVary:true })
-      : plan === 23 ? resolveDay(15, { alternate:true }) : plan === 24 ? resolveDay(17,{lakeCruise:true}) : resolveDay(plan);
+      : plan === 23 ? resolveDay(15, { alternate:true }) : plan === 24 ? resolveDay(17,{lakeCruise:false}) : resolveDay(plan);
     const times = day.schedule.map(s => s.time);
     const windows = timeMargins(day.plan);
     assert.ok(windows.length);
@@ -122,7 +122,7 @@ test('every simulated window follows real slots, including weather and excursion
     }
   }
   assert.equal(timeMargins(16).find(r => r.label === '下火車轉船').spare, 80);
-  assert.equal(timeMargins(17)[2].delayed, 19);
+  assert.equal(timeMargins(24)[2].delayed, 19);
 });
 
 test('each main and alternate window absorbs an extra 20 minutes', () => {

@@ -324,10 +324,10 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '聖吉爾根日',
-        name: "150 直返，選搭船才需 546 轉 150",
+        name: "湖區公車 150 與 546",
         fx: "€0（持有效住宿交通票）",
         single: 0,
-        note: "09:15 出發，15:04 直返。選搭船才在 17:15 從 Markt 回程",
+        note: "09:15 出發。搭船版 17:15 從 Markt 回程，直返版 15:04 從聖吉爾根出發。",
       },
       {
         tag: '5/13 跨城',
@@ -399,6 +399,14 @@ const RAW_BUDGET_CATEGORIES = [
         fx: '估 €30',
         single: 1050,
         note: '10:00 待確認，約 40 分',
+      },
+      {
+        tag: '聖吉爾根日',
+        id: 'wolfgangsee',
+        name: '聖沃夫岡湖遊船單程',
+        fx: '€11.80／人（2026 參考價）',
+        single: 413,
+        note: 'St. Gilgen → St. Wolfgang Markt。2027 年五月票價及船班待確認。',
       },
       {
         tag: '聖吉爾根日',
@@ -506,9 +514,15 @@ const RAW_BUDGET_CATEGORIES = [
 ];
 
 // 由明細自動加總，保證每類小計與總旅費 100% 數學吻合
-export const BUDGET_CATEGORIES = RAW_BUDGET_CATEGORIES.map((cat) => ({
-  ...cat,
-  single: cat.items.reduce((sum, item) => sum + item.single, 0),
-}));
+function calculateBudget(cruise) {
+  const categories = RAW_BUDGET_CATEGORIES.map(cat => {
+    const items = cat.items.filter(item => cruise || item.id !== 'wolfgangsee');
+    return { ...cat, items, single: items.reduce((sum, item) => sum + item.single, 0) };
+  });
+  return { categories, total: categories.reduce((sum, cat) => sum + cat.single, 0) };
+}
 
-export const SINGLE_TOTAL = BUDGET_CATEGORIES.reduce((s, x) => s + x.single, 0);
+const mainBudget = calculateBudget(true);
+const directBudget = calculateBudget(false);
+export const { categories: BUDGET_CATEGORIES, total: SINGLE_TOTAL } = mainBudget;
+export const budgetForRoute = (lakeCruise = true) => lakeCruise ? mainBudget : directBudget;

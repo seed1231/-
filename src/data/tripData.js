@@ -500,7 +500,7 @@ export const DAYS = [
     "id": "2027-05-12",
     "day": "5/12",
     "weekday": "三",
-    "title": "十二角峰纜車與聖吉爾根湖畔｜遊船選搭",
+    "title": "十二角峰纜車與聖沃夫岡湖遊船",
     "city": "薩爾茲堡",
     "stay": "S1",
     "blocks": [
@@ -516,8 +516,8 @@ export const DAYS = [
     ],
     "summary": [
       "09:15",
-      "聖吉爾根 → 十二角峰 → 湖畔老街 → 薩爾茲堡",
-      "09:15 搭 150，15:04 回程站直返，15:56 抵總站。天晴、體力好且確認船班才切換遊船。",
+      "聖吉爾根 → 十二角峰 → 聖沃夫岡 Markt → Strobl → 薩爾茲堡",
+      "09:15 搭 150，13:30 或 15:00 搭船，17:15 搭 546，18:41 轉 150。",
       "公車平日表已列・纜車營運與船班待確認"
     ],
     "source": null,
@@ -2332,37 +2332,55 @@ export const HOURLY = {
     {
       "time": "12:15",
       "title": "聖吉爾根湖畔｜決定是否搭船",
-      "detail": "下站走約 10 分到湖畔。確認天氣、船班、體力與回程車，任一不合就回 Busbahnhof 搭 150。",
+      "detail": "下站走約 10 分到湖畔。先確認天氣、船班與回程車，停航或疲累改走湖岸後搭 150。",
       "meals": []
     },
     {
-      "time": "12:30",
-      "title": "聖吉爾根湖岸與老街",
-      "detail": "沿碼頭湖濱散步到莫札特廣場，坐下看湖。天氣差就近室內休息，纜車停駛也不用等船。",
+      "time": "13:30",
+      "title": "優先搭早船｜待確認",
+      "detail": "僅在已確認、提早到場時搭，約 14:15 抵 Markt。2026 五月平日參考，2027 待確認。",
       "meals": []
     },
     {
-      "time": "14:00",
-      "title": "走回 St. Gilgen Busbahnhof",
-      "detail": "預留 15 分步行和 10 分找往 Salzburg Hbf 的站牌。晚下山就不逛老街。",
+      "time": "15:00",
+      "title": "備用晚船｜待確認",
+      "detail": "只搭一班。估 15:45 抵 Markt，票價約 €11.80。未能上船就回聖吉爾根車站，查 15:34 或後續 150。",
       "meals": []
     },
     {
-      "time": "15:04",
-      "title": "150 直返薩爾茲堡",
-      "detail": "平日表預計 15:56 到 Salzburg Hbf。錯過改 15:34 → 16:26，當天複查。無需搭 546。",
+      "time": "16:05",
+      "title": "結束湖畔散步",
+      "detail": "搭早船才繞白馬飯店與教堂。晚船或延誤直接往 Markt 站。",
       "meals": []
     },
     {
-      "time": "16:45",
-      "title": "Hotel Modus 休息",
-      "detail": "從總站步行約 10 分。先休息，確認返維也納列車與行李。",
+      "time": "16:40",
+      "title": "Markt 候車目標",
+      "detail": "先認往 Strobl 的站牌。若有時間先補點心。",
       "meals": []
     },
     {
-      "time": "18:00",
-      "title": "住宿自備晚餐",
-      "detail": "不用等晚班車，前晚先備妥。若想外帶，在回房路上先買。",
+      "time": "17:15",
+      "title": "546 往 Strobl",
+      "detail": "17:24 到 Strobl，找 B 站。若搭備班 17:32 → 17:41，可能錯過 18:41，改查 19:11，不追車。",
+      "meals": []
+    },
+    {
+      "time": "17:30",
+      "title": "Strobl 自備晚餐",
+      "detail": "先找 B 站，18:05 前就位才吃整份。更晚就先補點心，上車後回房補足，別追 18:11。",
+      "meals": []
+    },
+    {
+      "time": "18:41",
+      "title": "150 回 Salzburg Hbf",
+      "detail": "B 站上車，估 19:44 到 Salzburg Hbf。若吃完且已就位可搭 18:11。錯過查 19:11。",
+      "meals": []
+    },
+    {
+      "time": "20:30",
+      "title": "回住宿休息",
+      "detail": "19:44 抵站後走約 10 分回房，未吃完的備餐在房內補足。20:30 是晚到目標。",
       "meals": []
     }
   ],
@@ -2597,53 +2615,35 @@ export const HOURLY = {
 };
 
 // Both lake routes share the same mountain morning.
-const lakeCruiseAfternoon = [
+const directReturnAfternoon = [
     {
-      "time": "13:30",
-      "title": "選搭早船｜待確認",
-      "detail": "僅在已確認、提早到場時搭，約 14:15 抵 Markt。2026 五月平日參考，2027 待確認。",
+      "time": "12:30",
+      "title": "聖吉爾根湖岸與老街",
+      "detail": "沿碼頭湖濱散步到莫札特廣場，坐下看湖。天氣差就近室內休息，纜車停駛也不用等船。",
       "meals": []
     },
     {
-      "time": "15:00",
-      "title": "選搭晚船｜待確認",
-      "detail": "只搭一班。估 15:45 抵 Markt，票價約 €11.80。未能上船就回聖吉爾根車站，查 15:34 或後續 150。",
+      "time": "14:00",
+      "title": "走回 St. Gilgen Busbahnhof",
+      "detail": "預留 15 分步行和 10 分找往 Salzburg Hbf 的站牌。晚下山就不逛老街。",
       "meals": []
     },
     {
-      "time": "16:05",
-      "title": "結束湖畔散步",
-      "detail": "搭早船才繞白馬飯店與教堂。晚船或延誤直接往 Markt 站。",
+      "time": "15:04",
+      "title": "150 直返薩爾茲堡",
+      "detail": "平日表預計 15:56 到 Salzburg Hbf。錯過改 15:34 → 16:26，當天複查。無需搭 546。",
       "meals": []
     },
     {
-      "time": "16:40",
-      "title": "Markt 候車目標",
-      "detail": "先認往 Strobl 的站牌。若有時間先補點心。",
+      "time": "16:45",
+      "title": "Hotel Modus 休息",
+      "detail": "從總站步行約 10 分。先休息，確認返維也納列車與行李。",
       "meals": []
     },
     {
-      "time": "17:15",
-      "title": "546 往 Strobl",
-      "detail": "17:24 到 Strobl，找 B 站。若搭備班 17:32 → 17:41，可能錯過 18:41，改查 19:11，不追車。",
-      "meals": []
-    },
-    {
-      "time": "17:30",
-      "title": "Strobl 自備晚餐",
-      "detail": "先找 B 站，18:05 前就位才吃整份。更晚就先補點心，上車後回房補足，別追 18:11。",
-      "meals": []
-    },
-    {
-      "time": "18:41",
-      "title": "150 回 Salzburg Hbf",
-      "detail": "B 站上車，估 19:44 到 Salzburg Hbf。若吃完且已就位可搭 18:11。錯過查 19:11。",
-      "meals": []
-    },
-    {
-      "time": "20:30",
-      "title": "回住宿休息",
-      "detail": "19:44 抵站後走約 10 分回房，未吃完的備餐在房內補足。20:30 是晚到目標。",
+      "time": "18:00",
+      "title": "住宿自備晚餐",
+      "detail": "不用等晚班車，前晚先備妥。若想外帶，在回房路上先買。",
       "meals": []
     }
   ];
@@ -2778,13 +2778,14 @@ export function resolveDay(position, state = {}) {
   if (bodyIndex === 15 && state.alternate) {
     Object.assign(result, rain, { plan: 23, city: '薩爾茲堡', schedule: HOURLY_ALTERNATE, blocks: ALTERNATE_SALZBURG_BLOCKS });
   }
-  if (bodyIndex === 17 && state.lakeCruise) {
+  if (bodyIndex === 17 && !(state.lakeCruise ?? true)) {
     result.plan = 24;
-    result.title = '十二角峰纜車與聖沃夫岡湖遊船｜選搭';
-    result.schedule = [...result.schedule.filter(slot => slot.time <= '12:15'), ...lakeCruiseAfternoon];
-    result.summary = ['09:15', '聖吉爾根 → 聖沃夫岡 Markt → Strobl → 薩爾茲堡',
-      '09:15 搭 150。選搭 13:30 或 15:00 船，17:15 搭 546，18:41 轉 150。天候轉差改直返。',
-      '纜車與遊船待確認，遊船雙人另估 NT$826'];
+    result.blocks = [{ ...body.blocks[0], text: '直返備案不搭船。有效住宿交通票涵蓋 150，纜車另付。確認往 Salzburg Hbf 方向站牌。' }];
+    result.title = '十二角峰纜車與聖吉爾根湖畔｜直返備案';
+    result.schedule = [...result.schedule.filter(slot => slot.time <= '12:15'), ...directReturnAfternoon];
+    result.summary = ['09:15', '聖吉爾根 → 十二角峰 → 湖畔老街 → 薩爾茲堡',
+      '09:15 搭 150，14:00 離開湖畔，15:04 直返，15:56 抵總站，備班 15:34。',
+      '纜車營運待確認，直返已扣除船票預算'];
   }
   if (state.swapped && [16, 17].includes(position)) {
     result.summary = [...result.summary];

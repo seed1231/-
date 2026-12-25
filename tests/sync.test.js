@@ -29,11 +29,27 @@ test('all sixteen plan combinations keep meal times and rating breakdowns aligne
 });
 
 test('main trip includes palace, cable car and boat with provisional times', () => {
-  assert.equal(SINGLE_TOTAL * 2, 225825);
+  assert.equal(SINGLE_TOTAL * 2, 226651);
   for (const [index,pattern] of [[2,/美泉宮.*短版/],[17,/十二角峰.*遊船/]]) {
     const day = resolveDay(index);
     assert.match(day.title, pattern);
     assert.match(day.summary[3], /待確認/);
     assert.doesNotMatch(JSON.stringify(day),/要塞|草坡|14:56/);
   }
+});
+
+import { budgetForRoute } from '../src/data/budget.js';
+import { decisions, emergencyActions } from '../src/data/delays.js';
+
+test('changing lake routes changes the boat ticket exactly once and keeps emergency instructions', () => {
+  for(const cruise of [true,false]) {
+    const {categories,total}=budgetForRoute(cruise);
+    const items=categories.flatMap(c=>c.items);
+    assert.equal(total*2,cruise ? 226651 : 225825);
+    assert.equal(items.filter(x=>x.id==='wolfgangsee').length,Number(cruise));
+    assert.equal(items.reduce((s,x)=>s+x.single,0),total);
+  }
+  for(let i=0;i<25;i++) assert.ok(decisions[i] && emergencyActions[i]);
+  assert.match(emergencyActions[17],/19:11/);
+  assert.match(emergencyActions[24],/15:34/);
 });

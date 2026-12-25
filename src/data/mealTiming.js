@@ -32,10 +32,10 @@ const meals = [
   ['12:55 packed','17:45 stalls'],
   ['14:29 packed','19:20 room'],
   ['12:15 packed','19:30 room'],
-  ['11:10 packed','18:00 packed'],
+  ['11:10 packed','17:30 packed'],
   ['12:20 takeaway','18:30 table'],
   ['11:30 packed','17:55 packed'],
-  [], [], ['11:45 packed','17:30 packed'], ['11:45 walkIn','18:45 table'], ['11:10 packed','17:30 packed'],
+  [], [], ['11:45 packed','17:30 packed'], ['11:45 walkIn','18:45 table'], ['11:10 packed','18:00 packed'],
 ];
 
 export function withMealTiming(plan, slots) {
