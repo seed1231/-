@@ -1,4 +1,4 @@
-import { restaurantPlans, allowance } from './restaurantPlans.js';
+import { restaurantPlans, allowance, menuDishes } from './restaurantPlans.js';
 import { guideLevels } from './guideMeals.js';
 import { EXTRA_MEALS } from './extraMeals.js';
 
@@ -111,12 +111,7 @@ export const MICHELIN_RESTAURANTS = [
     "transitTip": "Dísz tér 搭 16 號公車至 Deák Ferenc tér，步行約 10 分。",
     "date": "5/1",
     "dayNumber": 6,
-    "dishes": [
-      { "name": "烤鱈魚佐甜椒味噌醬", "note": "參考價 5,200 HUF" },
-      { "name": "牛排佐香草醬", "note": "參考價 5,800 HUF" },
-      { "name": "巧克力蛋糕", "note": "另點約 2,900 HUF" }
-    ],
-    "tip": "季節菜單，另加 15% 服務費。勞動節待確認，客滿先查 Marumba。",
+    "tip": "季節菜單，預算已含 15% 服務費。勞動節待確認，客滿先查 Marumba。",
     "mapQuery": "Cabrio Vitkovics Mihály utca 3-5 Budapest"
   },
   {
@@ -333,20 +328,6 @@ export const MICHELIN_RESTAURANTS = [
     "transitTip": "火藥塔步行約 7 分，僅市區版訂位。",
     "date": "5/7",
     "dayNumber": 12,
-    "dishes": [
-      {
-        "name": "Braised Veal Cheeks（紅酒慢燉小牛頰配馬鈴薯泥）",
-        "note": "全店必吃王牌主餐，入口即化｜約 545 CZK"
-      },
-      {
-        "name": "Kulajda（南波希米亞蒔蘿菌菇水波蛋濃湯）",
-        "note": "捷克傳統名湯天花板｜約 185 CZK"
-      },
-      {
-        "name": "Beef Wellington / Imperial Cake（威靈頓牛排／帝國蛋糕）",
-        "note": "想慶祝可直接升級招牌威靈頓牛排｜約 699 CZK"
-      }
-    ],
     "tip": "每天 07–23。市區版 17:30 待確認，卡羅維瓦利版取消或改晚。餐後搭 B 轉 C 回房。",
     "mapQuery": "Cafe Imperial Na Porici 15 Prague"
   },
@@ -364,20 +345,6 @@ export const MICHELIN_RESTAURANTS = [
     "transitTip": "Nádražní 300/100，候位達 20 分改去 Anděl 商場。",
     "date": "5/7",
     "dayNumber": 12,
-    "dishes": [
-      {
-        "name": "Phở Bò（隔夜慢熬牛骨高湯＋現磨鮮米河粉）",
-        "note": "河內製麵機現作滑嫩米河粉配嫩牛肉與醃蒜片｜約 295 CZK"
-      },
-      {
-        "name": "Phở Gà（舒肥嫩雞清甜河粉）",
-        "note": "清爽鮮美、連吃多天歐餐後超解膩｜約 275 CZK"
-      },
-      {
-        "name": "Bánh Quẩy（現炸酥脆越式油條）",
-        "note": "在地老饕必加點，沾牛骨熱湯吃絕配｜約 45 CZK"
-      }
-    ],
     "tip": "Nádražní 300/100，平日 11–21，最後點餐 20:30。11:10 現場候位，從新世界巷直赴 Smíchov。",
     "mapQuery": "PHO 100 Nadrazni 300/100 Prague"
   },
@@ -395,20 +362,6 @@ export const MICHELIN_RESTAURANTS = [
     "transitTip": "Király 39，晚餐後直接回房。",
     "date": "5/2",
     "dayNumber": 7,
-    "dishes": [
-      {
-        "name": "94' Gohan（招牌 XO 醬嫩牛肉炒飯）",
-        "note": "米其林評審點名必吃！香氣爆棚超撫慰台灣胃｜約 4,400 HUF"
-      },
-      {
-        "name": "Phở Bò（西貢秘方清甜牛肉河粉）",
-        "note": "香料濃郁熱湯配滑嫩河粉，連吃多日燉肉後超解膩｜約 3,900 HUF"
-      },
-      {
-        "name": "Crispy Rock Shrimp / 鮮蝦春捲",
-        "note": "雙人分享前菜，清爽酥脆超開胃｜約 3,200 HUF"
-      }
-    ],
     "tip": "指南列 Király 39 週二至日 12–23，週一休。18:30 訂位待確認，餐後直接回房。",
     "mapQuery": "94' Konyha & Bar Kiraly utca 39 Budapest"
   },
@@ -426,27 +379,13 @@ export const MICHELIN_RESTAURANTS = [
     "transitTip": "往 Karlín 搭車約 26 分，19:50 前離開。",
     "date": "5/6",
     "dayNumber": 11,
-    "dishes": [
-      {
-        "name": "Rigatoni al Ragù（慢燉牛腱肉醬手工水管麵）",
-        "note": "每日現擀麵體彈牙掛醬，招牌必點｜約 325 CZK"
-      },
-      {
-        "name": "Casarecce con Guanciale（義式風乾豬頰羊奶起司麵）",
-        "note": "鹹香濃郁、正統羅馬手法｜約 315 CZK"
-      },
-      {
-        "name": "Tiramisugo（主廚招牌手作提拉米蘇）",
-        "note": "口感綿密輕盈，雙人合點一份收尾滿分｜約 155 CZK"
-      }
-    ],
     "tip": "Karlín 店平日 11–15、17–22:30，17:30 待訂。若晚餐後一定要拍橋，19:50 前結帳。",
     "mapQuery": "Sugo Pasta Bar Sokolovska 715/107 Prague"
   }
 ].map(item => {
   const plan = restaurantPlans[item.id];
   if (!plan) return item;
-  return { ...item, award: '2026 · ' + guideLevels[item.id],
+  return { ...item, dishes: menuDishes(plan), award: '2026 · ' + guideLevels[item.id],
     dayHint: item.date + ' ' + plan.time, bookingEase: plan.advice,
     price: '每人約 ' + allowance(plan).label, url: plan.booking ?? plan.info };
 });

@@ -713,11 +713,11 @@ export function FullTourBrochure({
 
                                           {m.dishes && m.dishes.length > 0 && (
                                             <div className="bmeal-dishes-inline">
-                                              <span className="bmeal-dishes-badge">必點</span>
+                                              <span className="bmeal-dishes-badge">推薦</span>
                                               <div className="bmeal-dish-pills">
                                                 {m.dishes.map((dish) => (
                                                   <span key={dish.name} className="bmeal-dish-pill" title={dish.note}>
-                                                    {dish.name}
+                                                    {dish.name}{dish.priced && <> · {dish.note}</>}
                                                   </span>
                                                 ))}
                                               </div>

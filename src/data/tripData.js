@@ -1,4 +1,4 @@
-import { restaurantPlans, allowance } from './restaurantPlans.js';
+import { restaurantPlans, allowance, menuDishes } from './restaurantPlans.js';
 import { withMealTiming } from './mealTiming.js';
 
 export const DAYS = [
@@ -1140,20 +1140,7 @@ export const MEALS = {
     "url": restaurantPlans['P-R3'].booking,
     "when": "5/5 " + restaurantPlans['P-R3'].time + " · 每人 " + allowance(restaurantPlans['P-R3']).label,
     "info": "一般 11:30–23。先訂 12:30，露台視天氣及現場安排，室內也接受才訂。",
-    "dishes": [
-      {
-        "name": "Koprová polévka / 每日主廚熬湯",
-        "note": "傳統捷克蒔蘿奶油濃湯香氣迷人｜約 NT$220"
-      },
-      {
-        "name": "Pečená kachna（波希米亞脆皮油封鴨）",
-        "note": "依百年宮廷古食譜精製、皮脆肉嫩｜約 NT$520"
-      },
-      {
-        "name": "主廚當日鍋物熱菜（掀鍋任選）",
-        "note": "可進開放廚房看鍋中現煮燉肉直接點｜約 NT$450–580"
-      }
-    ],
+    "dishes": menuDishes(restaurantPlans['P-R3']),
     "orderTip": "建議提前 3–4 週，室內也可。"
   },
   "P-R4": {
@@ -1163,20 +1150,7 @@ export const MEALS = {
     "url": restaurantPlans['P-R4'].booking,
     "when": "5/6 " + restaurantPlans['P-R4'].time + " · 每人 " + allowance(restaurantPlans['P-R4']).label,
     "info": "平日午餐 11:30–15，最後入座 14:15。12:30 可，勿把吧台當保證座。",
-    "dishes": [
-      {
-        "name": "Polední menu 主餐（每日主廚當季捷克主菜）",
-        "note": "午間限定｜315–415 CZK"
-      },
-      {
-        "name": "Polévka dne（主廚每日手熬季節濃湯）",
-        "note": "搭午間主餐加購最划算｜約 NT$140"
-      },
-      {
-        "name": "Domácí limonáda（自製季節鮮果氣泡飲）",
-        "note": "天然發酵果香清爽解膩｜約 NT$110"
-      }
-    ],
+    "dishes": menuDishes(restaurantPlans['P-R4']),
     "orderTip": "營業、點餐與付款方式依當天店家公告。"
   }
 };

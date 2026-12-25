@@ -29,7 +29,7 @@ test('all sixteen plan combinations keep meal times and rating breakdowns aligne
 });
 
 test('main trip includes palace, cable car and boat with provisional times', () => {
-  assert.equal(SINGLE_TOTAL * 2, 227573);
+  assert.equal(SINGLE_TOTAL * 2, 227277);
   for (const [index,pattern] of [[2,/美泉宮.*短版/],[17,/十二角峰.*遊船/]]) {
     const day = resolveDay(index);
     assert.match(day.title, pattern);
@@ -45,7 +45,7 @@ test('changing lake routes changes the boat ticket exactly once and keeps emerge
   for(const cruise of [true,false]) {
     const {categories,total}=budgetForRoute(cruise);
     const items=categories.flatMap(c=>c.items);
-    assert.equal(total*2,cruise ? 227573 : 226747);
+    assert.equal(total*2,cruise ? 227277 : 226451);
     assert.equal(items.filter(x=>x.id==='wolfgangsee').length,Number(cruise));
     assert.equal(items.reduce((s,x)=>s+x.single,0),total);
   }
@@ -72,7 +72,7 @@ import { timeMargins } from '../src/data/timeMargins.js';
 test('seven meal budgets, queue limits, booking links and timed meals agree', () => {
   const plans = Object.values(restaurantPlans);
   assert.equal(plans.filter(p => p.booking).length, 6);
-  assert.equal(plans.reduce((sum,p) => sum + allowance(p).twd, 0), 5408);
+  assert.equal(plans.reduce((sum,p) => sum + allowance(p).twd, 0), 5260);
   assert.equal(plans.reduce((sum,p) => sum + allowance(p,p.replacement).twd, 0), 4381);
   for (const [code,p] of Object.entries(restaurantPlans)) {
     const meal = resolveDay(p.plan).schedule.find(s => s.meals.includes(code));
@@ -103,4 +103,25 @@ test('Cabrio route, fallback and six independent priority reminders', () => {
   assert.equal(reservationTasks[2].backupUrl,restaurantPlans['mich-b-cabrio'].site);
   assert.equal(allowance(restaurantPlans['mich-b-cabrio']).twd,750);
   assert.doesNotMatch(JSON.stringify(resolveDay(6)), /Stand25|午餐後過河/i);
+});
+
+import { feeNote, menuDishes } from '../src/data/restaurantPlans.js';
+
+test('seven menus share dish prices, service rules and per-person allowances', () => {
+  const expected = {
+    'mich-b-cabrio': [750, 15], 'mich-b-94konyha': [730, 13],
+    'P-R3': [910], 'P-R4': [770], 'mich-p-sugo': [630],
+    'mich-p-pho100': [560], 'mich-p-imperial': [910],
+  };
+  for (const [code, [budget, service]] of Object.entries(expected)) {
+    const plan = restaurantPlans[code];
+    assert.equal(allowance(plan).twd, budget);
+    assert.equal(plan.service, service);
+    assert.ok(feeNote(plan).includes(service ? service + '%' : '未確認'));
+    assert.equal(new URL(plan.menu).protocol, 'https:');
+    assert.deepEqual((MEALS[code] ?? MICHELIN_BY_ID[code]).dishes, menuDishes(plan));
+    assert.ok(menuDishes(plan).every(d => d.note.includes('NT$')));
+  }
+  assert.match(restaurantPlans['mich-p-sugo'].pairing, /牛腱.*野菇/);
+  assert.match(restaurantPlans['mich-p-pho100'].pairing, /嫩牛肉.*熟牛肉/);
 });

@@ -8,7 +8,7 @@ function diningCosts(...items) {
   return {
     fx: amounts.map(n => n.toLocaleString('en-US')).join(' + ') + (meal.plan < 8 ? ' HUF' : ' CZK'),
     single: allowance(meal, amounts.reduce((sum, n) => sum + n, 0)).twd,
-    note: prices.filter(p => p.name).map(p => p.time + ' ' + p.name + ' 每人約 NT$' + allowance(p).twd.toLocaleString('en-US')).join('、') + '。備案替換原餐費。',
+    note: prices.filter(p => p.name).map(p => p.time + ' ' + p.name + ' 每人約 NT$' + allowance(p).twd.toLocaleString('en-US') + (p.service ? '（含服務費 ' + p.service + '%）' : '（含小費預留）')).join('、') + '。備案替換原餐費。',
   };
 }
 
@@ -193,7 +193,7 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: "5/7 布拉格",
-        name: "午 PHO 100 ＋ 飲料 ＋ 晚 Café Imperial",
+        name: "午 PHO 100 ＋ 市民會館周邊飲料 ＋ 晚 Café Imperial",
         ...diningCosts('mich-p-pho100', 145, 'mich-p-imperial'),
       },
       {

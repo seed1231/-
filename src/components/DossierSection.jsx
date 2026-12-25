@@ -417,7 +417,7 @@ export function DossierSection({
                     <DiningPlan code={meal.code} />
                     {meal.dishes && meal.dishes.length > 0 && (
                       <div className="meal-dishes-box">
-                        <span className="meal-dishes-title">必點推薦餐點</span>
+                        <span className="meal-dishes-title">推薦餐點與參考價</span>
                         <ul className="meal-dishes-list">
                           {meal.dishes.map((dish) => (
                             <li key={dish.name}>
@@ -565,7 +565,7 @@ export function DossierSection({
                   </div>
 
                   <div className="meal-dishes-box">
-                    <span className="meal-dishes-title">必點推薦餐點</span>
+                    <span className="meal-dishes-title">推薦餐點與參考價</span>
                     <ul className="meal-dishes-list">
                       {item.dishes.map((dish) => (
                         <li key={dish.name}>
