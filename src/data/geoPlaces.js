@@ -587,7 +587,7 @@ export const GEO_PLACES = {
   },
   "mich-stand25": {
     "id": "mich-stand25",
-    "name": "Stand25 Bisztró（二星團隊必比登）",
+    "name": "Stand25 Bisztró（米其林入選）",
     "en": "Stand25 Bisztro Budapest",
     "city": "布達佩斯",
     "category": "meal",
@@ -1163,7 +1163,7 @@ export const GEO_PLACES = {
   },
   "cafe-imperial": {
     "id": "cafe-imperial",
-    "name": "帝國咖啡廳 (Café Imperial・米其林推薦)",
+    "name": "帝國咖啡廳 (Café Imperial・米其林入選)",
     "en": "Café Imperial Prague",
     "city": "布拉格",
     "category": "meal",
@@ -1247,7 +1247,7 @@ export const GEO_PLACES = {
   },
   "meal-p3": {
     "id": "meal-p3",
-    "name": "Kuchyň",
+    "name": "Kuchyň（米其林入選）",
     "en": "Kuchyň Prague Castle",
     "city": "布拉格",
     "category": "meal",
@@ -1259,7 +1259,7 @@ export const GEO_PLACES = {
   },
   "meal-p4": {
     "id": "meal-p4",
-    "name": "Alma Prague",
+    "name": "Alma Prague（必比登）",
     "en": "Alma Prague Restaurant",
     "city": "布拉格",
     "category": "meal",
@@ -1283,7 +1283,7 @@ export const GEO_PLACES = {
   },
   "mich-pho100": {
     "id": "mich-pho100",
-    "name": "PHO 100",
+    "name": "PHO 100（必比登）",
     "en": "PHO 100 Prague",
     "city": "布拉格",
     "category": "meal",
@@ -1295,7 +1295,7 @@ export const GEO_PLACES = {
   },
   "mich-94konyha": {
     "id": "mich-94konyha",
-    "name": "94' Konyha & Bar",
+    "name": "94' Konyha & Bar（必比登）",
     "en": "94' Konyha & Bar Budapest",
     "city": "布達佩斯",
     "category": "meal",

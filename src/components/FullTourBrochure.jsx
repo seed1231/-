@@ -1,3 +1,4 @@
+import { GuideLabels, GuideSummary } from './GuideLabels';
 import { budgetForRoute } from '../data/budget';
 import { TripRating } from './TripRating';
 import { TimeMargins } from './TimeMargins';
@@ -362,6 +363,7 @@ export function FullTourBrochure({
       <section className="brochure-days-wrap" aria-label="完整 22 天每日行程">
         <div className="shell">
           <TripRating getCurrentDay={getCurrentDay} />
+          <GuideSummary getCurrentDay={getCurrentDay} />
           <div className="brochure-photo-legend" aria-label="拍攝與 Vlog 標註圖例">
             <span className="bpl-title">
               <Camera size={14} weight="bold" aria-hidden="true" />
@@ -579,7 +581,7 @@ export function FullTourBrochure({
                                           {slotTag.label}
                                         </span>
                                       )}
-                                      <span>{slot.title}</span>
+                                      <span>{slot.title}</span> <GuideLabels codes={slot.meals} />
                                     </strong>
                                     <div className="bslot-meta-actions">
                                       {slot.cost && (

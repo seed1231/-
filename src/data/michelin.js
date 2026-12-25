@@ -1,3 +1,4 @@
+import { guideLevels } from './guideMeals.js';
 import { EXTRA_MEALS } from './extraMeals.js';
 
 export const MICHELIN_CITIES = ['全部', '維也納', '布達佩斯', '薩爾茲堡', '布拉格'];
@@ -118,7 +119,7 @@ export const MICHELIN_RESTAURANTS = [
     "dishes": [
       {
         "name": "Gulyásleves（主廚版匈牙利燉牛肉湯）",
-        "note": "二星團隊黃金比例，湯頭濃郁深邃｜約 4,900 HUF"
+        "note": "湯頭濃郁深邃｜約 4,900 HUF"
       },
       {
         "name": "Brassói（嫩煎豬菲力配脆薯）",
@@ -469,7 +470,7 @@ export const MICHELIN_RESTAURANTS = [
     "url": "https://www.sugopastabar.cz/",
     "mapQuery": "Sugo Pasta Bar Sokolovska 715/107 Prague"
   }
-];
+].map(item => guideLevels[item.id] ? { ...item, award: '2026 · ' + guideLevels[item.id] } : item);
 
 export const MICHELIN_BY_ID = Object.fromEntries(
   MICHELIN_RESTAURANTS.map((item) => [item.id, item])

@@ -1,3 +1,4 @@
+import { guideLevels } from '../data/guideMeals';
 import { useModalDialog } from '../hooks/useModalDialog';
 import { searchTrip } from '../utils/search';
 import { useLayoutEffect, useEffect, useMemo, useRef, useState } from 'react';
@@ -52,7 +53,7 @@ export function CommandSearch({
     DAYS.forEach((_, idx) => {
       const d = getCurrentDay(idx);
       const slots = d.schedule;
-      const slotText = slots.map((s) => `${s.title} ${s.detail} ${s.cost || ''}`).join(' ');
+      const slotText = slots.map((s) => `${s.title} ${s.meals.map(code=>guideLevels[code]).filter(Boolean).join(' ')} ${s.detail} ${s.cost || ''}`).join(' ');
       items.push({
         id: `day-${idx}`,
         type: 'day',

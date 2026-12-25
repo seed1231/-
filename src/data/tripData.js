@@ -1133,7 +1133,7 @@ export const MEALS = {
     "orderTip": "營業、點餐與付款方式依當天店家公告。"
   },
   "P-R3": {
-    "name": "Kuchyň（4.6★ 城堡露台景觀名店・米其林推薦）",
+    "name": "Kuchyň（城堡露台景觀餐廳）",
     "dishPhoto": "./images/food/kuchyn_prague.jpg",
     "venuePhoto": "./images/days/day16_prague_castle.jpg",
     "url": "https://kuchyn.ambi.cz/",
@@ -1156,7 +1156,7 @@ export const MEALS = {
     "orderTip": "強烈建議提前 1–2 週於官網預訂「戶外景觀露台（Terrace）」席次，逛完城堡無縫享受最美午餐！"
   },
   "P-R4": {
-    "name": "Alma Prague（米其林必比登平價午間菜單）",
+    "name": "Alma Prague（午間菜單）",
     "dishPhoto": "./images/food/alma_bib.jpg",
     "venuePhoto": "./images/venues/alma_prague.jpg",
     "url": "https://www.almaprague.cz/kontakt",
@@ -1165,7 +1165,7 @@ export const MEALS = {
     "dishes": [
       {
         "name": "Polední menu 主餐（每日主廚當季捷克主菜）",
-        "note": "必比登午間限定、高質感平價｜315–415 CZK"
+        "note": "午間限定｜315–415 CZK"
       },
       {
         "name": "Polévka dne（主廚每日手熬季節濃湯）",

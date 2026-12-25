@@ -1,3 +1,4 @@
+import { GuideLabels } from './GuideLabels';
 import { useCompactLayout } from '../hooks/useCompactLayout';
 import { EXTRA_MEALS, OTHER_VENUES } from '../data/extraMeals';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -410,6 +411,7 @@ export function DossierSection({
                       <span className="meal-when">{meal.when}</span>
                     </div>
                     <h3>{meal.name}</h3>
+                    <GuideLabels codes={[meal.code]} />
                     <p>{meal.info}</p>
                     {meal.dishes && meal.dishes.length > 0 && (
                       <div className="meal-dishes-box">

@@ -53,3 +53,14 @@ test('changing lake routes changes the boat ticket exactly once and keeps emerge
   assert.match(emergencyActions[17],/19:11/);
   assert.match(emergencyActions[24],/15:34/);
 });
+
+test('2026 guide days count the active meals once, excluding excursions and backups', async () => {
+  const { guideMeals } = await import('../src/data/guideMeals.js');
+  const rows = guideMeals(resolveDay);
+  assert.deepEqual(rows.map(r=>[r.day,r.time,r.level]), [
+    [7,'12:00','米其林入選'], [8,'18:30','必比登'], [11,'13:00','米其林入選'],
+    [12,'12:30','必比登'], [12,'18:00','必比登'], [13,'11:30','必比登'], [13,'17:30','米其林入選'],
+  ]);
+  assert.equal(new Set(rows.map(r=>r.day)).size,5);
+  assert.equal(guideMeals(i=>resolveDay(i,{karlovyVary:true})).length,5);
+});
