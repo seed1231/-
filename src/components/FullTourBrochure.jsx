@@ -801,7 +801,7 @@ export function FullTourBrochure({
               <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
               <h3>防假日人潮＆離境退稅提醒</h3>
               <p>
-                5/15 05:35 退房、05:55 離店，目標 07:05 到機場站、最晚 07:50 進航廈。託運品 DEV 選辦，08:50 候位，09:30 人工交運，主線略過手提品退稅，直接安檢。
+                5/15 05:00 退房、05:20 離店，目標 07:05 到機場站、最晚 07:50 進航廈。託運品 DEV 選辦，08:50 候位，09:30 人工交運，主線略過手提品退稅，直接安檢。
               </p>
             </div>
             <div className="brochure-note-card">

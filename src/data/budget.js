@@ -87,7 +87,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '維也納 V2｜B&B Hotel Wien-Hbf（2 晚回程・已訂 ✅）',
         fx: 'Booking 實付 €202.97（約 NT$7,104｜均 NT$3,552／晚・免費取消）',
         single: 3552,
-        note: "5/15 05:35 退房、05:55 離店，拖箱到站留 20 分。",
+        note: "5/15 05:00 退房、05:20 離店，拖箱到站留 20 分。",
       },
     ],
   },
@@ -129,7 +129,7 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: "5/1 布達佩斯",
-        name: "午 Cabrio ＋ 佩斯自備晚餐",
+        name: "午 Cabrio（14:30 限桌）＋ 16:45 備餐含點心",
         ...diningCosts('mich-b-cabrio', 4000),
       },
       {
@@ -139,7 +139,7 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/9 薩爾茲堡',
-        name: '火車簡餐 ＋ 晚 Augustiner 修道院啤酒大廳單攤主餐',
+        name: '5/7 預購車上餐 ＋ 晚 Augustiner 修道院啤酒大廳單攤主餐',
         fx: '約 €6.14 + €13',
         single: 670,
         note: '選單攤主餐，晚到改車站三明治',
@@ -157,11 +157,11 @@ const RAW_BUDGET_CATEGORIES = [
         name: '午 山頂自備餐 ＋ 晚 直返回房或 Strobl 備餐',
         fx: '兩餐及臨時採買上限 €27.5',
         single: 960,
-        note: "前晚備餐，天候不佳改在湖畔吃。保留原餐費作備用",
+        note: "點心和備餐共用額度，改搭 17:32 先補點心，回房吃完",
       },
       {
         tag: '5/8 庫倫洛夫',
-        name: "午 簡餐 ＋ 晚 Restaurace Depo",
+        name: "午 5/7 預購簡餐 ＋ 晚 Restaurace Depo",
         fx: '465 + 65 + 330 CZK',
         single: 1200,
         note: "Šatlava 只作晚餐備選，不同時預訂",
@@ -184,12 +184,12 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/6 布拉格',
-        name: '午 Alma Prague 午間菜單 ＋ 晚 Sugo Pasta Bar 手工麵',
+        name: '午 Alma Prague 午間菜單 ＋ 晚 Sugo Pasta Bar 乾拌麵',
         ...diningCosts('P-R4', 'mich-p-sugo'),
       },
       {
         tag: "5/7 布拉格",
-        name: "午 PHO 100 ＋ 市民會館周邊飲料 ＋ 晚 Café Imperial",
+        name: "午 PHO 100 清湯河粉 ＋ 市民會館周邊飲料 ＋ 晚 Café Imperial",
         ...diningCosts('mich-p-pho100', 145, 'mich-p-imperial'),
       },
       {
@@ -224,14 +224,14 @@ const RAW_BUDGET_CATEGORIES = [
     shortLabel: '交通遊船',
     label: '全程 100% 大眾運輸＆遊船',
     color: '#1d4d6b',
-    note: '歐洲主線車船預留額。台灣住家至機場往返、替代班次另計。',
+    note: '歐洲主線車船預留額。備班擇一，不重複計價。不可改票時的重購費未計。台灣住家至機場往返、替代班次另計。',
     items: [
       {
         tag: '4/26・5/15',
         name: '維也納機場 ↔ Wien Hbf 直達車預算（班次待確認）',
         fx: '€4.5 × 2（避開 2027 S7 施工）',
         single: 320,
-        note: "車程約 15 分，實際班次待確認，市區票另計",
+        note: "估車程 15 分，兩班待確認。只算實搭一班，VAB1 若改搭另核差價",
       },
       {
         tag: '4/26 寄物',
@@ -308,14 +308,14 @@ const RAW_BUDGET_CATEGORIES = [
         name: "840 跨境段與國王湖往返船票預算",
         fx: "暫留原預算，票價待查",
         single: 1315,
-        note: "840 直達國王湖，德國段與中停鹽礦先向司機確認",
+        note: "12:56 或 13:56 擇一，840 德國段與中停鹽礦先向司機確認",
       },
       {
         tag: '哈修塔特日',
         name: '薩爾茲堡 ↔ 哈修塔特（善用免費全邦卡搭 150 公車補差額＋站渡）',
         fx: '約 €22（邦內段 €0！比全段火車省 €10）',
         single: 770,
-        note: "住宿卡搭 150 至 Bad Ischl，火車與渡船另計",
+        note: "優先 11:00 或備班 12:00 擇一，含火車和來回渡船，150 用住宿卡",
       },
       {
         tag: '聖吉爾根日',
@@ -343,7 +343,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: "瓦豪河谷去回火車與 DDSG 至 Krems/Stein",
         fx: "火車預留 €35 ＋ 遊船預留 €40",
         single: 2625,
-        note: "13:50–15:30 直航，步行至火車站。實際分段票價與火車班次待確認。",
+        note: "St. Pölten 轉車留 60 分。13:50–15:30 直航，走至火車站。實際分段票價與火車班次待確認。",
       },    ],
   },
   {

@@ -257,7 +257,7 @@ export const LANDMARKS = {
     country: '德國',
     en: 'Königssee',
     coords: '47.5892° N, 12.9890° E',
-    note: "5/10 07:10 搭 840 直達國王湖，10:35 排回船，實際船班待確認。13:56 轉車往鹽礦。",
+    note: "5/10 07:10 搭 840 直達國王湖，10:35 排回船，實際船班待確認。12:56 優先搭車往鹽礦，13:56 保底。",
   },
   哈修塔特: {
     photoIndex: 0,
@@ -265,7 +265,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Hallstatt',
     coords: '47.56° N, 13.65° E',
-    note: "經 Bad Ischl 進村，湖岸散步，14:15 從 Markt 搭回船。",
+    note: "經 Bad Ischl 搭火車，優先 11:00 渡船進村，湖岸散步，14:15 從 Markt 搭回船。",
   },
   瓦豪河谷: {
     photoIndex: 7,
@@ -377,7 +377,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Vienna Farewell',
     coords: '48.1984° N, 16.3718° E',
-    note: "5/15 05:35 退房、05:55 離店，機場車次待確認。最晚 07:50 抵達，核對航廈與 DEV。",
+    note: "5/15 05:00 退房、05:20 離店，機場車次待確認。最晚 07:50 抵達，核對航廈與 DEV。",
   },
   雲海返抵台灣: {
     photoIndex: 22,

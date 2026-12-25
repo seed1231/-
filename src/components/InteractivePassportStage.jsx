@@ -89,7 +89,7 @@ const STOPS = [
     lng: 12.989,
     dates: '5/10 · 跨境一日遊',
     dayIndex: 15,
-    leg: "遊船待確認，13:56 搭車往鹽礦",
+    leg: "船班待確認，12:56 或 13:56 往鹽礦",
     highlight: '紅蔥頭教堂・回音壁・德奧阿爾卑斯峽灣',
     photo: './images/koenigssee.jpg',
   },

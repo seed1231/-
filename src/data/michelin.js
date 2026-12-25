@@ -341,11 +341,11 @@ export const MICHELIN_RESTAURANTS = [
     "subtitle": "Sugo Pasta Bar",
     "award": "精選餐廳",
     "rating": "4.7★",
-    "hoursNote": "Karlín 店平日 11–15、17–22:30，17:30 待訂。若晚餐後一定要拍橋，19:50 前結帳。",
+    "hoursNote": "Karlín 店平日 11–15、17–22:30，17:45 待訂。若晚餐後一定要拍橋，19:50 前結帳。",
     "transitTip": "往 Karlín 搭車約 26 分，19:50 前離開。",
     "date": "5/6",
     "dayNumber": 11,
-    "tip": "Karlín 店平日 11–15、17–22:30，17:30 待訂。若晚餐後一定要拍橋，19:50 前結帳。",
+    "tip": "Karlín 店平日 11–15、17–22:30，17:45 待訂。若晚餐後一定要拍橋，19:50 前結帳。",
     "mapQuery": "Sugo Pasta Bar Sokolovska 715/107 Prague"
   }
 ].map(item => {

@@ -23,12 +23,12 @@ export function TransportPlanner({
     const end = parseClock(times.koenigsseeStop);
     const span = start === null || end === null ? null : end - start;
     const isWarning = start >= 570 || end > 821 || (span !== null && span <= 0);
-    const resultText = span === null ? '請填抵達碼頭及回站時間。10:35 排回船，13:56 搭 840。'
+    const resultText = span === null ? '請填抵達碼頭及回站時間。09:00 首班優先，12:56 或 13:56 搭 840。'
       : span <= 0 ? '請檢查時間順序。'
       : end > 821 ? '距 13:56 不足 15 分或已發車，別跑。錯過就聯絡鹽礦改場。'
       : start >= 570 ? '09:30 還沒上船就留湖岸，13:56 搭 840。'
       : end > 780 ? '先搭 13:56 的 840，到鹽礦再吃自備餐，15:45 報到。'
-      : '10:35 排回船，實際船班待確認。13:00 前回站可吃自備餐 20 分，13:56 搭 840。';
+      : '12:41 前吃完且就位可搭 12:56，否則選 13:56。實際船班待確認。';
 
     return (
       <details className="planner-box">
@@ -71,12 +71,12 @@ export function TransportPlanner({
     const arrive = parseClock(times.ferryArrive);
     const train = parseClock(times.hallstattTrain);
     const diff = arrive === null || train === null ? null : train - arrive;
-    const isWarning = diff !== null && diff < 35;
+    const isWarning = diff !== null && diff < 59;
     const resultText =
       diff === null
         ? '渡船與回程火車尚待確認。'
-        : diff < 35
-          ? '若船晚 20 分，可能不足 15 分下船與找月台。查較早渡船或較晚火車。'
+        : diff < 59
+          ? '船和轉乘各晚 20 分，下船找月台 9 分，剩不到 10 分。查較早渡船或較晚火車。'
           : `兩段間預留 ${diff} 分鐘。請再核對當天班次。`;
 
     return (
@@ -125,16 +125,16 @@ export function TransportPlanner({
     const leave = parseClock(times.airportLeave);
     const arrive = parseClock(times.airportArrive);
     const isWarning =
-      arrive !== null && ((leave !== null && (470 - leave < 115 || arrive - leave < 65)) || arrive > 470);
+      arrive !== null && ((leave !== null && (470 - leave < 145 || arrive - leave < 65)) || arrive > 470);
     const resultText =
       arrive === null
-        ? '05:35 退房、05:55 離店，目標 07:05 到機場，班次待確認。'
+        ? '05:00 退房、05:20 離店，目標 07:05 到機場，班次待確認。'
         : leave !== null && leave >= arrive
           ? '請確認出發時間早於抵達時間。'
           : arrive > 470
             ? '超過 07:50，查更早直達車或 VAB1，巴士另留車程。'
-            : leave !== null && (470 - leave < 115 || arrive - leave < 65)
-              ? '拖箱至航廈含等車估 80 分，另留 20 分延誤與 15 分緩衝。請查更早班次。'
+            : leave !== null && (470 - leave < 145 || arrive - leave < 65)
+              ? '含拖箱、等車及錯過一班估 110 分，另留 20 分延誤與 15 分緩衝。請查更早班次。'
               : '符合最晚 07:50 到航廈的目標，請確認已計入下車後步行時間。';
 
     return (

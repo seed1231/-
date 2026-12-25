@@ -10,7 +10,7 @@ export const restaurantPlans = {
       ['松露蜂蜜烤布里起司', 4100], ['鴨肝慕斯', 3900], ['巧克力蛋糕', 2900],
     ],
     origin: 'Cabrio Vitkovics Mihály utca 3-5 Budapest', booking: 'https://book.dinnerbooking.com/hu/en-US/book/index/3944/2',
-    advice: '提前兩個月開放，推算 3/1 起查位，確切時間與勞動節營業待確認。限桌兩小時。',
+    advice: '提前兩個月開放，推算 3/1 起查位，確切時間與勞動節營業待確認。12:30 起限桌兩小時。先問可否至 15:10，未同意就按 14:30 離席。13:20 主餐未上先問打包、結帳。',
     backup: 'Marumba', address: 'Holló utca 1 Budapest', replacement: 7600, site: 'https://marumba.hu/en/contact/',
     onward: '必比登蔬食，步行估 12–15 分。先確認假日有位再走，不重複訂位。最晚 13:00 仍沒入座就吃自備午餐，保留晚餐。餐後走回 Deák。',
   },
@@ -58,9 +58,9 @@ export const restaurantPlans = {
     onward: '同址詢問外帶三明治，取餐後留 20 分吃。略過博物館，直往老城廣場看天文鐘。',
   },
   'mich-p-sugo': {
-    plan: 11, name: 'Sugo Pasta Bar', time: '17:30', kind: 'table', cost: 450, wait: 20,
+    plan: 11, name: 'Sugo Pasta Bar', time: '17:45', kind: 'table', cost: 450, wait: 20,
     menu: 'https://www.sugopastabar.cz/',
-    pairing: '兩人各點一份，慢燉牛腱肉醬粗管麵搭野菇迷迭香寬麵。',
+    pairing: '乾拌麵各一份，慢燉牛腱肉醬粗管麵搭野菇迷迭香寬麵。',
     scope: 'Karlín 店手工麵單點。',
     choices: [
       ['Rigatoni 慢燉牛腱肉醬粗管麵', 345], ['Tagliatelle 野菇迷迭香寬麵', 295],
@@ -74,7 +74,7 @@ export const restaurantPlans = {
   'mich-p-pho100': {
     plan: 12, name: 'PHO 100', time: '11:10', kind: 'casual', cost: 400, wait: 20,
     menu: 'https://www.pho100.cz/menu',
-    pairing: '嫩牛肉河粉和熟牛肉河粉各一碗，喜歡全熟選 PHO BO CHIN。',
+    pairing: '清湯河粉各一碗，嫩牛肉或熟牛肉，喜歡全熟選 PHO BO CHIN。',
     scope: '每碗單價，現場候位。',
     choices: [
       ['PHO BO TAI 嫩牛肉河粉', 295], ['PHO BO CHIN 熟牛肉河粉', 275],
