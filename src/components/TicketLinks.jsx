@@ -5,7 +5,7 @@ export function TicketLinks({ day }) {
   if (!links) return null;
   return (
     <div className="trip-tickets">
-      <strong>{day.day} 官方票務與查詢</strong>
+      <strong>{day.day} 票務、訂位與查詢</strong>
       <div>
         {links.map(([kind, title, url]) => (
           <a href={url} target="_blank" rel="noopener noreferrer" key={url}>

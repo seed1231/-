@@ -1,3 +1,4 @@
+import { DiningPlan } from './DiningPlan';
 import { guideLevels } from '../data/guideMeals';
 import { GuideLabels } from './GuideLabels';
 import { useCompactLayout } from '../hooks/useCompactLayout';
@@ -418,6 +419,7 @@ export function ItinerarySection({
                         <span className="hourly-cost-pill">{item.cost}</span>
                       )}
                       <p>{item.detail}</p>
+                      <DiningPlan code={item.meals[0]} />
 
                       {photoGuide && (
                         <details open={!compact} className="photo-fold">

@@ -1,3 +1,4 @@
+import { restaurantPlans, allowance } from './restaurantPlans.js';
 import { withMealTiming } from './mealTiming.js';
 
 export const DAYS = [
@@ -300,7 +301,7 @@ export const DAYS = [
     "summary": [
       "07:50",
       "城堡 → 黃金巷 → 南花園 → 小城廣場",
-      "午餐後視開放狀況短走，16:30 下坡回房。",
+      "12:30 Kuchyň 午餐後視開放狀況短走，16:30 下坡回房。",
       "花園開放待確認"
     ],
     "source": null,
@@ -317,7 +318,7 @@ export const DAYS = [
     "stay": "P1",
     "blocks": [
       {
-        "text": "16:20 先查票。若 5/3 16:40 啟用，今天 16:40 到期。搭車前先讓接續票生效。",
+        "text": "15:40 先查票。若 5/3 16:40 啟用，今天 16:40 到期。搭車前先讓接續票生效。",
         "sources": [
           {
             "name": "PID 手機票",
@@ -329,7 +330,7 @@ export const DAYS = [
     "summary": [
       "09:30",
       "高堡 → 老城 → Karlín → 十字軍廣場",
-      "16:20 檢查交通票，晚餐 19:50 前結帳。",
+      "15:40 檢查交通票，16:10 出發，17:30 晚餐，19:50 前結帳。",
       "規劃時間"
     ],
     "source": null,
@@ -354,7 +355,7 @@ export const DAYS = [
     "summary": [
       "08:00",
       "新世界巷 → Smíchov → 火藥塔 → 市民會館",
-      "10:10 動身去午餐。市民會館休息，17:30 帝國咖啡廳待訂。",
+      "09:55 動身去午餐。市民會館休息，17:30 帝國咖啡廳待訂。",
       "咖啡廳訂位待確認"
     ],
     "source": null,
@@ -1136,9 +1137,9 @@ export const MEALS = {
     "name": "Kuchyň（城堡露台景觀餐廳）",
     "dishPhoto": "./images/food/kuchyn_prague.jpg",
     "venuePhoto": "./images/days/day16_prague_castle.jpg",
-    "url": "https://kuchyn.ambi.cz/",
-    "when": "5/5 13:00 · 約 NT$550–800",
-    "info": "一般 11:30–23。先訂 13:00，露台視天氣及現場安排，室內也接受才訂。",
+    "url": restaurantPlans['P-R3'].booking,
+    "when": "5/5 " + restaurantPlans['P-R3'].time + " · 每人 " + allowance(restaurantPlans['P-R3']).label,
+    "info": "一般 11:30–23。先訂 12:30，露台視天氣及現場安排，室內也接受才訂。",
     "dishes": [
       {
         "name": "Koprová polévka / 每日主廚熬湯",
@@ -1153,14 +1154,14 @@ export const MEALS = {
         "note": "可進開放廚房看鍋中現煮燉肉直接點｜約 NT$450–580"
       }
     ],
-    "orderTip": "強烈建議提前 1–2 週於官網預訂「戶外景觀露台（Terrace）」席次，逛完城堡無縫享受最美午餐！"
+    "orderTip": "建議提前 3–4 週，室內也可。"
   },
   "P-R4": {
     "name": "Alma Prague（午間菜單）",
     "dishPhoto": "./images/food/alma_bib.jpg",
     "venuePhoto": "./images/venues/alma_prague.jpg",
-    "url": "https://www.almaprague.cz/kontakt",
-    "when": "5/6 12:30 · 約 NT$450–630",
+    "url": restaurantPlans['P-R4'].booking,
+    "when": "5/6 " + restaurantPlans['P-R4'].time + " · 每人 " + allowance(restaurantPlans['P-R4']).label,
     "info": "平日午餐 11:30–15，最後入座 14:15。12:30 可，勿把吧台當保證座。",
     "dishes": [
       {
@@ -1592,11 +1593,17 @@ export const HOURLY = {
     {
       "time": "10:15",
       "title": "布達城堡",
-      "detail": "步行約 13 分，王宮重建，勿穿越工區，11:20 前往午餐。",
+      "detail": "步行約 13 分，王宮重建，勿穿越工區，11:00 前往午餐。",
       "meals": []
     },
     {
-      "time": "12:00",
+      "time": "11:00",
+      "title": "離開城堡赴 Stand25",
+      "detail": "步行 21 分，另留 4 分找入口。",
+      "meals": []
+    },
+    {
+      "time": restaurantPlans['mich-b-stand25'].time,
       "title": "Stand25",
       "detail": "內用 60 分，候餐與結帳另計。從城堡走 21 分。假日營業待確認，未取得回覆先備簡餐。",
       "meals": [
@@ -1604,7 +1611,7 @@ export const HOURLY = {
       ]
     },
     {
-      "time": "15:45",
+      "time": "15:55",
       "title": "抵達佩斯 Deák 廣場",
       "detail": "搭車含找路抓 40 分。到站先確認碼頭編號。",
       "meals": []
@@ -1692,12 +1699,18 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "18:30",
+      "time": restaurantPlans['mich-b-94konyha'].time,
       "title": "94’ Konyha & Bar",
       "detail": "Király 39，晚餐後直接回房。",
       "meals": [
         "mich-b-94konyha"
       ]
+    },
+    {
+      "time": "21:05",
+      "title": "最晚離席回住宿",
+      "detail": "吃完直接步行回房，不必等到此時。",
+      "meals": []
     }
   ],
   "2027-05-03": [
@@ -1832,11 +1845,17 @@ export const HOURLY = {
     {
       "time": "11:30",
       "title": "黃金巷",
-      "detail": "往午餐走 9 分。",
+      "detail": "11:40 離開，往城堡西側午餐步行約 9 分，另留 5 分找店。",
       "meals": []
     },
     {
-      "time": "13:00",
+      "time": "11:40",
+      "title": "往城堡西側赴 Kuchyň",
+      "detail": "步行約 9 分，另留 5 分找店。",
+      "meals": []
+    },
+    {
+      "time": restaurantPlans['P-R3'].time,
       "title": "Kuchyň",
       "detail": "預約室內可接受的位置。晚到略過南花園。",
       "meals": [
@@ -1882,7 +1901,7 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "12:30",
+      "time": restaurantPlans['P-R4'].time,
       "title": "Alma",
       "detail": "預訂午餐。14:25 未離席就略過博物館，直接搭車往老城廣場，保留 16:00 天文鐘報時。",
       "meals": [
@@ -1898,23 +1917,23 @@ export const HOURLY = {
     {
       "time": "15:30",
       "title": "老城廣場",
-      "detail": "等 16:00 天文鐘報時，再走 6 分到 Josefov。",
+      "detail": "等 16:00 天文鐘報時，再走約 6 分至 Josefov，人多就直接赴晚餐。",
       "meals": []
     },
     {
-      "time": "16:20",
+      "time": "15:40",
       "title": "檢查 PID 票效期",
       "detail": "先查 PID 效期。若 5/3 16:40 啟用，今天 16:40 到期。提前買好接續票，手機票至少提前 60 秒啟用，顯示有效才進站。",
       "meals": []
     },
     {
-      "time": "16:35",
+      "time": "16:10",
       "title": "離開 Josefov 赴 Karlín",
-      "detail": "先啟用接續票並確認生效再搭車，車程約 26 分。18:00 晚餐。",
+      "detail": "先啟用接續票並確認生效再搭車，車程約 26 分。17:30 晚餐。",
       "meals": []
     },
     {
-      "time": "18:00",
+      "time": restaurantPlans['mich-p-sugo'].time,
       "title": "Sugo Pasta Bar",
       "detail": "19:50 未結帳就直接回飯店，取消十字軍廣場夜拍。",
       "meals": [
@@ -1942,15 +1961,15 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "10:10",
+      "time": "09:55",
       "title": "直赴 Smíchov 午餐",
       "detail": "往 PHO 100，搭車含等車估 30 分。",
       "meals": []
     },
     {
-      "time": "11:30",
+      "time": restaurantPlans['mich-p-pho100'].time,
       "title": "PHO 100",
-      "detail": "內用 60 分，候餐與結帳另計。Nádražní 300/100，若不想繞路改老城用餐。",
+      "detail": "內用 60 分，候餐與結帳另計。Nádražní 300/100，客滿改到 Anděl 商場。",
       "meals": [
         "mich-p-pho100"
       ]
@@ -1974,15 +1993,15 @@ export const HOURLY = {
       "detail": "往 Café Imperial 約 7 分，先確認入口，沿街休息。"
     },
     {
-      "time": "17:30",
+      "time": restaurantPlans['mich-p-imperial'].time,
       "title": "Café Imperial",
-      "detail": "市區版目標 17:30，待確認。行李先整理好，若只能訂更晚就改附近外帶。",
+      "detail": "市區版目標 17:30，待確認。行李先整理好，若只能訂更晚先查對街備案。",
       "meals": [
         "mich-p-imperial"
       ]
     },
     {
-      "time": "20:05",
+      "time": "20:25",
       "title": "返回飯店整理行李",
       "detail": "餐後直接搭車約 16 分，早離席就早回去。隔天 06:50 搬行李。",
       "meals": []

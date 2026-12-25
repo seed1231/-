@@ -15,7 +15,7 @@ export function guideMeals(getDay) {
   return DAYS.flatMap((_, i) => {
     const day = getDay(i);
     return day.schedule.flatMap(slot => slot.meals.filter(code => guideLevels[code]).map(code => ({
-      day: i + 1, date: day.day, time: slot.time, name: slot.title, level: guideLevels[code],
+      code, day: i + 1, date: day.day, time: slot.time, name: slot.title, level: guideLevels[code],
     })));
   });
 }

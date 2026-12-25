@@ -29,7 +29,7 @@ test('all sixteen plan combinations keep meal times and rating breakdowns aligne
 });
 
 test('main trip includes palace, cable car and boat with provisional times', () => {
-  assert.equal(SINGLE_TOTAL * 2, 226147);
+  assert.equal(SINGLE_TOTAL * 2, 228649);
   for (const [index,pattern] of [[2,/美泉宮.*短版/],[17,/十二角峰.*遊船/]]) {
     const day = resolveDay(index);
     assert.match(day.title, pattern);
@@ -45,7 +45,7 @@ test('changing lake routes changes the boat ticket exactly once and keeps emerge
   for(const cruise of [true,false]) {
     const {categories,total}=budgetForRoute(cruise);
     const items=categories.flatMap(c=>c.items);
-    assert.equal(total*2,cruise ? 226147 : 225321);
+    assert.equal(total*2,cruise ? 228649 : 227823);
     assert.equal(items.filter(x=>x.id==='wolfgangsee').length,Number(cruise));
     assert.equal(items.reduce((s,x)=>s+x.single,0),total);
   }
@@ -58,9 +58,31 @@ test('2026 guide days count the active meals once, excluding excursions and back
   const { guideMeals } = await import('../src/data/guideMeals.js');
   const rows = guideMeals(resolveDay);
   assert.deepEqual(rows.map(r=>[r.day,r.time,r.level]), [
-    [7,'12:00','米其林入選'], [8,'18:30','必比登'], [11,'13:00','米其林入選'],
-    [12,'12:30','必比登'], [12,'18:00','必比登'], [13,'11:30','必比登'], [13,'17:30','米其林入選'],
+    [7,'12:00','米其林入選'], [8,'18:30','必比登'], [11,'12:30','米其林入選'],
+    [12,'12:30','必比登'], [12,'17:30','必比登'], [13,'11:10','必比登'], [13,'17:30','米其林入選'],
   ]);
   assert.equal(new Set(rows.map(r=>r.day)).size,5);
   assert.equal(guideMeals(i=>resolveDay(i,{karlovyVary:true})).length,5);
+});
+
+import { restaurantPlans, allowance } from '../src/data/restaurantPlans.js';
+import { TICKETS } from '../src/data/tickets.js';
+import { timeMargins } from '../src/data/timeMargins.js';
+
+test('seven meal budgets, queue limits, booking links and timed meals agree', () => {
+  const plans = Object.values(restaurantPlans);
+  assert.equal(plans.filter(p => p.booking).length, 6);
+  assert.equal(plans.reduce((sum,p) => sum + allowance(p).twd, 0), 5946);
+  assert.equal(plans.reduce((sum,p) => sum + allowance(p,p.replacement).twd, 0), 4326);
+  for (const [code,p] of Object.entries(restaurantPlans)) {
+    const meal = resolveDay(p.plan).schedule.find(s => s.meals.includes(code));
+    assert.equal(meal.time, p.time);
+    assert.equal(meal.mealMinutes, { longTable:120, table:100, casual:90 }[p.kind]);
+    assert.equal(timeMargins(p.plan).find(w => w.from === p.time).parts.用餐, 60);
+    assert.ok([15,20].includes(p.wait) && p.backup && p.address && p.onward);
+    assert.equal(new URL(p.site).protocol,'https:');
+    const url = p.booking ?? p.info;
+    assert.equal((MEALS[code] ?? MICHELIN_BY_ID[code]).url, url);
+    assert.ok(TICKETS[p.plan].some(([kind,title,link]) => link === url && title.includes(p.time) && kind === (p.booking ? '訂位' : '現場候位')));
+  }
 });

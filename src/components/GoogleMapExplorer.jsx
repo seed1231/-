@@ -1,3 +1,4 @@
+import { DiningPlan } from './DiningPlan';
 import { PLACES } from '../data/media';
 import { useCompactLayout } from '../hooks/useCompactLayout';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -848,6 +849,7 @@ export function GoogleMapExplorer({
           )}
         </aside>
       </div>
+      {scope === 'day' && effectiveDay.schedule.map(slot => <DiningPlan key={slot.time} code={slot.meals[0]} />)}
     </div>
   );
 }

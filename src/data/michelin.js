@@ -1,3 +1,4 @@
+import { restaurantPlans, allowance } from './restaurantPlans.js';
 import { guideLevels } from './guideMeals.js';
 import { EXTRA_MEALS } from './extraMeals.js';
 
@@ -110,11 +111,9 @@ export const MICHELIN_RESTAURANTS = [
     "subtitle": "Stand25 Bisztró",
     "award": "精選餐廳",
     "rating": "4.7★",
-    "price": "約 9,500–13,500 HUF／人（NT$880–1,250）",
-    "bookingEase": "訂位與營業日請先向店家確認",
     "hoursNote": "週一到六午餐 12–16，最晚入座 14:30、點餐 14:45。5/1 假日是否開待確認，不要只靠平日表。",
     "transitTip": "從城堡走 21 分。假日營業待確認，未取得回覆先備簡餐。",
-    "dayHint": "5/1 12:00",
+    "date": "5/1",
     "dayNumber": 6,
     "dishes": [
       {
@@ -131,7 +130,6 @@ export const MICHELIN_RESTAURANTS = [
       }
     ],
     "tip": "週一到六午餐 12–16，最晚入座 14:30、點餐 14:45。5/1 假日是否開待確認，不要只靠平日表。",
-    "url": "https://stand25.hu/?lang=en",
     "mapQuery": "Stand25 Bisztro Attila ut 10 Budapest"
   },
   {
@@ -344,11 +342,9 @@ export const MICHELIN_RESTAURANTS = [
     "subtitle": "Café Imperial",
     "award": "精選餐廳",
     "rating": "4.6★",
-    "price": "約 600–850 CZK／人（NT$850–1,190）",
-    "bookingEase": "訂位與營業日請先向店家確認",
     "hoursNote": "每天 07–23。市區版 17:30 待確認，卡羅維瓦利版取消或改晚。餐後搭 B 轉 C 回房。",
     "transitTip": "火藥塔步行約 7 分，僅市區版訂位。",
-    "dayHint": "5/7 17:30",
+    "date": "5/7",
     "dayNumber": 12,
     "dishes": [
       {
@@ -365,7 +361,6 @@ export const MICHELIN_RESTAURANTS = [
       }
     ],
     "tip": "每天 07–23。市區版 17:30 待確認，卡羅維瓦利版取消或改晚。餐後搭 B 轉 C 回房。",
-    "url": "https://cafeimperial.cz/kontakt/",
     "mapQuery": "Cafe Imperial Na Porici 15 Prague"
   },
   {
@@ -378,28 +373,25 @@ export const MICHELIN_RESTAURANTS = [
     "subtitle": "PHO 100",
     "award": "精選餐廳",
     "rating": "4.6★",
-    "price": "約 245–340 CZK／人（NT$345–480）",
-    "bookingEase": "訂位與營業日請先向店家確認",
-    "hoursNote": "Nádražní 300/100，平日 11–21，最後點餐 20:30。11:30 可，從新世界巷直赴 Smíchov。",
-    "transitTip": "Nádražní 300/100，若不想繞路改老城用餐。",
-    "dayHint": "5/7 11:30",
+    "hoursNote": "Nádražní 300/100，平日 11–21，最後點餐 20:30。11:10 現場候位，從新世界巷直赴 Smíchov。",
+    "transitTip": "Nádražní 300/100，候位達 20 分改去 Anděl 商場。",
+    "date": "5/7",
     "dayNumber": 12,
     "dishes": [
       {
         "name": "Phở Bò（隔夜慢熬牛骨高湯＋現磨鮮米河粉）",
-        "note": "河內製麵機現作滑嫩米河粉配嫩牛肉與醃蒜片｜約 245 CZK"
+        "note": "河內製麵機現作滑嫩米河粉配嫩牛肉與醃蒜片｜約 295 CZK"
       },
       {
         "name": "Phở Gà（舒肥嫩雞清甜河粉）",
-        "note": "清爽鮮美、連吃多天歐餐後超解膩｜約 235 CZK"
+        "note": "清爽鮮美、連吃多天歐餐後超解膩｜約 275 CZK"
       },
       {
         "name": "Bánh Quẩy（現炸酥脆越式油條）",
         "note": "在地老饕必加點，沾牛骨熱湯吃絕配｜約 45 CZK"
       }
     ],
-    "tip": "Nádražní 300/100，平日 11–21，最後點餐 20:30。11:30 可，從新世界巷直赴 Smíchov。",
-    "url": "https://www.pho100.cz/contact-us",
+    "tip": "Nádražní 300/100，平日 11–21，最後點餐 20:30。11:10 現場候位，從新世界巷直赴 Smíchov。",
     "mapQuery": "PHO 100 Nadrazni 300/100 Prague"
   },
   {
@@ -412,11 +404,9 @@ export const MICHELIN_RESTAURANTS = [
     "subtitle": "94' Konyha & Bar",
     "award": "精選餐廳",
     "rating": "4.6★",
-    "price": "約 4,200–5,800 HUF／人（NT$390–535）",
-    "bookingEase": "訂位與營業日請先向店家確認",
     "hoursNote": "指南列 Király 39 週二至日 12–23，週一休。18:30 訂位待確認，餐後直接回房。",
     "transitTip": "Király 39，晚餐後直接回房。",
-    "dayHint": "5/2 18:30",
+    "date": "5/2",
     "dayNumber": 7,
     "dishes": [
       {
@@ -433,7 +423,6 @@ export const MICHELIN_RESTAURANTS = [
       }
     ],
     "tip": "指南列 Király 39 週二至日 12–23，週一休。18:30 訂位待確認，餐後直接回房。",
-    "url": "https://guide.michelin.com/en/central-hungary/budapest/restaurant/94-konyha-bar",
     "mapQuery": "94' Konyha & Bar Kiraly utca 39 Budapest"
   },
   {
@@ -446,11 +435,9 @@ export const MICHELIN_RESTAURANTS = [
     "subtitle": "Sugo Pasta Bar",
     "award": "精選餐廳",
     "rating": "4.7★",
-    "price": "約 340–480 CZK／人（NT$475–670）",
-    "bookingEase": "訂位與營業日請先向店家確認",
-    "hoursNote": "Karlín 店平日 11–15、17–22:30，18:00 可。若晚餐後一定要拍橋，19:50 前結帳。",
+    "hoursNote": "Karlín 店平日 11–15、17–22:30，17:30 待訂。若晚餐後一定要拍橋，19:50 前結帳。",
     "transitTip": "往 Karlín 搭車約 26 分，19:50 前離開。",
-    "dayHint": "5/6 18:00",
+    "date": "5/6",
     "dayNumber": 11,
     "dishes": [
       {
@@ -466,11 +453,16 @@ export const MICHELIN_RESTAURANTS = [
         "note": "口感綿密輕盈，雙人合點一份收尾滿分｜約 155 CZK"
       }
     ],
-    "tip": "Karlín 店平日 11–15、17–22:30，18:00 可。若晚餐後一定要拍橋，19:50 前結帳。",
-    "url": "https://www.sugopastabar.cz/",
+    "tip": "Karlín 店平日 11–15、17–22:30，17:30 待訂。若晚餐後一定要拍橋，19:50 前結帳。",
     "mapQuery": "Sugo Pasta Bar Sokolovska 715/107 Prague"
   }
-].map(item => guideLevels[item.id] ? { ...item, award: '2026 · ' + guideLevels[item.id] } : item);
+].map(item => {
+  const plan = restaurantPlans[item.id];
+  if (!plan) return item;
+  return { ...item, award: '2026 · ' + guideLevels[item.id],
+    dayHint: item.date + ' ' + plan.time, bookingEase: plan.advice,
+    price: '每人約 ' + allowance(plan).label, url: plan.booking ?? plan.info };
+});
 
 export const MICHELIN_BY_ID = Object.fromEntries(
   MICHELIN_RESTAURANTS.map((item) => [item.id, item])
@@ -500,7 +492,7 @@ export function resolveMealByCode(code, mealsDict, mealCities, fallbackCity = ''
       dishPhoto: mich.photo,
       venuePhoto: mich.venuePhoto || null,
       url: mich.url,
-      when: [mich.rating || mich.dayHint, mich.price].join(" · "),
+      when: [mich.dayHint || mich.rating, mich.price].join(" · "),
       info: `【${mich.award} · ${mich.bookingEase}】${mich.tip}`,
       dishes: mich.dishes,
       orderTip: mich.transitTip,

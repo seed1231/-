@@ -1,5 +1,17 @@
+import { restaurantPlans, allowance } from './restaurantPlans.js';
 // 依最新 22 日行程（2027/04/25–05/16｜奧匈德捷）逐項精算
 // 匯率換算基準：1 EUR ≈ NT$35 · 1 CZK ≈ NT$1.4 · 100 HUF ≈ NT$9.2
+function diningCosts(...items) {
+  const prices = items.map(item => typeof item === 'string' ? restaurantPlans[item] : item);
+  const meal = prices.find(p => typeof p === 'object');
+  const amounts = prices.map(p => p.cost ?? p);
+  return {
+    fx: amounts.map(n => n.toLocaleString('en-US')).join(' + ') + (meal.plan < 8 ? ' HUF' : ' CZK'),
+    single: allowance(meal, amounts.reduce((sum, n) => sum + n, 0)).twd,
+    note: prices.filter(p => p.name).map(p => p.time + ' ' + p.name + ' 每人約 NT$' + allowance(p).twd.toLocaleString('en-US')).join('、') + '。備案替換原餐費。',
+  };
+}
+
 const RAW_BUDGET_CATEGORIES = [
   {
     id: 'flight',
@@ -113,16 +125,12 @@ const RAW_BUDGET_CATEGORIES = [
       {
         tag: "5/1 布達佩斯",
         name: "午 Stand25 ＋ 佩斯自備晚餐",
-        fx: "10,750 + 4,000 HUF",
-        single: 1357,
-        note: "假日先確認午餐，前晚備妥完整外帶晚餐。",
+        ...diningCosts('mich-b-stand25', 4000),
       },
       {
         tag: '5/2 布達佩斯',
         name: "午 Hungarikum ＋ 點心預備金 ＋ 晚 94’ Konyha",
-        fx: '1,800 + 13,350 + 5,000 HUF',
-        single: 1855,
-        note: '三道式脆皮烤鴨腿必提前 3–4 週訂位；晚間亞洲河粉炒飯解膩',
+        ...diningCosts(13350, 1800, 'mich-b-94konyha'),
       },
       {
         tag: '5/9 薩爾茲堡',
@@ -176,23 +184,17 @@ const RAW_BUDGET_CATEGORIES = [
       {
         tag: "5/5 布拉格",
         name: "午 Kuchyň ＋ 晚房內簡餐",
-        fx: "500 + 135 CZK",
-        single: 889,
-        note: "飲料預算移至 5/7。",
+        ...diningCosts('P-R3', 135),
       },
       {
         tag: '5/6 布拉格',
         name: '午 Alma Prague 午間菜單 ＋ 晚 Sugo Pasta Bar 手工麵',
-        fx: '385 + 410 CZK',
-        single: 1110,
-        note: "午餐 Alma，晚餐 Sugo。",
+        ...diningCosts('P-R4', 'mich-p-sugo'),
       },
       {
         tag: "5/7 布拉格",
         name: "午 PHO 100 ＋ 飲料 ＋ 晚 Café Imperial",
-        fx: "295 + 145 + 730 CZK",
-        single: 1638,
-        note: "市民會館周邊喝飲料，超額就略過。",
+        ...diningCosts('mich-p-pho100', 145, 'mich-p-imperial'),
       },
       {
         tag: '5/13 維也納',

@@ -1,3 +1,4 @@
+import { restaurantPlans, allowance } from '../data/restaurantPlans';
 import { guideLevels, guideMeals } from '../data/guideMeals';
 import '../styles/guideLabels.css';
 
@@ -14,7 +15,8 @@ export function GuideSummary({ getCurrentDay }) {
   return <details className="guide-summary">
     <summary>2026 米其林指南 · {count} 天共 {rows.length} 餐</summary>
     <p>必比登 {bib} 餐、米其林入選 {rows.length - bib} 餐，均未獲星。只計目前行程，2027 年評鑑可能變動。</p>
-    {rows.map(r => <div key={r.day + r.time}>D{r.day}　{r.date}　{r.time}　{r.name} · <b>{r.level}</b></div>)}
+    {rows.map(r => <div key={r.day + r.time}>D{r.day}　{r.date}　{r.time}　{r.name} · <b>{r.level}</b> · 每人約 NT${allowance(restaurantPlans[r.code]).twd.toLocaleString('en-US')}</div>)}
+    <p>以上餐費每人約 NT${rows.reduce((sum, r) => sum + allowance(restaurantPlans[r.code]).twd, 0).toLocaleString('en-US')}。詳見各餐的訂位與候位備案。</p>
     <p>官方名單　<a href="https://guide.michelin.com/hu/en/article/michelin-guide-ceremony/the-michelin-guide-hungary-2026-new-additions-stars-bib-gourmands-special-awards" target="_blank" rel="noreferrer">匈牙利</a>　<a href="https://guide.michelin.com/cz/en/article/michelin-guide-ceremony/czechia-the-full-list-of-michelin-starred-restaurants-2026" target="_blank" rel="noreferrer">捷克</a></p>
   </details>;
 }

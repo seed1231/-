@@ -14,3 +14,19 @@
 .guide-summary summary {cursor:pointer;font-weight:700;padding:.35rem 0}
 .guide-summary div {padding:.45rem 0;border-top:1px solid #e8d5ce}
 .guide-summary a {text-decoration:underline;color:#842238}
+
+.dining-plan {
+  margin: .65rem 0;
+  background: #f0f7f4;
+  border: 1px solid #c4ddd4;
+  border-radius: .8rem;
+  color: #134437;
+  font: 500 .94rem/1.65 system-ui,sans-serif;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  min-width: 0;
+}
+.dining-plan > summary { cursor:pointer; padding:.7rem .85rem; min-height:44px; font-weight:650; }
+.dining-plan > div { padding:0 .85rem .65rem; }
+.dining-plan > div > p { margin:.45rem 0; color:#213f37; font:inherit; }
+.dining-plan > div > a { display:inline-flex; min-height:44px; align-items:center; color:#065942; text-decoration:underline; margin-right:1rem; font-weight:650; }

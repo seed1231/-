@@ -1,3 +1,4 @@
+import { DiningPlan } from './DiningPlan';
 import { GuideLabels } from './GuideLabels';
 import { useCompactLayout } from '../hooks/useCompactLayout';
 import { EXTRA_MEALS, OTHER_VENUES } from '../data/extraMeals';
@@ -413,6 +414,7 @@ export function DossierSection({
                     <h3>{meal.name}</h3>
                     <GuideLabels codes={[meal.code]} />
                     <p>{meal.info}</p>
+                    <DiningPlan code={meal.code} />
                     {meal.dishes && meal.dishes.length > 0 && (
                       <div className="meal-dishes-box">
                         <span className="meal-dishes-title">必點推薦餐點</span>
@@ -575,6 +577,7 @@ export function DossierSection({
                   </div>
 
                   <p className="souvenir-tip michelin-tip">{item.tip}</p>
+                  <DiningPlan code={item.id} />
 
                   <div className="michelin-card-foot">
                     <div className="ledger-links">
@@ -584,7 +587,7 @@ export function DossierSection({
                         rel="noopener noreferrer"
                         className="inline-ext-link"
                       >
-                        <span>官網預約</span>
+                        <span>店家資訊</span>
                         <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
                       </a>
                       <a

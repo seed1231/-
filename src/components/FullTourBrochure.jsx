@@ -1,3 +1,4 @@
+import { DiningPlan } from './DiningPlan';
 import { GuideLabels, GuideSummary } from './GuideLabels';
 import { budgetForRoute } from '../data/budget';
 import { TripRating } from './TripRating';
@@ -600,6 +601,7 @@ export function FullTourBrochure({
                                     </div>
                                   </div>
                                   <p>{slot.detail}</p>
+                                  <DiningPlan code={slot.meals[0]} />
 
                                   {photoGuide && (
                                     <div
@@ -701,7 +703,7 @@ export function FullTourBrochure({
                                                     rel="noopener noreferrer"
                                                     className="inline-ext-link"
                                                   >
-                                                    <span>官網／訂位</span>
+                                                    <span>店家資訊</span>
                                                     <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
                                                   </a>
                                                 )}

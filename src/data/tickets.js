@@ -1,3 +1,4 @@
+import { restaurantPlans } from './restaurantPlans.js';
 // Plan numbers 22 and 23 are the Prague excursion and Salzburg rain alternatives.
 const rail = ['訂票', 'ÖBB 火車・選 Book ticket', 'https://www.oebb.at/en/'];
 const timetable = ['查班次', 'ÖBB 路線與月台', 'https://fahrplan.oebb.at/'];
@@ -70,3 +71,7 @@ export const TICKETS = {
   23: [['票務', '自然博物館', 'https://www.hausdernatur.at/en/hours-and-prices.html'],
     ['票務', '莫札特出生地', 'https://mozarteum.at/en/mozart-museums/mozarts-birthplace']],
 };
+
+for (const meal of Object.values(restaurantPlans)) {
+  TICKETS[meal.plan].push([meal.booking ? '訂位' : '現場候位', meal.name + ' · ' + meal.time, meal.booking ?? meal.info]);
+}

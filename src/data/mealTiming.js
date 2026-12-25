@@ -1,5 +1,7 @@
+import { restaurantPlans } from './restaurantPlans.js';
 // Minutes for two diners. A booked table assumes the reservation was accepted.
 export const mealParts = {
+  longTable: { 排隊: 5, 點餐: 5, 等餐: 40, 用餐: 60, 結帳: 10 },
   table: { 排隊: 5, 點餐: 5, 等餐: 20, 用餐: 60, 結帳: 10 },
   walkIn: { 排隊: 20, 點餐: 5, 等餐: 20, 用餐: 60, 結帳: 10 },
   cafe: { 排隊: 15, 點餐: 5, 等餐: 15, 用餐: 60, 結帳: 10 },
@@ -21,13 +23,13 @@ const meals = [
   ['11:45 table','17:00 sausage'],
   ['11:00 packed','18:15 room'],
   ['12:00 table','18:15 table'],
-  ['12:00 table','16:15 packed'],
-  ['12:00 table','18:30 table'],
+  ['16:15 packed'],
+  ['12:00 table'],
   ['12:00 packed','18:35 room'],
   ['12:00 table','17:00 counter'],
-  ['13:00 table','17:45 shop'],
-  ['12:30 table','18:00 table'],
-  ['11:30 casual','17:30 table'],
+  ['17:45 shop'],
+  [],
+  [],
   ['13:10 packed','17:45 table'],
   ['12:55 packed','17:45 stalls'],
   ['14:29 packed','19:20 room'],
@@ -40,11 +42,11 @@ const meals = [
 
 export function withMealTiming(plan, slots) {
   return slots.map(slot => {
-    const kind = meals[plan].find(key => key.startsWith(slot.time))?.split(' ')[1];
+    const kind = restaurantPlans[slot.meals[0]]?.kind ?? meals[plan].find(key => key.startsWith(slot.time))?.split(' ')[1];
     if (!kind) return slot;
     const parts = mealParts[kind];
     const total = Object.values(parts).reduce((a,b)=>a+b,0);
-    const note = kind === 'table' ? '按訂位成功估，未確認先備替代餐。' : '';
+    const note = ['table','longTable'].includes(kind) ? '按訂位成功估，未確認先備替代餐。' : '';
     const detail = Object.entries(parts).map(([label,value])=>label + value).join('、');
     const estimate = total === 20 ? '自備餐預留 20 分。' : '估 ' + total + ' 分（' + detail + '）。';
     return { ...slot, mealMinutes: total, mealKind: kind, detail: slot.detail + note + (total === 20 && /20 分/.test(slot.title + slot.detail) ? '' : estimate) };

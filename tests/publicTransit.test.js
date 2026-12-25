@@ -13,9 +13,9 @@ test('95 point route protects rest and keeps the six bookings',()=>{
   assert.ok(DAY_PLACE_IDS[19].includes('spittelau'));
   for(let i=0;i<22;i++) assert.doesNotMatch(JSON.stringify(resolveDay(i)),/叫車|接送|藝術史博物館|歌劇院導覽|715 公車/);
 });
-test('all 77 direct return windows absorb consecutive 20 minute events with 15 minutes left',()=>{
+test('all 80 direct return windows absorb consecutive 20 minute events with 15 minutes left',()=>{
  const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i,{lakeCruise:false}).plan)).flat();
- assert.equal(rows.length,77);
+ assert.equal(rows.length,80);
  assert.equal(rows.filter(r=>r.protection).length,31);
  for(const r of rows) {
   assert.equal(r.extra,20*r.delays.length);
@@ -69,7 +69,7 @@ test('default cruise and emergency replay cover the full itinerary', () => {
   assert.equal(resolveDay(17).plan,17);
   assert.ok(resolveDay(17).schedule.some(s=>s.time==='18:41'));
   assert.equal(resolveDay(17,{lakeCruise:false}).plan,24);
-  for(const [minutes,count,late,low,min] of [[20,79,0,0,11],[30,79,23,42,-27]]) {
+  for(const [minutes,count,late,low,min] of [[20,82,0,0,11],[30,82,24,47,-27]]) {
     const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i).plan,'all',minutes)).flat();
     const margins=rows.map(r=>r.spare-r.carry-r.extra);
     assert.deepEqual([rows.length,rows.filter(r=>r.late).length,margins.filter(n=>n<10).length,Math.min(...margins)],[count,late,low,min]);

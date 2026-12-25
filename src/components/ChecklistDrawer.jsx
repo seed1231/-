@@ -48,7 +48,7 @@ export const CHECKLIST_GROUPS = [
       {
         id: 'book-restaurants',
         label: '確認主線餐廳訂位與假日營業',
-        hint: "4/27 Café Gloriette（前晚備三明治，候位最多 20 分）、4/30 Gettó Gulyás、5/1 Stand25，另備輕食、5/2 Hungarikum（提前 3–4 週！）＆94' Konyha、5/5 Kuchyň、5/6 Sugo、5/7 帝國咖啡廳（限市區版）、5/8 Depo（未訂到再問 Šatlava）、5/13 Meixners。5/10、湖區日與 5/14 前晚備好簡餐",
+        hint: "4/27 Café Gloriette（前晚備三明治，候位最多 20 分）、4/30 Gettó Gulyás、5/1 Stand25，另備輕食、5/2 Hungarikum（提前 3–4 週！）＆94' Konyha、5/5 Kuchyň、5/6 Alma 與 Sugo、5/7 PHO 100 現場候位、帝國咖啡廳（限市區版）、5/8 Depo（未訂到再問 Šatlava）、5/13 Meixners。5/10、湖區日與 5/14 前晚備好簡餐",
       },
       { id: 'book-photoshoot', label: '預約 5/4（週二純平日）布拉格清晨 06:15 旅拍攝影師', hint: '查理大橋＋小城 2h 黃金空景（平日人更少）；清晨 8–13°C 備風衣與平底鞋' },
     ],
