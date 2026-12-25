@@ -307,7 +307,7 @@ export const SLOT_PHOTO_GUIDES = {
   },
   "2027-05-04|16:05": {
     "tags": ["河岸散步"], "spot": "國家劇院前的伏爾塔瓦河岸",
-    "mapQuery": "Národní divadlo Praha", "tip": "沿河岸向北拍查理大橋與城堡，走累就從咖啡館看景。"
+    "mapQuery": "Národní divadlo Praha", "tip": "沿河岸向北拍查理大橋與城堡，累了就近休息，略過拍照。"
   },
   "2027-05-05|09:30": {
     "tags": [

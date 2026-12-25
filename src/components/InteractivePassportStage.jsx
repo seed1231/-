@@ -51,7 +51,7 @@ const STOPS = [
     dates: '5/3–5/7 · 5 晚深遊',
     dayIndex: 8,
     leg: "RegioJet → 庫倫洛夫・待確認",
-    highlight: '查理大橋日出・布拉格城堡・Café Slavia',
+    highlight: '查理大橋日出・布拉格城堡・伏爾塔瓦河畔',
     photo: './images/prague_charles_bridge.jpg',
   },
   {

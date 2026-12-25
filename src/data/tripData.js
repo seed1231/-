@@ -258,7 +258,7 @@ export const DAYS = [
     "id": "2027-05-04",
     "day": "5/4",
     "weekday": "二",
-    "title": "查理大橋旅拍與河景下午茶",
+    "title": "查理大橋旅拍與伏爾塔瓦河畔",
     "city": "布拉格",
     "stay": "P1",
     "blocks": [
@@ -266,22 +266,21 @@ export const DAYS = [
         "text": "攝影集合點先存離線地圖。午餐後搭 22 號電車到國家劇院，河畔休息不爬坡。",
         "sources": [
           {
-            "name": "Café Slavia",
-            "url": "https://www.cafeslavia.cz/en/"
+            "name": "布拉格大眾運輸 PID",
+            "url": "https://pid.cz/en/"
           }
         ]
       }
     ],
     "summary": [
       "04:50",
-      "查理大橋 → 小城 → 國家劇院與 Café Slavia",
-      "04:50 離店，06:15 旅拍，12:00 內用午餐，15:30 下午茶，17:00 晚餐。",
+      "查理大橋 → 小城 → 國家劇院河畔 → Kantýna",
+      "04:50 離店，06:15 旅拍，12:00 內用午餐，午後自由休息，17:00 晚餐。",
       "電車路線與餐廳座位待確認"
     ],
     "source": null,
     "meals": [
       "EX-P1",
-      "P-R5",
       "P-R2"
     ]
   },
@@ -1110,13 +1109,6 @@ export const MEALS = {
     ],
     "orderTip": "官網可直接線上訂位！位在老城鬧區，吃完搭地鐵 C 線 2 站（約 8 分）直回 Hotel Legie。"
   },
-  "P-R5": {
-    "name": "Café Slavia（國家劇院旁河景咖啡館）",
-    "url": "https://www.cafeslavia.cz/en/",
-    "when": "5/4 15:30 · 預留 180 CZK／人",
-    "info": "午後坐著看河景，窗位不保證。排隊超過 10 分就換附近咖啡館。",
-    "dishes": [{"name":"咖啡或茶","note":"甜點視當日供應及預算選配。"}]
-  },
   "P-R2": {
     "name": "Kantýna（布拉格傳奇肉舖大食堂）",
     "dishPhoto": "./images/food/kantyna.jpg",
@@ -1793,11 +1785,9 @@ export const HOURLY = {
     },
     {
       "time": "15:30",
-      "title": "Café Slavia 河景下午茶",
-      "detail": "下午茶只喝飲料，坐約 30 分。排隊超過 10 分就改坐附近休息，延誤則取消河岸散步。",
-      "meals": [
-        "P-R5"
-      ]
+      "title": "河畔自由休息｜時間彈性",
+      "detail": "不用等到 15:30，抵達後就近休息。若午餐延誤或下雨，直接往晚餐區。",
+      "meals": []
     },
     {
       "time": "16:05",

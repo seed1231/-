@@ -9,7 +9,7 @@ export const pace = [
   [5, 4, "M2 到 Széll Kálmán tér，查 16/16A 上城堡區，午餐後依碼頭查 BKK，夜船若在 Vigadó 附近下船，走至 Deák 搭 M2"],
   [4, 3, "市集及會堂外觀步行，Astoria 搭 M2 至 Kossuth，午餐後步行到聖殿、鞋子及國會，M2 至 Batthyány tér 再回佩斯，晚餐後步行回房"],
   [3, 4, "4/6 電車往 Nyugati，跨國列車 Praha hl.n.，地鐵 C 到 I. P. Pavlova"],
-  [5, 3.5, "清晨走到指定旅拍橋頭，坎帕島及小城區步行，搭 22 號電車到 Národní divadlo 喝下午茶，晚餐後查 PID 回 I. P. Pavlova"],
+  [5, 3.5, "清晨走到指定旅拍橋頭，坎帕島及小城區步行，搭 22 號電車到 Národní divadlo ，河畔自由休息，晚餐後查 PID 回 I. P. Pavlova"],
   [5, 4, "查 22 電車到 Pražský hrad，黃金巷、午餐後若開放經第三庭院入南花園，西側出，Malostranské náměstí 搭 22 回住宿區"],
   [4, 3, "地鐵 C 到 Vyšehrad，回城用 C 到 Muzeum，Josefov 至 Karlín 依 PID 查 B 線，回住宿 B 轉 C"],
   [4, 2, "22 電車至 Pohořelec 周邊步行，去 Smíchov 午餐再搭 B 到 Náměstí Republiky，火藥塔至帝國咖啡廳步行，B 轉 C 回住宿"],

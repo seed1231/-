@@ -34,7 +34,7 @@ export const TICKETS = {
     ['票務', 'BKK 單次票・驗證時改用 BudapestGO', 'https://bkk.hu/en/tickets-and-passes/prices/single-ticket'],
   ],
   8: [mav, ['訂票', 'ČD 捷克鐵路', 'https://www.cd.cz/en/'], pid],
-  9: [pid, ['訂位', 'Café Slavia・座位待確認', 'https://www.cafeslavia.cz/en/']],
+  9: [pid],
   10: [pid, ['票務', '布拉格城堡套票', 'https://www.hrad.cz/en/prague-castle-for-visitors/tickets']],
   11: [pid],
   12: [pid],

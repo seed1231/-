@@ -478,7 +478,7 @@ export const CHAPTERS = [
     startIndex: 8,
     endIndex: 12,
     photo: './images/prague_charles_bridge.jpg',
-    summary: '走訪查理大橋、布拉格城堡、高堡與新世界巷。旅拍後到 Café Slavia 看河景，市民會館附近休息。',
+    summary: '走訪查理大橋、布拉格城堡、高堡與新世界巷。旅拍後在國家劇院旁的河畔休息，市民會館附近休息。',
   },
   {
     code: '04',

@@ -1557,10 +1557,10 @@ export const GEO_PLACES = {
     "category": "meal",
     "city": "布拉格"
   },
-  "slavia": {
-    "id": "slavia", "name": "Café Slavia", "en": "Café Slavia",
-    "query": "Café Slavia, Národní 1, Praha", "lat": 50.0816, "lng": 14.4142,
-    "zoom": 17, "note": "國家劇院旁河景下午茶", "category": "meal", "city": "布拉格"
+  "narodni-divadlo": {
+    "id": "narodni-divadlo", "name": "布拉格國家劇院外觀", "en": "Národní divadlo",
+    "query": "Národní divadlo, Národní 2, Praha", "lat": 50.0811, "lng": 14.4137,
+    "zoom": 17, "note": "河畔自由休息，劇院外觀選看", "category": "attraction", "city": "布拉格"
   },
   "ujezd": {
     "id": "ujezd",
@@ -2172,7 +2172,7 @@ export const DAY_PLACE_IDS = {
   6: ["stay-b1", "fishermans-bastion", "buda-castle", "mich-stand25", "deak", "vigado", "b-end"],
   7: ["stay-b1", "szimpla-kert", "dohany-synagogue", "hungarikum-bp", "st-stephen-bp", "shoes-danube", "parliament-bp", "bat", "mich-94konyha", "b-end"],
   8: ["stay-b1", "nyugati", "praha-hl-n", "stay-p1"],
-  9: ["stay-p1", "charles-bridge", "kampa-island", "wallenstein-garden", "ug", "slavia", "meal-p2", "p-back"],
+  9: ["stay-p1", "charles-bridge", "kampa-island", "wallenstein-garden", "ug", "narodni-divadlo", "meal-p2", "p-back"],
   10: ["stay-p1", "hrad", "prague-castle", "golden-lane", "meal-p3", "south-garden", "mala", "p-back"],
   11: ["stay-p1", "vy", "vysehrad", "meal-p4", "museum", "old-town-sq", "josef", "mich-sugo", "cross", "p-back"],
   12: ["stay-p1", "novy", "mich-pho100", "powder", "municipal", "cafe-imperial", "p-back"],
@@ -2312,8 +2312,8 @@ export const LEG_TRANSIT_LABELS = {
   "charles-bridge->kampa-island": "步行約 5 分",
   "kampa-island->wallenstein-garden": "步行約 13 分",
   "wallenstein-garden->ug": "步行約 8 分",
-  "ug->slavia": "22 號電車 Malostranské náměstí → Národní divadlo，含步行候車約 35 分，當日查 PID",
-  "slavia->meal-p2": "步行約 25 分，劇院河岸拍照另留 10 分",
+  "ug->narodni-divadlo": "22 號電車 Malostranské náměstí → Národní divadlo，含步行候車約 35 分，當日查 PID",
+  "narodni-divadlo->meal-p2": "步行約 25 分，劇院河岸拍照另留 10 分",
   "stay-p1->hrad": "大眾運輸約 22 分／步行約 56 分",
   "hrad->prague-castle": "步行約 18 分",
   "prague-castle->golden-lane": "步行約 5 分",

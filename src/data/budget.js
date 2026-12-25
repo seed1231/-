@@ -168,9 +168,9 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/4 布拉格',
-        name: '午 U Glaubiců 小城地窖烤鴨 ＋ Café Slavia ＋ 晚 Kantýna 傳奇肉舖大食堂',
-        fx: '400 + 180 + 390 CZK',
-        single: 1358,
+        name: '午 U Glaubiců 小城地窖烤鴨 ＋ 晚 Kantýna 傳奇肉舖大食堂',
+        fx: '400 + 390 CZK',
+        single: 1106,
         note: '小城拱頂地窖烤鴨＋百年銀行改建肉舖現切牛排烤肉',
       },
       {

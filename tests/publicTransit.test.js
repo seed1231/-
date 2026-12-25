@@ -24,7 +24,10 @@ test('all 77 direct return windows absorb consecutive 20 minute events with 15 m
 });
 
 test('river break, lake delays and early Hallstatt return protect the booked stays', () => {
-  assert.ok(DAY_PLACE_IDS[9].includes('slavia'));
+  assert.ok(DAY_PLACE_IDS[9].includes('narodni-divadlo'));
+  assert.deepEqual(resolveDay(9).meals, ['EX-P1', 'P-R2']);
+  assert.deepEqual(resolveDay(9).schedule.filter(s=>s.mealKind).map(s=>s.time), ['12:00','17:00']);
+  assert.equal(TICKETS[9].length,1);
   assert.match(JSON.stringify(resolveDay(11)), /天文鐘/);
   assert.match(JSON.stringify(resolveDay(12)), /火藥塔/);
   assert.ok(!resolveDay(16).meals.includes('H-R1'));
@@ -66,7 +69,7 @@ test('default cruise and emergency replay cover the full itinerary', () => {
   assert.equal(resolveDay(17).plan,17);
   assert.ok(resolveDay(17).schedule.some(s=>s.time==='18:41'));
   assert.equal(resolveDay(17,{lakeCruise:false}).plan,24);
-  for(const [minutes,count,late,low,min] of [[20,79,0,0,11],[30,79,25,43,-27]]) {
+  for(const [minutes,count,late,low,min] of [[20,79,0,0,11],[30,79,23,42,-27]]) {
     const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i).plan,'all',minutes)).flat();
     const margins=rows.map(r=>r.spare-r.carry-r.extra);
     assert.deepEqual([rows.length,rows.filter(r=>r.late).length,margins.filter(n=>n<10).length,Math.min(...margins)],[count,late,low,min]);

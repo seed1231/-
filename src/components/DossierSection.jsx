@@ -62,7 +62,6 @@ const MEAL_TO_PLACE_ID = {
   'P-R2': 'meal-p2',
   'P-R3': 'meal-p3',
   'P-R4': 'meal-p4',
-  'P-R5': 'slavia',
 };
 
 const CITY_FILTERS = ['全部', '維也納', '布達佩斯', '薩爾茲堡', '國王湖', '哈修塔特', '庫倫洛夫', '布拉格'];
@@ -178,7 +177,7 @@ export function DossierSection({
               住宿、美食、採買與旅費檔案
             </h1>
             <p className="section-sub">
-              19 晚住宿、27 間沿途餐館與備案、14 間精選餐廳及 8 個點心與備選地點。日期為主線建議，換日、節假日與實際訂位請另查。
+              19 晚住宿、{allMeals.length} 間沿途餐館與備案、{MICHELIN_RESTAURANTS.length} 間精選餐廳及 {OTHER_VENUES.length} 個點心與備選地點。日期為主線建議，換日、節假日與實際訂位請另查。
             </p>
           </div>
 
