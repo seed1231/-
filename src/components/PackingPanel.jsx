@@ -153,7 +153,7 @@ export function PackingPanel({ packingState }) {
                 <h2 id="packing-list-heading">中歐 22 日攜帶物品勾選清單</h2>
               </div>
               <p className="ppc-sub">
-                已依 4/25–5/16 春季氣候、溫泉、音樂會、旅拍與 5 晚泡麵客製整理，點選項目即可打勾記錄。
+                已依 4/25–5/16 春季氣候、溫泉、音樂會、旅拍與 6 晚泡麵客製整理，點選項目即可打勾記錄。
               </p>
             </div>
             <div className="ppc-metrics">

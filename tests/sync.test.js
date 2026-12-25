@@ -29,7 +29,7 @@ test('all sixteen plan combinations keep meal times and rating breakdowns aligne
 });
 
 test('main trip includes palace, cable car and boat with provisional times', () => {
-  assert.equal(SINGLE_TOTAL * 2, 227277);
+  assert.equal(SINGLE_TOTAL * 2, 224810);
   for (const [index,pattern] of [[2,/美泉宮.*短版/],[17,/十二角峰.*遊船/]]) {
     const day = resolveDay(index);
     assert.match(day.title, pattern);
@@ -45,7 +45,7 @@ test('changing lake routes changes the boat ticket exactly once and keeps emerge
   for(const cruise of [true,false]) {
     const {categories,total}=budgetForRoute(cruise);
     const items=categories.flatMap(c=>c.items);
-    assert.equal(total*2,cruise ? 227277 : 226451);
+    assert.equal(total*2,cruise ? 224810 : 223984);
     assert.equal(items.filter(x=>x.id==='wolfgangsee').length,Number(cruise));
     assert.equal(items.reduce((s,x)=>s+x.single,0),total);
   }
@@ -124,4 +124,29 @@ test('seven menus share dish prices, service rules and per-person allowances', (
   }
   assert.match(restaurantPlans['mich-p-sugo'].pairing, /牛腱.*野菇/);
   assert.match(restaurantPlans['mich-p-pho100'].pairing, /嫩牛肉.*熟牛肉/);
+});
+
+import { roomMeals, shops, hotWater } from '../src/data/roomMeals.js';
+import { guideMeals } from '../src/data/guideMeals.js';
+
+test('six room dinners have shopping routes, water notes and replacement food', () => {
+  const days = Array.from({length:22}, (_, i) => resolveDay(i));
+  const dinners = days.filter(day => day.schedule.some(slot => slot.mealKind === 'noodles'));
+  assert.deepEqual(dinners.map(day => day.plan + 1), [2,5,9,16,17,19]);
+  assert.equal(guideMeals(resolveDay).length, 7);
+  assert.equal(Object.values(roomMeals).reduce((sum, item) => sum + item.price, 0), 1110);
+  assert.doesNotMatch(JSON.stringify([days, TICKETS, MICHELIN_BY_ID, BUDGET_CATEGORIES, DAY_PLACE_IDS]), /meixner/i);
+  for (const {plan, stay, schedule} of dinners) {
+    const meal = roomMeals[plan];
+    assert.equal(stay, meal.stay);
+    assert.ok(DAY_PLACE_IDS[plan].includes(meal.shop));
+    for (const item of [shops[meal.shop], hotWater[stay]]) {
+      assert.ok(schedule.some(slot => slot.detail.includes(item.note)));
+      assert.ok(TICKETS[plan].some(link => link[2] === item.url));
+    }
+    const dinner = schedule.find(slot => slot.mealKind === 'noodles');
+    assert.equal(dinner.mealMinutes, 30);
+    assert.ok(dinner.detail.includes(meal.backup));
+    assert.ok(dinner.detail.includes('NT$' + meal.price));
+  }
 });

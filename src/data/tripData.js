@@ -1,3 +1,4 @@
+import { hotWater, shops } from './roomMeals.js';
 import { restaurantPlans, allowance, menuDishes } from './restaurantPlans.js';
 import { withMealTiming } from './mealTiming.js';
 
@@ -249,7 +250,7 @@ export const DAYS = [
     "summary": [
       "09:30",
       "EC 278・Nyugati → Praha hl.n.",
-      "07:40 退房，09:30 → 16:23，先買好車上餐和晚餐，入住後早睡。",
+      "07:40 退房，09:30 → 16:23，前晚備車上餐及晚餐備糧，入住後早睡。",
       "跨國表已列・當日待確認"
     ],
     "source": null,
@@ -301,7 +302,7 @@ export const DAYS = [
     "summary": [
       "07:50",
       "城堡 → 黃金巷 → 南花園 → 小城廣場",
-      "12:30 Kuchyň 午餐後視開放狀況短走，16:30 下坡回房。",
+      "12:30 Kuchyň 午餐後視開放狀況短走，16:30 下坡，搭 22 回住宿區買晚餐。",
       "花園開放待確認"
     ],
     "source": null,
@@ -532,20 +533,19 @@ export const DAYS = [
     "stay": "V2",
     "blocks": [
       {
-        "text": "保留恢復體力的下午。先問能否提早用餐，若無法提早又累就改附近外帶。",
+        "text": "入住確認熱水，車站買今晚配菜和明日兩餐。公園選去，不另訂餐廳。",
         "sources": []
       }
     ],
     "summary": [
       "09:07",
-      "Salzburg Hbf → Wien Hbf → B&B → Helmut-Zilk-Park",
-      "07:25 退房，09:07–11:32 候選，入住休息，18:30 晚餐待訂。",
+      "Salzburg Hbf → Wien Hbf → B&B → INTERSPAR-pronto → 公園選去 → B&B",
+      "07:25 退房，09:07–11:32 候選，入住休息，18:30 房內泡麵。",
       "RJX 61 西線班次與訂位待確認"
     ],
     "source": null,
     "meals": [
-      "EX-V2",
-      "mich-v-meixner"
+      "EX-V2"
     ]
   },
   {
@@ -800,6 +800,8 @@ export const STAYS = {
   }
 };
 
+for (const [id, water] of Object.entries(hotWater)) STAYS[id].info += water.note;
+
 export const MEAL_CITIES = {
   "V": "維也納",
   "B": "布達佩斯",
@@ -977,7 +979,7 @@ export const MEALS = {
     "dishPhoto": "./images/food/augustiner.jpg",
     "venuePhoto": "./images/venues/augustiner_hall.jpg",
     "url": "https://www.augustinerbier.at/oeffnungszeiten.html",
-    "when": "5/9 17:45 · 約 NT$630–910",
+    "when": "5/9 17:45 · 單攤預算 €13（約 NT$455）",
     "info": "週日 14:30–23，原文 15–22 過時。各熟食攤分開營業，備現金，17:45 可。",
     "dishes": [
       {
@@ -993,7 +995,7 @@ export const MEALS = {
         "note": "巴伐利亞經典下酒輕食｜約 €5"
       }
     ],
-    "orderTip": "入口先自己拿陶杯沖冷水再去木桶櫃檯買 0.5L 修道院生啤（不喝酒可買蘋果氣泡飲），再逛美食街買熟食端去花園！"
+    "orderTip": "預算內優先單點半雞，飲料另計。想喝啤酒可自己拿陶杯沖冷水再去木桶櫃檯買 0.5L 修道院生啤（不喝酒可買蘋果氣泡飲），再逛美食街買熟食端去花園！"
   },
   "S-R2": {
     "name": "Balkan Grill Walter（4.9★ 百年 Bosna 烤腸）",
@@ -1249,13 +1251,25 @@ export const HOURLY = {
     {
       "time": "16:30",
       "title": "smartments 自助入住",
-      "detail": "15:00 起可入住。先存好門碼，取箱晚就順延，晚餐在車站買。",
+      "detail": "15:00 起可入住。先存好門碼，確認能否煮水再採買。取箱晚就順延，晚餐在車站買。",
       "meals": []
     },
     {
-      "time": "17:30",
-      "title": "車站超市與房內晚餐",
-      "detail": "在車站買水、晚餐和隔日早餐。抵達日不再出門。",
+      "time": "17:00",
+      "title": "步行回 Wien Hbf 採買",
+      "detail": "從 smartments 往返抓 25 分，地面層 INTERSPAR-pronto 選購、結帳留 20 分。買水及明早早餐。",
+      "meals": []
+    },
+    {
+      "time": "18:00",
+      "title": "房內泡麵晚餐",
+      "detail": "晚到順延，吃完早休。",
+      "meals": []
+    },
+    {
+      "time": "19:45",
+      "title": "調整時差",
+      "detail": "備好明早車票，不再外出。",
       "meals": []
     }
   ],
@@ -1474,14 +1488,14 @@ export const HOURLY = {
     },
     {
       "time": "17:15",
-      "title": "Pichler 煙囪捲",
-      "detail": "Kossuth Lajos u. 4，排隊就略過。",
+      "title": "Pichler 選去 → SPAR 採買",
+      "detail": "Kossuth Lajos u. 4，最多停 5 分，延誤就跳過。步行約 25 分至 Blaha Lujza tér，選購結帳留 20 分，再走約 10 分回房。另備勞動節早餐。",
       "meals": []
     },
     {
       "time": "18:15",
-      "title": "回房簡餐",
-      "detail": "備妥晚餐和勞動節早餐再回房，延誤就取消河岸散步。",
+      "title": "房內泡麵晚餐",
+      "detail": "依回房時間順延，晚了就取消河岸散步。",
       "meals": []
     },
     {
@@ -1683,7 +1697,7 @@ export const HOURLY = {
     {
       "time": "21:05",
       "title": "最晚離席回住宿",
-      "detail": "吃完直接步行回房，不必等到此時。",
+      "detail": "先備明日車上餐、常溫麵包和堅果，確認 Legie 借壺回覆。吃完直接回房。",
       "meals": []
     }
   ],
@@ -1709,7 +1723,7 @@ export const HOURLY = {
     {
       "time": "16:23",
       "title": "抵達 Praha hl.n.",
-      "detail": "先查 C 線施工，往 Háje 兩站至 I. P. Pavlova。若 16:40 啟用 72 小時票，5/6 同時到期。",
+      "detail": "先查 C 線施工，往 Háje 兩站至 I. P. Pavlova。若 16:40 啟用 72 小時票，5/6 同時到期。出站準時才順路到 Tesco（含繞路結帳最多 10 分），拖箱不便或排隊就直接入住。",
       "meals": []
     },
     {
@@ -1720,8 +1734,8 @@ export const HOURLY = {
     },
     {
       "time": "18:35",
-      "title": "房內晚餐",
-      "detail": "吃已備好的晚餐。整理旅拍服裝、確認橋頭位置，20:30 關燈。",
+      "title": "房內泡麵晚餐",
+      "detail": "沒買到蛋就配備糧。整理旅拍服裝、確認橋頭位置，20:30 關燈。",
       "meals": []
     },
     {
@@ -1850,8 +1864,14 @@ export const HOURLY = {
     },
     {
       "time": "17:45",
-      "title": "超市補貨與房內晚餐",
-      "detail": "買晚餐、水與早餐回房休息。",
+      "title": "Tesco 外帶晚餐",
+      "detail": "22 號電車至 I. P. Pavlova，買三明治、優格和水果回房，每人約 NT$210。關店就近買麵包外帶。" + shops.tesco.note + "2027 當日時間待確認。",
+      "meals": []
+    },
+    {
+      "time": "20:00",
+      "title": "回房休息目標",
+      "detail": "晚到就順延，飯後不另排夜景。",
       "meals": []
     }
   ],
@@ -2078,8 +2098,8 @@ export const HOURLY = {
     },
     {
       "time": "14:20",
-      "title": "抵站後再安排 Hotel Modus 寄物",
-      "detail": "14:20 為估計，按火車順延。拖箱走約 15–20 分，無櫃檯及電梯。先問寄物箱尺寸，若不合用先在總站寄物，入住時取回。",
+      "title": "總站 SPAR 採買 → Hotel Modus",
+      "detail": "14:20 為估計，按火車順延。拖箱走約 15–20 分，無櫃檯及電梯。先問寄物箱尺寸，若不合用先在總站寄物，入住時取回。先在站內留 20 分買隔日早餐、午餐以及 D16、D17 兩晚常溫備糧。確認熱水壺；無法煮水就改即食餐。" + shops.sbShop.note + "2027 當日時間待確認。",
       "meals": []
     },
     {
@@ -2091,7 +2111,7 @@ export const HOURLY = {
     {
       "time": "17:45",
       "title": "Augustiner Bräu Mülln",
-      "detail": "備現金，集中挑一攤。前一站先備好隔天三餐與點心，餐後直接回房，次晨 05:55 出發。",
+      "detail": "現金單攤，太晚就在抵站時買三明治外帶，跳過花園與啤酒館。次晨 05:55 出發。",
       "meals": [
         "S-R1"
       ]
@@ -2179,13 +2199,19 @@ export const HOURLY = {
     {
       "time": "18:22",
       "title": "840 回程",
-      "detail": "19:04 到 Salzburg Hbf。備班 19:22 → 20:04，17:52 不直達。",
+      "detail": "19:04 到 Salzburg Hbf。備班 19:22 → 20:04，17:52 不直達。準時才在總站 SPAR 補當晚配菜（最多 15 分），晚到直走約 10 分回房，改配 D15 備糧。",
       "meals": []
     },
     {
       "time": "19:20",
-      "title": "回房簡餐與早休",
-      "detail": "步行約 10 分回 Hotel Modus，若已在鹽礦用餐就直接休息。備妥隔天現金、午餐和點心。",
+      "title": "房內泡麵晚餐｜可順延",
+      "detail": "若已在途中吃過備餐就直接休息。",
+      "meals": []
+    },
+    {
+      "time": "21:00",
+      "title": "早休目標",
+      "detail": "備妥明日餐食、水和現金。",
       "meals": []
     }
   ],
@@ -2259,13 +2285,19 @@ export const HOURLY = {
     {
       "time": "17:54",
       "title": "150 回薩爾茲堡",
-      "detail": "預計 19:14 到 Salzburg Hbf。若提早就位可搭 17:24，錯過主班查下一班。",
+      "detail": "預計 19:14 到 Salzburg Hbf。若提早就位可搭 17:24，錯過主班查下一班。準時才在總站 SPAR 補當晚配菜（最多 15 分），晚到直走約 10 分回房，改配 D15 備糧。",
       "meals": []
     },
     {
       "time": "19:30",
-      "title": "回房簡餐",
-      "detail": "步行約 10 分回 Hotel Modus。晚到就順延，吃預備餐。",
+      "title": "房內泡麵晚餐｜可順延",
+      "detail": "若已在途中吃過備餐就直接休息。",
+      "meals": []
+    },
+    {
+      "time": "21:10",
+      "title": "早休目標",
+      "detail": "備妥明日餐食、水和現金。",
       "meals": []
     }
   ],
@@ -2410,27 +2442,25 @@ export const HOURLY = {
       "time": "15:00",
       "meals": [],
       "title": "B&B 入住",
-      "detail": "辦妥後先休息，晚到跳過散步。"
+      "detail": "先問是否能取沸水再休息，晚到跳過散步。"
     },
     {
       "time": "16:30",
-      "meals": [],
-      "title": "Helmut-Zilk-Park｜選去",
-      "detail": "公園只在早到時短走。先買隔日午晚餐，晚到略過公園。"
-    },
-    {
-      "time": "17:25",
-      "meals": [],
-      "title": "步行赴晚餐",
-      "detail": "17:25 前從住宿出發，步行約 14 分，提早抵達就在附近休息。"
+      "title": "Wien Hbf 採買 → 公園選去",
+      "detail": "B&B 往返車站走路抓 40 分，INTERSPAR-pronto 選購結帳留 20 分。先買今晚配菜及明天兩份常溫餐。17:20 前買好才經 Helmut-Zilk-Park 短走，否則直接回房。",
+      "meals": []
     },
     {
       "time": "18:30",
-      "title": "Meixners Gastwirtschaft",
-      "detail": "目標 18:30，訂位待確認。若只有 20:00 就換附近外帶，隔日清早出發。",
-      "meals": [
-        "mich-v-meixner"
-      ]
+      "title": "房內泡麵晚餐",
+      "detail": "晚到直接吃外帶，不再出門。",
+      "meals": []
+    },
+    {
+      "time": "20:00",
+      "title": "整理隔日備餐",
+      "detail": "分裝明天午餐、車上晚餐和水，確認早班車。",
+      "meals": []
     }
   ],
   "2027-05-14": [

@@ -1,3 +1,4 @@
+import { roomMeals, hotWater, shops } from './roomMeals.js';
 import { restaurantPlans } from './restaurantPlans.js';
 // Minutes for two diners. A booked table assumes the reservation was accepted.
 export const mealParts = {
@@ -13,29 +14,30 @@ export const mealParts = {
   takeaway: { 排隊: 10, 點餐: 5, 等餐: 5, 結帳: 5, 外帶用餐: 20 },
   shop: { 排隊: 5, 選購: 10, 結帳: 5, 回房: 10, 用餐: 20 },
   packed: { 自備用餐: 20 },
+  noodles: { 準備: 10, 用餐: 20 },
   room: { 準備: 5, 用餐: 20 },
 };
 
 const meals = [
   ['16:30 packed'],
-  ['12:50 sandwich','17:30 shop'],
+  ['12:50 sandwich','18:00 noodles'],
   ['12:00 cafe','17:45 walkIn'],
   ['11:45 table','17:00 sausage'],
-  ['11:00 packed','18:15 room'],
+  ['11:00 packed','18:15 noodles'],
   ['12:00 table','18:15 table'],
   ['16:15 packed'],
   ['12:00 table'],
-  ['12:00 packed','18:35 room'],
+  ['12:00 packed','18:35 noodles'],
   ['12:00 table','17:00 counter'],
   ['17:45 shop'],
   [],
   [],
   ['13:10 packed','17:45 table'],
   ['12:55 packed','17:45 stalls'],
-  ['14:29 packed','19:20 room'],
-  ['12:15 packed','19:30 room'],
+  ['14:29 packed','19:20 noodles'],
+  ['12:15 packed','19:30 noodles'],
   ['11:10 packed','17:30 packed'],
-  ['12:20 takeaway','18:30 table'],
+  ['12:20 takeaway','18:30 noodles'],
   ['11:30 packed','17:55 packed'],
   [], [], ['11:45 packed','17:30 packed'], ['11:45 walkIn','18:45 table'], ['11:10 packed','18:00 packed'],
 ];
@@ -43,9 +45,18 @@ const meals = [
 export function withMealTiming(plan, slots) {
   return slots.map(slot => {
     const kind = restaurantPlans[slot.meals[0]]?.kind ?? meals[plan].find(key => key.startsWith(slot.time))?.split(' ')[1];
-    if (!kind) return slot;
+    if (!kind) {
+      const meal = roomMeals[plan];
+      if (!meal || !/採買|抵達 Praha|840 回程|150 回薩爾茲堡/.test(slot.title)) return slot;
+      return { ...slot, detail: slot.detail + shops[meal.shop].note + '2027 當日時間及熟食供應待確認。' };
+    }
     const parts = mealParts[kind];
     const total = Object.values(parts).reduce((a,b)=>a+b,0);
+    if (kind === 'noodles') {
+      const { stay, side, price, backup } = roomMeals[plan];
+      const detail = `泡麵配${side}，每人估 NT$${price}（含麵）。準備 10 分、用餐 20 分。${slot.detail}${hotWater[stay].note}無熱水或缺貨改吃${backup}。`;
+      return { ...slot, mealMinutes: total, mealKind: kind, detail };
+    }
     const note = ['table','longTable'].includes(kind) ? '按訂位成功估，未確認先備替代餐。' : '';
     const detail = Object.entries(parts).map(([label,value])=>label + value).join('、');
     const estimate = total === 20 ? '自備餐預留 20 分。' : '估 ' + total + ' 分（' + detail + '）。';

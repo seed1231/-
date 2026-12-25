@@ -54,7 +54,7 @@ export const CHECKLIST_GROUPS = [
       {
         id: 'book-restaurants',
         label: '確認主線餐廳訂位與假日營業',
-        hint: "4/27 Café Gloriette（前晚備三明治，候位最多 20 分）、4/30 Gettó Gulyás、5/1 備妥簡餐、5/2 Hungarikum（提前 3–4 週）、5/7 PHO 100 現場候位、5/8 Depo（未訂到再問 Šatlava）、5/13 Meixners。5/10、湖區日與 5/14 前晚備好簡餐",
+        hint: "4/27 Café Gloriette（前晚備三明治，候位最多 20 分）、4/30 Gettó Gulyás、5/1 備妥簡餐、5/2 Hungarikum（提前 3–4 週）、5/7 PHO 100 現場候位、5/8 Depo（未訂到再問 Šatlava）。5/10、湖區日與 5/14 前晚備好簡餐",
       },
       { id: 'book-photoshoot', label: '預約 5/4（週二純平日）布拉格清晨 06:15 旅拍攝影師', hint: '查理大橋＋小城 2h 黃金空景（平日人更少）；清晨 8–13°C 備風衣與平底鞋' },
     ],
@@ -63,7 +63,8 @@ export const CHECKLIST_GROUPS = [
     stage: '階段 4 · 出發前 1 週必備 App、交通確認與隨身清單',
     items: [
       { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（以大眾運輸為主）；選國王湖方案跨境德國務必帶護照正本！' },
-      { id: 'prep-noodles', label: '5 晚飯店泡麵裝備：100–240V 摺疊快煮壺＋摺疊碗＋10 包純粉包袋麵', hint: 'V1 smartments 房內有廚房，其餘多無熱水壺；2 人 5 晚共 10 包袋麵最省行李空間，選無肉無奶製品，或到當地再買。' },
+      { id: 'prep-noodles', label: 'D2、5、9、16、17、19 六晚泡麵｜兩人 12 包＋耐熱碗筷', hint: '選無肉無奶、沖泡即食款。先問住宿能否取沸水，獲准才用自備雙電壓壺。無熱水改外帶，另備常溫麵包和堅果。' },
+      { id: 'prep-water', label: '確認五間住宿熱水與四間分店當日營業時間', hint: 'smartments 核對廚具、Honest 問茶水區、Legie 預借壺、Modus 確認房內壺、B&B 問取水。各日附查詢連結。D8 備車上餐、D15 先買兩晚常溫備糧、D19 買隔天兩餐。冷藏熟食當餐買。' },
       { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 梅爾克修道院與 DDSG 至 Krems/Stein 船票＆5/9 領薩爾茲堡免費交通卡', hint: '5/15 05:35 退房、05:55 離店，機場車次待確認，07:50 前到 T3，08:50 候位，09:30 人工託運。' },
     ],
   },

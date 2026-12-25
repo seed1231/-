@@ -13,40 +13,6 @@ export const MICHELIN_GUIDES = [
 
 export const MICHELIN_RESTAURANTS = [
   {
-    "id": "mich-v-meixner",
-    "photo": "./images/michelin/meixners.jpg",
-    "venuePhoto": "./images/venues/meixners.jpg",
-    "city": "維也納",
-    "country": "奧地利",
-    "name": "Meixners Gastwirtschaft",
-    "subtitle": "Meixners Gastwirtschaft",
-    "award": "精選餐廳",
-    "rating": "4.6★",
-    "price": "約 €22–32／人（NT$770–1,120）",
-    "bookingEase": "訂位與營業日請先向店家確認",
-    "hoursNote": "Buchengasse 64，週一到六 11:30–22。目標 18:30，訂位待確認。17:25 出門，只有晚場就換外帶。",
-    "transitTip": "走 14 分至 Buchengasse 64，先確認最後點餐。",
-    "dayHint": "5/13 18:30",
-    "dayNumber": 18,
-    "dishes": [
-      {
-        "name": "Zwiebelrostbraten（洋蔥烤牛排）",
-        "note": "焦糖洋蔥酥香軟嫩、經典必點｜約 €26"
-      },
-      {
-        "name": "Fledermaus（酥炸秘製嫩豬排）",
-        "note": "奧地利老饕部位，外酥內嫩多汁｜約 €22"
-      },
-      {
-        "name": "Malakofftorte（維也納手工蘭姆蛋糕）",
-        "note": "招牌飯後甜點，香氣細緻不膩｜約 €7.5"
-      }
-    ],
-    "tip": "Buchengasse 64，週一到六 11:30–22。目標 18:30，訂位待確認。17:25 出門，只有晚場就換外帶。",
-    "url": "https://meixners-gastwirtschaft.at/kontakt/",
-    "mapQuery": "Meixners Gastwirtschaft Buchengasse 64 Vienna"
-  },
-  {
     id: 'mich-v-gloriette',
     city: '維也納',
     country: '奧地利',

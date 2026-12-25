@@ -1,3 +1,4 @@
+import { roomMeals } from './roomMeals.js';
 import { restaurantPlans, allowance } from './restaurantPlans.js';
 // 依最新 22 日行程（2027/04/25–05/16｜奧匈德捷）逐項精算
 // 匯率換算基準：1 EUR ≈ NT$35 · 1 CZK ≈ NT$1.4 · 100 HUF ≈ NT$9.2
@@ -9,6 +10,16 @@ function diningCosts(...items) {
     fx: amounts.map(n => n.toLocaleString('en-US')).join(' + ') + (meal.plan < 8 ? ' HUF' : ' CZK'),
     single: allowance(meal, amounts.reduce((sum, n) => sum + n, 0)).twd,
     note: prices.filter(p => p.name).map(p => p.time + ' ' + p.name + ' 每人約 NT$' + allowance(p).twd.toLocaleString('en-US') + (p.service ? '（含服務費 ' + p.service + '%）' : '（含小費預留）')).join('、') + '。備案替換原餐費。',
+  };
+}
+
+function roomDay(plan, lunch, cost, fx, note) {
+  const { side, price } = roomMeals[plan];
+  return {
+    name: lunch + ' ＋ 晚泡麵配' + side,
+    fx: fx + ' + NT$' + price,
+    single: cost + price,
+    note: note + '。晚餐含麵及配菜，外帶替換原額度。',
   };
 }
 
@@ -89,10 +100,7 @@ const RAW_BUDGET_CATEGORIES = [
     items: [
       {
         tag: '4/26 維也納',
-        name: '午 Trzesniewski 一口三明治 ＋ 晚泡麵夜（INTERSPAR 熱烤雞配菜）',
-        fx: '€10 + €5.7',
-        single: 550,
-        note: '剛下長途機調時差最省力',
+        ...roomDay(1, '午 Trzesniewski 一口三明治', 350, '€10', '抵達日先確認熱水'),
       },
       {
         tag: '4/27 維也納',
@@ -110,10 +118,7 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '4/29 布達佩斯',
-        name: '午 車上自備餐 ＋ 市場點心選去 ＋ Pichler 開心果煙囪捲 ＋ 晚泡麵夜',
-        fx: '4,450 + 1,100 + 2,100 HUF',
-        single: 705,
-        note: '煙囪捲雙人分食 1 捲；晚間 ALDI / SPAR 買烤雞腿加菜',
+        ...roomDay(4, '午 車上餐＋市場點心、Pichler 選吃', 511, '5,550 HUF', '點心已預留，晚到跳過'),
       },
       {
         tag: "4/30 布達佩斯",
@@ -134,24 +139,18 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/9 薩爾茲堡',
-        name: '火車簡餐 ＋ 晚 Augustiner 百年修道院啤酒大廳烤豬腳',
-        fx: '€6.3 + €13',
+        name: '火車簡餐 ＋ 晚 Augustiner 修道院啤酒大廳單攤主餐',
+        fx: '約 €6.14 + €13',
         single: 670,
-        note: '2,400 席修道院美食走廊現切烤豬腳配木桶生啤',
+        note: '選單攤主餐，晚到改車站三明治',
       },
       {
         tag: '5/10 國王湖',
-        name: '午 自備簡餐 ＋ 晚 回房簡餐（雨備才去 Bärenwirt）',
-        fx: '簡餐 €5 + 晚餐上限 €20.5（含雨備預留）',
-        single: 893,
-        note: "10:35 排回船，18:22 搭 840。雨備版晚餐 18:45",
+        ...roomDay(15, '午 自備簡餐', 175, '€5', '雨備才換 Bärenwirt，另加約 NT$538'),
       },
       {
         tag: '哈修塔特日',
-        name: '午 自備簡餐 ＋ 晚泡麵夜（車站 SPAR 熟食）',
-        fx: '€6 + €5.5',
-        single: 402.5,
-        note: '前晚備午餐，湖畔用餐 20 分，回房吃預備晚餐',
+        ...roomDay(16, '午 自備簡餐', 210, '€6', '晚到用 D15 備糧'),
       },
       {
         tag: '聖吉爾根日',
@@ -169,10 +168,7 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: "5/3 布拉格",
-        name: "EC 278 車上餐與房內晚餐",
-        fx: "沿用兩餐備餐額度",
-        single: 695,
-        note: "先買好，不為晚餐再出門。",
+        ...roomDay(8, '午 EC 278 車上餐', 545, 'NT$545', '車上餐含備糧預留'),
       },
       {
         tag: '5/4 布拉格',
@@ -183,8 +179,8 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: "5/5 布拉格",
-        name: "午 Kuchyň ＋ 晚房內簡餐",
-        ...diningCosts('P-R3', 135),
+        name: "午 Kuchyň ＋ 晚 Tesco 三明治、優格和水果",
+        ...diningCosts('P-R3', 150),
       },
       {
         tag: '5/6 布拉格',
@@ -198,10 +194,7 @@ const RAW_BUDGET_CATEGORIES = [
       },
       {
         tag: '5/13 維也納',
-        name: '午 Nordsee 車站現煎鮭魚 ＋ 晚 Meixners Gastwirtschaft',
-        fx: '€12 + €26',
-        single: 1330,
-        note: "先入住休息，17:25 出發赴 18:30 晚餐，訂位待確認。",
+        ...roomDay(18, '午 Nordsee 車站鮭魚', 420, '€12', '先備隔日兩餐'),
       },
       {
         tag: "5/14 瓦豪",

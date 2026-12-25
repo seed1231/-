@@ -1,3 +1,4 @@
+import { roomMeals, hotWater, shops } from './roomMeals.js';
 import { restaurantPlans } from './restaurantPlans.js';
 // Plan numbers 22 and 23 are the Prague excursion and Salzburg rain alternatives.
 const rail = ['訂票', 'ÖBB 火車・選 Book ticket', 'https://www.oebb.at/en/'];
@@ -76,4 +77,9 @@ export const TICKETS = {
 
 for (const meal of Object.values(restaurantPlans)) {
   TICKETS[meal.plan].push([meal.booking ? '訂位' : '現場候位', meal.name + ' · ' + meal.time, meal.booking ?? meal.info]);
+}
+
+for (const [plan, { shop, stay }] of Object.entries({ ...roomMeals, 10: { shop: 'tesco' }, 14: { shop: 'sbShop' } })) {
+  TICKETS[plan].push(['查營業', shops[shop].name, shops[shop].url]);
+  if (stay) TICKETS[plan].push(['查設備', '住宿熱水與房型', hotWater[stay].url]);
 }
