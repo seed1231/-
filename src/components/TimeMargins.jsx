@@ -175,7 +175,7 @@ function Actions({day}) {
         <p>{train.arrival} 到機場站，步行後約 {train.terminal} 到 T3</p>
       </div>;
     })}
-    <p>擇一搭乘。09:05 後抵達或需排隊就略過退稅，09:20 停辦。09:30 人工託運，10:10 未交運就找地勤。</p>
+    <p>擇一搭乘。09:05 後抵達或需排隊就略過退稅，09:20 停辦。09:30 請地勤指引人工託運，10:10 未交運立即求助。11:30 人工服務截止，目標在此之前已到登機門。</p>
   </section>;
   const rows = cutoffs[day.plan] ?? [];
   if (!rows.length) return null;

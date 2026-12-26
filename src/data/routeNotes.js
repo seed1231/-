@@ -1,7 +1,8 @@
+import { BR65, BR66 } from './flights.js';
 // 每日交通與行程提醒，跟隨實際採用的方案。
 export const routeNotes = [
-  "依出發地搭機捷到 A13。交通穩定且已線上報到，19:45 到 T2，否則 19:15",
-  "VIE 直達 Wien Hbf 或 VAB1，寄物後 U1 到 Stephansplatz，12:20 午餐後回教堂，14:05 霍夫堡，Herrengasse 搭 U3 轉 U1 回站取箱，入住後至車站採買",
+  `依出發地搭機捷到 A13。交通穩定且已線上報到，19:45 到 T2，否則 19:15。BR65 表定 ${BR65.depart} 起飛`,
+  "維也納 T3 入境後搭直達車至 Wien Hbf 或搭 VAB1，寄物後 U1 到 Stephansplatz，12:20 午餐後回教堂，14:05 霍夫堡，Herrengasse 搭 U3 轉 U1 回站取箱，入住後至車站採買",
   "U1 Karlsplatz 轉 U4 Schönbrunn，坡頂來回步行，U4 至 Kettenbrückengasse，購物街搭 U3，選 STEFFL 則從 Karlsplatz 搭 U1 到 Stephansplatz 再步行赴晚餐，市政廳 U2 轉 U1",
   "美景宮步行到午餐，步行看歌劇院及國家圖書館，金色大廳後 Karlsplatz 搭 U1 回總站",
   "Wien Hbf 至 Budapest Keleti，M2 一站至 Blaha Lujza tér，往市場從 Blaha 搭 4 或 6 至 Rákóczi tér 轉 M4 到 Fővám tér，16:00 離開市場，再搭 2 號電車去鏈橋，經 SPAR 回房，選去河岸散步可搭 M2 往返 Deák",
@@ -20,8 +21,8 @@ export const routeNotes = [
   "08:35 離店，09:15 搭 150 到 St. Gilgen，纜車營運待確認。13:30 搭船到 Markt，備 15:00，17:15 或 17:32 搭 546 到 Strobl 從 D 站走到 B 站，接 18:41 的 150，早回可搭 18:11。",
   "Salzburg Hbf 寄物，08:40–09:15 花園，經馬卡特橋及老城，11:15 折返，12:00 站內午餐，12:20 取箱，站內 SPAR 採買，14:07 搭 RJX 13161 回 Wien Hbf，步行入住，公園選去，回房吃泡麵",
   "Wien Hbf 搭 07:28 的 18 路電車到 Wien Westbahnhof，08:18 搭 CJX5 直達 Melk，步行至修道院及 Hafenspitz，13:50 搭船到 Krems/Stein，步行至 Krems Bahnhof，票種允許可搭 16:52 或 17:22 在 Spittelau 轉 D 電車，原班 17:52 則轉 U4 至 Karlsplatz 再搭 U1",
-  "步行至 Wien Hbf，直達機場列車或 VAB1 至 VIE",
-  "桃園 T2 通關後到 A13，依回家方向選車",
+  `步行至 Wien Hbf，08:23 REX7 直達機場，備 08:42／08:53。T3 出境大廳 09:30 找地勤，BR66 表定 ${BR66.depart} 起飛`,
+  `BR66 表定 ${BR66.arrive} 抵達桃園 T2，通關後到 A13，依回家方向選車`,
   "地鐵 C 往 Letňany 至 Florenc，看站內看板找月台。RegioJet 3/5 樣本 08:30→10:45 到 Terminál。14:25 從 Pupp 步行回站，16:00→18:15，備 17:00→19:15。5/7 雙向待確認。回 Florenc 搭 C 往 Háje 至 I. P. Pavlova。",
   "09:05 離店，10:30 自然博物館，12:15 午餐，14:50 莫札特出生地，18:00 教堂廣場步行赴 Bärenwirt。",
   "08:35 離店，09:15 搭 150 到 St. Gilgen，十二角峰營運已確認時可改 09:05 離店搭 09:45。湖畔散步後 15:04 搭 150 直返，備 15:34、16:04",

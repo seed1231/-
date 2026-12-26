@@ -1,3 +1,4 @@
+import { BR65, BR66, tpeDesk, vieDesk } from './flights.js';
 import { cityFeeds, cityReferences } from './cityTimetables.js';
 import { sources as s, boatFareEUR } from './serviceSources.js';
 import { DAYS } from './tripData.js';
@@ -49,17 +50,26 @@ function cityReview(day, city, samples) {
 }
 
 function flight(out) {
+  const f = out ? BR65 : BR66;
   return {
-    key: out ? 'br65' : 'br66',
-    title: out ? '長榮 BR65 去程' : '長榮 BR66 回程',
-    status: '長榮可查未來 360 天，已進入查詢期。' + (out
-      ? '暫列 4/25 桃園 23:35 起飛，4/26 維也納 07:05 到。'
-      : '暫列 5/15 維也納 12:30 起飛，5/16 桃園 06:30 到。') + '須核對電子機票和改班通知。官網要求驗證時用長榮 App。',
-    dates: [['2026-12-27', '即日起核對已購機票、日期與航廈。' + (out ? '' : '先確認 T3 人工託運流程。')],
-      [out ? '2027-04-24' : '2027-05-14', '查改班通知。起飛當天出門前再看航班動態與航廈。']],
+    key: f.number.toLowerCase(),
+    title: '長榮 ' + f.number + (out ? ' 去程' : ' 回程'),
+    status: f.line + '（當地時間）。已核對長榮指定日班表。' + (out ? tpeDesk : vieDesk),
+    dates: [
+      ['2026-12-27', '核對已購機票與表定時刻。' + (out ? '確認報到與託運方式。' : '行前向長榮確認人工交運需求。')],
+      [out ? '2027-04-24' : '2027-05-14', '查改班通知，出門前再看長榮動態。維也納看板顯示未來 26 小時。' + (out
+        ? '4/25 在桃園起飛看板選 23:35 所在時段，維也納抵達查 4/26。'
+        : '5/14 維也納時間 10:30 起查隔日起飛，5/16 看桃園抵達與行李轉盤。')],
+    ],
     backup: out ? '若改班，按新時間倒推到機場時間。維也納領箱後趕不上 10:02 就搭 10:16 REX7 或下一班直達 Wien Hbf。'
-      : '若提前起飛，重新倒推人工託運時間。原班 07:30 離店，08:23 直達機場，備 08:42／08:53。09:05 後才到 T3 或須排隊就略過退稅。',
-    links: [['長榮班表', s.eva], ['航班動態', s.status], ['長榮 iPhone', s.evaIos], ['長榮 Android', s.evaAndroid], out ? ['維也納抵達', s.arrivals] : ['維也納起飛', s.departures]],
+      : '若提前起飛，重新倒推人工服務時段。原班 07:30 離店，08:23 直達機場，備 08:42／08:53。09:05 後才到 T3 或須排隊就略過退稅。10:10 未交運立即找地勤。',
+    links: [
+      ['長榮班表', s.eva], ['航班動態', s.status],
+      out ? ['桃園人工託運', s.evaTpe] : ['維也納人工服務', s.evaVie],
+      out ? ['桃園起飛', s.tpeDepart] : ['維也納起飛', s.departures],
+      out ? ['維也納抵達', s.arrivals] : ['桃園抵達', s.tpeArrive],
+      ['長榮 iPhone', s.evaIos], ['長榮 Android', s.evaAndroid],
+    ],
   };
 }
 

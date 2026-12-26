@@ -1,3 +1,4 @@
+import { BR65, BR66 } from './flights.js';
 import { boatFareEUR, boatFareTWD } from './serviceSources.js';
 import { roomMeals } from './roomMeals.js';
 import { restaurantPlans, allowance } from './restaurantPlans.js';
@@ -30,14 +31,14 @@ const RAW_BUDGET_CATEGORIES = [
     shortLabel: '機票',
     label: '來回機票（已購）',
     color: '#102e28',
-    note: '桃園 T2 ↔ 維也納 VIE 來回含稅，航廈依機票',
+    note: '桃園 T2 ↔ 維也納 T3 來回含稅',
     items: [
       {
         tag: '4/25・5/15',
-        name: '台北桃園 T2 ↔ 維也納 VIE 來回機票（已購）',
+        name: '台北桃園 T2 ↔ 維也納 T3 來回機票（已購）',
         fx: '含託運行李＆稅金',
         single: 33153,
-        note: 'BR65 暫列 4/25 23:35 至 4/26 07:05，BR66 暫列 5/15 12:30 至 5/16 06:30，起降時間依票面待確認。',
+        note: `${BR65.line}。${BR66.line}。均為當地時間，出發前核對改班通知。`,
       },
     ],
   },

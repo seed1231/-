@@ -1,3 +1,4 @@
+import { BR65, BR66, tpeBag, vieService, returnPlan } from '../data/flights.js';
 import { useMapRoutes, ShoppingMapOption } from './ShoppingMap';
 import { DiningPlan } from './DiningPlan';
 import { GuideLabels } from './GuideLabels';
@@ -252,6 +253,7 @@ export function FullTourBrochure({
             <h2>航班與核心交通票券資訊</h2>
           </div>
 
+          <p>長榮指定日期班表，均為機場當地時間。去回程皆隔日抵達。實際起降、櫃號與登機門請看當日航班動態及機場螢幕。</p>
           <div className="flight-table-card">
             <div className="flight-row is-header" aria-hidden="true">
               <span>航段</span>
@@ -262,53 +264,33 @@ export function FullTourBrochure({
               <span>抵達日期／時間</span>
             </div>
 
-            <div className="flight-row">
-              <span className="flight-leg-badge">去程</span>
-              <div className="flight-port">
-                <strong>台北桃園 TPE（T2）</strong>
-                <small>已報到且交通穩定 19:45 到，否則 19:15</small>
+            {[BR65, BR66].map((f, i) => (
+              <div className="flight-row" key={f.number}>
+                <span className={i ? 'flight-leg-badge is-return' : 'flight-leg-badge'}>{i ? '回程' : '去程'}</span>
+                <div className="flight-port">
+                  <strong>{f.from} · {i ? 'VIE' : 'TPE'}</strong>
+                  <small>{i ? `07:30 離店，09:00 到 T3。人工服務 ${vieService}，開櫃先問地勤`
+                    : `已報到且交通穩定 19:45 到，否則 19:15。人工行李託運 ${tpeBag}`}</small>
+                </div>
+                <div className="flight-clock">
+                  <strong>{i ? '2027/05/15（六）' : '2027/04/25（日）'}</strong>
+                  <span>{f.number} 表定 {f.depart}</span>
+                </div>
+                <div className="flight-arrow-cell">
+                  <AirplaneTilt size={16} weight="fill" aria-hidden="true" />
+                  <span>直飛 {f.duration}</span>
+                </div>
+                <div className="flight-port">
+                  <strong>{f.to} · {i ? 'TPE' : 'VIE'}</strong>
+                  <small>{i ? '領箱後步行至 A13，預估 08:00 到站，依目的地選班'
+                    : '10:02 RJ752 至 Wien Hbf，早到可搭前班'}</small>
+                </div>
+                <div className="flight-clock">
+                  <strong>{i ? '2027/05/16（日）' : '2027/04/26（一）'}</strong>
+                  <span>表定 {f.arrive} 抵達</span>
+                </div>
               </div>
-              <div className="flight-clock">
-                <strong>2027/04/25（日）</strong>
-                <span>BR65 23:35 待確認</span>
-              </div>
-              <div className="flight-arrow-cell">
-                <AirplaneTilt size={16} weight="fill" aria-hidden="true" />
-                <span>隔日抵達</span>
-              </div>
-              <div className="flight-port">
-                <strong>維也納 VIE（航廈依機票）</strong>
-                <small>10:02 RJ752 至 Wien Hbf，早到可搭前班</small>
-              </div>
-              <div className="flight-clock">
-                <strong>2027/04/26（一）</strong>
-                <span>預計 07:05 抵達</span>
-              </div>
-            </div>
-
-            <div className="flight-row">
-              <span className="flight-leg-badge is-return">回程</span>
-              <div className="flight-port">
-                <strong>維也納 VIE（航廈依機票）</strong>
-                <small>07:30 離店，預計 09:00 到 T3，09:30 人工託運</small>
-              </div>
-              <div className="flight-clock">
-                <strong>2027/05/15（六）</strong>
-                <span>BR66 12:30 待確認</span>
-              </div>
-              <div className="flight-arrow-cell">
-                <AirplaneTilt size={16} weight="fill" aria-hidden="true" />
-                <span>隔日抵達</span>
-              </div>
-              <div className="flight-port">
-                <strong>台北桃園 TPE（T2）</strong>
-                <small>領箱後步行至 A13，預估 08:00 到站，依目的地選班</small>
-              </div>
-              <div className="flight-clock">
-                <strong>2027/05/16（日）</strong>
-                <span>預計 06:30 抵達</span>
-              </div>
-            </div>
+            ))}
           </div>
 
           <div className="brochure-pass-grid">
@@ -800,7 +782,7 @@ export function FullTourBrochure({
               <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
               <h3>防假日人潮＆離境退稅提醒</h3>
               <p>
-                5/15 07:10 退房，07:30 離店，08:23 REX7 直達，備 08:42／08:53。預計 09:00 到 T3，09:05 後或需排隊就略過退稅，09:20 停止辦理，09:30 人工託運。託運品先驗證再交運，略過手提品退稅。
+                {returnPlan}
               </p>
             </div>
             <div className="brochure-note-card">

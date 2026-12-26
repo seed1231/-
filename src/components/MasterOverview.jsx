@@ -77,9 +77,10 @@ export function MasterOverview({
               const [time, route, detail, status] = d.summary;
               const service = d.plan === 6 ? d.schedule.find(slot => slot.title.includes('Legenda'))
                 : d.plan === 1 ? d.schedule.find(slot => slot.title.includes('RJ752')) : null;
-              const primary = ticketsForDay(d).find(([kind]) => kind === '訂票' || kind === '選購');
+              const primary = ticketsForDay(d).find(([kind]) => [0, 20].includes(d.plan)
+                ? kind === '查動態' : kind === '訂票' || kind === '選購');
               const leg = { time: service?.time ?? time, route, status, placeId: hubs[d.plan], source: primary?.[2],
-                detail: d.plan === 1 ? `${time} 抵達 VIE，RJ752 為參考班次。${detail}` : detail,
+                detail: d.plan === 1 ? `BR65 表定 ${time} 抵達維也納 T3，RJ752 為參考班次。${detail}` : detail,
                 mode: d.plan === 6 ? 'boat' : [0,20].includes(d.plan) ? 'flight' : [14,15,16,17,22,24].includes(d.plan) ? 'bus' : 'train' };
               const isPending = status.includes('待確認');
               return (
@@ -117,7 +118,7 @@ export function MasterOverview({
                           rel="noopener noreferrer"
                           className="inline-ext-link"
                         >
-                          <span>{primary[0]}入口</span>
+                          <span>{primary[0] === '查動態' ? '長榮動態' : primary[0] + '入口'}</span>
                           <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
                         </a>
                       )}

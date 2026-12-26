@@ -1,3 +1,4 @@
+import { BR65, BR66, tpeBag, vieService } from './flights.js';
 import { shops } from './roomMeals.js';
 // Real-world GPS coordinates for all attractions, hotels, transit hubs, and restaurants
 // across the 22-day Central Europe 2027 honeymoon itinerary.
@@ -150,19 +151,19 @@ export const GEO_PLACES = {
     "lat": 25.0777,
     "lng": 121.2328,
     "zoom": 15,
-    "note": "Taoyuan International Airport Terminal 2",
+    "note": `BR65 表定 4/25 ${BR65.depart} 起飛，人工行李託運 18–20 櫃 ${tpeBag}。BR66 表定 5/16 ${BR66.arrive} 抵達。`,
     "query": "Taoyuan International Airport Terminal 2"
   },
   "vie-airport": {
     "id": "vie-airport",
-    "name": "維也納國際機場（Flughafen Wien，航廈依機票）",
+    "name": "維也納國際機場第三航廈（Flughafen Wien，VIE T3）",
     "en": "Vienna International Airport Terminal 3",
     "city": "維也納",
     "category": "transport",
     "lat": 48.1103,
     "lng": 16.5697,
     "zoom": 14,
-    "note": "Vienna International Airport Terminal 3",
+    "note": `BR65 表定 4/26 ${BR65.arrive} 抵達。BR66 表定 5/15 ${BR66.depart} 起飛，Level 1 人工服務 ${vieService}，請向地勤確認櫃號。344–348 是自助區。`,
     "query": "Vienna International Airport Terminal 3"
   },
   "wien-hbf": {
@@ -2254,7 +2255,7 @@ export function buildFirstLegUrl(places) {
 }
 
 export const LEG_TRANSIT_LABELS = {
-  "vie-airport->wien-hbf": "RJ752 列車 10:02–10:17，循 Gleis 1/2 到地下層 Schließfächer 寄物",
+  "vie-airport->wien-hbf": "T3 入境領箱後往火車站，RJ752 列車 10:02–10:17，循 Gleis 1/2 到地下層 Schließfächer 寄物",
   "wien-hbf->stephansdom": "寄物後 U1 到 Stephansplatz，例 11:31–11:36 或 11:34–11:40，另留找路時間",
   "stephansdom->meal-v1": "12:05 沿 Graben 步行往 Dorotheergasse，留 15 分找店",
   "naschmarkt->steffl-jellycat": "15:45 市場東端步行到 Karlsplatz，U1 到 Stephansplatz，估 16:15 抵達",
@@ -2415,7 +2416,7 @@ export const LEG_TRANSIT_LABELS = {
   "melk->melk-pier": "步行直達碼頭，含核票留 50 分",
   "melk->melk-abbey": "步行上坡 10–15 分，09:40 購票，10:00 入內",
   "melk-abbey->melk-pier": "11:30 經老城步行下坡 30 分，找船席 10 分，12:10 岸上午餐",
-  "wien-hbf->vie-airport": "07:30 離店，07:50 入站直接找火車月台 15 分，08:05 到月台，08:23–08:45 REX7，備 08:42 RJ 655／08:53 REX7，進 T3 再留 15 分",
+  "wien-hbf->vie-airport": "07:30 離店，07:50 入站直接找火車月台 15 分，08:05 到月台，08:23–08:45 REX7，備 08:42 RJ 655／08:53 REX7，往 T3 出境大廳再留 15 分，09:30 找地勤辦人工託運",
   "stay-p1->florenc-station": "C 線往 Letňany 三站約 4 分，含步行、候車、看站內看板找月台及驗票留 49 分",
   "florenc-station->kv-terminal": "RegioJet 3/5 樣本 08:30→10:45，5/7 班次及站點待確認",
   "kv-terminal->kv-mill-colonnade": "經 Tržnice、Thermal 沿河步行估 25–30 分",
@@ -2429,7 +2430,7 @@ export const LEG_TRANSIT_LABELS = {
   "getreidegasse->mozart": "步行",
   "mozart->salzburg-dom": "步行",
   "salzburg-dom->baren": "18:00 前沿河步行 25–35 分，找 Müllner Hauptstraße 8 原店",
-  "a13->tpe-t2": "步行依航廈指標至報到櫃檯。交通可靠且已線上報到 19:45，否則 19:15",
+  "a13->tpe-t2": "循 T2 出境指標至報到大廳。交通可靠且已線上報到 19:45，否則 19:15",
   "library->karlskirche": "步行含找路留 25 分",
   "vigado->b-end": "步行到 Deák 搭 M2 回 Blaha Lujza tér",
   "szechenyi-bath->paprika": "步行含找店留 25 分",
@@ -2460,7 +2461,7 @@ export const LEG_TRANSIT_LABELS = {
   "spittelau->karls-u": "原班 18:53 抵達，U4 往 Hütteldorf，19:05–19:16 到 Karlsplatz。提早回可直接改搭 D 線至 Hbf Ost",
   "karls-u->wien-back": "換 U1 留 13 分，19:29–19:32 至 Südtiroler Platz / Hauptbahnhof",
   "wien-back->v-home": "步行約 20 分回 B&B",
-  "tpe-t2->a13": "步行領箱通關，依機捷指標下樓，抵站後查看台北或老街溪方向"
+  "tpe-t2->a13": "T2 領箱通關，依機捷指標下樓，抵站後查看台北或老街溪方向"
 };
 export function getLegTransitHint(fromId, toId) {
  return LEG_TRANSIT_LABELS[`${fromId}->${toId}`] || '依 Google Maps 即時步行／大眾運輸動線移動';

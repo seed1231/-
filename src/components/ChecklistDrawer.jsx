@@ -1,3 +1,4 @@
+import { returnPlan } from '../data/flights.js';
 import { ServiceCalendar } from './ServiceReviews';
 import { useModalDialog } from '../hooks/useModalDialog';
 import { reservationTasks } from '../data/restaurantPlans';
@@ -69,7 +70,7 @@ export const CHECKLIST_GROUPS = [
       { id: 'holiday-food', label: '5/1 與 5/8 假日餐食、取鑰匙及寄物', hint: '4/30 前備餐，確認 Cabrio 限桌及假日營業。5/7 在 Palladium 地下二樓 Albert 買兩日常溫餐，若去溫泉鎮就提前至 5/6，約好 Faber 寄物、早退房及 Depo 晚餐。' },
       { id: 'rail-may', label: '用旅行日核對 ÖBB，存下轉乘和機場備班', hint: '5/14 07:00 離店，18 路 07:28（備 07:34／07:40）接西站 08:18 CJX5，備 09:18。5/15 07:30 離店，08:23 REX7，備 08:42／08:53 直達機場。' },
       { id: 'prep-water', label: '確認五間住宿熱水與四間分店當日營業時間', hint: 'smartments 核對廚具、Honest 問茶水區、Legie 預借壺、Modus 確認房內壺、B&B 問取水。各日附查詢連結。D8 備車上餐、D15 先買 D16–18 常溫備糧、D19 買隔天兩餐。冷藏熟食當餐買。' },
-      { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 梅爾克修道院 10:00 自遊與 DDSG 13:50 至 Krems/Stein 船票＆5/9 領薩爾茲堡免費交通卡', hint: '5/15 07:10 退房，07:30 離店，08:23 REX7 直達，備 08:42／08:53。BR66 起飛時間待票面確認。預計 09:00 到 T3，09:05 後或需排隊就略過退稅，09:20 停止辦理，09:30 人工託運。託運品先驗證再交運，略過手提品退稅。' },
+      { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 梅爾克修道院 10:00 自遊與 DDSG 13:50 至 Krems/Stein 船票＆5/9 領薩爾茲堡免費交通卡', hint: returnPlan },
     ],
   },
 ];

@@ -1,3 +1,4 @@
+import { BR65, BR66, tpeDesk, vieService } from '../data/flights.js';
 import { useMapRoutes, ShoppingMapOption } from './ShoppingMap';
 import { DiningPlan } from './DiningPlan';
 import { GuideLabels } from './GuideLabels';
@@ -628,10 +629,10 @@ export function ItinerarySection({
               <h3>{dayIndex === 0 ? '長程夜班機飛往維也納' : dayIndex === 20 ? '機上過夜，隔日抵台' : '平安返抵台灣'}</h3>
               <p>
                 {dayIndex === 0
-                  ? 'BR65 暫列 23:35 自桃園機場 T2 起飛，隔日當地時間 07:05 抵達維也納國際機場，時間與航廈待確認。'
+                  ? `${BR65.line}（當地時間）。${tpeDesk}`
                   : dayIndex === 20
-                    ? '07:10 退房，07:30 離店，08:23 REX7，預計 09:00 到 T3。BR66 暫列 12:30 起飛，隔日 06:30 抵台，待確認。'
-                    : 'BR66 預計 06:30 抵達桃園機場 T2，入境領箱後步行至 A13，預估 08:00 到站，依目的地選班。'}
+                    ? `${BR66.line}（當地時間）。07:30 離店，08:23 REX7，預計 09:00 到 T3。人工服務 ${vieService}，請向地勤確認櫃號。`
+                    : `BR66 表定 5/16 ${BR66.arrive} 抵達桃園 T2，入境領箱後步行至 A13，預估 08:00 到站，依目的地選班。`}
               </p>
             </div>
           )}

@@ -1,7 +1,9 @@
+import { flightLookup } from '../data/flights.js';
 import { ticketsForDay } from '../data/tickets';
 
 export function TicketLinks({ day }) {
   const links = ticketsForDay(day);
+  const lookup = flightLookup(day.plan);
   if (!links.length) return null;
   return (
     <div className="trip-tickets">
@@ -13,7 +15,7 @@ export function TicketLinks({ day }) {
           </a>
         ))}
       </div>
-      {[0, 20].includes(day.plan) && <small>BR65、BR66 起降時間待確認。若官網限制存取，用長榮 App 查行程或核對電子機票。櫃檯依當日公告。</small>}
+      {lookup && <small>{lookup}</small>}
       {[4, 7].includes(day.plan) && <small>BudapestGO 網頁查路線，購票用 App 或車站售票機。72 小時票 5,750 HUF、24 小時票 2,750 HUF、單次票 500 HUF，旅行日票價待確認。手機票提前購買，保持連線，攜帶購票所用證件。</small>}
       {day.plan === 6 && <small>5/1 搭 16 號往 Deák Ferenc tér M，16A 不過河。當日班次與改道待確認。</small>}
       {day.plan === 19 && <small>ÖBB 分兩段查 5/14 的 Wien Westbahnhof → Melk（08:18）和 Krems an der Donau → Wien Spittelau（17:52）。若售票頁要求驗證可改用 ÖBB App。</small>}

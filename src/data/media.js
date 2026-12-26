@@ -1,3 +1,4 @@
+import { BR65, BR66, returnPlan } from './flights.js';
 // Curated Wikimedia CC landmark photography, route coordinates, and chapter structure
 
 export const PHOTOS = [
@@ -305,11 +306,11 @@ export const LANDMARKS = {
     country: '台灣',
     en: 'Taoyuan Departure',
     coords: '25.0777° N, 121.2328° E',
-    note: 'BR65 暫列 4/25 23:35 桃園 T2 起飛，展開 22 天中歐慢旅。',
+    note: BR65.line + "（當地時間）。",
   },
   維也納初抵達: {
     photoIndex: 2, at: 1, country: '奧地利', en: 'Vienna', coords: '48.21° N, 16.37° E',
-    note: '4/26 寄物後搭 U1 到聖史蒂芬大教堂，遲到就先用餐。',
+    note: `BR65 表定 4/26 ${BR65.arrive} 抵達維也納 T3。寄物後搭 U1 到聖史蒂芬大教堂，遲到就先用餐。`,
   },
   國家圖書館大廳: {
     photoIndex: 12,
@@ -377,7 +378,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Vienna Farewell',
     coords: '48.1984° N, 16.3718° E',
-    note: "5/15 07:10 退房，07:30 離店，08:23 REX7 直達，備 08:42／08:53。預計 09:00 到 T3，09:05 後或需排隊就略過退稅，09:20 停止辦理，09:30 人工託運。託運品先驗證再交運，略過手提品退稅。",
+    note: returnPlan,
   },
   雲海返抵台灣: {
     photoIndex: 22,
@@ -385,7 +386,7 @@ export const LANDMARKS = {
     country: '台灣',
     en: 'Return to Taipei',
     coords: '25.0777° N, 121.2328° E',
-    note: '5/16 06:30 晨光返抵桃園 T2，圓滿結束 22 天中歐慢旅。',
+    note: `BR66 表定 5/16 ${BR66.arrive} 抵達桃園 T2，通關後循機捷指標前往 A13。`,
   },
 };
 

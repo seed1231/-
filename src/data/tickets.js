@@ -15,20 +15,25 @@ const albert = ['查營業', 'Palladium 地下二樓 Albert', 'https://www.palla
 const lockers = ['查寄物', 'Wien Hbf 地下層數位櫃', 'https://hauptbahnhofcity.oebb.at/de/services/schliessfaecher'];
 
 const flights = [
+  ['查班次', '長榮 BR65／BR66 指定日班表', sources.eva],
+  ['查動態', '長榮到離動態', sources.status],
+];
+const evaApps = [
   ['App', '長榮航空・iPhone', sources.evaIos],
   ['App', '長榮航空・Android', sources.evaAndroid],
-  ['查班次', '長榮 BR65／BR66 班表・官網可能要求驗證', sources.eva],
 ];
 const budapestTickets = product => [
   ['購票 App', 'BudapestGO・iPhone・' + product, 'https://apps.apple.com/tw/app/budapestgo/id916193835'],
   ['購票 App', 'BudapestGO・Android・' + product, 'https://play.google.com/store/apps/details?id=hu.webvalto.bkkfutar'],
 ];
-const flightStatus = ['查動態', '長榮起降動態・官網可能要求驗證', sources.status];
 const airportMrt = ['查班次', '機捷 A13 第二航廈', sources.a13];
 const bkk = ['查班次', 'BudapestGO 路線與改道', 'https://go.bkk.hu/'];
 export const TICKETS = {
-  0: [['查班次', '機捷去程・4/22 查 4/25', sources.tymetro], ['查班次', 'A1 台北車站・依出發地選站', sources.a1], airportMrt, ['備案', '台北轉運站 1819', sources.bus1819], ...flights, flightStatus, ['查規定', '長榮桃園 T2 報到與託運・官網可能要求驗證', 'https://www.evaair.com/zh-tw/fly-prepare/at-the-airport/worldwide-airports/?countryCode=TPE'], ['查規定', 'ETIAS 適用日期', 'https://travel-europe.europa.eu/etias']],
-  1: [rail, timetable, lockers, city,
+  0: [...flights, ['查規定', '長榮桃園 T2 人工服務與託運', sources.evaTpe],
+    ['查動態', '桃園 4/25 起飛・選深夜時段看櫃檯與登機門', sources.tpeDepart], ...evaApps,
+    ['查班次', '機捷去程・4/22 查 4/25', sources.tymetro], ['查班次', 'A1 台北車站・依出發地選站', sources.a1], airportMrt,
+    ['備案', '台北轉運站 1819', sources.bus1819], ['查規定', 'ETIAS 適用日期', 'https://travel-europe.europa.eu/etias']],
+  1: [['查動態', '維也納 4/26 抵達・BR65', sources.arrivals], ...flights, rail, timetable, lockers, city,
     ['查班次', '4/26 機場往中央站・09:34、09:46、10:02', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Flughafen+Wien&Z=Wien+Hbf&date=26.04.2027&time=09:30&start=1'],
     ['查班次', '4/26 後班 REX7・10:16', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Flughafen+Wien&Z=Wien+Hbf&date=26.04.2027&time=10:15&start=1'],
     ['查班次', '4/26 U1 往 Stephansplatz', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+Hbf&Z=Wien+Stephansplatz&date=26.04.2027&time=11:30&start=1'],
@@ -140,13 +145,14 @@ export const TICKETS = {
     ['查班次','5/14 Karlsplatz → Wien Hbf・U1','https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Karlsplatz%20%28U%29&Z=Wien%20Hbf&date=14.05.2027&time=19:16'],
     ['訂票','ÖBB・選 Book ticket now 分開查 Melk 去程、Krems 回程','https://www.oebb.at/en/tickets-kundenkarten/weg-zum-ticket'], timetable, ['查班次', 'WienMobil・18 路與 Spittelau 轉 U4、U1', 'https://www.wienmobil.at/'],
   ],
-  20: [...flights, flightStatus, ['查動態', '維也納機場出發看板', sources.departures], rail, timetable,
+  20: [...flights, ['查規定', '長榮維也納 T3 人工服務與自助託運', sources.evaVie],
+    ['查動態', '維也納 5/15 起飛・BR66', sources.departures], ['查規定', '維也納機場報到指引', sources.vieCheckin],
+    ...evaApps, rail, timetable,
     ['查班次', '5/15 直達機場・08:23 與 08:42', 'https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Flughafen%20Wien&date=15.05.2027&time=08:16'],
     ['查班次', '5/15 備班・08:53 起', 'https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Flughafen%20Wien&date=15.05.2027&time=08:49'], ['備案', 'T3 付費快速安檢', 'https://viennaairport.com/en/fasttrack'],
-    ['查規定', '長榮維也納 T3 人工櫃檯・官網可能要求驗證', 'https://www.evaair.com/zh-tw/fly-prepare/at-the-airport/worldwide-airports/?countryCode=VIE'],
     ['查規定', '維也納機場航廈與報到櫃檯', 'https://viennaairport.com/en/passengers/airport/airlines'], ['查班次', '機場巴士 VAB1', 'https://viennaairport.com/en/passengers/arrival__parking/bus_connections'],
     ['查規定', '機場退稅 DEV', 'https://viennaairport.com/en/passengers/airport/vat_refund']],
-  21: [['查班次', '機捷返家・5/13 查 5/16', sources.tymetro], airportMrt, ['備案', '1819 回台北', sources.bus1819], ['備案','5089 往高鐵桃園站・站址 PDF', sources.bus5089]],
+  21: [['查動態', '桃園 5/16 抵達・BR66 行李轉盤', sources.tpeArrive], ...flights, ['查班次', '機捷返家・5/13 查 5/16', sources.tymetro], airportMrt, ['備案', '1819 回台北', sources.bus1819], ['備案','5089 往高鐵桃園站・站址 PDF', sources.bus5089]],
   22: [regio, ['查班次','RegioJet 當期路線與效期', sources.regioSchedule], pid, ['查開放', '熱泉迴廊', 'https://www.karlovyvary.cz/en/vridelni-kolonada'], ['查營業', 'Café Pupp', 'https://www.pupp.cz/cafe-pupp']],
   23: [['訂位', '雨備 Bärenwirt・Müllner Hauptstraße 8', 'https://felleis-knittelfelder.at/baerenwirt/'], ['票務', '自然博物館', 'https://www.hausdernatur.at/en/hours-and-prices.html'],
     ['票務', '莫札特出生地', 'https://mozarteum.at/en/mozart-museums/mozarts-birthplace']],
