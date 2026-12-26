@@ -423,17 +423,3 @@ export function getSlotPhotoGuide(dayId, time, { isAltSalzburg = false, isKarlov
   if (isAltSalzburg || isKarlovyVary) return null;
   return SLOT_PHOTO_GUIDES[`${dayId}|${time}`] || null;
 }
-
-export function getDayPhotoSummary(dayId, schedule = [], opts = {}) {
-  let count = 0;
-  let hasPortrait = false;
-  let hasVlog = false;
-  schedule.forEach((slot) => {
-    const g = getSlotPhotoGuide(dayId, slot.time, opts);
-    if (!g) return;
-    count++;
-    if (g.tags.includes('旅拍首選')) hasPortrait = true;
-    if (g.tags.includes('Vlog 必錄')) hasVlog = true;
-  });
-  return { count, hasPortrait, hasVlog };
-}

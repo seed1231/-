@@ -54,7 +54,7 @@
   }
   .mobile-date button:active, .mobile-panels button:active { background: var(--line); }
   .itinerary-page-view .itinerary-grid { padding-top: 16px; gap: 14px; }
-  .day-masthead-top, .day-photo-summary-pill, .brochure-rail-inner .brochure-rail-pills { display: none; }
+  .day-masthead-top, .brochure-rail-inner .brochure-rail-pills { display: none; }
   .day-main .day-masthead { margin: 0 0 12px; border: 0; padding: 0; }
   .day-main .day-title { margin: 0; font-size: clamp(21px,5.6vw,26px); line-height: 1.4; text-wrap: pretty; }
   .day-main .transport-card.is-compact { margin: 0 0 12px; padding: 12px; }

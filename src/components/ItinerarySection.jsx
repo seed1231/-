@@ -28,7 +28,7 @@ import {
 } from '../data/tripData';
 import { DAILY_LANDMARKS, LANDMARKS, PHOTOS } from '../data/media';
 import { resolveMealByCode } from '../data/michelin';
-import { getDayPhotoSummary, getSlotPhotoGuide, PHOTO_TAG_META } from '../data/photoSpots';
+import { getSlotPhotoGuide, PHOTO_TAG_META } from '../data/photoSpots';
 import { DateNavigator } from './DateNavigator';
 import { TransportPlanner } from './TransportPlanner';
 import { StayCard } from './StayCard';
@@ -175,7 +175,6 @@ export function ItinerarySection({
   const [time, routeTitle, routeNote, status] = activeDay.summary;
   const schedule = activeDay.schedule;
   const bodyDayId = DAYS[activeBodyIndex].id;
-  const dayPhotoSummary = getDayPhotoSummary(bodyDayId, schedule, { isAltSalzburg, isKarlovyVary });
 
   const refBlocks = activeDay.blocks;
 
@@ -252,25 +251,6 @@ export function ItinerarySection({
             <h1 id="day-title" className="day-title" tabIndex={-1}>
               {activeDay.title}
             </h1>
-            {dayPhotoSummary.count > 0 && (
-              <button
-                type="button"
-                className="day-photo-summary-pill"
-                onClick={() => setActivePanel('hourly')}
-              >
-                <Camera size={14} weight="bold" aria-hidden="true" />
-                <span>
-                  今日 {dayPhotoSummary.count} 處拍攝機位建議
-                  {dayPhotoSummary.hasPortrait && dayPhotoSummary.hasVlog
-                    ? '（含旅拍首選・Vlog 必錄）'
-                    : dayPhotoSummary.hasPortrait
-                      ? '（含旅拍首選）'
-                      : dayPhotoSummary.hasVlog
-                        ? '（含 Vlog 必錄）'
-                        : ''}
-                </span>
-              </button>
-            )}
           </header>
 
           {/* Compact Google Material 3 Transport Summary Bar */}

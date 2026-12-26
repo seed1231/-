@@ -3805,29 +3805,6 @@ html.header-is-hidden .brochure-sticky-rail {
 /* =====================================================================
    20. Photography, Travel Photoshoot & Vlog Spot Annotations
    ===================================================================== */
-.day-photo-summary-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  margin-top: 0.65rem;
-  padding: 0.36rem 0.78rem;
-  border-radius: 999px;
-  border: 1px solid rgba(168, 93, 45, 0.3);
-  background: rgba(168, 93, 45, 0.09);
-  color: var(--copper);
-  font-size: 0.78rem;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-}
-
-.day-photo-summary-pill:hover {
-  background: var(--copper);
-  border-color: var(--copper);
-  color: #fffdf9;
-}
-
 .brochure-photo-legend {
   display: flex;
   flex-wrap: wrap;
@@ -3933,11 +3910,6 @@ html.header-is-hidden .brochure-sticky-rail {
 
   .brochure-photo-legend::-webkit-scrollbar {
     display: none;
-  }
-
-  .day-photo-summary-pill {
-    font-size: 0.74rem;
-    padding: 0.32rem 0.68rem;
   }
 }
 
