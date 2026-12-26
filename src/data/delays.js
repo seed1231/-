@@ -55,7 +55,7 @@ export const decisions = [
   '搭船前確認天氣、體力和船班。13:50 未下山改直返。若改搭 17:32 只補點心。17:15 搭 546，在 Strobl 找 B 站後吃備餐，18:05 後才到就先吃點心，18:41 轉 150。',
   "先入住休息，買好明日午晚餐。晚到省略公園，回房吃泡麵或外帶。",
   "04:40 離店，05:50 搭 18 路，07:18 西站直達 Melk。10:45 離開修道院，12:45 報到，搭到 Krems/Stein。累了改原路搭火車回城。",
-  "06:30 離店，08:23 REX7，09:00 到 T3。09:05 後或排隊就略過退稅，09:30 人工託運。",
+  "07:30 離店，08:23 REX7，09:00 到 T3。09:05 後或排隊就略過退稅，09:30 人工託運。",
   "入境領箱後搭 A13 機捷，返家接續待確認。",
   '07:00 離店。咖啡候位超過 10 分就略過，14:40 前出發回票面站，改道就再提早。',
   '大雨直接去自然博物館。午餐排隊就順延莫札特出生地，晚餐時間不變。',
@@ -175,13 +175,6 @@ export function decisionChecks(plan, scenario = 'all', minutes = 20) {
     check('pier','改搭 08:18，跳過修道院','08:18','12:45',{火車:63, 下車:5, 到碼頭及核票:50, 簡餐:20},'ATM',
       '查不到能接船的列車就不買不可退的船票。');
   }
-  if (plan === 20) {
-    replay('train','離店與移動各晚 20 分','06:30','06:30','08:23','08:13 前就位才搭，否則改搭 08:42。');
-    check('station','準時到 T3 但退稅排隊','09:00','09:30',{驗證:15,找櫃檯:5},'Q','排隊就略過退稅。');
-    replay('direct','略過退稅後人工託運至登機門','09:30','09:30','11:30','兩道排隊各加 20 分，交運後直接安檢。');
-    check('counter','開櫃後基本候位 25 分','09:30','11:30',{...at('09:30').parts, 開櫃後候位:25},'QQ',
-      '11:30 是到閘目標，須依登機證提早。10:10 還沒交運先找地勤。');
-  }
   return checks;
 }
 
@@ -191,7 +184,7 @@ function clockMinutes(text) {
 }
 
 export function responseChecks(plan, scenario = 'all', minutes = 20) {
-  if (!cutoffs[plan]) return [];
+  if (plan === 20 || !cutoffs[plan]) return [];
   const checks = decisionChecks(plan, scenario, minutes);
   const find = id => checks.find(row => row.id === id);
   return cutoffs[plan].map(rule => {

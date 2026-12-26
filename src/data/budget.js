@@ -87,7 +87,7 @@ const RAW_BUDGET_CATEGORIES = [
         name: '維也納 V2｜B&B Hotel Wien-Hbf（2 晚回程・已訂 ✅）',
         fx: 'Booking 實付 €202.97（約 NT$7,104｜均 NT$3,552／晚・免費取消）',
         single: 3552,
-        note: "5/15 06:10 退房、06:30 離店，拖箱到站留 20 分。",
+        note: "5/15 07:10 退房、07:30 離店，拖箱到站留 20 分。",
       },
     ],
   },

@@ -106,7 +106,7 @@ export function CutoffGuide({day}) {
   if (day.plan === 20) return <section className="time-margins" aria-label="機場直達車">
     <p><b>5/15 維也納中央車站 → 第三航廈</b></p>
     {[0,1,2].map(index => {
-      const train = airportRun(390,index);
+      const train = airportRun(undefined,index);
       return <div key={train.departure}>
         <b>{index ? '備班' : '首選'}　{train.departure} {train.name}</b>
         <p>{train.arrival} 到機場站，步行後約 {train.terminal} 到 T3</p>

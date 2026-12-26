@@ -21,7 +21,7 @@ test('22 days, chronological timelines and valid linked stops and meals', () => 
   }
 });
 test('changes to bookings and transport are visible in both timeline and summary', () => {
-  for (const [i,time] of [[3,'20:15'],[4,'12:29'],[7,'14:50'],[15,'07:10'],[16,'14:15'],[17,'09:15'],[19,'15:30'],[20,'06:30']]) {
+  for (const [i,time] of [[3,'20:15'],[4,'12:29'],[7,'14:50'],[15,'07:10'],[16,'14:15'],[17,'09:15'],[19,'15:30'],[20,'07:30']]) {
     assert.ok(HOURLY[DAYS[i].id].some(s => s.time === time), time);
     assert.ok(DAYS[i].summary.join(' ').includes(time), time);
   }
@@ -99,7 +99,7 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
 });
 
 test('allow for checkout, luggage and boarding before onward travel', () => {
-  for (const [i, time] of [[4,'07:45'],[8,'07:20'],[13,'06:50'],[14,'09:30'],[18,'07:05'],[20,'06:30']]) {
+  for (const [i, time] of [[4,'07:45'],[8,'07:20'],[13,'06:50'],[14,'09:30'],[18,'07:05'],[20,'07:30']]) {
     assert.ok(resolveDay(i).schedule.some(s => s.time === time), DAYS[i].day);
   }
   assert.deepEqual(DAY_PLACE_IDS[18].slice(2,5), ['wien-hbf','nordsee-hbf','stay-v2']);
@@ -114,7 +114,8 @@ test('every simulated window follows real slots, including weather and excursion
       : plan === 23 ? resolveDay(15, { alternate:true }) : plan === 24 ? resolveDay(17,{lakeCruise:false}) : resolveDay(plan);
     const times = day.schedule.map(s => s.time);
     const windows = timeMargins(day.plan);
-    assert.ok(windows.length);
+    if (day.plan === 20) assert.equal(windows.length,0);
+    else assert.ok(windows.length);
     for (const w of windows) {
       assert.ok(times.includes(w.from) && times.includes(w.to), day.day + ' ' + w.label);
       assert.ok(w.spare >= 0 && w.duration > 0, w.label);

@@ -125,7 +125,7 @@ export function TransportPlanner({
   if (bodyIndex === 20) {
     const leave = parseClock(times.airportLeave);
     const arrive = parseClock(times.airportArrive);
-    const run = airportRun(leave ?? 390);
+    const run = airportRun(leave ?? undefined);
     const invalid = arrive !== null && leave !== null && leave >= arrive;
     const isWarning = invalid || (arrive !== null ? arrive > 545 : !run || run.terminal > '09:30');
     const resultText = invalid ? '請確認出發時間早於抵達時間。'

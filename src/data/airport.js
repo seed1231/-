@@ -7,7 +7,7 @@ const minutes = time => Number(time.slice(0,2))*60 + Number(time.slice(3));
 const hhmm = n => [Math.floor(n/60), n%60].map(x=>String(x).padStart(2,'0')).join(':');
 
 // Leave ten minutes to board and allow fifteen minutes from the train to T3.
-export function airportRun(leave, missed = 0) {
+export function airportRun(leave = 7*60+30, missed = 0) {
   const ready = leave + 20 + 15;
   const train = airportTrains.filter(([time])=>minutes(time)>=ready+10)[missed];
   if (!train) return null;

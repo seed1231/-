@@ -290,7 +290,7 @@ export function FullTourBrochure({
               <span className="flight-leg-badge is-return">回程</span>
               <div className="flight-port">
                 <strong>維也納 VIE（航廈依機票）</strong>
-                <small>06:30 離店，預計 09:00 到 T3，09:30 人工託運</small>
+                <small>07:30 離店，預計 09:00 到 T3，09:30 人工託運</small>
               </div>
               <div className="flight-clock">
                 <strong>2027/05/15（六）</strong>
@@ -801,7 +801,7 @@ export function FullTourBrochure({
               <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
               <h3>防假日人潮＆離境退稅提醒</h3>
               <p>
-                5/15 06:10 退房，06:30 離店，08:23 REX7 直達，備 08:42／08:53。預計 09:00 到 T3，09:05 後或需排隊就略過退稅，09:20 停止辦理，09:30 人工託運。託運品先驗證再交運，略過手提品退稅。
+                5/15 07:10 退房，07:30 離店，08:23 REX7 直達，備 08:42／08:53。預計 09:00 到 T3，09:05 後或需排隊就略過退稅，09:20 停止辦理，09:30 人工託運。託運品先驗證再交運，略過手提品退稅。
               </p>
             </div>
             <div className="brochure-note-card">

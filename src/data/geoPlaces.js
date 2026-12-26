@@ -2366,7 +2366,7 @@ export const LEG_TRANSIT_LABELS = {
   "stay-v2->pronto": "步行留 20 分",
   "pronto->zilk": "步行約 15 分，晚到直接回住宿",
   "zilk->v-home": "步行約 15 分",
-  "stay-v2->wien-hbf": "步行至總站留 20 分，另留找月台與候車時間",
+  "stay-v2->wien-hbf": "07:30 離店，拖箱步行 20 分至總站，08:05 到月台",
   "wien-hbf->wien-west": "18 路電車 05:50–06:06，備 06:00–06:16",
   "wien-west->melk": "CJX5 1906 直達火車 07:18–08:21",
   "melk->melk-pier": "步行直達碼頭，含核票留 50 分",

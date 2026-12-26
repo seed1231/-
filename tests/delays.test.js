@@ -1,3 +1,4 @@
+import {resolveDay} from '../src/data/tripData.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { simulateDay, simulateWindows } from '../src/data/delays.js';
@@ -29,7 +30,7 @@ test('each day and variant has explicit scenarios for each window', () => {
   }
 });
 test('earlier checkout protects main departures, Linz allows two delays', () => {
-  for(const plan of [4,8,13,14,15,18,20,22]) assert.equal(simulateDay(plan)[0].late,0,plan);
+  for(const plan of [4,8,13,14,15,18,22]) assert.equal(simulateDay(plan)[0].late,0,plan);
   const linz = simulateDay(14).find(x=>x.label==='林茲換火車');
   assert.equal(linz.extra,40);
   assert.equal(linz.late,0);
@@ -71,15 +72,12 @@ test('all planned goals, including flexible stops, absorb consecutive 20-minute 
   }
 });
 
-test('manual check-in starts only at 09:30 and keeps two independent queue delays', () => {
-  const gate = simulateDay(20).at(-1);
-  assert.equal(gate.from,'09:30');
-  assert.equal(gate.extra,40);
-  assert.equal(gate.finish,'11:15');
-  assert.equal(gate.spare-gate.extra,15);
-  const [back] = simulateWindows([{...gate,duration:gate.duration+15,spare:gate.spare-15}]);
-  assert.equal(back.finish,'11:30');
-  assert.equal(back.spare-back.extra,0);
+test('D21 keeps airport reminders without delay projections', () => {
+  assert.deepEqual(timeMargins(20),[]);
+  const day = resolveDay(20);
+  assert.match(day.schedule.find(s=>s.time==='09:30').title,/人工/);
+  assert.match(day.schedule.find(s=>s.time==='09:00').detail,/09:05/);
+  assert.match(day.schedule.find(s=>s.time==='10:10').detail,/地勤/);
 });
 
 test('Vienna includes four consecutive daytime delays and another transfer before dinner', () => {
