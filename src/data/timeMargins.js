@@ -82,7 +82,7 @@ const windows = [
     ["17:45", "20:30", "晚餐後回老城", {...meal.table, "步行":7}, "疲累略過木橋。", "QM"],
   ],
   [ // D15
-    ["09:30", "11:45", "拖箱搭 FlixBus", {下樓退房:20,石板路拖箱:25,找站:10,裝行李驗票:15}, "前往 AN 客運站。", "TQ!"],
+    ["09:40", "11:45", "09:40 開始退房，10:30 帶箱出發搭 FlixBus", {下樓退房:20,帶箱休息:30,石板路拖箱:25,找站:10,裝行李驗票:15}, "10:30 前出發，10:55 抵 AN，11:05 就位。", "!"],
     ["13:00", "15:26", "林茲換火車", {取行李:10,進站:10,午餐:20,看板找月台:15,上車:10,額外轉乘預留:15}, "Wissensturm 下車，實到至少保留 80 分，14:06 後到改查後班。", "AT!", "分票不保證銜接，抵站先看車次再吃備餐。"],
     ["16:38", "19:40", "抵站採買、入住與晚餐備案", {採買結帳:20,拖箱:20,入住:25,外帶用餐:20}, "18:00 未安頓就吃備餐。準時才去花園和啤酒館，另看限時試算。", "AQTT", "到站先買隔日備糧及外帶，取消花園時直接回房。"],
   ],
@@ -143,7 +143,7 @@ function minutes(t) {
   return 60 * h + m;
 }
 // The revised morning connections use published times and walking allowances only.
-const normalStarts = new Set([2,4,8,9,10,12,13,15,16,17,18,19,24]);
+const normalStarts = new Set([2,4,8,9,10,12,13,14,15,16,17,18,19,24]);
 export function timeMargins(plan) {
   return windows[plan].map(([from, to, label, parts, fallback, events, protection], index) => {
     const scheduledOnly = normalStarts.has(plan) && (index === 0 || ((plan === 9 || plan === 19) && index === 1));

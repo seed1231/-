@@ -50,7 +50,7 @@ export const CHECKLIST_GROUPS = [
       { id: 'library-hall', label: '4/28 國家圖書館 Prunksaal', hint: '14:20 目標入館，14:45 尚未入場就略過。' },
       { id: 'ticket-saltmine', label: '5/10 國王湖方案鹽礦 16:30 門票', hint: '場次待確認，鹽礦需 16:15 報到。選雨備時先查退改。' },
       { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK 火車 IC 533（09:20–11:49）', hint: '捷克國定假日，前晚買早餐，確認 Praha hl.n. 月台。' },
-      { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → Linz FlixBus（11:45–13:00）＆ 轉火車赴薩爾茲堡', hint: 'CK AN 上車，Wissensturm 步行到 Linz Hbf，另訂 15:26 WB732。' },
+      { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → Linz FlixBus（11:45–13:00）＆ 轉火車赴薩爾茲堡', hint: '確認退房期限，09:40 搬箱、10:00 前退房，10:30 步行至 CK AN（Nemocniční 586），與 Špičák 不同，依票面上車。Wissensturm 步行到 Linz Hbf，另訂 15:26 WB732。' },
       {
         id: 'book-restaurants',
         label: '確認主線餐廳訂位與假日營業',

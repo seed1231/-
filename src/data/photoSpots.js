@@ -276,15 +276,15 @@ export const SLOT_PHOTO_GUIDES = {
     ],
     "tip": "一日遊團客散盡後小鎮瞬間靜謐，站拉賽尼基木橋（Lazebnický most）拍亮燈彩繪塔倒影超魔幻。"
   },
-  "2027-05-09|08:00": {
+  "2027-05-09|08:40": {
     "tags": [
       "旅拍首選",
       "空景晨光"
     ],
     "photo": "./images/photospots/ck_morning_lane.jpg",
-    "spot": "拉賽尼基木橋（Lazebnický most）中央＋Seminární zahrada 觀景露台（晨拍選一處）",
+    "spot": "拉特朗街 → 拉賽尼基木橋（Lazebnický most）→ 河畔城堡塔視角",
     "mapQuery": "48.8116,14.3150",
-    "tip": "住一晚的獨家特權！只拍住宿附近，07:10 回房吃早餐，別趕著搬行李。"
+    "tip": "08:00 早餐， 08:40 出發，09:10 折返，09:25 前回房整理。"
   },
   "2027-05-04|07:30": {
     "tags": [

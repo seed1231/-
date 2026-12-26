@@ -893,6 +893,7 @@ export const GEO_PLACES = {
     "note": "Seewirt Zauner, Hallstatt",
     "query": "Seewirt Zauner, Hallstatt"
   },
+  "ck-wooden-bridge": {"id":"ck-wooden-bridge","name":"拉賽尼基木橋與河畔","en":"Lazebnický most","city":"庫倫洛夫","category":"attraction","lat":48.8116,"lng":14.3150,"zoom":17,"note":"沿 Latrán 輕裝晨拍，09:10 折返","query":"Lazebnický most, Český Krumlov"},
   "ck-bus-station": {
     "id": "ck-bus-station",
     "name": "Český Krumlov AN（依票面上車）",
@@ -903,7 +904,7 @@ export const GEO_PLACES = {
     "lng": 14.3239,
     "zoom": 16,
     "note": "站點示意，務必核對票面地點。",
-    "query": "autobusové nádraží, Český Krumlov"
+    "query": "Český Krumlov autobusové nádraží, Nemocniční 586"
   },
   "stay-c1": {
     "id": "stay-c1",
@@ -2144,7 +2145,7 @@ export const DAY_PLACE_IDS = {
   11: ["stay-p1", "vy", "vysehrad", "meal-p4", "museum", "old-town-sq", "mich-sugo", "cross", "p-back"],
   12: ["stay-p1", "novy", "mich-pho100", "albert", "powder", "municipal", "cafe-imperial", "p-back"],
   13: ["stay-p1", "praha-hl-n", "ck-rail", "stay-c1", "ck-castle", "cloak-bridge", "meal-c1", "ck-square", "ck-back"],
-  14: ["stay-c1", "ck-bus-station", "linz", "linz-hbf", "salzburg-hbf", "sbShop", "stay-s1", "mirabell", "mullner", "meal-s1", "s-home"],
+  14: ["stay-c1", "ck-wooden-bridge", "ck-back", "ck-bus-station", "linz", "linz-hbf", "salzburg-hbf", "sbShop", "stay-s1", "mirabell", "mullner", "meal-s1", "s-home"],
   15: ["stay-s1", "salzburg-hbf", "park", "koenigssee-pier", "st-bartholomae", "lake-pier-back", "park-back", "salt", "berchtesgaden-saltmine", "salt-back", "s-back", "sbShop", "s-home"],
   16: ["stay-s1", "salzburg-hbf", "bad", "hallstatt-bahnhof", "hallstatt-markt", "hallstatt-viewpoint", "markt-back", "hall-back", "bad-back", "s-back", "sbShop", "s-home"],
   24: ["stay-s1", "salzburg-hbf", "gilgen", "horn-base", "horn-top", "horn-back", "gilgen-pier", "gilgen-back", "s-back", "s-home"],
@@ -2308,7 +2309,9 @@ export const LEG_TRANSIT_LABELS = {
   "cloak-bridge->meal-c1": "步行約 6 分",
   "meal-c1->ck-square": "步行約 7 分",
   "ck-square->ck-back": "步行約 5 分",
-  "stay-c1->ck-bus-station": "步行拖箱留 25 分（AN 示意，依票面上車）",
+  "stay-c1->ck-wooden-bridge": "08:40 輕裝沿 Latrán 走到木橋與河畔拍照",
+  "ck-wooden-bridge->ck-back": "09:10 折返，09:25 回 Latrán 38，09:40 搬箱退房",
+  "ck-back->ck-bus-station": "10:30 帶箱走 25 分，10:55 到 AN，11:05 找好月台。上車站依票面",
   "ck-bus-station->linz": "FlixBus巴士11:45–13:00 至 Wissensturm",
   "linz->linz-hbf": "步行約 3 分，取箱進站共留 20 分",
   "linz-hbf->salzburg-hbf": "WESTbahn WB732 列車 15:26–16:38",

@@ -99,7 +99,7 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
 });
 
 test('allow for checkout, luggage and boarding before onward travel', () => {
-  for (const [i, time] of [[4,'08:15'],[8,'07:50'],[13,'07:30'],[14,'09:30'],[18,'07:40'],[20,'07:30']]) {
+  for (const [i, time] of [[4,'08:15'],[8,'07:50'],[13,'07:30'],[14,'09:40'],[18,'07:40'],[20,'07:30']]) {
     assert.ok(resolveDay(i).schedule.some(s => s.time === time), DAYS[i].day);
   }
   assert.deepEqual(DAY_PLACE_IDS[18].slice(2,5), ['wien-hbf','nordsee-hbf','stay-v2']);

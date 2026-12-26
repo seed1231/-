@@ -241,7 +241,7 @@ export const LANDMARKS = {
     country: '捷克',
     en: 'Český Krumlov',
     coords: '48.81° N, 14.32° E',
-    note: '5/8 下午走城堡庭院與斗篷橋。5/9 週日清晨從河岸回拍無人城堡塔。',
+    note: '5/8 下午走城堡庭院與斗篷橋。5/9 週日 08:40 沿拉特朗街走到木橋，從河岸回拍城堡塔。',
   },
   布拉格: {
     photoIndex: 3,

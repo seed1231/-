@@ -14,7 +14,7 @@ export const pace = [
   [4, 3, "地鐵 C 到 Vyšehrad，回城用 C 到 Muzeum，天文鐘報時後直往 Náměstí Republiky，查 B 線往 Karlín，回住宿 B 轉 C"],
   [4, 2, "22 電車至 Pohořelec 周邊步行，去 Smíchov 午餐再搭 B 到 Náměstí Republiky，Palladium 採買後步行到火藥塔至帝國咖啡廳步行，B 轉 C 回住宿"],
   [5, 4, "地鐵 C 至 Praha hl.n.，搭 IC 533 到 CK 火車站，拖箱步行至 Pension Faber"],
-  [4, 4, "CK 步行至 AN，FlixBus 至 Linz Wissensturm，步行到火車站，WB732 至 Salzburg，站內採買後步行到 Modus，花園可略，啤酒大廳用餐後回房"],
+  [4, 3.5, "08:40 從 Latrán 走到木橋再回房，09:40 開始退房，10:30 帶箱步行至 AN，11:45 FlixBus 至 Linz Wissensturm，步行到火車站，WB732 至 Salzburg，站內採買後步行到 Modus，花園可略，啤酒大廳用餐後回房"],
   [5, 3.9, "06:30 離店，07:10 在 Salzburg Hbf J 站搭 840 直達 Königssee，遊船往返，840 到鹽礦再搭 840 回 Salzburg，準時才補貨"],
   [5, 3.8, "06:35 離店，07:15 搭 150 到 Bad Ischl，鐵路 170 至 Hallstatt Bahnhof，11:00 優先渡船進 Markt，12:00 備班，14:15 回船，火車再轉 150，準時才補貨"],
   [5, 3.7, "08:35 離店，09:15 搭 150 到 St. Gilgen，纜車往返後搭遊船到 Markt，546 到 Strobl 接 150。"],

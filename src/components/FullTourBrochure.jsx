@@ -83,7 +83,7 @@ const TRANSIT_PASS_CARDS = [
   { city: '維也納市區', pass: 'WienMobil 比較 7 日票與短期票，機場段另計' },
   { city: '布達佩斯市區', pass: 'BudapestGO 72 小時票，5/2 中午查效期並補票' },
   { city: '薩爾茲堡', pass: '住宿票含 150 至 Bad Ischl 及 546 至聖沃夫岡，840 德國段與船票另付' },
-  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 IC533 09:20，5/9 FlixBus 11:45 到 Linz Wissensturm 轉 WB732 15:26' },
+  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 IC533 09:20，5/9 10:30 帶箱往 AN，FlixBus 11:45 到 Linz Wissensturm 轉 WB732 15:26' },
   { city: '布拉格市區', pass: 'PID 72 小時票，5/6 下午補票。旅拍後搭 22 號電車到國家劇院' },
 ];
 

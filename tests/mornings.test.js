@@ -46,3 +46,13 @@ test('late starts align with the previous evening, maps and fixed departures',()
  assert.equal(timeMargins(9)[0].to,'09:05');
  assert.equal(timeMargins(9)[1].to,'12:00');
 });
+
+test('D15 returns to Faber before checkout and walks to AN with luggage',()=>{
+ const day=resolveDay(14);
+ assert.deepEqual(day.schedule.slice(0,13).map(x=>x.time),['07:30','08:00','08:40','09:25','09:40','10:00','10:30','10:55','11:05','11:45','13:00','13:30','15:26']);
+ assert.match(getSlotPhotoGuide(day.id,'08:40').spot,/Lazebnický/);
+ assert.match(day.schedule[6].detail,/Nemocniční 586/);
+ assert.match(LEG_TRANSIT_LABELS['ck-back->ck-bus-station'],/10:30.*10:55/);
+ assert.equal(timeMargins(14)[0].spare,25);
+ assert.doesNotMatch(JSON.stringify(day),/09:30 退房|09:50 離店|10:15 到|65 分空檔/);
+});
