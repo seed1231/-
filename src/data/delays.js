@@ -1,3 +1,4 @@
+import { cutoffs } from './cutoffs.js';
 import { timeMargins } from './timeMargins.js';
 
 const events = { M: '餐飲', T: '移動轉乘', Q: '排隊', A: '抵達誤點' };
@@ -102,6 +103,8 @@ export function decisionChecks(plan, scenario = 'all', minutes = 20) {
       id, label, from, to, parts, events, duration,
       spare: clockMinutes(to) - clockMinutes(from) - duration, fallback,
     }], scenario, minutes);
+    const rule = cutoffs[plan]?.find(item => item.id === id);
+    if (rule) row.fallback = rule.cutoff + '　' + rule.action;
     checks.push(row);
   }
   function replay(id, label, original, from, to, fallback) {
@@ -186,4 +189,19 @@ export function decisionChecks(plan, scenario = 'all', minutes = 20) {
 function clockMinutes(text) {
   const [hours, minutes] = text.split(':').map(Number);
   return hours * 60 + minutes;
+}
+
+export function responseChecks(plan, scenario = 'all', minutes = 20) {
+  if (!cutoffs[plan]) return [];
+  const checks = decisionChecks(plan, scenario, minutes);
+  const find = id => checks.find(row => row.id === id);
+  return cutoffs[plan].map(rule => {
+    const original = find(rule.id);
+    const replacement = rule.source === 'room'
+      ? simulateDay(plan, scenario, minutes).find(row => row.from === '16:38')
+      : find(rule.source);
+    const finish = clock(replacement.finish, rule.id === 'station' ? 15 : 0);
+    return {...rule, label: original.label, before: original.spare - original.extra - original.carry,
+      finish, after: rule.target ? clockMinutes(rule.target) - clockMinutes(finish) : null};
+  });
 }

@@ -3,7 +3,7 @@ import { guideLevels } from '../data/guideMeals';
 import { GuideLabels } from './GuideLabels';
 import { useCompactLayout } from '../hooks/useCompactLayout';
 import { MobileDayControls } from './MobileDayControls';
-import { TimeMargins } from './TimeMargins';
+import { CutoffGuide, TimeMargins } from './TimeMargins';
 import { TicketLinks } from './TicketLinks';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
@@ -307,6 +307,7 @@ export function ItinerarySection({
               </button>
             </div>
           )}
+          {compact && activePanel !== 'hourly' && <CutoffGuide day={activeDay} />}
           {(!compact || activePanel === 'hourly') && <TimeMargins day={activeDay} />}
           {(!compact || activePanel === 'notes') && <TicketLinks day={activeDay} />}
           {/* Weather Swap Callout on 5/11 & 5/12 */}

@@ -10,7 +10,7 @@ export const restaurantPlans = {
       ['松露蜂蜜烤布里起司', 4100], ['鴨肝慕斯', 3900], ['巧克力蛋糕', 2900],
     ],
     origin: 'Cabrio Vitkovics Mihály utca 3-5 Budapest', booking: 'https://book.dinnerbooking.com/hu/en-US/book/index/3944/2',
-    advice: '提前兩個月開放，推算 3/1 起查位，確切時間與勞動節營業待確認。12:30 起限桌兩小時。先問可否至 15:10，未同意就按 14:30 離席。13:20 主餐未上先問打包、結帳。',
+    advice: '提前兩個月開放，推算 3/1 起查位，確切時間與勞動節營業待確認。12:30 起限桌兩小時。12:45 沒位先問 Marumba，13:00 未入座吃備餐。先問可否至 15:10，未同意就按 14:30 離席。13:20 主餐未上先問打包、結帳。',
     backup: 'Marumba', address: 'Holló utca 1 Budapest', replacement: 7600, site: 'https://marumba.hu/en/contact/',
     onward: '必比登蔬食，步行估 12–15 分。先確認假日有位再走，不重複訂位。最晚 13:00 仍沒入座就吃自備午餐，保留晚餐。餐後走回 Deák。',
   },

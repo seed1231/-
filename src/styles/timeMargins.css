@@ -45,3 +45,8 @@
 }
 .day-pace p { margin: .25rem 0; font: inherit; }
 .day-pace small { color: #4b625b; }
+.cutoff-guide summary strong { margin: 0; line-height: 1.9; }
+.cutoff-guide div { break-inside: avoid; }
+.cutoff-guide strong { font-variant-numeric: tabular-nums; }
+.cutoff-guide small { display: block; font-size: .9rem; }
+.cutoff-guide a { display: inline-flex; align-items: center; min-height: 44px; color: #115c50; text-decoration: underline; }

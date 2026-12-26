@@ -47,7 +47,7 @@ export function withMealTiming(plan, slots) {
     const kind = restaurantPlans[slot.meals[0]]?.kind ?? meals[plan].find(key => key.startsWith(slot.time))?.split(' ')[1];
     if (!kind) {
       const meal = roomMeals[plan];
-      if (!meal || !/採買|抵達 Praha|840 回程|150 回薩爾茲堡/.test(slot.title)) return slot;
+      if (!meal || !/採買|抵達 Praha|840 早回|150 回薩爾茲堡/.test(slot.title)) return slot;
       return { ...slot, detail: slot.detail + shops[meal.shop].note + '2027 當日時間及熟食供應待確認。' };
     }
     const parts = mealParts[kind];

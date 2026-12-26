@@ -1,6 +1,7 @@
 import { pace } from '../data/pace';
 import { useState } from 'react';
-import { clock, decisionChecks, decisions, emergencyActions, simulateDay } from '../data/delays';
+import { GEO_PLACES, buildGoogleDirectionsUrl, buildGoogleOpenUrl } from '../data/geoPlaces';
+import { responseChecks, clock, decisionChecks, decisions, emergencyActions, simulateDay } from '../data/delays';
 import '../styles/timeMargins.css';
 
 function marginText(value) {
@@ -17,6 +18,7 @@ export function TimeMargins({ day }) {
       <p>{route}</p>
       <small>{day.summary[3]} · 市區交通為估計，出發前查改道</small>
     </section>
+    <CutoffGuide day={day} />
     <DayMargins key={day.id + day.plan} plan={day.plan} />
     <EmergencyPlan plan={day.plan} />
     {meals.length > 0 && <details className="time-margins">
@@ -40,7 +42,7 @@ function DayMargins({ plan }) {
     <details className="time-margins">
       <summary>
         <span>延誤試算 · 每次 20 分鐘</span>
-        <strong>{risk ? risk.label + (risk.missed ? ' 可能錯過' : ' 可能延後') : tight.length ? '另有 ' + tight.length + ' 個情境需應變' : '保底路線最少剩 ' + Math.min(...rows.map(r => r.spare - r.extra - r.carry)) + ' 分'}</strong>
+        <strong>{risk ? risk.label + (risk.missed ? ' 可能錯過' : ' 可能延後') : tight.length ? '切換前有 ' + tight.length + ' 項不足 10 分' : '保底路線最少剩 ' + Math.min(...rows.map(r => r.spare - r.extra - r.carry)) + ' 分'}</strong>
       </summary>
       <p><b>先做這件事</b>　{decisions[plan]}</p>
       {plan === 20 && <p><strong>僅人工託運</strong>　假設開櫃後基本候位 10 分。若不能提前排隊、基本候位達 25 分，連續兩次各延誤 20 分就沒有餘裕。快速安檢可能另收費，未計入試算。</p>}
@@ -98,4 +100,26 @@ function EmergencyPlan({ plan }) {
       </div>)}
     </details>
   );
+}
+
+export function CutoffGuide({day}) {
+  const rows = responseChecks(day.plan);
+  if (!rows.length) return null;
+  return <details className="time-margins cutoff-guide" key={day.plan}>
+    <summary>放棄時間與備案 · {rows.length} 項<br /><strong>{rows.map(r => r.cutoff).join('　')}</strong></summary>
+    <p>每個延誤環節各加 20 分。各項分開試算，剩餘時間算到新目標，不能相加。班次以當天公告為準。</p>
+    {rows.map(row => {
+      const [from,to] = row.leg.map(id => GEO_PLACES[id]);
+      const airport = row.id === 'counter';
+      return <div key={row.id}>
+        <strong>{row.cutoff}</strong>　<b>{row.title}</b>
+        <p>{row.action}</p>
+        <small>{row.label}，原計畫{marginText(row.before)}　{row.after == null
+          ? '取消入內，改場時間待確認'
+          : <>預估 {row.finish} 完成，距 {row.target} {marginText(row.after)}</>}</small>
+        <a href={airport ? buildGoogleOpenUrl(to) : buildGoogleDirectionsUrl(to,from)}
+          target="_blank" rel="noopener noreferrer">{airport ? '查看機場位置' : '查看相關路段'} ↗</a>
+      </div>;
+    })}
+  </details>;
 }

@@ -1,3 +1,4 @@
+import { cutoffs } from './cutoffs.js';
 import { hotWater, shops } from './roomMeals.js';
 import { restaurantPlans, allowance, menuDishes } from './restaurantPlans.js';
 import { withMealTiming } from './mealTiming.js';
@@ -518,7 +519,7 @@ export const DAYS = [
     "summary": [
       "09:15",
       "聖吉爾根 → 十二角峰 → 聖沃夫岡 Markt → Strobl → 薩爾茲堡",
-      "09:15 搭 150，13:30 或 15:00 搭船，17:15 搭 546，18:41 轉 150。",
+      "09:15 搭 150，13:30 或 15:00 搭船（待確認），17:15 搭 546，18:41 轉 150。",
       "公車平日表已列・纜車營運與船班待確認"
     ],
     "source": null,
@@ -595,7 +596,7 @@ export const DAYS = [
     "summary": [
       "05:00",
       "Wien Hbf → Flughafen Wien → 桃園",
-      "04:40 退房，05:00 離店，06:13 或 06:42 直達。08:50 候位，09:30 人工託運，11:30 到登機門。",
+      "04:40 退房，05:00 離店，06:13 或 06:42 直達。08:30 找櫃檯，08:50 候位，09:30 人工託運，11:30 到登機門。",
       "機場列車與 BR66 已列班・櫃檯依現場"
     ],
     "source": null,
@@ -980,7 +981,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/augustiner_hall.jpg",
     "url": "https://www.augustinerbier.at/oeffnungszeiten.html",
     "when": "5/9 18:45 · 單攤預算 €13（約 NT$455）",
-    "info": "週日 14:30–23，原文 15–22 過時。各熟食攤分開營業，備現金，17:45 可。",
+    "info": "週日 14:30–23，原文 15–22 過時。各熟食攤分開營業，備現金，18:45 用餐。18:00 未安頓改車站外帶。",
     "dishes": [
       {
         "name": "Schweinshaxe（脆皮烤豬腳／烤豬肉）",
@@ -1640,7 +1641,7 @@ export const HOURLY = {
     {
       "time": "12:30",
       "title": "Cabrio",
-      "detail": "5/1 營業待確認。先問能否用至 15:10，未獲同意按 14:30 離席。若 13:20 還沒上主餐，先問能否打包並結帳，改在允許處吃。候位達 15 分先查 Marumba，13:00 未入座改備餐。",
+      "detail": "5/1 營業待確認。先告知店家用餐時間限制。",
       "meals": [
         "mich-b-cabrio"
       ]
@@ -2170,7 +2171,7 @@ export const HOURLY = {
     {
       "time": "17:50",
       "title": "米拉貝爾花園｜選去",
-      "detail": "準時才經花園和橋前往啤酒館。18:00 尚未安頓就改吃車站外帶，早休。",
+      "detail": "準時才經花園和橋前往啤酒館。",
       "meals": []
     },
     {
@@ -2264,7 +2265,7 @@ export const HOURLY = {
     {
       "time": "13:56",
       "title": "840 保底班｜往 Salzbergwerk",
-      "detail": "14:22 抵達。若錯過，14:56 班約 15:22 才到，立即聯絡鹽礦改場；未獲確認就放棄入內。",
+      "detail": "14:22 抵達。14:56 備班約 15:22 到站。",
       "meals": []
     },
     {
@@ -2332,7 +2333,7 @@ export const HOURLY = {
     {
       "time": "10:24",
       "title": "下車轉渡船",
-      "detail": "準備歐元現金，不追 10:30。10:45 前就位且有位就搭 11:00，否則等 12:00。",
+      "detail": "準備歐元現金，不追 10:30。優先搭 11:00。",
       "meals": []
     },
     {
@@ -2368,7 +2369,7 @@ export const HOURLY = {
     {
       "time": "14:15",
       "title": "渡船往車站",
-      "detail": "約 14:22 到。若客滿改查 15:15，連續延誤可能差 4 分趕不上 16:07。不跑月台，核對票種，查 17:03 IC 1119 接 18:54 的 150。",
+      "detail": "約 14:22 到。若客滿改查 15:15，連續延誤可能差 4 分趕不上 16:07。不跑月台。",
       "meals": []
     },
     {
@@ -2478,7 +2479,7 @@ export const HOURLY = {
     {
       "time": "17:15",
       "title": "546 往 Strobl",
-      "detail": "備班 18:15–18:24 接 19:40。主班 17:24 到 Strobl，先找 B 站。錯過改查 17:32 → 17:41，先補點心保留 18:41；趕不上就查 19:11。",
+      "detail": "備班 18:15–18:24 接 19:40。主班 17:24 到 Strobl，先找 B 站。錯過改查 17:32 → 17:41。",
       "meals": []
     },
     {
@@ -2496,7 +2497,7 @@ export const HOURLY = {
     {
       "time": "20:30",
       "title": "回住宿休息",
-      "detail": "19:44 抵站後走約 10 分回房，未吃完的備餐在房內補足。20:30 是晚到目標。",
+      "detail": "19:44 抵站後走約 10 分回房，未吃完的備餐在房內補足。20:30 是一般目標，19:11 備班改抓 21:00。",
       "meals": []
     }
   ],
@@ -2586,7 +2587,7 @@ export const HOURLY = {
     {
       "time": "08:21",
       "title": "Melk 下車",
-      "detail": "下車步行到修道院，留 20 分。09:15 後到站改看外觀。",
+      "detail": "下車步行到修道院，留 20 分。09:15 後到站直接去碼頭。",
       "meals": []
     },
     {
@@ -2685,6 +2686,12 @@ export const HOURLY = {
       "time": "07:50",
       "title": "抵達第三航廈 T3",
       "detail": "前晚能線上報到就先辦。查長榮人工櫃檯，託運品退稅只在能提前驗證時辦，保留箱子供查驗。",
+      "meals": []
+    },
+    {
+      "time": "08:30",
+      "title": "確認長榮人工櫃檯",
+      "detail": "依航班螢幕找報到區，確認排隊位置。人多就停止退稅。",
       "meals": []
     },
     {
@@ -2929,7 +2936,10 @@ export function resolveDay(position, state = {}) {
     result.summary = [...result.summary];
     result.summary[3] = '已換日・班次及訂位待確認';
   }
-  result.schedule = withMealTiming(result.plan, result.schedule);
+  result.schedule = withMealTiming(result.plan, result.schedule).map(slot => {
+    const rule = cutoffs[result.plan]?.find(item => item.slot === slot.time);
+    return rule ? {...slot, detail: slot.detail + ' 【' + rule.cutoff + ' 應變】' + rule.action} : slot;
+  });
   result.meals = result.schedule.flatMap(slot => slot.meals);
   return result;
 }
