@@ -558,15 +558,15 @@ export const DAYS = [
     "stay": "V2",
     "blocks": [
       {
-        "text": "前晚買好午晚餐。中央車站只搭電車，西站才搭火車。晚到略過修道院入內，10:45 前離開，12:45 到 Melk Hafenspitz 報到。",
+        "text": "午晚餐前晚買好，大行李留飯店。中央車站搭電車，西站才搭火車。10:00 入內，11:30 離開修道院，12:10 在岸上吃自備午餐。",
         "sources": []
       }
     ],
     "summary": [
-      "07:18",
+      "08:18",
       "Wien Westbahnhof → Melk → Krems/Stein → Spittelau",
-      "05:35 離店，06:20 搭 18 路（備 06:30），西站直達 07:18–08:21。12:45 報到，13:50–15:30 搭船，17:52 火車回城。",
-      "18 路及去回列車已列班，月台待當日確認・DDSG 依季節表，餘票待確認"
+      "06:35 離店，07:16 搭 18 路，西站 08:18–09:21 直達 Melk。10:00–11:30 修道院入內，12:45 到碼頭報到，13:50–15:30 搭船，17:52 火車回城。",
+      "5/14 電車與列車已列班，DDSG 依 2027 旺季表，餘位、月台及船席待確認"
     ],
     "source": null,
     "meals": []
@@ -2567,57 +2567,69 @@ export const HOURLY = {
   ],
   "2027-05-14": [
     {
-      "time": "05:35",
-      "title": "B&B 步行至 Wien Hbf",
-      "detail": "步行約 20 分，找地下電車站 Tiefgeschoß Straßenbahn，核對市區票。從地面大廳循 Straßenbahn 18 下樓，留 10 分找站，約 06:05 就位。往 Westbahnhof 方向，先核對車頭及停站。",
+      "time": "06:35",
+      "title": "早餐後離開 B&B",
+      "detail": "大行李留房內，不退房。步行 20 分至 Wien Hbf，循 Straßenbahn 指標往地下電車站（Tiefgeschoß Straßenbahn），留 10 分找站，約 07:05 就位。",
       "meals": []
     },
     {
-      "time": "06:20",
+      "time": "07:16",
       "title": "18 路電車往 Wien Westbahnhof",
-      "detail": "06:36 於 Wien Westbahnhof（Neubaugürtel Mitte/Westeingang）下車，循 ÖBB／Bahnsteige 找月台，步行留 12 分，06:48 就位。備 06:30–06:46，06:58 就位。兩班擇一，錯過備班先查即時轉乘。",
+      "detail": "07:32 在 Neubaugürtel Mitte/Westeingang 下車。循 ÖBB／Bahnsteige 指標步行找月台約 12 分，07:44 就位。備 07:22–07:38、07:28–07:44、07:34–07:50，擇一搭乘。",
       "meals": []
     },
     {
-      "time": "07:18",
-      "title": "西站 CJX5 1906 直達 Melk",
-      "detail": "備 CJX5 1942 07:48–08:58 或 1908 08:18–09:21。晚到先刪入內。",
+      "time": "08:18",
+      "title": "西站 CJX5 直達 Melk",
+      "detail": "在 Wien Westbahnhof 上車，車程 63 分，免轉車。錯過先核票，下一班直達 09:18–10:21；改搭時只看修道院重點，仍以 11:30 離院為準。",
       "meals": []
     },
     {
-      "time": "08:21",
-      "title": "Melk 下車",
-      "detail": "下車步行到修道院，留 20 分。09:15 後到站直接去碼頭。",
+      "time": "09:21",
+      "title": "Melk Bahnhof 下車",
+      "detail": "穿過老城，循 Stift Melk 指標上坡。步行約 10–15 分，含出站找路留 19 分。",
       "meals": []
     },
     {
-      "time": "09:20",
-      "title": "梅爾克修道院重點參觀",
-      "detail": "散客自遊，不等 10:55 英語導覽。優先看主展區，10:30 往出口走，10:45 前離場。晚入場縮短參觀，無餘裕不入館。",
+      "time": "09:40",
+      "title": "修道院入口與購票",
+      "detail": "第一進庭院找 Kassa，預留 20 分買票、洗手間及確認入口。散客自行參觀，10:00 是規劃時間。",
       "meals": []
     },
     {
-      "time": "10:45",
-      "title": "離開修道院直往碼頭",
-      "detail": "直接下坡往 Hafenspitz，步行和核對船席共約 40 分。",
+      "time": "10:00",
+      "title": "梅爾克修道院入內｜90 分",
+      "detail": "先看博物館、大理石廳、觀景露台與圖書館，最後看教堂。11:20 往出口，11:30 離開。不另排導覽或花園。",
       "meals": []
     },
     {
       "time": "11:30",
-      "title": "碼頭附近簡餐",
-      "detail": "先核對 Kolomaniau 1 與實際船席。吃前晚買好的午餐，若船票要求更早報到就先辦報到。",
+      "title": "穿過梅爾克老城，步行至 Hafenspitz",
+      "detail": "沿老城步行區下坡，過綠色升降橋，循 Fährstraße 往多瑙河碼頭。步行留 30 分，不繞路購物。",
+      "meals": []
+    },
+    {
+      "time": "12:00",
+      "title": "確認 DDSG 碼頭與船席",
+      "detail": "導航 Kolomaniau 1，Melk/Hafenspitz。找 Donaustation 9A／9B，留 10 分核對當日船席與登船時間。",
+      "meals": []
+    },
+    {
+      "time": "12:10",
+      "title": "岸上自備午餐｜20 分",
+      "detail": "吃前晚在 Wien Hbf 買好的簡餐。12:30 吃完，至報到留 15 分。DDSG 船上禁止食用自帶餐飲。",
       "meals": []
     },
     {
       "time": "12:45",
-      "title": "碼頭報到",
-      "detail": "先驗票並確認登船時間。若票面要求更早報到，提早離開修道院。停航改從 Melk 返城。",
+      "title": "碼頭報到目標",
+      "detail": "這是自訂到場時間，實際驗票及登船依船票和現場指示。全線停航則回 Melk Bahnhof 查往維也納的火車。",
       "meals": []
     },
     {
       "time": "13:50",
-      "title": "DDSG 瓦豪遊船",
-      "detail": "Melk/Hafenspitz 買至 Krems/Stein，從船上看杜倫施坦藍塔，全程不下船換車。",
+      "title": "DDSG 瓦豪河谷遊船",
+      "detail": "Melk/Hafenspitz → Krems/Stein，船上看杜倫施坦藍塔，中途不換船。若錯過，先問售票處能否改搭 14:35–16:25，另核餘位、票差及改票規定，不能直接持原票上船。",
       "meals": []
     },
     {
@@ -2630,7 +2642,7 @@ export const HOURLY = {
       "time": "16:30",
       "meals": [],
       "title": "Krems/Donau Bahnhof 到站目標",
-      "detail": "早到可查 16:52、17:22。步行與找月台晚了就按 17:52。"
+      "detail": "搭主船可查 16:52、17:22，原定 17:52。若改搭 14:35 備船，約 17:25 到站，直接等 17:52。"
     },
     {
       "time": "17:52",

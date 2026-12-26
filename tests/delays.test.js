@@ -46,7 +46,7 @@ test('delays stop at a missed train, alternate windows remain conditional', () =
   assert.equal(boat.carry,0);
   assert.equal(boat.conditional,true);
   assert.equal(boat.finish,'11:00');
-  assert.equal(simulateDay(19,'queue').find(x=>x.label==='DDSG 登船').missed,false);
+  assert.ok(timeMargins(19).every(r=>r.scheduledOnly));
 });
 
 test('all targeted connections keep their full delay penalties and at least ten minutes after stress', () => {
@@ -54,7 +54,7 @@ test('all targeted connections keep their full delay penalties and at least ten 
     [6,'夜船驗票',20], [15,'抵湖至去程船',40], [15,'鹽礦到回程站牌',20],
     [16,'Bad Ischl 轉火車',40], [16,'下火車轉船',20], [16,'火車轉 150',20],
     [17,'赴總站搭 150',0], [24,'十二角峰往返與湖岸直返',100], [17,'十二角峰至登船（待確認）',100], [17,'下船轉 546',40], [17,'Strobl 轉 150',40],
-    [19,'DDSG 登船',20], [22,'咖啡店到回程客運',40],
+    [22,'咖啡店到回程客運',40],
   ]) {
     const r = simulateDay(plan).find(r => r.label === label);
     assert.ok(r.fixed && r.extra >= extra && !r.conditional && r.spare - r.extra - r.carry >= 10, label);

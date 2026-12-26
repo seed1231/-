@@ -256,7 +256,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/melk_rathauskeller.jpg",
     "url": "https://rs-gastro.at/rathauskeller-kontakt/",
     "when": "另日備選 · 約 €16–22（NT$560–770）",
-    "info": "Melk 店每日 09–23，廚房 11–21。5/14 直接走到 Hafenspitz，吃自備餐，不排此店。",
+    "info": "Melk 店每日 09–23，廚房 11–21。5/14 直接走到 Hafenspitz，12:10 吃自備餐，不排此店。",
     "dishes": [
       {
         "name": "Wachauer Marillenknödel（瓦豪手作杏桃餃）",

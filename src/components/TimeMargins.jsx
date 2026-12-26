@@ -22,7 +22,7 @@ export function TimeMargins({ day }) {
       <small>{day.summary[3]} · 市區交通為估計，出發前查改道</small>
     </section>
     <CutoffGuide day={day} />
-    {day.plan !== 20 && <OptionalChecks key={day.plan} day={day} meals={meals} />}
+    {day.plan !== 19 && day.plan !== 20 && <OptionalChecks key={day.plan} day={day} meals={meals} />}
   </>;
 }
 

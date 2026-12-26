@@ -273,7 +273,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Wachau Valley',
     coords: '48.3958° N, 15.5204° E',
-    note: '5/14 搭 ÖBB 區域火車與 DDSG 順流遊船，重點參觀梅爾克修道院主展區，船上看杜倫施坦藍塔。',
+    note: '5/14 搭 08:18 直達火車與 13:50 DDSG 順流遊船，重點參觀梅爾克修道院主展區，船上看杜倫施坦藍塔。',
   },
   卡羅維瓦利: {
     photoIndex: 8,

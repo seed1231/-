@@ -4,7 +4,7 @@ import {resolveDay} from '../src/data/tripData.js';
 import {decisionChecks, responseChecks} from '../src/data/delays.js';
 import {GEO_PLACES,buildGoogleDirectionsUrl} from '../src/data/geoPlaces.js';
 
-test('each of the 15 tight scenarios has one timed instruction and a route',()=>{
+test('each of the 14 tight scenarios has one timed instruction and a route',()=>{
   let total=0;
   for(let i=0;i<22;i++){
     const day=resolveDay(i), rows=responseChecks(i);
@@ -18,7 +18,7 @@ test('each of the 15 tight scenarios has one timed instruction and a route',()=>
       assert.match(buildGoogleDirectionsUrl(to,from),/travelmode=(walking|transit)/);
     }
   }
-  assert.equal(total,15);
+  assert.equal(total,14);
   for(let plan of [22,23,24]) assert.deepEqual(responseChecks(plan),[]);
 });
 test('separate conditional margins from cancellations and exclude scheduled-only airport day',()=>{

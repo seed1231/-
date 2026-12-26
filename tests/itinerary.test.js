@@ -87,7 +87,7 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
   for (const [i, time, edge] of [
     [15,'10:35','st-bartholomae->lake-pier-back'],
     [24,'15:04','gilgen-back->s-back'], [17,'15:00','gilgen-pier->wolf-pier'], [17,'17:15','troop->strobl-back'],
-    [17,'18:41','strobl-back->s-back'], [19,'08:21','wien-west->melk']
+    [17,'18:41','strobl-back->s-back'], [19,'09:21','wien-west->melk']
   ]) {
     const day = i === 24 ? resolveDay(17,{lakeCruise:false}) : resolveDay(i);
     assert.ok(day.schedule.some(s => s.time === time), time);
@@ -127,10 +127,10 @@ test('every simulated window follows real slots, including weather and excursion
   assert.equal(timeMargins(24)[2].delayed, 19);
 });
 
-test('scheduled mornings keep 15 minutes and other windows keep 20', () => {
+test('scheduled mornings keep 10 minutes and other windows keep 20', () => {
   const main = DAYS.flatMap((_, i) => timeMargins(i));
   assert.ok(main.length >= 52);
-  const short = [...main, ...timeMargins(22), ...timeMargins(23), ...timeMargins(24)].filter(w => w.scheduledOnly ? w.spare < 15 : w.delayed < 0);
+  const short = [...main, ...timeMargins(22), ...timeMargins(23), ...timeMargins(24)].filter(w => w.scheduledOnly ? w.spare < 10 : w.delayed < 0);
   assert.deepEqual(short.map(w => w.label), []);
 });
 

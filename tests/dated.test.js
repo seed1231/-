@@ -6,7 +6,7 @@ import {simulateDay} from '../src/data/delays.js';
 for (const [day,stations,times] of [
  [14,['praha-hl-n','ck-rail'],['09:20','11:49']],
  [15,['ck-bus-station','linz','linz-hbf'],['11:45','13:00','15:26','16:38']],
- [20,['wien-west','melk'],['06:20','07:18','08:21','17:52','18:53']]
+ [20,['wien-west','melk'],['07:16','08:18','09:21','17:52','18:53']]
 ]) test('dated itinerary and map D'+day,()=>{
  const i=day-1;
  assert.ok(DAY_PLACE_IDS[i].join('/').includes(stations.join('/')));
