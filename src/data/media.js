@@ -233,7 +233,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Salzburg',
     coords: '47.80° N, 13.05° E',
-    note: "09:15 搭 150 赴聖吉爾根，十二角峰營運待確認。預計搭船至 Markt，船班待確認。Strobl 接 18:41 的 150，早回可搭 18:11。天候不佳搭 150 直返。",
+    note: "09:15 搭 150 赴聖吉爾根，十二角峰營運待確認。13:30 搭船至 Markt，備 15:00，兩班已公布。Strobl 接 18:41 的 150，早回可搭 18:11。天候不佳搭 150 直返。",
   },
   庫倫洛夫: {
     photoIndex: 6,
@@ -453,7 +453,7 @@ export function salzburgHighlights({ alternate, swapped, lakeCruise = true } = {
   const lakeDate = swapped ? '5/11' : '5/12';
   const hallstatt = (swapped ? '5/12' : '5/11') + ' 哈修塔特';
   const highlight = lakeDate + (lakeCruise
-    ? ' 聖吉爾根，十二角峰纜車與聖沃夫岡湖遊船待確認'
+    ? ' 聖吉爾根，十二角峰纜車營運待確認，聖沃夫岡湖遊船 13:30、15:00 已公布'
     : ' 聖吉爾根，十二角峰纜車待確認，15:04 搭 150 直返');
   const order = swapped ? [highlight, hallstatt] : [hallstatt, highlight];
   return { leg, highlight, summary: [leg, ...order].join('。') + '。' };

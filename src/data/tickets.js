@@ -1,31 +1,33 @@
+import { sources } from './serviceSources.js';
 import { roomMeals, hotWater, shops } from './roomMeals.js';
 import { restaurantPlans } from './restaurantPlans.js';
 // Plan numbers 22 and 23 are the Prague excursion and Salzburg rain alternatives.
 const rail = ['訂票', 'ÖBB 火車・選 Book ticket', 'https://www.oebb.at/en/'];
-const timetable = ['查班次', 'ÖBB 路線與月台', 'https://fahrplan.oebb.at/'];
+const timetable = ['查班次', 'ÖBB 路線與月台', sources.rail];
 const mav = ['訂票', 'MÁV 國際列車', 'https://jegy.mav.hu/'];
-const regio = ['查班次', 'RegioJet 巴士・5/7 雙程待確認', 'https://regiojet.com/'];
+const regio = ['查班次', 'RegioJet・5/7 去回待確認，請查雙程', sources.regio];
 const pid = ['查班次', '布拉格 PID', 'https://pid.cz/en/'];
 const local = ['查班次', 'Salzburg Verkehr', 'https://salzburg-verkehr.at/'];
-const bus150 = ['查班次', '150 平日表', 'https://salzburg-verkehr.at/wp-content/uploads/2026/11/Buchseite-93-150-M-j27-10-1.pdf'];
+const bus150 = ['查班次', '150 平日表', sources.bus150];
 const city = ['票務', '維也納 7 日票', 'https://www.wienerlinien.at/de/7-tage-wien'];
 
 const albert = ['查營業', 'Palladium 地下二樓 Albert', 'https://www.palladiumpraha.cz/en/supermarket-albert/'];
 const lockers = ['查寄物', 'Wien Hbf 地下層數位櫃', 'https://hauptbahnhofcity.oebb.at/de/services/schliessfaecher'];
 
 const flights = [
-  ['App', '長榮航空・iPhone', 'https://apps.apple.com/tw/app/%E9%95%B7%E6%A6%AE%E8%88%AA%E7%A9%BA/id443099960'],
-  ['App', '長榮航空・Android', 'https://play.google.com/store/apps/details?id=com.evaair.android&hl=zh_TW'],
-  ['查班次', '長榮 BR65／BR66 班表・官網可能要求驗證', 'https://booking.evaair.com/flyeva/eva/b2c/flight-schedules.aspx?lang=zh-tw'],
+  ['App', '長榮航空・iPhone', sources.evaIos],
+  ['App', '長榮航空・Android', sources.evaAndroid],
+  ['查班次', '長榮 BR65／BR66 班表・官網可能要求驗證', sources.eva],
 ];
 const budapestTickets = product => [
   ['購票 App', 'BudapestGO・iPhone・' + product, 'https://apps.apple.com/tw/app/budapestgo/id916193835'],
   ['購票 App', 'BudapestGO・Android・' + product, 'https://play.google.com/store/apps/details?id=hu.webvalto.bkkfutar'],
 ];
-const airportMrt = ['查班次', '機捷 A13 第二航廈', 'https://www.tymetro.com.tw/tymetro-new/tw/_pages/travel-guide/timetable-A13.php'];
+const flightStatus = ['查動態', '長榮起降動態・官網可能要求驗證', sources.status];
+const airportMrt = ['查班次', '機捷 A13 第二航廈', sources.a13];
 const bkk = ['查班次', 'BudapestGO 路線與改道', 'https://go.bkk.hu/'];
 export const TICKETS = {
-  0: [airportMrt, ...flights, ['查規定', '長榮桃園 T2 報到與託運・官網可能要求驗證', 'https://www.evaair.com/zh-tw/fly-prepare/at-the-airport/worldwide-airports/?countryCode=TPE'], ['查規定', 'ETIAS 適用日期', 'https://travel-europe.europa.eu/etias']],
+  0: [['查班次', '機捷去程・4/22 查 4/25', sources.tymetro], ['查班次', 'A1 台北車站・依出發地選站', sources.a1], airportMrt, ['備案', '台北轉運站 1819', sources.bus1819], ...flights, flightStatus, ['查規定', '長榮桃園 T2 報到與託運・官網可能要求驗證', 'https://www.evaair.com/zh-tw/fly-prepare/at-the-airport/worldwide-airports/?countryCode=TPE'], ['查規定', 'ETIAS 適用日期', 'https://travel-europe.europa.eu/etias']],
   1: [rail, timetable, lockers, city,
     ['查班次', '4/26 機場往中央站・09:34、09:46、10:02', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Flughafen+Wien&Z=Wien+Hbf&date=26.04.2027&time=09:30&start=1'],
     ['查班次', '4/26 後班 REX7・10:16', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Flughafen+Wien&Z=Wien+Hbf&date=26.04.2027&time=10:15&start=1'],
@@ -57,9 +59,9 @@ export const TICKETS = {
   5: [bkk, ['查開放','浴場時段與維修','https://www.szechenyibath.hu/opening-hours'], ['景點', '音樂之家外觀', 'https://zenehaza.hu/en'],
     ['訂票', '塞切尼溫泉', 'https://jegyek.szechenyifurdo.hu/'],
   ],
-  6: [['查班次', 'BudapestGO・16 號過河，5/1 假日班次待確認', bkk[2]], ['查碼頭','Legenda 7 號碼頭','https://legenda.hu/en/contact'], ['查票規','夜船改班須至碼頭詢位','https://legenda.hu/en/faq'],
+  6: [['查班次', 'BudapestGO・16 號過河，5/1 假日班次待確認', bkk[2]], ['查碼頭','Legenda 7 號碼頭',sources.legendaPier], ['查票規','夜船改班須至碼頭詢位','https://legenda.hu/en/faq'],
     ['菜單', 'Cabrio・季節示例', 'https://cabriobudapest.hu/menu/'],
-    ['備案', 'Marumba・查位', 'https://marumba.hu/en/contact/'], ['選購', 'Legenda・Danube Legend 20:00', 'https://legenda.hu/en/ticket-purchase']],
+    ['備案', 'Marumba・查位', 'https://marumba.hu/en/contact/'], ['選購', 'Legenda・Danube Legend 20:00', sources.legenda]],
   7: [bkk, ['訂位','Hungarikum 線上預約','https://hungarikumbisztro.hu/'], ['查營業','Szimpla 週日市集待確認','https://szimpla.hu/'],
     ['查開放','聖史蒂芬聖殿與彌撒','https://bazilikabudapest.hu/en/nyitvatartas/'],
     ['票務', '聖史蒂芬聖殿中殿', 'https://bazilikabudapest.hu/en/jegyarak/'],
@@ -92,9 +94,10 @@ export const TICKETS = {
   ],
   15: [
     ['訂票', '鹽礦・16:30 已開賣未訂，先選 2 位成人', 'https://www.salzbergwerk.de/en/ticketshop/'],
-    ['票務', '國王湖往返 St. Bartholomä', 'https://www.seenschifffahrt.de/de/koenigssee/tickets-preise'],
-    ['查班次', '國王湖 2027 船表・看季前欄', 'https://www.seenschifffahrt.de/fileadmin/user_upload/Fahrplaene/KS/KS_Fahrplan_Sommer.pdf'],
-    ['查班次', '840 去回程・12:56／13:26／13:56 保底', 'https://www.berchtesgaden.de/fileadmin/Berchtesgaden/PDFs/Busfahrpl%C3%A4ne/840.pdf'],
+    ['訂票', '國王湖・5/10 去程時段待查，回程排隊', sources.kingShop],
+    ['票務', '國王湖往返 St. Bartholomä・現行 €23.40', sources.kingFares],
+    ['查班次', '國王湖 2027 船表・看季前欄', sources.king],
+    ['查班次', '840 去回程・12:56／13:26／13:56 保底', sources.bus840],
   ],
   16: [rail, timetable, bus150,
     ['查班次', '150、150X 往 Bad Ischl', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Salzburg+Hbf&Z=Bad+Ischl+Bahnhof&date=11.05.2027&time=07:10&start=1'],
@@ -105,14 +108,15 @@ export const TICKETS = {
     ['查班次', '晚回備案・150 轉乘 20:24 起', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Bad+Ischl+Bahnhof&Z=Salzburg+Hbf&date=11.05.2027&time=19:45&start=1'],
     ['查班次','Bad Ischl 轉 150・18:24／18:54','https://fahrplan.oebb.at/bin/query.exe/en?S=Bad+Ischl+Bahnhof&Z=Salzburg+Hbf&date=11.05.2027&time=18:20&start=1'],
     ['查班次','Bad Ischl 轉 150・備班 19:24／應急 19:54','https://fahrplan.oebb.at/bin/query.exe/en?S=Bad+Ischl+Bahnhof&Z=Salzburg+Hbf&date=11.05.2027&time=19:20&start=1'],
-    ['查班次', '車站 → 村・11:00 優先／12:00 備船', 'https://hallstattschifffahrt.at/uploads/downloads/Fahrplan-Bahnhof-2027.pdf'],
+    ['查班次', '車站 → 村・11:00 優先／12:00 備船', sources.hallstatt],
     ['查班次','17:03 Lahn → Bad Ischl・544 續駛 541','https://fahrplan.oebb.at/bin/query.exe/en?S=Hallstatt+Lahn&Z=Bad+Ischl+Bahnhof&date=11.05.2027&time=17:00&start=1'],
   ],
-  24: [['訂票', '十二角峰來回・五月待確認', 'https://www.zwoelferhorn.at/betriebszeiten-tarife/'], bus150,
+  24: [['訂票', '十二角峰來回・五月待確認', sources.horn], bus150,
     ['查班次', '150 往 St. Gilgen・09:15／09:45', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Salzburg+Hbf&Z=St.+Gilgen+Busbahnhof&date=12.05.2027&time=09:05&start=1'],
     ['查班次', '150 直返・15:04／15:34／16:04', 'https://fahrplan.oebb.at/bin/query.exe/en?S=St.+Gilgen+Busbahnhof&Z=Salzburg+Hbf&date=12.05.2027&time=14:55&start=1'], local],
-  17: [['訂票', '十二角峰來回・選 Ticket-Shop（營運待確認）', 'https://www.zwoelferhorn.at/betriebszeiten-tarife/'],
-    ['訂票', '聖沃夫岡湖遊船・選 Tickets buchen（五月船班待確認）', 'https://www.5schaetze.at/de/wolfgangseeschifffahrt/preise-und-fahrplan.html'], bus150,
+  17: [['訂票', '十二角峰來回・選 Ticket-Shop（營運待確認）', sources.horn],
+    ['查班次', '聖沃夫岡湖 2027 年刊・第 20–21 頁船表、第 26 頁票價', sources.ship],
+    ['訂票', '聖沃夫岡湖單程・選 Tickets buchen', sources.shipShop], bus150,
     ['查班次', '150 往 St. Gilgen・09:15／09:45', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Salzburg+Hbf&Z=St.+Gilgen+Busbahnhof&date=12.05.2027&time=09:05&start=1'],
     ['查班次', '150 直返・15:04／15:34／16:04', 'https://fahrplan.oebb.at/bin/query.exe/en?S=St.+Gilgen+Busbahnhof&Z=Salzburg+Hbf&date=12.05.2027&time=14:55&start=1'],
     ['查班次', '546 往 Strobl・17:15／17:32／18:15', 'https://fahrplan.oebb.at/bin/query.exe/en?S=St.+Wolfgang+im+Salzkammergut+Markt&Z=Strobl+Busbahnhof&date=12.05.2027&time=17:00&start=1'],
@@ -136,14 +140,14 @@ export const TICKETS = {
     ['查班次','5/14 Karlsplatz → Wien Hbf・U1','https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Karlsplatz%20%28U%29&Z=Wien%20Hbf&date=14.05.2027&time=19:16'],
     ['訂票','ÖBB・選 Book ticket now 分開查 Melk 去程、Krems 回程','https://www.oebb.at/en/tickets-kundenkarten/weg-zum-ticket'], timetable, ['查班次', 'WienMobil・18 路與 Spittelau 轉 U4、U1', 'https://www.wienmobil.at/'],
   ],
-  20: [...flights, rail, timetable,
+  20: [...flights, flightStatus, ['查動態', '維也納機場出發看板', sources.departures], rail, timetable,
     ['查班次', '5/15 直達機場・08:23 與 08:42', 'https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Flughafen%20Wien&date=15.05.2027&time=08:16'],
     ['查班次', '5/15 備班・08:53 起', 'https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Flughafen%20Wien&date=15.05.2027&time=08:49'], ['備案', 'T3 付費快速安檢', 'https://viennaairport.com/en/fasttrack'],
     ['查規定', '長榮維也納 T3 人工櫃檯・官網可能要求驗證', 'https://www.evaair.com/zh-tw/fly-prepare/at-the-airport/worldwide-airports/?countryCode=VIE'],
     ['查規定', '維也納機場航廈與報到櫃檯', 'https://viennaairport.com/en/passengers/airport/airlines'], ['查班次', '機場巴士 VAB1', 'https://viennaairport.com/en/passengers/arrival__parking/bus_connections'],
     ['查規定', '機場退稅 DEV', 'https://viennaairport.com/en/passengers/airport/vat_refund']],
-  21: [airportMrt],
-  22: [regio, pid, ['查開放', '熱泉迴廊', 'https://www.karlovyvary.cz/en/vridelni-kolonada'], ['查營業', 'Café Pupp', 'https://www.pupp.cz/cafe-pupp']],
+  21: [['查班次', '機捷返家・5/13 查 5/16', sources.tymetro], airportMrt, ['備案', '1819 回台北', sources.bus1819], ['備案','5089 往高鐵桃園站・站址 PDF', sources.bus5089]],
+  22: [regio, ['查班次','RegioJet 當期路線與效期', sources.regioSchedule], pid, ['查開放', '熱泉迴廊', 'https://www.karlovyvary.cz/en/vridelni-kolonada'], ['查營業', 'Café Pupp', 'https://www.pupp.cz/cafe-pupp']],
   23: [['訂位', '雨備 Bärenwirt・Müllner Hauptstraße 8', 'https://felleis-knittelfelder.at/baerenwirt/'], ['票務', '自然博物館', 'https://www.hausdernatur.at/en/hours-and-prices.html'],
     ['票務', '莫札特出生地', 'https://mozarteum.at/en/mozart-museums/mozarts-birthplace']],
 };

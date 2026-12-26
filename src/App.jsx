@@ -1,6 +1,6 @@
 import { MobileHome } from './components/MobileHome';
 import { useCompactLayout } from './hooks/useCompactLayout';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowUp } from '@phosphor-icons/react';
 import { Header } from './components/Header';
@@ -14,7 +14,8 @@ import { FullTourBrochure } from './components/FullTourBrochure';
 import { DossierSection } from './components/DossierSection';
 import { Footer } from './components/Footer';
 import { CommandSearch } from './components/CommandSearch';
-import { ChecklistDrawer, TOTAL_CHECKLIST_ITEMS } from './components/ChecklistDrawer';
+import { calendarItems } from './data/serviceReviews';
+import { ChecklistDrawer, checklistStats } from './components/ChecklistDrawer';
 import { ImageLightbox } from './components/ImageLightbox';
 import { IntroPreloader } from './components/IntroPreloader';
 import { LuxuryCursor } from './components/LuxuryCursor';
@@ -56,12 +57,10 @@ export default function App() {
 
   // Interactive Awwwards Overlays
   const [searchOpen, setSearchOpen] = useState(false);
-  const [checklistOpen, setChecklistOpen] = useState(false);
+  const [checklistOpen, setChecklistOpen] = useState(() => window.location.hash === '#/checklist');
   const [checkedMap, setCheckedMap] = useState(loadChecklist);
   const [lightboxState, setLightboxState] = useState(null);
   const packingState = usePackingState();
-
-  const checklistDone = Object.values(checkedMap).filter(Boolean).length;
 
   useEffect(() => {
     const onScroll = () => setShowBackTop(window.scrollY > 420);
@@ -191,12 +190,14 @@ export default function App() {
     toggleKarlovyVary,
     setTimeValue,
   } = useTripState();
+  const transportChecks = useMemo(() => calendarItems(getCurrentDay), [getCurrentDay]);
+  const { done: checklistDone, total: checklistTotal } = checklistStats(transportChecks, checkedMap);
 
   useEffect(() => {
     const onHistoryChange = () => {
       const next = parsePageFromHash();
       setSearchOpen(false);
-      setChecklistOpen(false);
+      setChecklistOpen(window.location.hash === '#/checklist');
       setLightboxState(null);
       selectDay(getInitialDayIndex(), { fromHistory: true });
       const { panel, tab } = window.history.state || {};
@@ -287,7 +288,7 @@ export default function App() {
         onOpenSearch={() => setSearchOpen(true)}
         onOpenChecklist={() => setChecklistOpen(true)}
         checklistDone={checklistDone}
-        checklistTotal={TOTAL_CHECKLIST_ITEMS}
+        checklistTotal={checklistTotal}
       />
 
       <main tabIndex={-1} id="main-content" ref={mainRef} className="page-main">
@@ -379,7 +380,7 @@ export default function App() {
         )}
 
         {currentPage === 'dossier' && (
-          <DossierSection lakeCruise={tripState.lakeCruise} key={destination.serial} targetId={destination.targetId}
+          <DossierSection tripState={tripState} key={destination.serial} targetId={destination.targetId}
             activeTab={dossierTab}
             onTabChange={tab => {
               setDossierTab(tab);
@@ -417,9 +418,13 @@ export default function App() {
       />
 
       <ChecklistDrawer
+        transportChecks={transportChecks}
         getCurrentDay={getCurrentDay}
         isOpen={checklistOpen}
-        onClose={() => setChecklistOpen(false)}
+        onClose={() => {
+          setChecklistOpen(false);
+          if (window.location.hash === '#/checklist') window.history.replaceState({}, '', '#/');
+        }}
         checkedMap={checkedMap}
         onToggleItem={handleToggleChecklist}
         onReset={handleResetChecklist}

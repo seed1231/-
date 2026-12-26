@@ -39,7 +39,7 @@ test('Strobl has an optional earlier bus and the second 546 still allows dinner'
   const d = resolveDay(17);
   assert.match(at(d,'17:30').detail,/17:51.*18:11/);
   assert.match(at(d,'18:11').detail,/18:01.*19:14/);
-  assert.match(at(d,'13:30').title,/待確認/);
+  assert.match(at(d,'13:30').title,/已公布/);
   const back = decisionChecks(17).find(r=>r.id==='dinner');
   assert.match(back.fallback,/19:11/);
   assert.ok(simulateDay(17).find(r=>r.from==='17:15').spare >= 40);

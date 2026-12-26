@@ -1,3 +1,4 @@
+import { DayReviews } from './ServiceReviews';
 import { cityFeeds, cityReferences } from '../data/cityTimetables';
 import { airportRun } from '../data/airport.js';
 import { routeNotes } from '../data/routeNotes';
@@ -22,6 +23,7 @@ export function TimeMargins({ day }) {
       <p>{route}{day.earlyShopping && '。明天改去溫泉鎮，16:05 看完報時先走往 Palladium 地下二樓 Albert，16:50 前結帳。'}</p>
       <small>{day.summary[3]} · 市區交通為估計，出發前查改道</small>
     </section>
+    <DayReviews day={day} key={day.id} />
     <CityTimetables key={day.plan} day={day} />
     <CutoffGuide day={day} />
     {day.plan !== 19 && day.plan !== 20 && <OptionalChecks key={day.plan} day={day} meals={meals} />}

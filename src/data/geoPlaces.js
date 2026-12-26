@@ -9,6 +9,17 @@ export const PLACE_CATEGORIES = {
  meal: { label: '餐廳', color: '#8f4726' },
 };
 
+const kvTerminal = {
+  en: 'Karlovy Vary Terminál',
+  city: '卡羅維瓦利',
+  category: 'transport',
+  lat: 50.229988,
+  lng: 12.863981,
+  zoom: 17,
+  query: 'Karlovy Vary, Terminál, 360 01 Karlovy Vary, Czechia',
+  note: '3/5 樣本車站。5/7 站點待確認，依票面區分 Terminál 與 Tržnice。',
+};
+
 export const GEO_PLACES = {
   "music-house": {
     "id": "music-house",
@@ -797,6 +808,8 @@ export const GEO_PLACES = {
     "note": "Bahnhof Krems an der Donau",
     "query": "Bahnhof Krems an der Donau"
   },
+  "kv-terminal": { ...kvTerminal, id: 'kv-terminal', name: 'Karlovy Vary Terminál 下車' },
+  "kv-terminal-back": { ...kvTerminal, id: 'kv-terminal-back', name: 'Karlovy Vary Terminál 回程上車' },
   "kv-mill-colonnade": {
     "id": "kv-mill-colonnade",
     "name": "卡羅維瓦利磨坊溫泉迴廊 (Mlýnská kolonáda)",
@@ -2160,7 +2173,7 @@ export const DAY_PLACE_IDS = {
   19: ["stay-v2", "wien-hbf", "wien-west", "melk", "melk-abbey", "melk-pier", "krems-pier", "krems-station", "spittelau", "karls-u", "wien-back", "v-home"],
   20: ["stay-v2", "wien-hbf", "vie-airport"],
   21: ["tpe-t2", "a13"],
-  22: ["stay-p1", "florenc-station", "kv-mill-colonnade", "kv-vridlo", "pupp", "florenc-back", "p-back"],
+  22: ["stay-p1", "florenc-station", "kv-terminal", "kv-mill-colonnade", "kv-vridlo", "pupp", "kv-terminal-back", "florenc-back", "p-back"],
   23: ["stay-s1", "mirabell", "natur", "getreidegasse", "mozart", "salzburg-dom", "baren", "s-home"]
 };
 
@@ -2340,7 +2353,7 @@ export const LEG_TRANSIT_LABELS = {
   "salzburg-hbf->park": "06:30 離店，06:55 到 J 站就位，840 直達 07:10–08:17，備班 08:10",
   "park->koenigssee-pier": "步行約 8 分",
   "koenigssee-pier->st-bartholomae": "09:00 首船已列，09:30 推估備船待確認，搭船約 35 分",
-  "st-bartholomae->lake-pier-back": "首船旅客 10:35、備船旅客最遲 10:50 排回船，航程 35 分，實際待確認",
+  "st-bartholomae->lake-pier-back": "首船旅客 10:35、備船旅客最遲 10:50 排回船，航程 35 分，10:15 首回後約每 30 分，現場排隊",
   "lake-pier-back->park-back": "步行約 8 分，13:03 到站先吃則搭 13:56，或搭 13:26 到礦區再吃",
   "park-back->salt": "840 主班 13:26–13:52，早班 12:56–13:22，保底 13:56–14:22，13:41 前就位，16:15 報到",
   "salt->berchtesgaden-saltmine": "步行約 2 分，含找入口留 7 分",
@@ -2363,7 +2376,7 @@ export const LEG_TRANSIT_LABELS = {
   "horn-back->gilgen-pier": "步行約 10 分到湖畔，如需購票另留 15 分",
   "gilgen-pier->gilgen-back": "步行約 15 分經老街回 Busbahnhof，再留 10 分找站",
   "gilgen-back->s-back": "150 公車 15:04–15:56，備 15:34–16:26 或 16:04–16:56",
-  "gilgen-pier->wolf-pier": "遊船 13:30–14:15 或 15:00–15:45・2026 參考，2027 待確認",
+  "gilgen-pier->wolf-pier": "遊船 13:30–14:15 或 15:00–15:45・2027 平日表已公布，搭到 Markt",
   "wolf-pier->rossl": "步行約 7 分・晚到略過散步直赴 Markt 站",
   "rossl->kirche": "步行約 3 分",
   "kirche->troop": "步行返回站牌",
@@ -2403,12 +2416,14 @@ export const LEG_TRANSIT_LABELS = {
   "melk->melk-abbey": "步行上坡 10–15 分，09:40 購票，10:00 入內",
   "melk-abbey->melk-pier": "11:30 經老城步行下坡 30 分，找船席 10 分，12:10 岸上午餐",
   "wien-hbf->vie-airport": "07:30 離店，07:50 入站直接找火車月台 15 分，08:05 到月台，08:23–08:45 REX7，備 08:42 RJ 655／08:53 REX7，進 T3 再留 15 分",
-  "stay-p1->florenc-station": "C 線往 Letňany 三站約 4 分，含步行、候車、驗票和找月台留 49 分",
-  "florenc-station->kv-mill-colonnade": "RegioJet 08:30 待確認，依票下車另留 15–25 分步行",
-  "kv-mill-colonnade->kv-vridlo": "步行",
+  "stay-p1->florenc-station": "C 線往 Letňany 三站約 4 分，含步行、候車、看站內看板找月台及驗票留 49 分",
+  "florenc-station->kv-terminal": "RegioJet 3/5 樣本 08:30→10:45，5/7 班次及站點待確認",
+  "kv-terminal->kv-mill-colonnade": "經 Tržnice、Thermal 沿河步行估 25–30 分",
+  "kv-mill-colonnade->kv-vridlo": "經市場迴廊步行估 10–15 分",
   "kv-vridlo->pupp": "沿河步行，含找店留 15–20 分",
-  "pupp->florenc-back": "14:40 前步行至票面站，RegioJet 16:30 回程待確認",
-  "florenc-back->p-back": "C 線往 Háje 三站至 I. P. Pavlova",
+  "pupp->kv-terminal-back": "14:25 前沿河原路回 Terminál，步行估 40 分，另留 20 分找月台驗票",
+  "kv-terminal-back->florenc-back": "RegioJet 3/5 樣本 16:00→18:15，備 17:00→19:15。5/7 班次及站點待確認，改搭先核票",
+  "florenc-back->p-back": "下車走到地鐵站和候車留 15 分，先確認票效，搭 C 線往 Háje 三站至 I. P. Pavlova",
   "mirabell->natur": "10:00 步行 20 分，排隊 10 分",
   "natur->getreidegasse": "11:55 出館至 12:15 午餐，留 20 分步行",
   "getreidegasse->mozart": "步行",

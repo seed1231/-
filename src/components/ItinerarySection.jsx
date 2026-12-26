@@ -3,6 +3,7 @@ import { DiningPlan } from './DiningPlan';
 import { GuideLabels } from './GuideLabels';
 import { useCompactLayout } from '../hooks/useCompactLayout';
 import { MobileDayControls } from './MobileDayControls';
+import { boatFareTWD } from '../data/serviceSources';
 import { CutoffGuide, TimeMargins } from './TimeMargins';
 import { TicketLinks } from './TicketLinks';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -274,8 +275,10 @@ export function ItinerarySection({
           {activeBodyIndex === 17 && (
             <div className="weather-notice" role="region" aria-label="湖區回程選擇">
               <div className="weather-notice-copy">
-                <strong>{tripState.lakeCruise ? '主線搭船・預算已含兩人船票 NT$826' : '直返備案・雙人預算已減 NT$826'}</strong>
-                <p>2027 船表待確認。13:30、15:00 是 2026 參考時間。若停航、疲累或 13:50 未下山，從聖吉爾根搭 150 直返，15:04、15:34、16:04。</p>
+                <strong>{tripState.lakeCruise ? '主線搭船・預算已含兩人船票' : '直返備案・雙人預算已減'} NT${boatFareTWD * 2}</strong>
+                <p>{tripState.lakeCruise
+                  ? '2027 平日表已公布，13:30 主班、15:00 備班。若停航、疲累或 13:50 未下山，從聖吉爾根搭 150 直返，15:04、15:34、16:04。'
+                  : '14:00 回聖吉爾根車站，15:04 搭 150 直返，備 15:34、16:04。'}</p>
               </div>
               <button type="button" className="btn-secondary" aria-pressed={!!tripState.lakeCruise} onClick={onToggleLakeCruise}>
                 {tripState.lakeCruise ? '改搭 150 直返' : '恢復搭船主線'}
@@ -294,7 +297,7 @@ export function ItinerarySection({
                 </strong>
                 <p>
                   {tripState.swapped
-                    ? '已互換 5/11 與 5/12；新日期的船班與火車仍需核對。'
+                    ? '已互換 5/11 與 5/12。兩日平日表已列，請核對票券改期與臨時異動。十二角峰五月營運待確認。'
                     : '若 5/11 天氣較差、5/12 較晴，可一鍵互換兩日行程（兩日皆純平日！）。'}
                 </p>
               </div>
@@ -316,7 +319,7 @@ export function ItinerarySection({
                 </strong>
                 <p>
                   {isKarlovyVary
-                    ? 'RegioJet 08:30 去、16:30 回均待確認。取得雙程票前保留布拉格訂位。'
+                    ? 'RegioJet 3/5 樣本 08:30 去、16:00 回，備 17:00。5/7 雙程待確認。取得雙程票前保留布拉格訂位。'
                     : '體力充裕想多訪溫泉鄉，可一鍵切換完整時程與地圖座標。'}
                 </p>
               </div>

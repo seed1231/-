@@ -12,7 +12,7 @@ test('Salzburg route descriptions follow all weather and lake choices', () => {
       assert.match(leg, alternate ? /自然博物館/ : /840/);
       assert.match(highlight, swapped ? /5\/11/ : /5\/12/);
       assert.match(summary, swapped ? /5\/12 哈修塔特/ : /5\/11 哈修塔特/);
-      assert.match(highlight, lakeCruise ? /遊船.*待確認/ : /150 直返/);
+      assert.match(highlight, lakeCruise ? /遊船.*已公布/ : /150 直返/);
       if (!lakeCruise) assert.doesNotMatch(summary, /遊船|Strobl/);
     }
   }

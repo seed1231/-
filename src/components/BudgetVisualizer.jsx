@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Info, Sparkle } from '@phosphor-icons/react';
 
+import { boatFareTWD } from '../data/serviceSources';
 import { budgetForRoute } from '../data/budget';
 
 // 彈性選配與採買參考（另計，不納入基本旅費總額）
@@ -9,8 +10,8 @@ const OPTIONAL_BUDGETS = [
   {
     tag: '選配交通',
     title: '卡羅維瓦利一日遊備案',
-    range: '單人約 NT$560',
-    fx: '往返巴士暫估 €16，票價待確認',
+    range: '單人預留 NT$770',
+    fx: '往返巴士先留 €22／人，兩人 €44，實價待確認',
     detail: "卡羅維瓦利版另計巴士，未扣除市區版餐費。主線含十二角峰纜車與瓦豪遊船。",
   },
   {
@@ -112,7 +113,7 @@ export function BudgetVisualizer({ reducedMotion, lakeCruise }) {
             <span className="sp-en-kicker">INTERACTIVE BUDGET TELEMETRY · BASE PLAN ESTIMATE</span>
             <h2 id="budget-viz-title">22 天總旅費互動結構分析</h2>
             <p className="budget-viz-sub">
-              按兩人同房分攤，{lakeCruise ? '搭船主線已含湖船每人 NT$413。' : '直返備案已扣除湖船每人 NT$413。'}交通、餐食和門票為估算，台灣機場往返、換日與備案另計。點類別查看明細。
+              按兩人同房分攤，{lakeCruise ? '搭船主線已含' : '直返備案已扣除'}湖船每人 NT${boatFareTWD}。交通、餐食和門票為估算，台灣機場往返、換日與備案另計。點類別查看明細。
             </p>
           </div>
 

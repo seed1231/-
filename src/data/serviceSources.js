@@ -1,0 +1,36 @@
+// Dates and links shared by the checklist, ticket buttons and daily notes.
+export const sources = {
+  evaIos: 'https://apps.apple.com/tw/app/%E9%95%B7%E6%A6%AE%E8%88%AA%E7%A9%BA/id443099960',
+  evaAndroid: 'https://play.google.com/store/apps/details?id=com.evaair.android&hl=zh_TW',
+  legenda: 'https://legenda.hu/en/ticket-purchase',
+  legendaPier: 'https://legenda.hu/en/contact',
+  hallstatt: 'https://hallstattschifffahrt.at/uploads/downloads/Fahrplan-Bahnhof-2027.pdf',
+  rail: 'https://fahrplan.oebb.at/',
+  bus840: 'https://www.berchtesgaden.de/fileadmin/Berchtesgaden/PDFs/Busfahrpl%C3%A4ne/840.pdf',
+  eva: 'https://booking.evaair.com/flyeva/eva/b2c/flight-schedules.aspx?lang=zh-tw',
+  status: 'https://booking.evaair.com/flyeva/eva/b2c/flight-status.aspx?lang=zh-tw',
+  arrivals: 'https://www.viennaairport.com/en/passengers/arrival__departure/arrivals',
+  departures: 'https://www.viennaairport.com/en/passengers/arrival__departure/departures',
+  tymetro: 'https://www.tymetro.com.tw/tymetro-new/tw/_pages/travel-guide/timetable-search.php',
+  a1: 'https://www.tymetro.com.tw/tymetro-new/tw/_pages/travel-guide/timetable.html',
+  a13: 'https://www.tymetro.com.tw/tymetro-new/tw/_pages/travel-guide/timetable-A13.php',
+  bus1819: 'https://www.taiwanbus.tw/eBUSPage/Query/QueryResult.aspx?lan=C&rno=18190',
+  bus5089: 'https://ebus.tycg.gov.tw/cms/api/route/5089/stop-address.pdf',
+  lifts: 'https://www.dpp.cz/en/travelling/barrier-free-travelling/status-of-elevators-and-platforms',
+  pidChanges: 'https://pid.cz/en/changes/',
+  regio: 'https://regiojet.com/',
+  regioSchedule: 'https://regiojet.cz/stations/17797000?param=ybus',
+  busChange: 'https://md.gov.cz/getattachment/Dokumenty/Verejna-doprava/Jizdni-rady,-kalendare-pro-jizdni-rady,-metodi-(1)/Zmeny-jizdnich-radu-a-kalendare-pro-jizdni-rady/vyhlaseni-zmen-jr-2027.pdf.aspx',
+  king: 'https://www.seenschifffahrt.de/fileadmin/user_upload/Fahrplaene/KS/KS_Fahrplan_Sommer.pdf',
+  kingFares: 'https://www.seenschifffahrt.de/de/koenigssee/tickets-preise/fahrpreise',
+  kingOnline: 'https://www.seenschifffahrt.de/de/koenigssee/tickets-preise/fahrpreise/infos-zum-kauf-von-online-tickets',
+  kingShop: 'https://shop-ks.seenschifffahrt.de/?lang=de',
+  kingFaq: 'https://www.seenschifffahrt.de/de/koenigssee/besucher-information/fragen-antworten',
+  horn: 'https://www.zwoelferhorn.at/betriebszeiten-tarife/',
+  ship: 'https://www.5schaetze.at/content/dam/tourism/downloads/ganzjahresfolder/2027/GJF_interaktiv_DE_2027_WEB.pdf#page=20',
+  shipShop: 'https://www.5schaetze.at/de/wolfgangseeschifffahrt/preise-und-fahrplan.html',
+  bus150: 'https://salzburg-verkehr.at/wp-content/uploads/2026/11/Buchseite-93-150-M-j27-10-1.pdf',
+};
+
+export const boatFareEUR = 12.30;
+export const boatFareTWD = boatFareEUR * 35;

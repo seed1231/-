@@ -3,12 +3,12 @@ export const cityFeeds = {
   BKK: {
     name: '布達佩斯 BKK', through: '2027-02-01',
     source: 'https://opendata.bkk.hu/data-sources', planner: 'https://go.bkk.hu/',
-    note: 'BKK 2923.20261226 只到 2/1。建議 4/22 和搭車前晚查 BudapestGO，特別留意 5/1 勞動節與週日改道。',
+    note: 'BKK 每隔數日更新。12/26 版涵蓋 12/25–2/1。若維持約五週的範圍，3 月下旬可能陸續查到，春季尚無固定公布日。建議 3/25、4/22 和搭車前晚查 BudapestGO，留意 5/1 勞動節與週日改道。',
   },
   PID: {
     name: '布拉格 PID', through: '2027-01-08',
     source: 'https://pid.cz/en/opendata/', planner: 'https://pid.cz/en/',
-    note: '市區表約提前 14 天更新，本次到 1/8。五月資料只有鐵路。建議 4/25 和前晚查 PID，5/8 國定假日另查電梯和改道。',
+    note: '市區資料每日更新，至少涵蓋 14 天。本次到 1/8，五月資料只有鐵路。含產檔當日推算，4/20–25 逐日查 5/3–8，搭車前晚複查。5/8 另查假日改道及電梯。',
   },
 };
 
@@ -90,7 +90,7 @@ const samples = {
   ],
   22: [
     {"day": 13, "route": "地鐵 C｜I. P. Pavlova → Florenc", "date": "2027-01-08", "times": "07:10→07:14、07:12→07:16、07:14→07:18", "note": "往 Letňany。溫泉鎮備案，出站後留時間找客運月台。", "city": "PID"},
-    {"day": 13, "route": "地鐵 C｜Florenc → I. P. Pavlova", "date": "2027-01-08", "times": "19:12→19:16、19:15→19:19、19:17→19:22", "note": "往 Kačerov／Háje。溫泉鎮備案，只示範傍晚班距，依客運實到選車。", "city": "PID"},
+    {"day": 13, "route": "地鐵 C｜Florenc → I. P. Pavlova", "date": "2027-01-08", "times": "18:31→18:35、18:36→18:40、19:35→19:39", "note": "往 Háje。前兩班配客運 18:15 抵達，末例配備班 19:15 抵達。回程先查票，若要在站內用餐，再留 20 分搭後續地鐵。", "city": "PID"},
   ],
 };
 

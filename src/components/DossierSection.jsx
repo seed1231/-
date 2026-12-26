@@ -25,6 +25,7 @@ import {
   LUXURY_BAGS,
   LUXURY_BAG_NOTES,
   MAGNET_TIPS,
+  magnetsForTrip,
   SCENIC_MAGNETS,
   SOUVENIRS,
   SOUVENIR_COUNTRIES,
@@ -92,7 +93,8 @@ function CityPicker({ entries, value, onChange, label }) {
 }
 
 export function DossierSection({
-  lakeCruise,
+  tripState,
+  lakeCruise = tripState?.lakeCruise,
   targetId,
   activeTab: controlledTab,
   onTabChange,
@@ -825,7 +827,7 @@ export function DossierSection({
               </div>
 
               <div className="souvenirs-grid">
-                {SCENIC_MAGNETS.map((m) => (
+                {magnetsForTrip(tripState ?? { lakeCruise }).map((m) => (
                   <article id={`mag-${m.id}`} key={m.id} className="souvenir-card dossier-item">
                     {m.photo && (
                       <figure className="dossier-card-media magnet-photo">
@@ -849,21 +851,24 @@ export function DossierSection({
 
                     <div className="souvenir-where-box">
                       <div>
-                        <strong>最佳採買點：</strong>
-                        <span>{m.where}</span>
+                        {m.dayIndex === null ? (
+                          <><strong>收藏參考</strong><span>{m.skipped}</span></>
+                        ) : (
+                          <><strong>採買地點</strong><span>{m.where}</span></>
+                        )}
                       </div>
                     </div>
 
                     <p className="souvenir-tip">{m.tip}</p>
 
-                    {m.dayNumber != null && onJumpToDay && (
+                    {m.dayIndex !== null && onJumpToDay && (
                       <div className="souvenir-card-foot">
                         <button
                           type="button"
                           className="ledger-jump-btn"
-                          onClick={() => onJumpToDay(m.dayNumber)}
+                          onClick={() => onJumpToDay(m.dayIndex)}
                         >
-                          <span>前往該日行程</span>
+                          <span>前往 D{m.dayIndex + 1}（{m.date}）行程</span>
                           <ArrowRight size={13} weight="regular" aria-hidden="true" />
                         </button>
                       </div>

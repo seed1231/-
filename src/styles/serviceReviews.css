@@ -1,0 +1,24 @@
+.service-calendar, .review-info { overflow-wrap: anywhere; line-height: 1.6; }
+.service-calendar h4 { font-size: 1rem; margin-bottom: .25rem; }
+.service-calendar summary, .review-info summary {
+  font-size: .94rem;
+  font-weight: 650;
+  min-height: 44px;
+  padding: .65rem 0;
+  color: #145945;
+  cursor: pointer;
+}
+.review-period { border-top: 1px solid var(--line); }
+.review-period > summary span {
+  float: right;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.service-calendar .drawer-check-copy { min-width: 0; }
+.service-calendar .drawer-check-copy strong { font-size: .96rem; }
+.service-calendar .drawer-check-copy small { font-size: .9rem; }
+.service-calendar time { color: #90421a; font-variant-numeric: tabular-nums; }
+.review-more { margin: 0 .5rem .4rem; font-size: .92rem; }
+.review-info p { margin: .25rem 0 .55rem; line-height: 1.65; }
+.review-info nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.review-info a { display: inline-flex; align-items: center; min-height: 44px; color: #145945; font-weight: 650; text-decoration: underline; }

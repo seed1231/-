@@ -1,3 +1,4 @@
+import { boatFareEUR, boatFareTWD } from './serviceSources.js';
 import { roomMeals } from './roomMeals.js';
 import { restaurantPlans, allowance } from './restaurantPlans.js';
 // 依最新 22 日行程（2027/04/25–05/16｜奧匈德捷）逐項精算
@@ -308,9 +309,9 @@ const RAW_BUDGET_CATEGORIES = [
       {
         tag: '5/10 德國',
         name: "840 跨境段與國王湖往返船票預算",
-        fx: "暫留原預算，票價待查",
+        fx: "往返船現行 €23.40，840 德國段待查",
         single: 1315,
-        note: "12:56、13:26 或 13:56 擇一，840 德國段與中停鹽礦先向司機確認",
+        note: "船票為 Seelände 至 St. Bartholomä，5/10 票價再核。12:56、13:26 或 13:56 擇一，840 德國段與中停鹽礦先向司機確認",
       },
       {
         tag: '哈修塔特日',
@@ -408,9 +409,9 @@ const RAW_BUDGET_CATEGORIES = [
         tag: '聖吉爾根日',
         id: 'wolfgangsee',
         name: '聖沃夫岡湖遊船單程',
-        fx: '€11.80／人（2026 參考價）',
-        single: 413,
-        note: 'St. Gilgen → St. Wolfgang Markt。2027 年五月票價及船班待確認。',
+        fx: '€' + boatFareEUR.toFixed(2) + '／人（2027 單程）',
+        single: boatFareTWD,
+        note: 'St. Gilgen → St. Wolfgang Markt。2027 年刊第 26 頁成人票價，主、備船擇一。',
       },
       {
         tag: '聖吉爾根日',

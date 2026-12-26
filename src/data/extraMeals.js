@@ -327,7 +327,7 @@ export const OTHER_VENUES = [
   },
   {
     "day": "5/7 備",
-    "note": "Café Pupp 每日 11–19，13:30 可。若搭 16:30 巴士（班次待確認），13:40 未入座就取消咖啡，14:40 前離開回車站。",
+    "note": "Café Pupp 每日 11–19，13:30 可。若按 16:00 客運樣本規劃（5/7 待確認），13:40 未入座就取消咖啡，14:25 前離開回車站。",
     "url": "https://www.pupp.cz/cafe-pupp",
     "name": "Café Pupp",
     "i": 48

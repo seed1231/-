@@ -10,7 +10,7 @@ test('EVA restrictions have mobile alternatives and manual bag drop has a separa
     const list = links(day);
     assert.ok(list.some(([, ,url]) => url.includes('apps.apple.com')));
     assert.ok(list.some(([, ,url]) => url.includes('com.evaair.android')));
-    assert.equal(list.filter(([,title,url]) => url.includes('evaair.com/') && title.includes('驗證')).length, 2);
+    assert.equal(list.filter(([,title,url]) => url.includes('evaair.com/') && title.includes('驗證')).length, 3);
   }
   for (const index of [0, 1, 20, 21]) assert.match(resolveDay(index).summary[3], /待確認/);
   assert.match(JSON.stringify(resolveDay(0).schedule), /人工行李託運.*21:05–22:35/);

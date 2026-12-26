@@ -1,3 +1,5 @@
+import { DAYS, resolveDay } from './tripData.js';
+
 // Curated 4-country Central Europe souvenir & shopping guide (100% Taiwan-customs safe, no coffee items)
 export const SOUVENIR_COUNTRIES = ['全部', '奧地利', '匈牙利', '德國', '捷克'];
 
@@ -447,7 +449,7 @@ export const SCENIC_MAGNETS = [
     price: '約 €5–9（NT$175–315）',
     where: '4/28 上美景宮商店，另查入店規定',
     tip: '博物館商店出品的克林姆金箔琺瑯磁鐵質感遠勝路邊攤，另有經典維也納紅白電車造型超可愛！',
-    dayNumber: 3,
+    plan: 3,
   },
   {
     id: 'mag-budapest',
@@ -458,7 +460,7 @@ export const SCENIC_MAGNETS = [
     price: '約 1,500–2,800 HUF（NT$140–260）',
     where: '4/29 中央市場 2 樓工藝攤（比漁人堡便宜 20–30%）',
     tip: '首推「復古黃色 2 號電車＋塞切尼鏈橋＋國會」立體金屬款，最具布達佩斯代表性！',
-    dayNumber: 4,
+    plan: 4,
   },
   {
     id: 'mag-salzburg',
@@ -469,7 +471,7 @@ export const SCENIC_MAGNETS = [
     price: '約 €4.5–7.5（NT$160–265）',
     where: '薩爾茲堡市區工藝店，有空再逛',
     tip: '糧食街以百年鑄鐵招牌聞名，挑「迷你鑄鐵店招造型」或音符要塞彩繪陶最有在地靈魂。',
-    dayNumber: 11,
+    plan: 18,
   },
   {
     id: 'mag-koenigssee',
@@ -478,9 +480,10 @@ export const SCENIC_MAGNETS = [
     title: '聖巴多羅買紅蔥頭教堂＆雪山多層木雕磁鐵',
     material: '巴伐利亞原木雷射雕刻',
     price: '約 €4.5–7（NT$160–245）',
-    where: '5/10 國王湖碼頭商店街／紅蔥頭教堂旁小店',
+    where: '國王湖碼頭商店街／紅蔥頭教堂旁小店',
     tip: '德國阿爾卑斯山區木雕工藝一流，多層立體原木呈現紅蔥頭教堂與翡翠湖面，輕巧耐摔！',
-    dayNumber: 9,
+    plan: 15,
+    skipped: '已選薩爾茲堡雨備，當天不去國王湖。',
   },
   {
     id: 'mag-hallstatt',
@@ -491,7 +494,7 @@ export const SCENIC_MAGNETS = [
     price: '約 €5–8（NT$175–280）',
     where: '哈修塔特日 Marktplatz 周邊手工陶藝小店',
     tip: '必收第一名！手繪彩陶完美重現木屋、尖塔與湖面天鵝，認明背面標示奧地利／歐盟製最精緻。',
-    dayNumber: 10,
+    plan: 16,
   },
   {
     id: 'mag-stwolfgang',
@@ -502,7 +505,8 @@ export const SCENIC_MAGNETS = [
     price: '約 €4.5–6.5（NT$160–230）',
     where: '選搭早船才去白馬飯店對街小店／渡船碼頭',
     tip: '台灣極少見的小眾阿爾卑斯湖區磁鐵！復古紅白齒軌火車配白馬飯店超有收藏辨識度。',
-    dayNumber: 11,
+    plan: 17,
+    skipped: '已選聖吉爾根直返，當天不去聖沃夫岡。',
   },
   {
     id: 'mag-ck',
@@ -513,7 +517,7 @@ export const SCENIC_MAGNETS = [
     price: '約 120–220 CZK（NT$170–310）',
     where: '5/8 拉特朗街＆老城廣場波希米亞陶藝手作店',
     tip: '全趟手工陶瓷磁鐵最美又平價的城市！每顆手捏彩繪塔小屋紋理都獨一無二，強烈建議入手！',
-    dayNumber: 12,
+    plan: 13,
   },
   {
     id: 'mag-prague',
@@ -524,7 +528,7 @@ export const SCENIC_MAGNETS = [
     price: '約 130–260 CZK（NT$180–365）',
     where: '5/5 黃金巷文創小屋／5/6–7 老城工藝店',
     tip: '挑「指針真的能轉動的布拉格天文鐘金屬款」或「慕夏新藝術海報瓷磚」，紀念價值拉滿！',
-    dayNumber: 15,
+    plan: 10,
   },
   {
     id: 'mag-wachau',
@@ -535,6 +539,15 @@ export const SCENIC_MAGNETS = [
     price: '約 €4.5–6.5（NT$160–230）',
     where: '5/14 梅爾克修道院商店，有時間再看',
     tip: '清爽夢幻的粉藍白配色貼在冰箱上超亮眼，剛好替 22 天中歐收藏畫下完美句點！',
-    dayNumber: 19,
+    plan: 19,
   },
 ];
+
+// A plan can move to another date or disappear when a fallback is selected.
+export function magnetsForTrip(tripState = {}) {
+  const positions = new Map(DAYS.map((_, index) => [resolveDay(index, tripState).plan, index]));
+  return SCENIC_MAGNETS.map(magnet => {
+    const dayIndex = positions.get(magnet.plan) ?? null;
+    return { ...magnet, dayIndex, date: DAYS[dayIndex]?.day };
+  });
+}
