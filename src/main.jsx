@@ -11,9 +11,10 @@ import './styles/itinerary.css';
 import './styles/awwwards.css';
 import './styles/mobile.css';
 import App from './App';
+import { ShoppingMapProvider } from './components/ShoppingMap';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <ShoppingMapProvider><App /></ShoppingMapProvider>
   </StrictMode>
 );

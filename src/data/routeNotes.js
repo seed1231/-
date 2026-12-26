@@ -2,7 +2,7 @@
 export const routeNotes = [
   "依出發地搭機捷到 A13，19:15 到 T2",
   "VIE 直達 Wien Hbf 或 VAB1，寄物後 U1 到 Stephansplatz，U1 回站取箱，入住後至車站採買",
-  "U1 Karlsplatz 轉 U4 Schönbrunn，坡頂來回步行，U4 至 Kettenbrückengasse，U3 或 U1 赴晚餐，市政廳 U2 轉 U1",
+  "U1 Karlsplatz 轉 U4 Schönbrunn，坡頂來回步行，U4 至 Kettenbrückengasse，購物街搭 U3，選 STEFFL 則從 Karlsplatz 搭 U1 到 Stephansplatz 再步行赴晚餐，市政廳 U2 轉 U1",
   "美景宮步行到午餐，步行看歌劇院及國家圖書館，金色大廳後 Karlsplatz 搭 U1 回總站",
   "Wien Hbf 至 Budapest Keleti，M2 一站至 Blaha Lujza tér，市場可查 4/6 轉 M4，經 SPAR 回房，選去河岸散步後由 Deák 搭 M2",
   "Blaha Lujza tér 搭 M2 到 Deák 轉 M1 至 Széchenyi fürdő，浴場後直走午餐，下午公園步行，英雄廣場 M1 至 Opera，晚餐後步行回房",
@@ -18,7 +18,7 @@ export const routeNotes = [
   "06:30 離店，07:10 在 Salzburg Hbf J 站搭 840 直達 Königssee，遊船往返，840 到鹽礦再搭 840 回 Salzburg，準時才補貨",
   "06:35 離店，07:15 搭 150 到 Bad Ischl，鐵路 170 至 Hallstatt Bahnhof，11:00 優先渡船進 Markt，12:00 備班，14:15 回船，火車再轉 150，準時才補貨",
   "08:35 離店，09:15 搭 150 到 St. Gilgen，纜車往返後搭遊船到 Markt，546 到 Strobl 接 150。",
-  "Salzburg 搭直達車回 Wien Hbf，入住後步行至車站採買，公園選去，回房吃泡麵",
+  "Salzburg 搭直達車回 Wien Hbf，入住後步行至車站採買，僅補買時搭 U1 往返 Stephansplatz，公園選去，回房吃泡麵",
   "Wien Hbf 搭 07:28 的 18 路電車到 Wien Westbahnhof，08:18 搭 CJX5 直達 Melk，步行至修道院及 Hafenspitz，13:50 搭船到 Krems/Stein，步行至 Krems Bahnhof，直達列車在 Spittelau 轉 U4 至 Karlsplatz 再 U1",
   "步行至 Wien Hbf，直達機場列車或 VAB1 至 VIE",
   "桃園 T2 領箱後搭機捷 A13",

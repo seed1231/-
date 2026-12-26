@@ -1,3 +1,4 @@
+import { useMapRoutes, ShoppingMapOption } from './ShoppingMap';
 import { DiningPlan } from './DiningPlan';
 import { PLACES } from '../data/media';
 import { useCompactLayout } from '../hooks/useCompactLayout';
@@ -23,7 +24,6 @@ import {
 import {
   ALL_GEO_PLACES,
   ALTERNATE_SALZBURG_PLACE_IDS,
-  DAY_PLACE_IDS,
   GEO_PLACES,
   KARLOVY_VARY_PLACE_IDS,
   PLACE_CATEGORIES,
@@ -120,6 +120,7 @@ export function GoogleMapExplorer({
   const compact = useCompactLayout();
   const effectiveDayIndex = dayIndex;
   const effectiveDay = activeDay;
+  const mapRoutes = useMapRoutes();
   const effectiveBodyIndex = activeDay.plan;
 
   const [scope, setScope] = useState('day'); // 'day' | 'city' | 'all'
@@ -143,9 +144,9 @@ export function GoogleMapExplorer({
       ? ALTERNATE_SALZBURG_PLACE_IDS
       : isKarlovyVary
         ? KARLOVY_VARY_PLACE_IDS
-        : DAY_PLACE_IDS[effectiveBodyIndex] || ['wien-hbf'];
+        : mapRoutes[effectiveBodyIndex] || ['wien-hbf'];
     return ids.map((id) => GEO_PLACES[id]).filter(Boolean);
-  }, [effectiveBodyIndex, isAltSalzburg, isKarlovyVary]);
+  }, [mapRoutes, effectiveBodyIndex, isAltSalzburg, isKarlovyVary]);
 
   const cityPlaces = useMemo(() => {
     if (selectedCity === '瓦豪河谷') {
@@ -482,6 +483,7 @@ export function GoogleMapExplorer({
 
   return (
     <div className="gmap-embedded">
+      {scope === 'day' && <ShoppingMapOption plan={effectiveBodyIndex} />}
       {/* Single Compact Control Bar (Scope + Day Select + Category Filter) */}
       <div className="gmap-controls-bar">
         <div className="gmap-scope-group" role="group" aria-label="地圖檢視範圍">

@@ -23,7 +23,7 @@ export const SLOT_PHOTO_GUIDES = {
     "tags": [
       "Vlog 必錄"
     ],
-    "tip": "早到才拍 STEFFL 櫥窗，12:35 往午餐店走。"
+    "tip": "沿 Graben 往午餐店走，順手拍街景，12:50 到店。"
   },
   "2027-04-26|14:35": {
     "tags": [

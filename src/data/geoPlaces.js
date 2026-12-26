@@ -1316,15 +1316,15 @@ export const GEO_PLACES = {
   },
   "steffl-jellycat": {
     "id": "steffl-jellycat",
-    "name": "STEFFL 百貨・1F Jellycat 官方專區＆輕奢專櫃",
+    "name": "STEFFL 百貨｜Jellycat 選購備案",
     "en": "STEFFL Department Store Vienna",
     "city": "維也納",
     "category": "attraction",
     "lat": 48.2067,
     "lng": 16.3716,
     "zoom": 17,
-    "note": "STEFFL, Vienna",
-    "query": "STEFFL, Vienna"
+    "note": "Kärntner Straße 19，1F Marketplace、4F Kids。4/27 選去，5/13 僅補買。",
+    "query": "STEFFL Kärntner Straße 19, 1010 Wien"
   },
   "pichler-bp": {
     "id": "pichler-bp",
@@ -2132,7 +2132,7 @@ for (const [id, source, name] of [
 export const ALL_GEO_PLACES = Object.values(GEO_PLACES).filter((p,i,all) => all.findIndex(x => x.name === p.name) === i);
 export const DAY_PLACE_IDS = {
   0: ["a13", "tpe-t2"],
-  1: ["vie-airport", "wien-hbf", "stephansdom", "steffl-jellycat", "meal-v1", "hofburg", "wien-back", "stay-v1", "pronto", "stay-v1-end"],
+  1: ["vie-airport", "wien-hbf", "stephansdom", "meal-v1", "hofburg", "wien-back", "stay-v1", "pronto", "stay-v1-end"],
   2: ["stay-v1", "schoenbrunn", "palace-garden", "neptune", "gloriette", "cafe-gloriette", "palace-back", "schonbrunn-u4", "ketten-u4", "naschmarkt", "maria", "meal-v2", "vienna-rathaus", "stay-v1-end"],
   3: ["stay-v1", "upper-belvedere", "lower", "meal-v3", "staatsoper", "library", "karlskirche", "bitz", "musikverein", "stay-v1-end"],
   4: ["stay-v1", "wien-hbf", "budapest-keleti", "stay-b1", "central-market-bp", "chain-bridge", "pichler-bp", "blaha", "b-back", "vigado", "b-end"],
@@ -2157,6 +2157,15 @@ export const DAY_PLACE_IDS = {
   22: ["stay-p1", "florenc-station", "kv-mill-colonnade", "kv-vridlo", "pupp", "florenc-back", "p-back"],
   23: ["stay-s1", "mirabell", "natur", "getreidegasse", "mozart", "salzburg-dom", "baren", "s-home"]
 };
+
+// Keep shopping out of the default map. Both detours rejoin the original route.
+export function shoppingRouteIds(plan) {
+  const ids = DAY_PLACE_IDS[plan];
+  if (plan === 2) return ids.map(id => id === 'maria' ? 'steffl-jellycat' : id);
+  if (plan === 18) return ids.flatMap(id => id === 'pronto' ? ['steffl-jellycat', id] : [id]);
+  return ids;
+}
+
 export const ALTERNATE_SALZBURG_PLACE_IDS = DAY_PLACE_IDS[23];
 export const KARLOVY_VARY_PLACE_IDS = DAY_PLACE_IDS[22];
 export const STAY_TO_PLACE_ID = {
@@ -2229,8 +2238,11 @@ export function buildFirstLegUrl(places) {
 export const LEG_TRANSIT_LABELS = {
   "vie-airport->wien-hbf": "RJ752 列車 10:02–10:17，循 Gleis 1/2 到地下層 Schließfächer 寄物",
   "wien-hbf->stephansdom": "大眾運輸約 9 分／步行約 37 分",
-  "stephansdom->steffl-jellycat": "步行約 5 分",
-  "steffl-jellycat->meal-v1": "步行預留 15 分",
+  "stephansdom->meal-v1": "12:35 沿 Graben 步行往 Dorotheergasse，留 15 分找店",
+  "naschmarkt->steffl-jellycat": "15:45 市場東端步行到 Karlsplatz，U1 到 Stephansplatz，估 16:15 抵達",
+  "steffl-jellycat->meal-v2": "16:50 前離店，步行至 Dorotheergasse 2–4 留 15 分，17:45 晚餐",
+  "stay-v2->steffl-jellycat": "確認有貨才於 15:20 出發，步行至 Wien Hbf，U1 到 Stephansplatz，估 16:00 抵達",
+  "steffl-jellycat->pronto": "16:15 前離店，U1 往 Oberlaa 至 Hauptbahnhof，估 16:50 到超市 EG134",
   "meal-v1->hofburg": "步行約 6 分",
   "hofburg->wien-back": "大眾運輸約 16 分／步行約 39 分",
   "wien-back->stay-v1": "地下層原櫃取箱，再步行拖箱留 10 分",

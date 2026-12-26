@@ -93,13 +93,13 @@ export const SOUVENIRS = [
     photo: './images/souvenirs/at-jellycat.jpg',
     country: '奧地利',
     city: '維也納',
-    name: 'Jellycat 官方授權玩偶（STEFFL 百貨 1F 專區）',
-    en: 'Jellycat Official Stockist · STEFFL Marketplace (Floor 1)',
+    name: 'Jellycat 玩偶（STEFFL 百貨 1F、4F）',
+    en: 'Jellycat · STEFFL Marketplace & Kids',
     price: '吊飾／小款約 €18–32；中大型約 €35–60（NT$630–2,100）',
-    where: 'STEFFL 百貨 1F Marketplace（Kärntner Straße 19，週一–五開至 20:00）',
-    dayHint: '4/26 12:45 早到才逛，13:00 離開。',
+    where: 'STEFFL 1F Marketplace、4F Kids（Kärntner Straße 19，週一至五 10:00–20:00，出發前複查）',
+    dayHint: '4/27 16:15–16:50 選去，5/13 16:00–16:15 僅補買。',
     luggage: '蓬鬆輕量・建議回程裝登機袋或壓縮防塵袋',
-    tip: '中歐無獨立 Jellycat Diner 旗艦店，維也納 STEFFL 1F 是最順路的官方授權專區！同棟可與 Sandro / Maje / A.P.C. 合併發票湊 €75.01 退稅（沿線備選：布達佩斯 Odu Store，Dorottya utca 2）。',
+    tip: '百貨販售點，未確認由品牌直營。4/27 與購物街二選一，5/13 先確認有貨和樓層才出發。限定款、快閃活動及退稅條件依現場公告。',
     mapQuery: 'STEFFL Department Store Karntner Strasse 19 Vienna',
   },
 
@@ -269,8 +269,8 @@ export const SOUVENIRS = [
 // 奧地利退稅門檻 €75.01，實退約 11%–13.5%（依單筆級距與 Global Blue / Planet 手續費略有浮動）
 export const LUXURY_BAG_NOTES = [
   {
-    title: '4/26 早到才看 STEFFL，其他店家留作備選',
-    text: '4/26 先寄行李，12:45 有空只逛一處，13:00 離開。5/13 只在住宿附近採買。',
+    title: 'STEFFL 以 Jellycat 為主，其他品牌只作參考',
+    text: '4/27 從納許市場搭 U1 到 Stephansplatz，16:50 前離店。5/13 已確認有貨才補買，16:15 前離店回中央車站。',
   },
   {
     title: '維也納機場退稅與行李交運',
@@ -370,7 +370,7 @@ export const LUXURY_BAGS = [
       { name: 'M Bag Medium（經典手提斜背流蘇包）', eur: '€295–335', twdAfterTax: '退稅後約 NT$9,000–10,200', twdTaiwan: '台灣專櫃約 NT$14,200–16,200', diff: '價差約 NT$5,200–6,000' },
       { name: 'Miss M（人氣法式寬肩帶皮革包）', eur: '€315–355', twdAfterTax: '退稅後約 NT$9,600–10,800', twdTaiwan: '台灣專櫃約 NT$14,800–16,800', diff: '價差約 NT$5,200–6,000' },
     ],
-    tip: '跟 Sandro、A.P.C.、Tory Burch、Jellycat 都在同一棟 STEFFL 百貨（開至 20:00）！可合併發票輕鬆跨過退稅門檻，退稅後直接約台灣 64 折！',
+    tip: '跟 Sandro、A.P.C.、Tory Burch、Jellycat 都在同一棟 STEFFL 百貨（開至 20:00）！跨櫃合併開單及退稅資格請先向店員確認。',
     mapQuery: 'STEFFL Department Store Karntner Strasse 19 Vienna',
   },
   {
@@ -385,7 +385,7 @@ export const LUXURY_BAGS = [
       { name: 'Grace Small（巴黎經典金扣方包）', eur: '€590–650', twdAfterTax: '退稅後約 NT$18,000–19,800', twdTaiwan: '台灣專櫃約 NT$26,500–29,000', diff: '價差約 NT$8,500–9,200' },
       { name: 'Ninon Mini（極簡抽繩／托特小包）', eur: '€240–290', twdAfterTax: '退稅後約 NT$7,300–8,900', twdTaiwan: '台灣專櫃約 NT$11,200–13,500', diff: '價差約 NT$3,900–4,600' },
     ],
-    tip: '風格最接近 Polène 的法式極簡無 Logo 美學！就在 STEFFL 百貨內（開至 20:00），買完可與 Jellycat 合併發票退稅，退稅後約台灣專櫃 68 折！',
+    tip: '風格最接近 Polène 的法式極簡無 Logo 美學！就在 STEFFL 百貨內（開至 20:00），跨櫃合併開單及退稅資格請先向店員確認。',
     mapQuery: 'STEFFL Department Store Karntner Strasse 19 Vienna',
   },
   {
@@ -415,7 +415,7 @@ export const LUXURY_BAGS = [
       { name: 'Fleming Soft Small（菱格小羊皮鍊條包）', eur: '€450–580', twdAfterTax: '退稅後約 NT$13,700–17,700', twdTaiwan: '台灣專櫃約 NT$19,900–25,900', diff: '價差約 NT$6,200–8,200' },
       { name: 'Eleanor Small（立體金 T 扣肩背包）', eur: '€695', twdAfterTax: '退稅後約 NT$21,200', twdTaiwan: '台灣專櫃約 NT$29,900', diff: '價差約 NT$8,700' },
     ],
-    tip: '上班與約會都極百搭的都會優雅感！同樣設櫃於開至 20:00 的 STEFFL 百貨，可與 Sandro、Maje、A.P.C.、Jellycat 同棟合併發票退稅！',
+    tip: '上班與約會都極百搭的都會優雅感！同樣設櫃於開至 20:00 的 STEFFL 百貨，跨櫃合併開單及退稅資格請先向店員確認。',
     mapQuery: 'STEFFL Department Store Karntner Strasse 19 Vienna',
   },
 ];

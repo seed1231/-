@@ -858,3 +858,19 @@
     justify-content: center;
   }
 }
+
+.shopping-map-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: #f3f7f5;
+  color: #204439;
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.shopping-map-option input { width: 20px; height: 20px; flex: none; accent-color: #226452; }
+.shopping-map-option small { display: block; font-size: 13px; color: #476456; }
+@media print { .shopping-map-option { display: none; } }

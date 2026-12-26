@@ -1,3 +1,4 @@
+import { useMapRoutes, ShoppingMapOption } from './ShoppingMap';
 import { DiningPlan } from './DiningPlan';
 import { GuideLabels } from './GuideLabels';
 import { budgetForRoute } from '../data/budget';
@@ -25,7 +26,6 @@ import {
 } from '../data/tripData';
 import {
   ALTERNATE_SALZBURG_PLACE_IDS,
-  DAY_PLACE_IDS,
   GEO_PLACES,
   KARLOVY_VARY_PLACE_IDS,
   STAY_TO_PLACE_ID,
@@ -93,6 +93,7 @@ export function FullTourBrochure({
   onOpenPlaceInGoogleMap,
 }) {
   const { total: routeTotal } = budgetForRoute(tripState.lakeCruise);
+  const mapRoutes = useMapRoutes();
   const [visibleDay, setVisibleDay] = useState(0);
   const railPillsRef = useRef(null);
   const pillRefs = useRef([]);
@@ -385,7 +386,7 @@ export function FullTourBrochure({
               ? ALTERNATE_SALZBURG_PLACE_IDS
               : isKarlovyVary
                 ? KARLOVY_VARY_PLACE_IDS
-                : DAY_PLACE_IDS[d.plan] || ['wien-hbf'];
+                : mapRoutes[d.plan] || ['wien-hbf'];
             const places = placeIds.map((id) => GEO_PLACES[id]).filter(Boolean);
             const fullDayMapUrl = buildFirstLegUrl(places);
 
@@ -452,6 +453,7 @@ export function FullTourBrochure({
                 </header>
 
                 <TimeMargins day={d} />
+                <ShoppingMapOption plan={d.plan} />
                 <TicketLinks day={d} />
                 {d.blocks.map((block, i) => (
                   <p key={i} className="brochure-backup">{block.text}</p>

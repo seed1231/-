@@ -309,7 +309,7 @@ export const LANDMARKS = {
   },
   維也納初抵達: {
     photoIndex: 2, at: 1, country: '奧地利', en: 'Vienna', coords: '48.21° N, 16.37° E',
-    note: '4/26 寄物後搭 U1 到聖史蒂芬大教堂，延誤就先用餐，略過購物。',
+    note: '4/26 寄物後搭 U1 到聖史蒂芬大教堂，遲到就先用餐。',
   },
   國家圖書館大廳: {
     photoIndex: 12,
@@ -317,7 +317,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Prunksaal Vienna',
     coords: '48.2052° N, 16.3685° E',
-    note: "4/26 先在中央車站寄物，逛聖史蒂芬大教堂，早到才逛 STEFFL，4/28 安排圖書館大廳。",
+    note: "4/26 先在中央車站寄物，逛聖史蒂芬大教堂，12:35 步行去午餐，4/28 安排圖書館大廳。",
   },
   布達佩斯鏈橋: {
     photoIndex: 13,

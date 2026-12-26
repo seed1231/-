@@ -1,3 +1,4 @@
+import { useMapRoutes } from './ShoppingMap';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowsInSimple,
@@ -15,7 +16,6 @@ import {
 } from '@phosphor-icons/react';
 import {
   ALTERNATE_SALZBURG_PLACE_IDS,
-  DAY_PLACE_IDS,
   GEO_PLACES,
   KARLOVY_VARY_PLACE_IDS,
   PLACE_CATEGORIES,
@@ -231,14 +231,15 @@ export function DayMiniGoogleMap({
   onStepChange,
   onExpandFullMap,
 }) {
+  const mapRoutes = useMapRoutes();
   const places = useMemo(() => {
     const ids = isAltSalzburg
       ? ALTERNATE_SALZBURG_PLACE_IDS
       : isKarlovyVary
         ? KARLOVY_VARY_PLACE_IDS
-        : DAY_PLACE_IDS[activeDay.plan] || ['wien-hbf'];
+        : mapRoutes[activeDay.plan] || ['wien-hbf'];
     return ids.map((id) => GEO_PLACES[id]).filter(Boolean);
-  }, [activeDay.plan, activeBodyIndex, isAltSalzburg, isKarlovyVary]);
+  }, [mapRoutes, activeDay.plan, activeBodyIndex, isAltSalzburg, isKarlovyVary]);
 
   const stepIdx = typeof controlledStepIdx === 'number' ? controlledStepIdx : 0;
   const viewMode = controlledViewMode || 'pin';

@@ -40,7 +40,7 @@ export const DAYS = [
     "stay": "V1",
     "blocks": [
       {
-        "text": "11:25 還沒寄好就取消購物，必要時直赴午餐。第一段 7 日票無法涵蓋回訪，另查市區票。",
+        "text": "11:25 還沒寄好就縮短教堂停留，必要時直赴午餐。第一段 7 日票無法涵蓋回訪，另查市區票。",
         "sources": [
           {
             "name": "維也納交通公告",
@@ -77,7 +77,7 @@ export const DAYS = [
     "stay": "V1",
     "blocks": [
       {
-        "text": "10:00 入宮時段待確認，選 State Apartments。前晚備三明治。雨天或路滑就留在平地，改吃備餐。坡頂咖啡廳等 20 分仍未入座就改吃備餐。15:20 後到市場略過購物，16:30 從市場往車站，16:50 搭車。",
+        "text": "10:00 入宮時段待確認，選 State Apartments。前晚備三明治。雨天或路滑就留在平地，改吃備餐。坡頂咖啡廳等 20 分仍未入座就改吃備餐。15:20 後到市場略過購物，直接搭 U1 去晚餐區。準時才選購物街或 STEFFL，兩者擇一。",
         "sources": [
           {
             "name": "美泉宮",
@@ -86,6 +86,10 @@ export const DAYS = [
           {
             "name": "Café Gloriette",
             "url": "https://www.gloriette-cafe.at/kulinarik/"
+          },
+          {
+            "name": "STEFFL｜Jellycat 樓層",
+            "url": "https://www.steffl-vienna.at/en/brands/jellycat"
           }
         ]
       }
@@ -93,7 +97,7 @@ export const DAYS = [
     "summary": [
       "08:15",
       "美泉宮短版 → 凱旋門坡頂 → U4 → 納許市場 → 市政廳",
-      "08:15 出門，10:00 入宮，12:00 Café Gloriette 輕食，預計 14:35 搭 U4，17:45 晚餐。",
+      "08:15 出門，10:00 入宮，12:00 Café Gloriette 輕食，預計 14:35 搭 U4，納許市場後可選 STEFFL，17:45 晚餐。",
       "入場時段待確認・午餐現場候位"
     ],
     "source": null,
@@ -534,14 +538,23 @@ export const DAYS = [
     "stay": "V2",
     "blocks": [
       {
-        "text": "入住確認熱水，車站買今晚配菜和明日兩餐。公園選去，不另訂餐廳。",
-        "sources": []
+        "text": "入住確認熱水，車站買今晚配菜和明日兩餐。STEFFL 只作缺貨補買備案，未確認有貨就不進城。公園選去，不另訂餐廳。",
+        "sources": [
+          {
+            "name": "STEFFL｜Jellycat 樓層",
+            "url": "https://www.steffl-vienna.at/en/brands/jellycat"
+          },
+          {
+            "name": "STEFFL｜聯絡店家查庫存",
+            "url": "https://www.steffl-vienna.at/en/contact"
+          }
+        ]
       }
     ],
     "summary": [
       "09:07",
       "Salzburg Hbf → Wien Hbf → B&B → INTERSPAR-pronto → 公園選去 → B&B",
-      "07:40 退房，07:55 離店，RJX 11861 09:07–11:32，入住休息，18:30 房內泡麵。",
+      "07:40 退房，07:55 離店，RJX 11861 09:07–11:32，入住休息，15:20 可選 STEFFL 補買，18:30 房內泡麵。",
       "指定日已列班・票價及座位待確認"
     ],
     "source": null,
@@ -1272,8 +1285,8 @@ export const HOURLY = {
     },
     {
       "time": "12:35",
-      "title": "STEFFL 選去",
-      "detail": "只看櫥窗，若教堂還沒逛完直接略過，留 15 分往午餐。",
+      "title": "從教堂步行往午餐店",
+      "detail": "沿 Graben 往 Dorotheergasse，留 15 分步行及找店，12:50 吃午餐。",
       "meals": []
     },
     {
@@ -1392,14 +1405,14 @@ export const HOURLY = {
     },
     {
       "time": "15:45",
-      "title": "步行至 Mariahilfer Straße 70｜可略過",
-      "detail": "步行約 18 分，約 16:03 抵達，16:40 回地鐵入口。",
+      "title": "購物街或 STEFFL｜選去一處",
+      "detail": "原路線步行 18 分至 Mariahilfer Straße 70，16:40 回地鐵入口。想買 Jellycat 才改走備案：15:45 從市場東端步行到 Karlsplatz，搭 U1 往 Leopoldau 至 Stephansplatz，走至 Kärntner Straße 19。估 16:15–16:50 逛 STEFFL，含結帳。先看 1F Marketplace，有空再上 4F Kids，排隊太長就放棄。",
       "meals": []
     },
     {
       "time": "16:50",
       "title": "出發去 Reinthaler’s Beisl",
-      "detail": "購物街搭 U3 到 Stephansplatz 再步行。略過購物則從 Karlsplatz 搭 U1 到 Stephansplatz。車程加步行預估 15 分，另留 40 分等車找店。",
+      "detail": "購物街搭 U3 至 Stephansplatz。STEFFL 備案最晚 16:50 離店，沿 Kärntner Straße 經 Graben 到 Dorotheergasse 2–4，步行抓 15 分。不購物就從 Karlsplatz 搭 U1 直赴晚餐區。提早抵達可在附近休息，17:45 用餐。",
       "meals": []
     },
     {
@@ -2586,12 +2599,18 @@ export const HOURLY = {
       "time": "15:00",
       "meals": [],
       "title": "B&B 入住",
-      "detail": "先問是否能取沸水再休息，晚到跳過散步。"
+      "detail": "先放行李、確認熱水。預設休息到 16:30，若需補買 Jellycat，先問店家有沒有指定款。"
+    },
+    {
+      "time": "15:20",
+      "title": "STEFFL 補買｜僅限已確認有貨",
+      "detail": "4/27 沒買到才考慮。15:20 還不能離店就取消。輕裝步行到 Wien Hbf，搭 U1 往 Leopoldau 至 Stephansplatz，走至 STEFFL。估 16:00 到，直往已確認的樓層，含結帳最多 15 分。16:15 一定離店，搭 U1 往 Oberlaa 回 Hauptbahnhof，約 16:50 到車站超市。兩人來回數位單程票另計 €12.40。",
+      "meals": []
     },
     {
       "time": "16:30",
       "title": "Wien Hbf 採買 → 公園選去",
-      "detail": "B&B 往返車站走路抓 40 分，INTERSPAR-pronto 選購結帳留 20 分。先買今晚配菜及明天兩份常溫餐。17:20 前買好才經 Helmut-Zilk-Park 短走，否則直接回房。",
+      "detail": "主線 16:30 從 B&B 出發，來回步行共 40 分。補買者從 U1 直接到超市。兩線約 16:50 會合，INTERSPAR-pronto 選購結帳留 20 分。先買今晚配菜及明天兩份常溫餐。17:20 前買好才經 Helmut-Zilk-Park 短走，否則直接回房。",
       "meals": []
     },
     {

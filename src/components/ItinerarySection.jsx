@@ -1,3 +1,4 @@
+import { useMapRoutes, ShoppingMapOption } from './ShoppingMap';
 import { DiningPlan } from './DiningPlan';
 import { GuideLabels } from './GuideLabels';
 import { useCompactLayout } from '../hooks/useCompactLayout';
@@ -36,7 +37,6 @@ import { DayMiniGoogleMap } from './DayMiniGoogleMap';
 import { DayRouteDiagram } from './DayRouteDiagram';
 import {
   ALTERNATE_SALZBURG_PLACE_IDS,
-  DAY_PLACE_IDS,
   GEO_PLACES,
   KARLOVY_VARY_PLACE_IDS,
 } from '../data/geoPlaces';
@@ -75,6 +75,7 @@ export function ItinerarySection({
 }) {
   const stageRef = useRef(null);
   const gmapSidebarRef = useRef(null);
+  const mapRoutes = useMapRoutes();
   const [mapStepIdx, setMapStepIdx] = useState(0);
   const [mapViewMode, setMapViewMode] = useState('pin'); // 'pin' | 'route'
   const compact = useCompactLayout();
@@ -100,7 +101,7 @@ export function ItinerarySection({
   useEffect(() => {
     setMapStepIdx(0);
     setMapViewMode('pin');
-  }, [activeBodyIndex, tripState.alternate, tripState.karlovyVary]);
+  }, [mapRoutes, activeBodyIndex, tripState.alternate, tripState.karlovyVary]);
 
   useGSAP(
     () => {
@@ -150,9 +151,9 @@ export function ItinerarySection({
       ? ALTERNATE_SALZBURG_PLACE_IDS
       : isKarlovyVary
         ? KARLOVY_VARY_PLACE_IDS
-        : DAY_PLACE_IDS[activeDay.plan] || ['wien-hbf'];
+        : mapRoutes[activeDay.plan] || ['wien-hbf'];
     return ids.map((id) => GEO_PLACES[id]).filter(Boolean);
-  }, [activeDay.plan, activeBodyIndex, isAltSalzburg, isKarlovyVary]);
+  }, [mapRoutes, activeDay.plan, activeBodyIndex, isAltSalzburg, isKarlovyVary]);
 
   const handleDiagramSelectStop = (idx) => {
     setMapStepIdx(idx);
@@ -358,6 +359,7 @@ export function ItinerarySection({
           </div>}
 
           {/* Panel 1: Visual Daily Transit & Sightseeing Route Schematic Diagram */}
+          {(activePanel === 'route' || (compact && activePanel === 'map')) && <ShoppingMapOption plan={activeDay.plan} />}
           {activePanel === 'route' && (
             <DayRouteDiagram
               dayLabel={activeDay.day}
@@ -589,6 +591,7 @@ export function ItinerarySection({
         {/* Contextual Sidebar: Direct Google Maps Tour + Tonight's Stay + Landmark */}
         <aside className="day-sidebar">
           {(!compact || activePanel === 'map') && <div ref={gmapSidebarRef} className="day-animate">
+            {!compact && activePanel !== 'route' && <ShoppingMapOption plan={activeDay.plan} />}
             <DayMiniGoogleMap
               activeDay={activeDay}
               activeBodyIndex={activeBodyIndex}
