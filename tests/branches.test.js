@@ -21,7 +21,7 @@ test('check intermediate cutoffs separately from the protected route',()=>{
  assert.deepEqual(simulateDay(20),[]);
 });
 test('priority routes and early checkout are visible',()=>{
- for(const [i,time,match] of [[6,'18:05',/岸邊自備晚餐/],[10,'11:10',/黃金巷/],[11,'16:25',/Karlín/],[12,'13:30',/Albert/],[15,'09:00',/首班/],[16,'11:00',/優先/],[19,'10:00',/修道院/],[20,'07:30',/離店/]]){
+ for(const [i,time,match] of [[6,'18:05',/岸邊自備晚餐/],[10,'11:10',/黃金巷/],[11,'16:25',/Karlín/],[12,'13:30',/火藥塔/],[12,'15:20',/Albert/],[15,'09:00',/首班/],[16,'11:00',/優先/],[19,'10:00',/修道院/],[20,'07:30',/離店/]]){
    assert.match(resolveDay(i).schedule.find(s=>s.time===time)?.title,match);
  }
  assert.ok(!DAY_PLACE_IDS[11].includes('josef'));

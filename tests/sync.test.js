@@ -97,7 +97,7 @@ test('Cabrio route, fallback and six independent priority reminders', () => {
     assert.ok(task.reminder.includes('台灣時間') && task.hint.includes('待確認'));
     assert.equal(task.url, plan.booking);
   }
-  assert.deepEqual(DAY_PLACE_IDS[6].slice(2,8),['matthias-ext','buda-castle','disz-stop','deak-ferenc-ter','mich-cabrio','deak']);
+  assert.deepEqual(DAY_PLACE_IDS[6].slice(2,9),['matthias-ext','buda-castle','disz-stop','deak-ferenc-ter','mich-cabrio','b-back','deak']);
   assert.match(LEG_TRANSIT_LABELS['disz-stop->deak-ferenc-ter'],/16 號公車/);
   assert.match(reservationTasks[2].reminder,/3\/1 07:00/);
   assert.equal(reservationTasks[2].backupUrl,restaurantPlans['mich-b-cabrio'].site);

@@ -36,7 +36,7 @@ export const PACKING_IMPORTANT_NOTES = [
     id: 'note-holiday',
     tag: '假日公休',
     title: '德奧週日＆5/8 捷克解放日商店休市備案',
-    body: "5/8 捷克大型店舖有營業限制。5/7 至 Palladium 地下二樓 Albert 先買 5/8、5/9 早餐及午餐，若改溫泉鎮就提前 5/6。5/9 週日到 Salzburg Hbf 的 SPAR（Südtiroler Platz 1）先買今晚備餐及 D16–D18 常溫餐。食品要能常溫保存到用餐日。",
+    body: "5/8 捷克大型店舖有營業限制。5/7 至 Palladium 地下二樓 Albert 先買 5/8、5/9 早餐及午餐，若改溫泉鎮就提前 5/6。5/9 若準時，13:50–14:15 在 Linz Hbf 的 SPAR（Bahnhofplatz 3–6）先買今晚備餐及 D16–D18 常溫餐。未買齊在 Salzburg Hbf 的 SPAR（Südtiroler Platz 1）補足。食品要能常溫保存到用餐日。",
   },
   {
     id: 'note-taxfree',

@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveDay } from '../src/data/tripData.js';
 import { DAY_PLACE_IDS, GEO_PLACES, LEG_TRANSIT_LABELS } from '../src/data/geoPlaces.js';
-import { simulateDay, emergencyActions } from '../src/data/delays.js';
+import { timeMargins } from '../src/data/timeMargins.js';
+import { simulateWindows, simulateDay, emergencyActions } from '../src/data/delays.js';
 import { routeNotes } from '../src/data/routeNotes.js';
 import { SLOT_PHOTO_GUIDES } from '../src/data/photoSpots.js';
 import { TICKETS } from '../src/data/tickets.js';
@@ -17,12 +18,12 @@ test('95 point route protects rest and keeps the six bookings',()=>{
 });
 test('direct return preserves fallback notes for all short margins',()=>{
  const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i,{lakeCruise:false}).plan)).flat();
- assert.equal(rows.length,78);
+ assert.equal(rows.length,80);
  assert.deepEqual(rows.filter(r=>r.spare-r.carry-r.extra<15).map(r=>r.label),[
-  '自助託運後到登機門','機場列車到寄物處','寄物到大教堂','午餐到霍夫堡','取箱入住','車站採買與泡麵晚餐','音樂會入座','Keleti 寄物及市場短逛','SPAR 採買、回房及泡麵','浴場直走 Paprika','午餐、音樂之家外觀、城堡、英雄廣場、M1、歌劇院外觀至晚餐',
+  '自助託運後到登機門','機場列車到寄物處','寄物到大教堂','午餐後至霍夫堡庭院結束','取箱入住','午餐、圖書館重點與歌劇院外觀','簡餐後直接赴音樂廳','音樂會入座','Keleti 寄物及市場短逛','SPAR 採買、回房及泡麵','浴場直走 Paprika','略過音樂之家，經城堡、英雄廣場與歌劇院至晚餐','飯店搭 M2 回 Deák',
   '夜船碼頭','碼頭岸邊自備晚餐','縮短市集，經會堂外觀到 Astoria','Astoria 搭 M2 至 Kossuth Lajos tér 赴午餐','午餐到聖殿',
-  '黃金巷至 Kuchyň','高堡至 Alma','延誤時午餐後直赴老城查票','晚餐後返房（準時才夜拍）','新世界巷至 PHO 100','延誤保留火藥塔與市民會館外觀，步行至帝國咖啡廳',
-  '帝國咖啡廳晚餐與轉車延誤回房','Praha hl.n. 搭 IC 533','09:40 開始退房，10:05 帶箱出發搭 FlixBus','抵站採買、入住與晚餐備案',
+  '黃金巷至 Kuchyň','高堡至 Alma','延誤時午餐後直赴老城查票','晚餐後返房（準時才夜拍）','新世界巷至 PHO 100','Albert 採買與步行至帝國咖啡廳',
+  '帝國咖啡廳晚餐與轉車延誤回房','Praha hl.n. 搭 IC 533','斗篷橋折返、取箱入住後赴 Depo','09:40 開始退房，10:05 帶箱出發搭 FlixBus','抵站採買、入住與晚餐備案',
   '下火車轉船','544 續駛 541、外帶晚餐轉 150','退房、寄物及老城散步','抵站、步行入住至晚餐','中央站地下電車站搭 18 路','預估到 A13，無固定班次'
  ]);
  assert.equal(rows.filter(r=>r.protection).length,22);
@@ -46,7 +47,7 @@ test('D8 keeps the full Sunday walk on time and explicitly drops the crossing af
   assert.deepEqual([morning.parts.市集, morning.parts.會堂外觀, morning.duration, morning.spare, morning.finish],
     [30,20,110,0,'10:50']);
   assert.deepEqual([river.parts.鞋履,river.parts.國會,river.parts.對岸拍照,river.duration,river.finish],
-    [15,30,40,225,'17:55']);
+    [15,30,35,225,'17:55']);
   const [early,metro,lunch,short,dinner] = simulateDay(7);
   assert.deepEqual([early.parts.市集, early.parts.會堂外觀, early.extra, early.finish, early.spare-early.extra],
     [10,10,40,'10:50',0]);
@@ -73,9 +74,11 @@ test('river break, lake delays and later Hallstatt return protect the booked sta
   assert.match(JSON.stringify(resolveDay(11)), /天文鐘/);
   assert.match(JSON.stringify(resolveDay(12)), /火藥塔/);
   assert.ok(!resolveDay(16).meals.includes('H-R1'));
-  const lake = simulateDay(15).find(r=>r.to==='13:56');
+  // When the boat is boarded, test the original queue and crossing independently.
+  const boatRows = simulateWindows(timeMargins(15).slice(2));
+  const lake = boatRows.find(r=>r.to==='13:56');
   assert.deepEqual([lake.extra, lake.parts.多等一班, lake.finish, lake.spare-lake.extra],[60,30,'13:23',33]);
-  const mine = simulateDay(15).find(r=>r.to==='16:15');
+  const mine = boatRows.find(r=>r.to==='16:15');
   assert.deepEqual([mine.parts.自備午餐,mine.finish,mine.spare-mine.extra],[20,'15:29',46]);
   const ferry = simulateDay(16).find(r=>r.to==='17:03');
   assert.deepEqual([ferry.from,ferry.extra,ferry.spare-ferry.extra],['12:00',60,18]);
@@ -111,7 +114,7 @@ test('default cruise and emergency replay cover the full itinerary', () => {
   assert.equal(resolveDay(17).plan,17);
   assert.ok(resolveDay(17).schedule.some(s=>s.time==='18:41'));
   assert.equal(resolveDay(17,{lakeCruise:false}).plan,24);
-  for(const [minutes,count,late,low,min] of [[20,80,10,17,-46],[30,80,47,58,-89]]) {
+  for(const [minutes,count,late,low,min] of [[20,82,6,14,-40],[30,82,47,59,-64]]) {
     const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i).plan,'all',minutes)).flat();
     const margins=rows.map(r=>r.spare-r.carry-r.extra);
     assert.deepEqual([rows.length,rows.filter(r=>r.late).length,margins.filter(n=>n<10).length,Math.min(...margins)],[count,late,low,min]);

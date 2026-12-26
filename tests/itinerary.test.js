@@ -102,7 +102,7 @@ test('allow for checkout, luggage and boarding before onward travel', () => {
   for (const [i, time] of [[4,'08:15'],[8,'07:50'],[13,'07:20'],[14,'09:40'],[18,'07:30'],[20,'07:30']]) {
     assert.ok(resolveDay(i).schedule.some(s => s.time === time), DAYS[i].day);
   }
-  assert.deepEqual(DAY_PLACE_IDS[18].slice(-8,-2), ['nordsee-salz','salz-pickup','sbShop','salzburg-hbf','wien-hbf','stay-v2']);
+  assert.deepEqual(DAY_PLACE_IDS[18].slice(-8,-2), ['mozartplatz','salz-pickup','sbShop','salzburg-hbf','wien-hbf','stay-v2']);
   assert.doesNotMatch(JSON.stringify(resolveDay(1)), /備零錢/);
 });
 
@@ -143,7 +143,7 @@ test('Prague stays in the centre after lunch', () => {
   assert.ok(!DAY_PLACE_IDS[22].includes('letna-park'));
   assert.ok(!SLOT_PHOTO_GUIDES['2027-05-07|16:05']);
   assert.equal(DAY_PLACE_IDS[8].at(-1), 'stay-p1');
-  for (const [from, to] of [['novy','mich-pho100'], ['powder','municipal'], ['municipal','cafe-imperial']]) {
+  for (const [from, to] of [['novy','mich-pho100'], ['powder','municipal'], ['municipal','black-madonna'], ['black-madonna','albert'], ['albert','cafe-imperial']]) {
     const ids = DAY_PLACE_IDS[12];
     assert.equal(ids[ids.indexOf(from)+1], to);
     const url = new URL(buildGoogleDirectionsUrl(GEO_PLACES[to], GEO_PLACES[from]));
@@ -194,7 +194,8 @@ test('Salzburg Old Town is walked between locker visits before the direct train'
   assert.deepEqual(day.schedule.filter(s=>s.title.includes('B&B 入住')).map(s=>s.time),['17:05']);
   assert.ok(day.schedule.find(s=>s.time==='14:07').title.includes('RJX 13161'));
   assert.ok(day.schedule.find(s=>s.time==='12:20').detail.includes('Abholcode'));
-  assert.ok(ids.indexOf('salz-lockers')<ids.indexOf('makart') && ids.indexOf('makart')<ids.indexOf('nordsee-salz'));
+  assert.ok(ids.indexOf('salz-lockers')<ids.indexOf('makart') && ids.indexOf('makart')<ids.indexOf('mozartplatz'));
+  assert.ok(!ids.includes('nordsee-salz') && GEO_PLACES['nordsee-salz']);
   for (let i=1;i<ids.length;i++) {
     const url=new URL(buildGoogleDirectionsUrl(GEO_PLACES[ids[i]],GEO_PLACES[ids[i-1]]));
     assert.equal(url.searchParams.get('travelmode'),ids[i]==='wien-hbf'?'transit':'walking',ids[i]);

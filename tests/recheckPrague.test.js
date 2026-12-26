@@ -57,7 +57,7 @@ test('tram and metro transfers open transit navigation, and the spa stop is dist
   assert.match(places['kv-vridlo'].query,/Vřídelní kolonáda/);
 });
 test('delay route uses the early Golden Lane exit and allows for platform exits and return transport',()=>{
-  assert.match(at(11,'11:40').detail,/11:50/);
+  assert.match(at(11,'11:20').detail,/11:40/);
   assert.equal(simulateDay(10).find(w=>w.to==='12:30').from,'11:40');
   assert.ok(simulateDay(12).find(w=>w.from==='17:30').parts.步行搭車>=35);
   assert.equal(simulateDay(14).find(w=>w.from==='16:38').parts.下車進站,10);

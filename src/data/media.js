@@ -193,7 +193,7 @@ export const PHOTOS = [
   },
   {
     id: 'day21-karlskirche',
-    title: '維也納告別清晨・卡爾教堂巴洛克穹頂',
+    title: '維也納・卡爾教堂巴洛克穹頂',
     src: './images/days/day21_karlskirche.jpg',
     author: 'Diego Delso',
     file: 'Iglesia_de_San_Carlos_Borromeo,_Viena,_Austria.jpg',
@@ -242,7 +242,7 @@ export const LANDMARKS = {
     country: '捷克',
     en: 'Český Krumlov',
     coords: '48.81° N, 14.32° E',
-    note: '5/8 14:15 參觀博物館與彩繪塔，15:10 庭院，16:00 斗篷橋。5/9 週日 08:40 沿拉特朗街走到木橋，從河岸回拍城堡塔。',
+    note: '5/8 14:15 參觀博物館與彩繪塔，15:10 庭院，15:30 斗篷橋，15:50 取箱。5/9 週日 08:40 沿拉特朗街走到木橋，從河岸回拍城堡塔。',
   },
   布拉格: {
     photoIndex: 3,
@@ -492,7 +492,7 @@ export const CHAPTERS = [
     startIndex: 8,
     endIndex: 12,
     photo: './images/prague_charles_bridge.jpg',
-    summary: '走訪查理大橋、布拉格城堡、高堡與新世界巷。旅拍後在國家劇院旁的河畔休息，市民會館附近休息。',
+    summary: '走訪查理大橋、布拉格城堡、高堡與新世界巷。拍照後可從國家劇院往斯拉夫島散步。火藥塔附近還能看立體派建築。',
   },
   {
     code: '04',

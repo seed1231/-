@@ -1,3 +1,5 @@
+import { ConnectionPicker } from './ConnectionPicker';
+import { connections } from '../data/connections.js';
 import { DayReviews } from './ServiceReviews';
 import { cityFeeds, cityReferences } from '../data/cityTimetables';
 import { airportRun } from '../data/airport.js';
@@ -105,7 +107,7 @@ function DayMargins({ plan }) {
           <small>{Object.entries(r.parts).map(([k, n]) => k + ' ' + n + ' 分').join('、')}。{r.delays.join('＋') || '無額外事件'}，另加 {r.extra} 分。</small>
         </div>)}
       </>}
-      <p><b>保底路線</b>　按兩人同行估算。每個列出的延誤各加 20 分，同日保留中間活動，超時累加。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。延誤時略過市場購物，直接往車站。晚餐只算到店候位。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算，沿湖走到 Lahn 搭公車。晚餐按找到站牌就開吃估，回程按 19:24 備班算。正常 17:50–18:10 吃外帶晚餐，距 18:24 主班留 14 分。' : plan === 18 ? '花園及老城共 175 分。離店和寄物都延誤時保留花園 35 分，街區少走 30 分，合計 145 分。正常 12:00–12:15 開始站內午餐，12:50 前取箱。來不及就上車吃備餐，仍缺餐改在 Wien Hbf 補買，取消公園。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
+      <p><b>保底路線</b>　兩人同行，每個列出的事件各加 20 分，超時累加。這裡只計下列時段，行程表內的選去景點不扣用餐和交通時間，遇到延誤先取消。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。延誤時略過市場購物，直接往車站。晚餐只算到店候位。' : plan === 15 ? '09:10 後才就位改走湖岸。上方回船轉公車的測試只適用於順利上船時。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算，沿湖走到 Lahn 搭公車。晚餐按找到站牌就開吃估，回程按 19:24 備班算。正常 17:50–18:10 吃外帶晚餐，距 18:24 主班留 14 分。' : plan === 18 ? '花園及老城共 175 分。離店和寄物都延誤時保留花園 35 分，街區少走 30 分，合計 145 分。正常 12:00–12:15 開始站內午餐，12:50 前取箱。來不及就上車吃備餐，仍缺餐改在 Wien Hbf 補買，取消公園。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
       {rows.map(row => (
         <div key={row.from}>
           <b>{row.from}–{row.to}　{row.label}</b>
@@ -149,7 +151,7 @@ const storageStops = {
   1: /地下層寄物|霍夫堡取行李/,
   2: /正門與寄物/,
   4: /寄行李|領箱入住/,
-  13: /Český Krumlov 火車站|自備午餐與休息|斗篷橋與老城|Faber|寄箱/,
+  13: /Český Krumlov 火車站|自備午餐與休息|斗篷橋與第五庭院|Faber|寄箱/,
   18: /寄放行李|原櫃取箱/,
 };
 export function CutoffGuide({day}) {
@@ -179,13 +181,13 @@ function Actions({day}) {
         <p>{train.arrival} 到機場站，步行後約 {train.terminal} 到 T3</p>
       </div>;
     })}
-    <p>擇一搭乘。09:05 後抵達或需排隊就略過退稅，09:20 停辦。09:30 請地勤指引人工託運，10:10 未交運立即求助。11:30 人工服務截止，目標在此之前已到登機門。</p>
+    <p>擇一搭乘。未取得登機證、09:05 後抵達或需排隊就略過退稅，09:20 停辦。09:30 請地勤指引人工託運，10:10 未交運立即求助。11:30 人工服務截止，目標在此之前已到登機門。</p>
   </section>;
   const rows = routeCheckpoints(day.plan);
   if (!rows.length) return null;
   return <details className="time-margins cutoff-guide" key={day.plan}>
-    <summary>時間提醒與備案 · {rows.length} 項<br /><strong>{rows.map(r => r.cutoff).join('　')}</strong></summary>
-    <p>班次以當天公告為準。</p>
+    <summary>{connections[day.plan] ? '輸入抵達時間選班次' : '時間提醒與備案'} · {rows.length} 項<br /><strong>{rows.map(r => r.cutoff).join('　')}</strong></summary>
+    {connections[day.plan] ? <ConnectionPicker key={day.id} plan={day.plan} /> : <p>班次以當天公告為準。</p>}
     {rows.map(row => {
       const [from,to] = row.leg.map(id => GEO_PLACES[id]);
       return <div key={row.id}>

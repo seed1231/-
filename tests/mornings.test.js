@@ -50,7 +50,7 @@ test('late starts align with the previous evening, maps and fixed departures',()
 
 test('D15 returns to Faber before checkout and walks to AN with luggage',()=>{
  const day=resolveDay(14);
- assert.deepEqual(day.schedule.slice(0,13).map(x=>x.time),['07:30','08:00','08:40','09:25','09:40','10:00','10:05','10:30','10:40','11:45','13:00','13:30','15:26']);
+ assert.deepEqual(day.schedule.slice(0,14).map(x=>x.time),['07:30','08:00','08:40','09:25','09:40','10:00','10:05','10:30','10:40','11:45','13:00','13:30','13:50','15:26']);
  assert.match(getSlotPhotoGuide(day.id,'08:40').spot,/Lazebnický/);
  assert.match(day.schedule[6].detail,/Nemocniční 586/);
  assert.match(LEG_TRANSIT_LABELS['ck-back->ck-bus-station'],/10:05.*10:30/);

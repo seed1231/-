@@ -6,7 +6,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/bitzinger_vienna.jpg",
     "url": "https://bitzinger.wien/de/wuerstelstand",
     "when": "4/28 17:00 · 約 €8–12（NT$280–420）",
-    "info": "認 Albertina 店，官網列每日營業至凌晨。17:00 到攤，17:40 未點到改備餐。18:25 前離開，入館前吃完，音樂廳禁止外帶食物及飲料。",
+    "info": "認 Albertina 店，官網列每日營業至凌晨。17:00 到攤，17:40 未點到改備餐。18:00 未吃完就略過卡爾教堂，18:25 前離開，入館前吃完，音樂廳禁止外帶食物及飲料。",
     "dishes": [
       {
         "name": "Käsekrainer（維也納爆汁起司烤香腸）",
@@ -81,7 +81,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/ket_szerecsen.jpg",
     "url": "https://www.ketszerecsen.hu/",
     "when": "非主線備選 · 約 9,500–12,500 HUF（NT$880–1,160）",
-    "info": "主線在 Deák 廣場吃輕食。此店僅供參考。",
+    "info": "主線在 Legenda 7 號碼頭岸邊吃自備晚餐。此店僅供參考。",
     "dishes": [
       {
         "name": "Pan-seared Duck Breast（季節嫩煎粉紅鴨胸）",
@@ -230,7 +230,7 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/wien_nordsee.jpg",
     "url": "https://salzburg-altstadt.at/de/branchenverzeichnis/nordsee_c_9257",
     "when": "5/13 11:15 決定是否繞店 · 約 €10–14（NT$350–490）",
-    "info": "一般每日 10:00–20:00。優先帶自備餐。11:25 前能點餐才買現成品，排隊、點餐、取餐、結帳共抓 15 分，11:40 離店，步行約 30 分回站。12:00–12:15 之間開始午餐，吃滿 20 分，12:50 前取好箱。",
+    "info": "一般每日 10:00–20:00。自備餐從 Mozartsteg 回站，想外帶才折返購物街。11:25 前能點餐才買現成品，排隊、點餐、取餐、結帳共抓 15 分，11:40 離店，步行約 30 分回站。12:00–12:15 之間開始午餐，吃滿 20 分，12:50 前取好箱。",
     "dishes": [
       {
         "name": "Bremer / Backfisch Baguette（酥炸鮮魚排塔塔醬堡）",

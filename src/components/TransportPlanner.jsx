@@ -1,3 +1,4 @@
+import { nextService } from '../data/connections.js';
 import { airportRun, terminalAdvice } from '../data/airport.js';
 import { ArrowSquareOut, SlidersHorizontal } from '@phosphor-icons/react';
 
@@ -24,8 +25,8 @@ export function TransportPlanner({
     const end = parseClock(times.koenigsseeStop);
     const invalid = start !== null && end !== null && start >= end;
     const isWarning = invalid || start > parseClock('08:40') || end > parseClock('13:11');
-    const boat = start > parseClock('09:10')
-      ? '09:10 後才到碼頭就留在湖岸，不追船。'
+    const boat = start === null ? '尚未輸入到碼頭時間。' : start > parseClock('09:10')
+      ? '09:10 後才到碼頭就留在湖岸，不追船。天晴路通才走到 Malerwinkl，10:40 前原路折返。'
       : start > parseClock('08:40')
         ? '已過建議就位時間，先問船員能否搭原班。搭不上再問 09:30 備船（推估，待確認），無船或票券不適用就留岸邊。'
         : '08:40 前驗票就位，優先搭 09:00 首船。備船與回船時間待確認。';
@@ -78,13 +79,14 @@ export function TransportPlanner({
   if (bodyIndex === 16) {
     const arrive = parseClock(times.badIschlArrival ?? '17:45');
     const bus = parseClock(times.salzburgBus ?? '18:24');
+    const option = nextService(16, times.badIschlArrival ?? '17:45');
     const diff = arrive === null || bus === null ? null : bus - arrive;
     const spare = diff === null ? null : bus - Math.max(arrive + 5, 17 * 60 + 50) - 20;
     const isWarning = spare !== null && spare < 10;
-    const resultText = spare === null
+    const resultText = !option || spare === null
       ? '請填抵達及出發時間。'
       : `下車找站估 5 分，17:50 或就位後開餐，吃 20 分。${spare < 0 ? '會晚 ' + -spare : '剩 ' + spare} 分鐘。` +
-        (isWarning ? '請留至少 10 分候車，改查下一班。' : '依現場站牌候車。') +
+        (isWarning ? (option.departure ? '保留至少 10 分候車，改查 ' + option.departure + '。' : '請查當日後續班次。') : '依現場站牌候車。') +
         '150 主班 18:24，備 18:54、19:24。';
 
     return (
