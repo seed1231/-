@@ -565,7 +565,7 @@ export const DAYS = [
     "summary": [
       "08:18",
       "Wien Westbahnhof → Melk → Krems/Stein → Spittelau",
-      "06:35 離店，07:16 搭 18 路，西站 08:18–09:21 直達 Melk。10:00–11:30 修道院入內，12:45 到碼頭報到，13:50–15:30 搭船，17:52 火車回城。",
+      "07:00 離店，07:28 搭 18 路（備 07:34、07:40），西站 08:18–09:21 直達 Melk。10:00–11:30 修道院入內，12:45 到碼頭報到，13:50–15:30 搭船，17:52 火車回城。",
       "5/14 電車與列車已列班，DDSG 依 2027 旺季表，餘位、月台及船席待確認"
     ],
     "source": null,
@@ -780,7 +780,7 @@ export const STAYS = {
     "info": "已訂。早到先帶箱休息，若需寄物先問櫃檯，備用 Wien Hbf 地下層 Schließfächer。5/15 07:10 退房、07:30 離店，搭 08:23 REX7，備 08:42／08:53。B&B Wien-Hbf 官網未保證熱水壺，行前詢問，入住再問可否取沸水。",
     "city": "維也納",
     "station": "Wien Hbf",
-    "walk": "拖箱到中央車站留 20 分，站內找月台另留 15 分",
+    "walk": "輕裝到中央車站約 10 分，找地下電車站約 10 分。拖箱到站留 20 分，找火車月台另留 15 分",
     "origin": "Wien Hauptbahnhof",
     "destination": "B&B Hotel Wien-Hbf",
     "bookingTip": "最便宜秘訣：直接沿用 B&B 官網 B&me 會員帳號直訂，同步比對 Google Hotels 與 Booking！",
@@ -1557,7 +1557,7 @@ export const HOURLY = {
     {
       "time": "07:55",
       "title": "出發去溫泉",
-      "detail": "搭車約 18 分，先查 M1 施工改道。",
+      "detail": "M2 轉 M1 至 Széchenyi fürdő，車程估 18 分。其餘 32 分含步行、等車、轉乘及找入口，先查 M1 施工改道。",
       "meals": []
     },
     {
@@ -1617,7 +1617,7 @@ export const HOURLY = {
     {
       "time": "06:05",
       "title": "離店",
-      "detail": "查假日班表，搭車約 25 分。",
+      "detail": "M2 轉 16 或 16A，搭車估 25 分。另有 30 分走到車站、等車轉乘及上堡，5/1 假日班次待查。",
       "meals": []
     },
     {
@@ -1759,7 +1759,7 @@ export const HOURLY = {
     {
       "time": "07:50",
       "title": "退房前往西站",
-      "detail": "08:05 離店。退房後直往 Nyugati，找月台與車廂，勿去 Keleti。",
+      "detail": "08:05 離店。拖箱到站與等車留 15 分，市區車程估 12 分，約 08:32 抵 Nyugati。另留 25 分找月台、放行李，勿去 Keleti。",
       "meals": []
     },
     {
@@ -1803,7 +1803,7 @@ export const HOURLY = {
     {
       "time": "05:00",
       "title": "離店赴旅拍",
-      "detail": "前晚與攝影師確認橋的哪一端。步行約 29 分，留 20 分找人和整理衣著。",
+      "detail": "前晚與攝影師確認橋的哪一端。步行約 29 分，留 20 分找人和整理衣著，約 05:49 就緒。另留 26 分核對橋頭與拍攝位置。",
       "meals": []
     },
     {
@@ -1933,7 +1933,7 @@ export const HOURLY = {
     {
       "time": "09:30",
       "title": "出發去高堡",
-      "detail": "C 線一站，出站步行約 14 分。",
+      "detail": "從 I. P. Pavlova 搭 C 線往 Háje，一站到 Vyšehrad，車程估 4 分，出站步行約 14 分。早到就沿城牆散步，10:30 是參觀目標。",
       "meals": []
     },
     {
@@ -2065,7 +2065,7 @@ export const HOURLY = {
     {
       "time": "07:30",
       "title": "退房並搬行李",
-      "detail": "07:45 離店。I. P. Pavlova 搭地鐵 C 往 Letňany，在 Hlavní nádraží 下。",
+      "detail": "07:45 離店。I. P. Pavlova 搭地鐵 C 往 Letňany，在 Hlavní nádraží 下。拖箱進出站與搭車留 25 分，等車另留 10 分，估 08:20 到，08:30 是候車目標。",
       "meals": []
     },
     {
@@ -2129,7 +2129,7 @@ export const HOURLY = {
     {
       "time": "09:30",
       "title": "搬箱退房",
-      "detail": "下樓退房 20 分，步行 25 分到 Český Krumlov autobusové nádraží（AN）。",
+      "detail": "下樓退房 20 分，09:50 離店，拖箱走 25 分，約 10:15 到 Český Krumlov autobusové nádraží（AN）。找站 10 分、驗票裝箱留 15 分，另有 65 分空檔。先核對訂單退房期限，可留在住宿休息時才晚走，最晚建議 10:30 帶箱出發。",
       "meals": []
     },
     {
@@ -2193,7 +2193,7 @@ export const HOURLY = {
     {
       "time": "06:10",
       "title": "帶護照正本離店",
-      "detail": "走 10 分到 Salzburg Hbf。前晚先備早餐、簡餐與回房晚餐。住宿卡只到邊境，向司機確認德國段與鹽礦中停票。",
+      "detail": "走 10 分到 Salzburg Hbf，找 J 站及確認車票留 15 分，約 06:35 就位，餘下 35 分含候車。前晚先備早餐、簡餐與回房晚餐。住宿卡只到邊境，向司機確認德國段與鹽礦中停票。",
       "meals": []
     },
     {
@@ -2315,7 +2315,7 @@ export const HOURLY = {
     {
       "time": "06:25",
       "title": "離店",
-      "detail": "帶現金、早餐及自備午餐，步行約 10 分至 Salzburg Hbf F 站。",
+      "detail": "帶現金、早餐及自備午餐，步行約 10 分到 Salzburg Hbf，找 F 站和候車留 15 分，約 06:50 就緒，距開車 25 分。",
       "meals": []
     },
     {
@@ -2407,7 +2407,7 @@ export const HOURLY = {
     {
       "time": "08:25",
       "title": "Hotel Modus 出發",
-      "detail": "前晚備好午晚餐和水。走 10 分到 Salzburg Hbf，另留 15 分找 F 站。",
+      "detail": "前晚備好午晚餐和水。走 10 分到 Salzburg Hbf，另留 15 分找 F 站，約 08:50 就位，距開車 25 分。",
       "meals": []
     },
     {
@@ -2567,15 +2567,15 @@ export const HOURLY = {
   ],
   "2027-05-14": [
     {
-      "time": "06:35",
+      "time": "07:00",
       "title": "早餐後離開 B&B",
-      "detail": "大行李留房內，不退房。步行 20 分至 Wien Hbf，循 Straßenbahn 指標往地下電車站（Tiefgeschoß Straßenbahn），留 10 分找站，約 07:05 就位。",
+      "detail": "大行李留房內，不退房。① 從 Bloch-Bauer-Promenade 5 沿步道走約 200 公尺到 Maria-Lassnig-Straße，朝 Karl-Popper-Straße 走，過 D 線軌道後由 Karl-Popper-Straße 入口進 Wien Hbf，預估 07:10。② 沿站內通道往大廳和 Südtiroler Platz，循 U1／Straßenbahn 18 標誌下到地下通道。③ 不用搭 U1，改循 18 路電車標誌到 Tiefgeschoß Straßenbahn，確認車頭往 Burggasse, Stadthalle，途經 Westbahnhof。站內估 10 分，約 07:20 就位，預留 8 分候車。",
       "meals": []
     },
     {
-      "time": "07:16",
+      "time": "07:28",
       "title": "18 路電車往 Wien Westbahnhof",
-      "detail": "07:32 在 Neubaugürtel Mitte/Westeingang 下車。循 ÖBB／Bahnsteige 指標步行找月台約 12 分，07:44 就位。備 07:22–07:38、07:28–07:44、07:34–07:50，擇一搭乘。",
+      "detail": "07:44 在 Wien Westbahnhof（Neubaugürtel Mitte/Westeingang）下車。循 ÖBB／Bahnsteige 指標找月台約 12 分，07:56 就位，距火車開車 22 分。備班 07:34–07:50、07:40–07:56，扣除找月台時間各剩 16、10 分。",
       "meals": []
     },
     {

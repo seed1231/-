@@ -127,11 +127,11 @@ test('every simulated window follows real slots, including weather and excursion
   assert.equal(timeMargins(24)[2].delayed, 19);
 });
 
-test('scheduled mornings keep 10 minutes and other windows keep 20', () => {
+test('only the D20 tram has an eight-minute morning wait', () => {
   const main = DAYS.flatMap((_, i) => timeMargins(i));
   assert.ok(main.length >= 52);
   const short = [...main, ...timeMargins(22), ...timeMargins(23), ...timeMargins(24)].filter(w => w.scheduledOnly ? w.spare < 10 : w.delayed < 0);
-  assert.deepEqual(short.map(w => w.label), []);
+  assert.deepEqual(short.map(w => [w.label,w.spare]), [["中央站地下電車站搭 18 路",8]]);
 });
 
 test('Prague stays in the centre after lunch', () => {

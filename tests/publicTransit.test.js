@@ -19,7 +19,7 @@ test('direct return keeps 15 minutes on simulated days',()=>{
  assert.equal(rows.filter(r=>r.protection).length,23);
  for(const r of rows) {
   assert.equal(r.extra,20*r.delays.length);
-  assert.ok(r.spare-r.carry-r.extra>=(r.label.includes("中央站地下電車站") ? 11 : 15) && !r.conditional,r.label);
+  assert.ok(r.spare-r.carry-r.extra>=(r.label.includes("中央站地下電車站") ? 8 : 15) && !r.conditional,r.label);
  }
 });
 
@@ -69,7 +69,7 @@ test('default cruise and emergency replay cover the full itinerary', () => {
   assert.equal(resolveDay(17).plan,17);
   assert.ok(resolveDay(17).schedule.some(s=>s.time==='18:41'));
   assert.equal(resolveDay(17,{lakeCruise:false}).plan,24);
-  for(const [minutes,count,late,low,min] of [[20,80,0,0,11],[30,80,31,44,-44]]) {
+  for(const [minutes,count,late,low,min] of [[20,80,0,1,8],[30,80,31,45,-44]]) {
     const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i).plan,'all',minutes)).flat();
     const margins=rows.map(r=>r.spare-r.carry-r.extra);
     assert.deepEqual([rows.length,rows.filter(r=>r.late).length,margins.filter(n=>n<10).length,Math.min(...margins)],[count,late,low,min]);

@@ -19,7 +19,7 @@ export const pace = [
   [5, 3.8, "150 到 Bad Ischl，鐵路 170 至 Hallstatt Bahnhof，11:00 優先渡船進 Markt，12:00 備班，14:15 回船，火車再轉 150，準時才補貨"],
   [5, 3.7, "150 到 St. Gilgen，纜車往返後搭遊船到 Markt，546 到 Strobl 接 150。"],
   [3, 2, "Salzburg 搭直達車回 Wien Hbf，入住後步行至車站採買，公園選去，回房吃泡麵"],
-  [5, 3.5, "Wien Hbf 搭 07:16 的 18 路電車到 Wien Westbahnhof，08:18 搭 CJX5 直達 Melk，步行至修道院及 Hafenspitz，13:50 搭船到 Krems/Stein，步行至 Krems Bahnhof，直達列車在 Spittelau 轉 U4 至 Karlsplatz 再 U1"],
+  [5, 3.5, "Wien Hbf 搭 07:28 的 18 路電車到 Wien Westbahnhof，08:18 搭 CJX5 直達 Melk，步行至修道院及 Hafenspitz，13:50 搭船到 Krems/Stein，步行至 Krems Bahnhof，直達列車在 Spittelau 轉 U4 至 Karlsplatz 再 U1"],
   [2, 4, "步行至 Wien Hbf，直達機場列車或 VAB1 至 VIE"],
   [2, 3, "桃園 T2 領箱後搭機捷 A13"],
   [4, 5, "地鐵 C 至 Florenc，搭往返客運。"],
