@@ -24,7 +24,7 @@ test('each day and variant has explicit scenarios for each window', () => {
     const rows = simulateDay(plan);
     assert.equal(rows.length, timeMargins(plan).length);
     for(const [i,r] of rows.entries()) {
-      assert.ok(r.extra>=20 && r.fallback && r.finish.match(/^\d\d:\d\d$/),r.label);
+      assert.ok((r.scheduledOnly ? r.extra===0 : r.extra>=20) && r.fallback && r.finish.match(/^\d\d:\d\d$/),r.label);
       if(i) assert.ok(rows[i-1].to<=r.from, r.label);
     }
   }
@@ -53,7 +53,7 @@ test('all targeted connections keep their full delay penalties and at least ten 
   for (const [plan, label, extra] of [
     [6,'夜船驗票',20], [15,'抵湖至去程船',40], [15,'鹽礦到回程站牌',20],
     [16,'Bad Ischl 轉火車',40], [16,'下火車轉船',20], [16,'火車轉 150',20],
-    [17,'赴總站搭 150',20], [24,'十二角峰往返與湖岸直返',100], [17,'十二角峰至登船（待確認）',100], [17,'下船轉 546',40], [17,'Strobl 轉 150',40],
+    [17,'赴總站搭 150',0], [24,'十二角峰往返與湖岸直返',100], [17,'十二角峰至登船（待確認）',100], [17,'下船轉 546',40], [17,'Strobl 轉 150',40],
     [19,'DDSG 登船',20], [22,'咖啡店到回程客運',40],
   ]) {
     const r = simulateDay(plan).find(r => r.label === label);

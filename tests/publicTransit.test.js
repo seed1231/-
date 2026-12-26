@@ -69,7 +69,7 @@ test('default cruise and emergency replay cover the full itinerary', () => {
   assert.equal(resolveDay(17).plan,17);
   assert.ok(resolveDay(17).schedule.some(s=>s.time==='18:41'));
   assert.equal(resolveDay(17,{lakeCruise:false}).plan,24);
-  for(const [minutes,count,late,low,min] of [[20,86,0,0,11],[30,86,31,49,-44]]) {
+  for(const [minutes,count,late,low,min] of [[20,86,0,0,11],[30,86,31,48,-44]]) {
     const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i).plan,'all',minutes)).flat();
     const margins=rows.map(r=>r.spare-r.carry-r.extra);
     assert.deepEqual([rows.length,rows.filter(r=>r.late).length,margins.filter(n=>n<10).length,Math.min(...margins)],[count,late,low,min]);

@@ -1,8 +1,10 @@
 import { airportRun } from '../data/airport.js';
 import { pace } from '../data/pace';
 import { useState } from 'react';
-import { GEO_PLACES, buildGoogleDirectionsUrl, buildGoogleOpenUrl } from '../data/geoPlaces';
-import { responseChecks, clock, decisionChecks, decisions, emergencyActions, simulateDay } from '../data/delays';
+import { cutoffs } from '../data/cutoffs';
+import { timeMargins } from '../data/timeMargins';
+import { GEO_PLACES, buildGoogleDirectionsUrl } from '../data/geoPlaces';
+import { clock, decisionChecks, decisions, emergencyActions, simulateDay } from '../data/delays';
 import '../styles/timeMargins.css';
 
 function marginText(value) {
@@ -20,8 +22,18 @@ export function TimeMargins({ day }) {
       <small>{day.summary[3]} · 市區交通為估計，出發前查改道</small>
     </section>
     <CutoffGuide day={day} />
-    {day.plan !== 20 && <DayMargins key={day.id + day.plan} plan={day.plan} />}
-    {day.plan !== 20 && <EmergencyPlan plan={day.plan} />}
+    {day.plan !== 20 && <OptionalChecks key={day.plan} day={day} meals={meals} />}
+  </>;
+}
+
+function OptionalChecks({day,meals}) {
+  const [show,setShow] = useState(false);
+  return <details className="time-margins" onToggle={event => setShow(event.currentTarget.open)}>
+    <summary>選用 · 其他時段的延誤試算</summary>
+    {show && <>
+    <p>不含上方已列的早晨出發路段。</p>
+    <DayMargins plan={day.plan} />
+    <EmergencyPlan plan={day.plan} />
     {day.plan !== 20 && meals.length > 0 && <details className="time-margins">
       <summary>午晚餐試算 · 連續兩次各晚 20 分</summary>
       <p>單餐獨立估算，含排隊、點餐、等餐及結帳等適用時間。備餐按晚開始 40 分算。請依行程截止時間改吃備餐或回房補足，勿把延誤重複加到交通試算。</p>
@@ -30,12 +42,13 @@ export function TimeMargins({ day }) {
         <p>預留 {mealMinutes} 分，約 {clock(time, mealMinutes)} 結束。延誤後約 {clock(time, mealMinutes + 40)}。{day.plan === 6 && time === '12:30' && '超過 14:30 限桌，請預先確認延桌或打包。'}</p>
       </div>)}
     </details>}
-  </>;
+    </>}
+  </details>;
 }
 
 function DayMargins({ plan }) {
   const [scenario, select] = useState('all');
-  const rows = simulateDay(plan, scenario);
+  const rows = simulateDay(plan, scenario).filter(r=>!r.scheduledOnly);
   const checks = decisionChecks(plan, scenario);
   const tight = checks.filter(r => r.spare - r.extra < 10);
   const risk = rows.find(r => r.missed) || rows.find(r => r.late);
@@ -80,7 +93,7 @@ function DayMargins({ plan }) {
 }
 
 function EmergencyPlan({ plan }) {
-  const rows = simulateDay(plan, 'all', 30);
+  const rows = simulateDay(plan, 'all', 30).filter(r=>!r.scheduledOnly);
   const tight = rows.filter(r => r.spare - r.extra - r.carry < 10);
   return (
     <details className="time-margins">
@@ -102,7 +115,28 @@ function EmergencyPlan({ plan }) {
   );
 }
 
+const bags = {
+  1: ['11:02','15:00'], 2: ['09:09'], 4: ['14:25','17:15'],
+  13: ['11:49','13:30','16:00'], 18: ['13:50']
+};
 export function CutoffGuide({day}) {
+  const morning = timeMargins(day.plan).filter(row=>row.scheduledOnly);
+  const storage = day.schedule.filter(s=>bags[day.plan]?.includes(s.time));
+  return <>
+    {morning.length > 0 && <section className="time-margins" aria-label="早上出發時間">
+      <p><b>{day.schedule[0].time}　{day.schedule[0].title}</b></p>
+      {morning.map(r=><div key={r.from}>{r.label} · {r.to} 前預留 {r.spare} 分
+        <br /><small>{Object.entries(r.parts).map(([k,n])=>k+' '+n+' 分').join('、')}</small></div>)}
+    </section>}
+    {storage.length > 0 && <details key={day.plan} className="time-margins">
+      <summary>{day.plan===2 ? '美泉宮隨身包寄放' : '行李寄放與取回'} · 位置及步驟</summary>
+      {storage.map(s=><div key={s.time}><b>{s.time}　{s.title}</b><p>{s.detail}</p></div>)}
+    </details>}
+    <Actions day={day}/>
+  </>;
+}
+
+function Actions({day}) {
   if (day.plan === 20) return <section className="time-margins" aria-label="機場直達車">
     <p><b>5/15 維也納中央車站 → 第三航廈</b></p>
     {[0,1,2].map(index => {
@@ -114,22 +148,18 @@ export function CutoffGuide({day}) {
     })}
     <p>擇一搭乘。09:05 後抵達或需排隊就略過退稅，09:20 停辦。09:30 人工託運，10:10 未交運就找地勤。</p>
   </section>;
-  const rows = responseChecks(day.plan);
+  const rows = cutoffs[day.plan] ?? [];
   if (!rows.length) return null;
   return <details className="time-margins cutoff-guide" key={day.plan}>
     <summary>放棄時間與備案 · {rows.length} 項<br /><strong>{rows.map(r => r.cutoff).join('　')}</strong></summary>
-    <p>每個延誤環節各加 20 分。各項分開試算，剩餘時間算到新目標，不能相加。班次以當天公告為準。</p>
+    <p>班次以當天公告為準。</p>
     {rows.map(row => {
       const [from,to] = row.leg.map(id => GEO_PLACES[id]);
-      const airport = row.id === 'counter';
       return <div key={row.id}>
         <strong>{row.cutoff}</strong>　<b>{row.title}</b>
         <p>{row.action}</p>
-        <small>{row.label}，原計畫{marginText(row.before)}　{row.after == null
-          ? '取消入內，改場時間待確認'
-          : <>預估 {row.finish} 完成，距 {row.target} {marginText(row.after)}</>}</small>
-        <a href={airport ? buildGoogleOpenUrl(to) : buildGoogleDirectionsUrl(to,from)}
-          target="_blank" rel="noopener noreferrer">{airport ? '查看機場位置' : '查看相關路段'} ↗</a>
+        <a href={buildGoogleDirectionsUrl(to,from)}
+          target="_blank" rel="noopener noreferrer">查看相關路段 ↗</a>
       </div>;
     })}
   </details>;

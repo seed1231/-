@@ -99,7 +99,7 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
 });
 
 test('allow for checkout, luggage and boarding before onward travel', () => {
-  for (const [i, time] of [[4,'07:45'],[8,'07:20'],[13,'06:50'],[14,'09:30'],[18,'07:05'],[20,'07:30']]) {
+  for (const [i, time] of [[4,'08:15'],[8,'07:50'],[13,'07:30'],[14,'09:30'],[18,'07:40'],[20,'07:30']]) {
     assert.ok(resolveDay(i).schedule.some(s => s.time === time), DAYS[i].day);
   }
   assert.deepEqual(DAY_PLACE_IDS[18].slice(2,5), ['wien-hbf','nordsee-hbf','stay-v2']);
@@ -127,10 +127,10 @@ test('every simulated window follows real slots, including weather and excursion
   assert.equal(timeMargins(24)[2].delayed, 19);
 });
 
-test('each main and alternate window absorbs an extra 20 minutes', () => {
+test('scheduled mornings keep 15 minutes and other windows keep 20', () => {
   const main = DAYS.flatMap((_, i) => timeMargins(i));
   assert.ok(main.length >= 52);
-  const short = [...main, ...timeMargins(22), ...timeMargins(23), ...timeMargins(24)].filter(w => w.delayed < 0);
+  const short = [...main, ...timeMargins(22), ...timeMargins(23), ...timeMargins(24)].filter(w => w.scheduledOnly ? w.spare < 15 : w.delayed < 0);
   assert.deepEqual(short.map(w => w.label), []);
 });
 

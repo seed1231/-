@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {resolveDay} from '../src/data/tripData.js';
+import {timeMargins} from '../src/data/timeMargins.js';
+import {LEG_TRANSIT_LABELS} from '../src/data/geoPlaces.js';
+const starts={3:'08:15',5:'08:15',9:'07:50',10:'05:00',11:'07:50',13:'08:25',14:'07:30',16:'06:10',17:'06:25',18:'08:25',19:'07:40',20:'05:35'};
+test('12 revised starts align across normal routes and both lake options',()=>{
+ for(const [day,time] of Object.entries(starts)){
+  const d=resolveDay(day-1);
+  assert.equal(d.schedule[0].time,time,day);
+  assert.ok(d.summary.join(' ').includes(time),day);
+  const w=timeMargins(day-1)[0];
+  assert.equal(w.from,time);
+  assert.ok(w.spare>=15 && w.scheduledOnly,day);
+ }
+ assert.equal(resolveDay(17,{lakeCruise:false}).schedule[0].time,'08:25');
+ assert.equal(resolveDay(16,{swapped:true}).schedule[0].time,'08:25');
+ assert.equal(timeMargins(19)[1].spare,30);
+ assert.match(LEG_TRANSIT_LABELS['wien-hbf->wien-west'],/06:20.*06:36.*06:30.*06:46/);
+});
+test('bags have physical drop-off and collection instructions',()=>{
+ for(const [day,keywords] of [[2,['Gleis','Schließfächer','取箱']],[5,['Dohány','64','領回']],[14,['Latrán 38','Klášterní','取回']],[19,['Bloch-Bauer','Schließfächer','取箱']]]){
+  const text=JSON.stringify(resolveDay(day-1).schedule);
+  for(const word of keywords) assert.ok(text.includes(word),day+word);
+ }
+});
