@@ -102,7 +102,7 @@ const STOPS = [
     lng: 13.6494,
     dates: "5/11 或換日 · 湖區一日遊",
     dayIndex: 16,
-    leg: "17:03 Lahn 544 → 18:54 轉 150；5/13 RJX 13161 14:07 → 維也納",
+    leg: "17:03 Lahn 544 → 18:00 Bad Ischl 外帶晚餐，150 優先 18:24，備 18:54／19:24；5/13 RJX 13161 14:07 → 維也納",
     highlight: '渡船進村・明信片觀景點・湖畔野餐',
     photo: './images/hallstatt.webp',
   },

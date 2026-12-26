@@ -1976,7 +1976,7 @@ export const GEO_PLACES = {
   },
   "bad-back": {
     "id": "bad-back",
-    "name": "Bad Ischl Bahnhof",
+    "name": "Bad Ischl Bahnhof・18:00 外帶晚餐",
     "en": "Bad Ischl Bahnhof",
     "query": "Bad Ischl Bahnhof",
     "lat": 47.712,
@@ -2353,7 +2353,7 @@ export const LEG_TRANSIT_LABELS = {
   "hallstatt-viewpoint->hall-square": "沿湖步行回中央廣場，13:40 抵達",
   "hall-square->lahn-bus": "沿 Seestraße 向南步行約 20 分，16:30 目標抵站",
   "lahn-bus->bad-back": "17:03 公車 544 續駛 541，17:45 抵 Bad Ischl C 站，表定不換車",
-  "bad-back->s-back": "C 站步行至 E 站，150 公車 18:54–20:14，備 19:24／19:54",
+  "bad-back->s-back": "C 站步行至 E 站吃外帶餐。18:14 前吃完就位搭 150 公車 18:24–19:44，備 18:54–20:14／19:24–20:39",
   "s-back->s-home": "步行約10分",
   "salzburg-hbf->gilgen": "08:35 離店，09:00 就位，150 公車 F 站 09:15–10:04・平日表，當日複查",
   "gilgen->horn-base": "步行約 10 分含找入口",

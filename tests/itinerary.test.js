@@ -155,7 +155,7 @@ test('earlier connections and direct routes stay in sync across maps, summaries 
   for (const [i,time,leg] of [
     [15,'07:10','salzburg-hbf->park'], [15,'18:22','salt-back->s-back'],
     [16,'07:15','salzburg-hbf->bad'], [16,'10:04','bad->hallstatt-bahnhof'],
-    [16,'18:54','bad-back->s-back'], [17,'09:15','salzburg-hbf->gilgen'],
+    [16,'18:24','bad-back->s-back'], [17,'09:15','salzburg-hbf->gilgen'],
     [19,'12:45','melk-pier->krems-pier'], [19,'17:52','krems-station->spittelau'],
   ]) {
     assert.ok(LEG_TRANSIT_LABELS[leg].includes(time),leg);

@@ -29,7 +29,7 @@ test('all sixteen plan combinations keep meal times and rating breakdowns aligne
 });
 
 test('main trip includes palace, cable car and boat with provisional times', () => {
-  assert.equal(SINGLE_TOTAL * 2, 227616);
+  assert.equal(SINGLE_TOTAL * 2, 227756);
   for (const [index,pattern] of [[2,/美泉宮.*短版/],[17,/十二角峰.*遊船/]]) {
     const day = resolveDay(index);
     assert.match(day.title, pattern);
@@ -45,7 +45,7 @@ test('changing lake routes changes the boat ticket exactly once and keeps emerge
   for(const cruise of [true,false]) {
     const {categories,total}=budgetForRoute(cruise);
     const items=categories.flatMap(c=>c.items);
-    assert.equal(total*2,cruise ? 227616 : 226790);
+    assert.equal(total*2,cruise ? 227756 : 226930);
     assert.equal(items.filter(x=>x.id==='wolfgangsee').length,Number(cruise));
     assert.equal(items.reduce((s,x)=>s+x.single,0),total);
   }
@@ -129,12 +129,12 @@ test('seven menus share dish prices, service rules and per-person allowances', (
 import { roomMeals, shops, hotWater } from '../src/data/roomMeals.js';
 import { guideMeals } from '../src/data/guideMeals.js';
 
-test('six room dinners have shopping routes, water notes and replacement food', () => {
+test('five room dinners have shopping routes, water notes and replacement food', () => {
   const days = Array.from({length:22}, (_, i) => resolveDay(i));
   const dinners = days.filter(day => day.schedule.some(slot => slot.mealKind === 'noodles'));
-  assert.deepEqual(dinners.map(day => day.plan + 1), [2,5,9,16,17,19]);
+  assert.deepEqual(dinners.map(day => day.plan + 1), [2,5,9,16,19]);
   assert.equal(guideMeals(resolveDay).length, 7);
-  assert.equal(Object.values(roomMeals).reduce((sum, item) => sum + item.price, 0), 1110);
+  assert.equal(Object.values(roomMeals).reduce((sum, item) => sum + item.price, 0), 900);
   assert.doesNotMatch(JSON.stringify([days, TICKETS, MICHELIN_BY_ID, BUDGET_CATEGORIES, DAY_PLACE_IDS]), /meixner/i);
   for (const {plan, stay, schedule} of dinners) {
     const meal = roomMeals[plan];

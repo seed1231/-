@@ -54,7 +54,8 @@ export const TICKETS = {
     ['查班次', '840 去回程・12:56／13:26／13:56 保底', 'https://www.berchtesgaden.de/fileadmin/Berchtesgaden/PDFs/Busfahrpl%C3%A4ne/840.pdf'],
   ],
   16: [rail, timetable, bus150,
-    ['查班次','Bad Ischl 轉 150・18:54','https://fahrplan.oebb.at/bin/query.exe/en?S=Bad+Ischl+Bahnhof&Z=Salzburg+Hbf&date=11.05.2027&time=18:50&start=1'],
+    ['查班次','Bad Ischl 轉 150・18:24／18:54','https://fahrplan.oebb.at/bin/query.exe/en?S=Bad+Ischl+Bahnhof&Z=Salzburg+Hbf&date=11.05.2027&time=18:20&start=1'],
+    ['查班次','Bad Ischl 轉 150・備班 19:24／應急 19:54','https://fahrplan.oebb.at/bin/query.exe/en?S=Bad+Ischl+Bahnhof&Z=Salzburg+Hbf&date=11.05.2027&time=19:20&start=1'],
     ['查班次', '車站 → 村・11:00 優先／12:00 備船', 'https://hallstattschifffahrt.at/uploads/downloads/Fahrplan-Bahnhof-2027.pdf'],
     ['查班次','17:03 Lahn → Bad Ischl・544 續駛 541','https://fahrplan.oebb.at/bin/query.exe/en?S=Hallstatt+Lahn&Z=Bad+Ischl+Bahnhof&date=11.05.2027&time=17:00&start=1'],
   ],
@@ -89,7 +90,7 @@ for (const meal of Object.values(restaurantPlans)) {
   TICKETS[meal.plan].push([meal.booking ? '訂位' : '現場候位', meal.name + ' · ' + meal.time, meal.booking ?? meal.info]);
 }
 
-for (const [plan, { shop, stay }] of Object.entries({ ...roomMeals, 10: { shop: 'tesco' }, 14: { shop: 'sbShop' } })) {
+for (const [plan, { shop, stay }] of Object.entries({ ...roomMeals, 16: { shop: 'sbShop', stay: 'S1' }, 10: { shop: 'tesco' }, 14: { shop: 'sbShop' } })) {
   TICKETS[plan].push(['查營業', shops[shop].name, shops[shop].url]);
   if (stay) TICKETS[plan].push(['查設備', '住宿熱水與房型', hotWater[stay].url]);
 }

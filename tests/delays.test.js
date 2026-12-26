@@ -52,7 +52,7 @@ test('delays stop at a missed train, alternate windows remain conditional', () =
 test('fixed links retain penalties and expose missed services before fallback', () => {
   for (const [plan, label, extra] of [
     [6,'夜船驗票',20], [15,'抵湖至去程船',40], [15,'鹽礦到回程站牌',20],
-    [16,'Bad Ischl 轉火車',40], [16,'下火車轉船',20], [16,'544 續駛 541 轉 150',40], [18,'回站取箱、採買及上車',40],
+    [16,'Bad Ischl 轉火車',40], [16,'下火車轉船',20], [18,'回站取箱、採買及上車',40],
     [17,'赴總站搭 150',0], [24,'十二角峰往返與湖岸直返',100], [17,'十二角峰至登船（待確認）',100], [17,'下船轉 546',40], [17,'Strobl 轉 150',40],
     [22,'咖啡店到回程客運',40],
   ]) {
@@ -93,10 +93,17 @@ test('Vienna includes four consecutive daytime delays and another transfer befor
   ]);
 });
 
-test('protected Hallstatt and Salzburg routes keep at least ten minutes after consecutive delays', () => {
-  for (const [plan, margins] of [[16, [10,29,41,13,19,11]], [18, [10,10,95,10,40]]]) {
+test('Hallstatt second backup has nine minutes and Salzburg retains ten after consecutive delays', () => {
+  for (const [plan, margins] of [[16, [10,29,41,13,9,36]], [18, [10,10,95,10,40]]]) {
     const rows = simulateDay(plan, 'all', 20);
     assert.deepEqual(rows.map(row => row.spare - row.extra - row.carry), margins);
     assert.ok(rows.every(row => !row.late && !row.missed && !row.conditional));
   }
+});
+
+test('Hallstatt dinner is packed and leaves nine minutes at the second backup after three delays', () => {
+  const dinner = resolveDay(16).schedule.find(slot => slot.time === '18:00');
+  assert.deepEqual([dinner.mealKind, dinner.mealMinutes], ['packed',20]);
+  const transfer = simulateDay(16).find(row => row.from === '17:03');
+  assert.deepEqual([transfer.fixed, transfer.extra, transfer.finish, transfer.to, transfer.spare-transfer.extra], [true,60,'19:15','19:24',9]);
 });

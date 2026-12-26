@@ -15,7 +15,7 @@ test('check intermediate cutoffs separately from the protected route',()=>{
  assert.ok(check(17,'snack').late===0);
  assert.equal(check(15,'mine').spare-check(15,'mine').extra,6);
  assert.deepEqual(decisionChecks(20),[]);
- assert.equal(decisionChecks(16,'meal')[0].late,0);
+ assert.equal(decisionChecks(16,'meal').find(r=>r.id==='first').late,0);
  assert.ok(simulateDay(12).some(x=>x.parts.採買結帳>=20));
  assert.ok(simulateDay(19).some(x=>x.parts.換月台));
  assert.deepEqual(simulateDay(20),[]);

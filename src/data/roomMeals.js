@@ -40,6 +40,5 @@ export const roomMeals = {
   4: { stay: 'B1', shop: 'blaha', price: 150, side: '水果', backup: '麵包＋香蕉' },
   8: { stay: 'P1', shop: 'tesco', price: 150, side: '即食水煮蛋', backup: '前晚備的常溫麵包＋堅果' },
   15: { stay: 'S1', shop: 'sbShop', price: 180, side: '熟蛋＋蔬菜', backup: '蔬菜三明治或預存的常溫麵包' },
-  16: { stay: 'S1', shop: 'sbShop', purchasePlan: 14, price: 210, side: '常溫配菜', backup: '即食捲餅或預存的餅乾＋堅果' },
   18: { stay: 'V2', shop: 'sbShop', price: 210, side: '常溫調理包', backup: '常溫麵包和堅果' },
 };

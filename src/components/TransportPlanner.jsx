@@ -70,15 +70,15 @@ export function TransportPlanner({
 
   if (bodyIndex === 16) {
     const arrive = parseClock(times.badIschlArrival ?? '17:45');
-    const bus = parseClock(times.salzburgBus ?? '18:54');
+    const bus = parseClock(times.salzburgBus ?? '18:24');
     const diff = arrive === null || bus === null ? null : bus - arrive;
-    const isWarning = diff !== null && diff < 25;
-    const resultText =
-      diff === null
-        ? '17:03 從 Lahn 出發，17:45 抵 C 站，18:54 從 E 站搭 150。'
-        : diff < 25
-          ? '步行找站留 10 分，另留 15 分候車。時間不足就查 19:24 或 19:54。'
-          : `兩段間預留 ${diff} 分鐘。請再核對當天班次。`;
+    const spare = diff === null ? null : bus - Math.max(arrive + 10, 18 * 60) - 20;
+    const isWarning = spare !== null && spare < 10;
+    const resultText = spare === null
+      ? '請填抵達及出發時間。'
+      : `找站留 10 分，18:00 或就位後開餐，吃 20 分。${spare < 0 ? '會晚 ' + -spare : '剩 ' + spare} 分鐘。` +
+        (isWarning ? '提早吃完且距發車至少 10 分才搭，否則查下一班。' : '依現場站牌候車。') +
+        '150 優先 18:24，備 18:54、19:24。';
 
     return (
       <details className="planner-box">
@@ -100,7 +100,7 @@ export function TransportPlanner({
               <span>150 自 E 站出發</span>
               <input
                 type="time"
-                value={times.salzburgBus ?? '18:54'}
+                value={times.salzburgBus ?? '18:24'}
                 onChange={(e) => onTimeChange('salzburgBus', e.target.value)}
               />
             </label>
