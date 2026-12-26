@@ -14,8 +14,8 @@ import { DAYS, STAYS } from '../data/tripData';
 
 const hubs = {
   0: 'tpe-t2', 1: 'vie-airport', 4: 'wien-hbf', 6: 'vigado', 8: 'nyugati',
-  13: 'praha-knizeci', 14: 'linz-hbf', 15: 'salzburg-hbf', 16: 'salzburg-hbf',
-  17: 'salzburg-hbf', 24: 'salzburg-hbf', 18: 'salzburg-hbf', 19: 'melk-pier', 20: 'wien-hbf', 22: 'florenc-station',
+  13: 'praha-hl-n', 14: 'ck-bus-station', 15: 'salzburg-hbf', 16: 'salzburg-hbf',
+  17: 'salzburg-hbf', 24: 'salzburg-hbf', 18: 'salzburg-hbf', 19: 'wien-west', 20: 'wien-hbf', 22: 'florenc-station',
 };
 
 function ModeIcon({ mode }) {
@@ -77,7 +77,7 @@ export function MasterOverview({
               const [time, route, detail, status] = d.summary;
               const primary = TICKETS[d.plan]?.find(([kind]) => kind === '訂票' || kind === '選購');
               const leg = { time, route, detail, status, placeId: hubs[d.plan], source: primary?.[2],
-                mode: [0,20].includes(d.plan) ? 'flight' : [13,14,15,16,17,22].includes(d.plan) ? 'bus' : 'train' };
+                mode: [0,20].includes(d.plan) ? 'flight' : [14,15,16,17,22].includes(d.plan) ? 'bus' : 'train' };
               const isPending = status.includes('待確認');
               return (
                 <article key={d.id} className="transit-blueprint-card">

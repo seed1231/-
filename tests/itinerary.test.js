@@ -21,14 +21,15 @@ test('22 days, chronological timelines and valid linked stops and meals', () => 
   }
 });
 test('changes to bookings and transport are visible in both timeline and summary', () => {
-  for (const [i,time] of [[3,'20:15'],[4,'12:35'],[7,'14:50'],[15,'07:10'],[16,'14:15'],[17,'09:15'],[19,'15:30'],[20,'05:20']]) {
+  for (const [i,time] of [[3,'20:15'],[4,'12:29'],[7,'14:50'],[15,'07:10'],[16,'14:15'],[17,'09:15'],[19,'15:30'],[20,'05:00']]) {
     assert.ok(HOURLY[DAYS[i].id].some(s => s.time === time), time);
     assert.ok(DAYS[i].summary.join(' ').includes(time), time);
   }
-  for (const i of [1,13,14,15,17,18,19,20]) assert.match(DAYS[i].summary[3],/待確認/);
+  for (const i of [1,13,14,20]) assert.match(DAYS[i].summary[3],/已列班/);
+  for (const i of [15,17,18,19]) assert.match(DAYS[i].summary[3],/待確認/);
   assert.ok(!DAY_PLACE_IDS[5].includes('dohany-synagogue'));
   assert.ok(DAY_PLACE_IDS[7].includes('dohany-synagogue'));
-  assert.ok(DAY_PLACE_IDS[13].includes('ck-spicak'));
+  assert.ok(DAY_PLACE_IDS[13].includes('ck-rail'));
   assert.ok(!DAY_PLACE_IDS[15].includes('berchtesgaden-hbf'));
 });
 
@@ -86,7 +87,7 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
   for (const [i, time, edge] of [
     [15,'10:35','st-bartholomae->lake-pier-back'],
     [24,'15:04','gilgen-back->s-back'], [17,'15:00','gilgen-pier->wolf-pier'], [17,'17:15','troop->strobl-back'],
-    [17,'18:41','strobl-back->s-back'], [19,'08:45','wien-hbf->melk']
+    [17,'18:41','strobl-back->s-back'], [19,'08:21','wien-west->melk']
   ]) {
     const day = i === 24 ? resolveDay(17,{lakeCruise:false}) : resolveDay(i);
     assert.ok(day.schedule.some(s => s.time === time), time);
@@ -94,11 +95,11 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
     assert.ok(LEG_TRANSIT_LABELS[edge]?.includes(time), edge);
   }
   assert.ok(TICKETS[17].some(t => t[2].endsWith('/546.pdf')));
-  assert.match(resolveDay(19).schedule.find(s => s.time === '17:52').detail,/待確認/);
+  assert.match(resolveDay(19).schedule.find(s => s.time === '17:52').detail,/18:22/);
 });
 
 test('allow for checkout, luggage and boarding before onward travel', () => {
-  for (const [i, time] of [[4,'08:05'],[8,'07:40'],[13,'06:50'],[14,'07:35'],[18,'07:25'],[20,'05:00']]) {
+  for (const [i, time] of [[4,'07:45'],[8,'07:20'],[13,'06:50'],[14,'09:30'],[18,'07:05'],[20,'05:00']]) {
     assert.ok(resolveDay(i).schedule.some(s => s.time === time), DAYS[i].day);
   }
   assert.deepEqual(DAY_PLACE_IDS[18].slice(2,5), ['wien-hbf','nordsee-hbf','stay-v2']);
@@ -121,7 +122,7 @@ test('every simulated window follows real slots, including weather and excursion
       assert.ok(w.fallback.length);
     }
   }
-  assert.equal(timeMargins(16).find(r => r.label === '下火車轉船').spare, 80);
+  assert.equal(timeMargins(16).find(r => r.label === '下火車轉船').spare, 81);
   assert.equal(timeMargins(24)[2].delayed, 19);
 });
 

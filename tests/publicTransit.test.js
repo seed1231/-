@@ -33,8 +33,8 @@ test('river break, lake delays and early Hallstatt return protect the booked sta
   assert.ok(!resolveDay(16).meals.includes('H-R1'));
   const lake = simulateDay(15).find(r=>r.to==='13:56');
   assert.deepEqual([lake.extra, lake.parts.多等一班, lake.finish, lake.spare-lake.extra],[60,30,'13:23',33]);
-  const mine = simulateDay(15).find(r=>r.to==='15:45');
-  assert.deepEqual([mine.parts.自備午餐,mine.finish,mine.spare-mine.extra],[20,'15:29',16]);
+  const mine = simulateDay(15).find(r=>r.to==='16:15');
+  assert.deepEqual([mine.parts.自備午餐,mine.finish,mine.spare-mine.extra],[20,'15:29',46]);
   const ferry = simulateDay(16).find(r=>r.to==='16:07');
   assert.deepEqual([ferry.from,ferry.extra,ferry.spare-ferry.extra],['14:15',40,56]);
   for (const i of [2,3,5,6,7,9,10,11,12]) {
@@ -69,7 +69,7 @@ test('default cruise and emergency replay cover the full itinerary', () => {
   assert.equal(resolveDay(17).plan,17);
   assert.ok(resolveDay(17).schedule.some(s=>s.time==='18:41'));
   assert.equal(resolveDay(17,{lakeCruise:false}).plan,24);
-  for(const [minutes,count,late,low,min] of [[20,90,0,0,11],[30,90,34,55,-44]]) {
+  for(const [minutes,count,late,low,min] of [[20,90,0,0,11],[30,90,32,52,-44]]) {
     const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i).plan,'all',minutes)).flat();
     const margins=rows.map(r=>r.spare-r.carry-r.extra);
     assert.deepEqual([rows.length,rows.filter(r=>r.late).length,margins.filter(n=>n<10).length,Math.min(...margins)],[count,late,low,min]);

@@ -79,11 +79,11 @@ function findHotelSlotIndex(schedule) {
 }
 
 const TRANSIT_PASS_CARDS = [
-  { city: '奧地利城際＆機場', pass: 'ÖBB App（Railjet 早鳥＋瓦豪區域火車與 DDSG 順流遊船）' },
+  { city: '奧地利城際＆機場', pass: 'ÖBB App（Railjet 早鳥＋西站 CJX5 直達 Melk與 DDSG 順流遊船）' },
   { city: '維也納市區', pass: 'WienMobil 比較 7 日票與短期票，機場段另計' },
   { city: '布達佩斯市區', pass: 'BudapestGO 72 小時票，5/2 中午查效期並補票' },
   { city: '薩爾茲堡', pass: '住宿票含 150 至 Bad Ischl 及 546 至聖沃夫岡，840 德國段與船票另付' },
-  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 RegioJet 與 5/9 FlixBus 待確認，Linz 選 12:45 起、抵站至少 80 分後的車' },
+  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 IC533 09:20，5/9 FlixBus 11:45 到 Linz Wissensturm 轉 WB732 15:26' },
   { city: '布拉格市區', pass: 'PID 72 小時票，5/6 下午補票。旅拍後搭 22 號電車到國家劇院' },
 ];
 
@@ -801,7 +801,7 @@ export function FullTourBrochure({
               <AirplaneTilt size={18} weight="regular" aria-hidden="true" />
               <h3>防假日人潮＆離境退稅提醒</h3>
               <p>
-                5/15 05:00 退房、05:20 離店，目標 07:05 到機場站、最晚 07:50 進航廈。託運品 DEV 選辦，08:50 候位，09:30 人工交運，主線略過手提品退稅，直接安檢。
+                5/15 04:40 退房、05:00 離店，目標 07:05 到機場站、最晚 07:50 進航廈。託運品 DEV 選辦，08:50 候位，09:30 人工交運，主線略過手提品退稅，直接安檢。
               </p>
             </div>
             <div className="brochure-note-card">
