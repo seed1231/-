@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {resolveDay} from '../src/data/tripData.js';
+import {TICKETS} from '../src/data/tickets.js';
+import {airportRun} from '../src/data/airport.js';
+
+test('15 May direct services and ten-minute platform cutoff',()=>{
+ assert.deepEqual([390,459,478,489].map(m=>airportRun(m)?.departure),['08:23','08:42','08:53','09:13']);
+ assert.equal(airportRun(510),null);
+ assert.ok(TICKETS[20].some(t=>t[2].includes('15.05.2027')));
+ assert.doesNotMatch(JSON.stringify(resolveDay(20)),/05:00|06:13|ICE411|06:53|延誤|各晚|晚 20/);
+});
+test('airport instructions use scheduled times only',()=>{
+ const text=JSON.stringify(resolveDay(20));
+ for(const time of ['06:30','08:23','08:42','08:53','09:00','09:05','09:20','09:30','10:10','11:30'])assert.ok(text.includes(time));
+ for(let missed=0;missed<3;missed++) {
+   const r=airportRun(390,missed);
+   assert.ok(text.includes(r.departure)&&text.includes(r.arrival));
+   assert.equal(r.terminal,['09:00','09:12','09:30'][missed]);
+ }
+});

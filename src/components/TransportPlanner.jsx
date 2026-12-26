@@ -1,3 +1,4 @@
+import { airportRun } from '../data/airport.js';
 import { ArrowSquareOut, SlidersHorizontal } from '@phosphor-icons/react';
 
 function parseClock(value) {
@@ -124,18 +125,15 @@ export function TransportPlanner({
   if (bodyIndex === 20) {
     const leave = parseClock(times.airportLeave);
     const arrive = parseClock(times.airportArrive);
-    const isWarning =
-      arrive !== null && ((leave !== null && (470 - leave < 167 || arrive - leave < 65)) || arrive > 470);
-    const resultText =
-      arrive === null
-        ? '04:40 退房、05:00 離店，06:13 或 06:42 直達。'
-        : leave !== null && leave >= arrive
-          ? '請確認出發時間早於抵達時間。'
-          : arrive > 470
-            ? '超過 07:50，查更早直達車或 VAB1，巴士另留車程。'
-            : leave !== null && (470 - leave < 167 || arrive - leave < 65)
-              ? '05:00 出發搭 06:42 備班到航廈估 132 分，另留 20 分延誤與 15 分緩衝。請查更早班次。'
-              : '符合最晚 07:50 到航廈的目標，請確認已計入下車後步行時間。';
+    const run = airportRun(leave ?? 390);
+    const invalid = arrive !== null && leave !== null && leave >= arrive;
+    const isWarning = invalid || (arrive !== null ? arrive > 545 : !run || run.terminal > '09:30');
+    const resultText = invalid ? '請確認出發時間早於抵達時間。'
+      : arrive !== null ? (arrive > 570 ? '已過開櫃時間，直接人工託運，10:10 未交運先找地勤。'
+        : arrive > 545 ? '略過退稅，直接前往長榮人工櫃檯。' : '免排隊且能在 15 分內完成才辦 DEV，09:20 停辦。')
+      : !run ? '已無合適的表列班次，請立即查 ÖBB 即時車次並聯絡航空公司。'
+      : `約 ${run.ready} 到月台，搭 ${run.departure} ${run.name}，${run.arrival} 到機場站，約 ${run.terminal} 到 T3。`
+        + (run.terminal > '09:30' ? ' 超過 09:30 目標，請改早班。' : '');
 
     return (
       <details className="planner-box">
@@ -154,7 +152,7 @@ export function TransportPlanner({
               />
             </label>
             <label className="planner-field">
-              <span>預計到航廈時間</span>
+              <span>實際到 T3 時間（選填）</span>
               <input
                 type="time"
                 value={times.airportArrive || ''}

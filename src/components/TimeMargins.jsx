@@ -1,3 +1,4 @@
+import { airportRun } from '../data/airport.js';
 import { pace } from '../data/pace';
 import { useState } from 'react';
 import { GEO_PLACES, buildGoogleDirectionsUrl, buildGoogleOpenUrl } from '../data/geoPlaces';
@@ -19,9 +20,9 @@ export function TimeMargins({ day }) {
       <small>{day.summary[3]} · 市區交通為估計，出發前查改道</small>
     </section>
     <CutoffGuide day={day} />
-    <DayMargins key={day.id + day.plan} plan={day.plan} />
-    <EmergencyPlan plan={day.plan} />
-    {meals.length > 0 && <details className="time-margins">
+    {day.plan !== 20 && <DayMargins key={day.id + day.plan} plan={day.plan} />}
+    {day.plan !== 20 && <EmergencyPlan plan={day.plan} />}
+    {day.plan !== 20 && meals.length > 0 && <details className="time-margins">
       <summary>午晚餐試算 · 連續兩次各晚 20 分</summary>
       <p>單餐獨立估算，含排隊、點餐、等餐及結帳等適用時間。備餐按晚開始 40 分算。請依行程截止時間改吃備餐或回房補足，勿把延誤重複加到交通試算。</p>
       {meals.map(({time, title, mealMinutes}) => <div key={time}>
@@ -45,7 +46,6 @@ function DayMargins({ plan }) {
         <strong>{risk ? risk.label + (risk.missed ? ' 可能錯過' : ' 可能延後') : tight.length ? '切換前有 ' + tight.length + ' 項不足 10 分' : '保底路線最少剩 ' + Math.min(...rows.map(r => r.spare - r.extra - r.carry)) + ' 分'}</strong>
       </summary>
       <p><b>先做這件事</b>　{decisions[plan]}</p>
-      {plan === 20 && <p><strong>僅人工託運</strong>　假設開櫃後基本候位 10 分。若不能提前排隊、基本候位達 25 分，連續兩次各延誤 20 分就沒有餘裕。快速安檢可能另收費，未計入試算。</p>}
       <label>模擬情境
         <select value={scenario} onChange={e => select(e.target.value)}>
           <option value="all">連續誤點、候餐與轉乘</option>
@@ -103,6 +103,17 @@ function EmergencyPlan({ plan }) {
 }
 
 export function CutoffGuide({day}) {
+  if (day.plan === 20) return <section className="time-margins" aria-label="機場直達車">
+    <p><b>5/15 維也納中央車站 → 第三航廈</b></p>
+    {[0,1,2].map(index => {
+      const train = airportRun(390,index);
+      return <div key={train.departure}>
+        <b>{index ? '備班' : '首選'}　{train.departure} {train.name}</b>
+        <p>{train.arrival} 到機場站，步行後約 {train.terminal} 到 T3</p>
+      </div>;
+    })}
+    <p>擇一搭乘。09:05 後抵達或需排隊就略過退稅，09:20 停辦。09:30 人工託運，10:10 未交運就找地勤。</p>
+  </section>;
   const rows = responseChecks(day.plan);
   if (!rows.length) return null;
   return <details className="time-margins cutoff-guide" key={day.plan}>

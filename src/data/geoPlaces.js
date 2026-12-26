@@ -2372,7 +2372,7 @@ export const LEG_TRANSIT_LABELS = {
   "melk->melk-pier": "步行直達碼頭，含核票留 50 分",
   "melk->melk-abbey": "步行約 10–15 分上坡，09:15 後抵站直接去碼頭",
   "melk-abbey->melk-pier": "步行下坡估 30 分，另留 10 分找船席",
-  "wien-hbf->vie-airport": "ICE411 列車 06:13–06:27，備 RJ1243 06:42–06:57",
+  "wien-hbf->vie-airport": "08:23–08:45 REX7，備 08:42 RJ 655／08:53 REX7，進 T3 再留 15 分",
   "stay-p1->florenc-station": "大眾運輸約 14 分／步行約 34 分",
   "florenc-station->kv-mill-colonnade": "RegioJet去程待確認・依票下車再步行",
   "kv-mill-colonnade->kv-vridlo": "步行",

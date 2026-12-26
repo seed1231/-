@@ -25,5 +25,5 @@ test('separate conditional margins from cancellations and the airport deadline',
   const rows=[6,13,14,15,16,17,19,20].flatMap(i=>responseChecks(i));
   assert.deepEqual(rows.filter(x=>x.after==null).map(x=>x.id),['mine']);
   assert.deepEqual(rows.filter(x=>x.after!=null && x.after<10).map(x=>[x.id,x.after]),[['counter',0]]);
-  assert.equal(rows.find(x=>x.id==='station').after,18);
+  assert.equal(rows.find(x=>x.id==='station').after,15);
 });
