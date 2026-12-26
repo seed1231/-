@@ -38,7 +38,7 @@ export function TransportPlanner({
           <span>確認國王湖公車與電動船時程（含雨天備案）</span>
         </summary>
         <div className="planner-content">
-          <p>Salzburg Hbf J 月台 07:10 搭 840 直達，08:17 抵達。</p>
+          <p>06:30 離店，06:55 到 Salzburg Hbf J 站就位，07:10 搭 840 直達，08:17 抵達。</p>
           <div className="planner-time-grid">
             <label className="planner-field">
               <span>抵達國王湖碼頭</span>

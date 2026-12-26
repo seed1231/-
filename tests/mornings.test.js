@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {resolveDay} from '../src/data/tripData.js';
 import {timeMargins} from '../src/data/timeMargins.js';
 import {LEG_TRANSIT_LABELS} from '../src/data/geoPlaces.js';
-const starts={3:'08:15',5:'08:15',9:'07:50',10:'06:15',11:'07:50',13:'08:25',14:'07:30',16:'06:10',17:'06:35',18:'08:35',19:'07:40',20:'07:00'};
+const starts={3:'08:15',5:'08:15',9:'07:50',10:'07:00',11:'07:50',13:'08:25',14:'07:30',16:'06:30',17:'06:35',18:'08:35',19:'07:40',20:'07:00'};
 test('12 revised starts align across normal routes and both lake options',()=>{
  for(const [day,time] of Object.entries(starts)){
   const d=resolveDay(day-1);
@@ -28,10 +28,21 @@ test('bags have physical drop-off and collection instructions',()=>{
 import {getSlotPhotoGuide} from '../src/data/photoSpots.js';
 test('self-guided Charles Bridge morning keeps the garden and lunch',()=>{
  const day=resolveDay(9);
- assert.deepEqual(day.schedule.slice(0,5).map(x=>x.time),['06:15','06:45','08:30','11:00','12:00']);
+ assert.deepEqual(day.schedule.slice(0,5).map(x=>x.time),['07:00','07:30','09:05','11:00','12:00']);
  assert.match(day.schedule[1].title,/自行拍照/);
  assert.match(day.schedule[4].title,/U Glaubiců/);
- assert.match(getSlotPhotoGuide(day.id,'06:45').spot,/查理大橋/);
+ assert.match(getSlotPhotoGuide(day.id,'07:30').spot,/查理大橋/);
  assert.doesNotMatch(JSON.stringify([resolveDay(8),day]),/攝影師|集合點|05:00/);
- for(const plan of [16,17,24])assert.equal(timeMargins(plan)[0].spare,15);
+ for(const plan of [15,16,17,24])assert.equal(timeMargins(plan)[0].spare,15);
+});
+test('late starts align with the previous evening, maps and fixed departures',()=>{
+ const prague=JSON.stringify([resolveDay(8),resolveDay(9)]);
+ assert.doesNotMatch(prague,/06:15|06:45/);
+ assert.match(LEG_TRANSIT_LABELS['stay-p1->charles-bridge'],/07:00.*07:30/);
+ assert.match(LEG_TRANSIT_LABELS['salzburg-hbf->park'],/06:30.*07:10/);
+ assert.doesNotMatch(JSON.stringify([resolveDay(14),resolveDay(15)]),/06:10/);
+ assert.equal(resolveDay(15).schedule[1].time,'07:10');
+ assert.equal(timeMargins(15)[0].duration,25);
+ assert.equal(timeMargins(9)[0].to,'09:05');
+ assert.equal(timeMargins(9)[1].to,'12:00');
 });
