@@ -38,7 +38,7 @@ export function MobileHome({ dayIndex, getCurrentDay, selectDay, onSearch, onDay
             </select>
           </label>
           <h2>{day.title}</h2>
-          <p>{day.city} · 精彩 {pace[day.plan][0]}/5 · 疲勞 {pace[day.plan][1]}/5</p>
+          <p>{day.city} · 疲勞 {pace[day.plan][0]}/5</p>
           <p>{day.summary[3]}</p>
           <div>
             <button onClick={() => onDay(dayIndex, 'hourly')}>查看行程 <ArrowRight /></button>

@@ -1,4 +1,3 @@
-import { TripRating } from './TripRating';
 import { useState } from 'react';
 import {
   AirplaneTilt,
@@ -69,7 +68,6 @@ export function MasterOverview({
           </div>
         </div>
 
-        <TripRating getCurrentDay={getCurrentDay} />
         {view === 'transit' ? (
           <div className="transit-blueprint-grid">
             {legs.map((d) => {

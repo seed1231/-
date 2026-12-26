@@ -1,7 +1,6 @@
 import { DiningPlan } from './DiningPlan';
 import { GuideLabels, GuideSummary } from './GuideLabels';
 import { budgetForRoute } from '../data/budget';
-import { TripRating } from './TripRating';
 import { TimeMargins } from './TimeMargins';
 import { TicketLinks } from './TicketLinks';
 import { useEffect, useRef, useState } from 'react';
@@ -363,7 +362,6 @@ export function FullTourBrochure({
       {/* 4. All 22 Days Rendered Sequentially on One Editorial Page */}
       <section className="brochure-days-wrap" aria-label="完整 22 天每日行程">
         <div className="shell">
-          <TripRating getCurrentDay={getCurrentDay} />
           <GuideSummary getCurrentDay={getCurrentDay} />
           <div className="brochure-photo-legend" aria-label="拍攝與 Vlog 標註圖例">
             <span className="bpl-title">

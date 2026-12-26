@@ -13,11 +13,11 @@ function marginText(value) {
 }
 
 export function TimeMargins({ day }) {
-  const [joy, fatigue, route] = pace[day.plan];
+  const [fatigue, route] = pace[day.plan];
   const meals = day.schedule.filter(slot => slot.mealMinutes);
   return <>
     <section className="day-pace" aria-label="每日體力和交通">
-      <b>精彩 {joy}/5　疲勞 {fatigue}/5</b>　{fatigue >= 5 ? '高負荷，晚上早休' : fatigue <= 2 ? '恢復體力' : fatigue >= 3.5 ? '偏累，選去景點可跳過' : '適中'}
+      <b>疲勞 {fatigue}/5</b>　{fatigue >= 5 ? '高負荷，晚上早休' : fatigue <= 2 ? '恢復體力' : fatigue >= 3.5 ? '偏累，選去景點可跳過' : '適中'}
       <p>{route}</p>
       <small>{day.summary[3]} · 市區交通為估計，出發前查改道</small>
     </section>
