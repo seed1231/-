@@ -125,7 +125,7 @@ export function TransportPlanner({
     const leave = parseClock(times.airportLeave);
     const arrive = parseClock(times.airportArrive);
     const isWarning =
-      arrive !== null && ((leave !== null && (470 - leave < 145 || arrive - leave < 65)) || arrive > 470);
+      arrive !== null && ((leave !== null && (470 - leave < 167 || arrive - leave < 65)) || arrive > 470);
     const resultText =
       arrive === null
         ? '04:40 退房、05:00 離店，06:13 或 06:42 直達。'
@@ -133,8 +133,8 @@ export function TransportPlanner({
           ? '請確認出發時間早於抵達時間。'
           : arrive > 470
             ? '超過 07:50，查更早直達車或 VAB1，巴士另留車程。'
-            : leave !== null && (470 - leave < 145 || arrive - leave < 65)
-              ? '含拖箱、等車及錯過一班估 110 分，另留 20 分延誤與 15 分緩衝。請查更早班次。'
+            : leave !== null && (470 - leave < 167 || arrive - leave < 65)
+              ? '05:00 出發搭 06:42 備班到航廈估 132 分，另留 20 分延誤與 15 分緩衝。請查更早班次。'
               : '符合最晚 07:50 到航廈的目標，請確認已計入下車後步行時間。';
 
     return (
