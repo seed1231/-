@@ -27,3 +27,16 @@ test('priority routes and early checkout are visible',()=>{
  assert.ok(!DAY_PLACE_IDS[11].includes('josef'));
  assert.ok(DAY_PLACE_IDS[12].includes('albert'));
 });
+
+test('Bad Ischl dinner and bus choice preserve ten minutes for boarding', () => {
+  for (const [mode, minutes, finish, bus, margin] of [
+    ['all',0,'18:10','18:24',14],
+    ['meal',20,'18:30','18:54',24],
+    ['transit',20,'18:50','19:24',34],
+    ['all',20,'19:10','19:24',14],
+  ]) {
+    const options = [...decisionChecks(16,mode,minutes), ...simulateDay(16,mode,minutes)];
+    const row = options.find(r => r.from === '17:03' && r.spare - r.extra - r.carry >= 10);
+    assert.deepEqual([row.finish,row.to,row.spare-row.extra-row.carry], [finish,bus,margin]);
+  }
+});

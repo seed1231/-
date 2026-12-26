@@ -36,7 +36,7 @@ const meals = [
   ['13:30 packed','17:45 table'],
   ['13:30 packed','18:45 stalls'],
   ['12:25 packed','20:15 noodles'],
-  ['12:15 packed','18:00 packed'],
+  ['12:15 packed','17:50 packed'],
   ['11:24 packed','17:30 packed'],
   ['11:15 quickFish','18:30 noodles'],
   ['12:10 packed','17:55 packed'],

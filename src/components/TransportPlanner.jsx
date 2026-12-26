@@ -72,13 +72,13 @@ export function TransportPlanner({
     const arrive = parseClock(times.badIschlArrival ?? '17:45');
     const bus = parseClock(times.salzburgBus ?? '18:24');
     const diff = arrive === null || bus === null ? null : bus - arrive;
-    const spare = diff === null ? null : bus - Math.max(arrive + 10, 18 * 60) - 20;
+    const spare = diff === null ? null : bus - Math.max(arrive + 5, 17 * 60 + 50) - 20;
     const isWarning = spare !== null && spare < 10;
     const resultText = spare === null
       ? '請填抵達及出發時間。'
-      : `找站留 10 分，18:00 或就位後開餐，吃 20 分。${spare < 0 ? '會晚 ' + -spare : '剩 ' + spare} 分鐘。` +
-        (isWarning ? '提早吃完且距發車至少 10 分才搭，否則查下一班。' : '依現場站牌候車。') +
-        '150 優先 18:24，備 18:54、19:24。';
+      : `下車找站估 5 分，17:50 或就位後開餐，吃 20 分。${spare < 0 ? '會晚 ' + -spare : '剩 ' + spare} 分鐘。` +
+        (isWarning ? '請留至少 10 分候車，改查下一班。' : '依現場站牌候車。') +
+        '150 主班 18:24，備 18:54、19:24。';
 
     return (
       <details className="planner-box">

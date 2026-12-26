@@ -93,17 +93,17 @@ test('Vienna includes four consecutive daytime delays and another transfer befor
   ]);
 });
 
-test('Hallstatt second backup has nine minutes and Salzburg retains ten after consecutive delays', () => {
-  for (const [plan, margins] of [[16, [10,29,41,13,9,36]], [18, [10,10,95,10,40]]]) {
+test('Hallstatt second backup has fourteen minutes and Salzburg retains ten after consecutive delays', () => {
+  for (const [plan, margins] of [[16, [10,29,41,13,14,36]], [18, [10,10,95,10,40]]]) {
     const rows = simulateDay(plan, 'all', 20);
     assert.deepEqual(rows.map(row => row.spare - row.extra - row.carry), margins);
     assert.ok(rows.every(row => !row.late && !row.missed && !row.conditional));
   }
 });
 
-test('Hallstatt dinner is packed and leaves nine minutes at the second backup after three delays', () => {
-  const dinner = resolveDay(16).schedule.find(slot => slot.time === '18:00');
+test('Hallstatt dinner is packed and leaves fourteen minutes at the second backup after three delays', () => {
+  const dinner = resolveDay(16).schedule.find(slot => slot.time === '17:50');
   assert.deepEqual([dinner.mealKind, dinner.mealMinutes], ['packed',20]);
   const transfer = simulateDay(16).find(row => row.from === '17:03');
-  assert.deepEqual([transfer.fixed, transfer.extra, transfer.finish, transfer.to, transfer.spare-transfer.extra], [true,60,'19:15','19:24',9]);
+  assert.deepEqual([transfer.fixed, transfer.extra, transfer.finish, transfer.to, transfer.spare-transfer.extra], [true,60,'19:10','19:24',14]);
 });

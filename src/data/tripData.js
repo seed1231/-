@@ -487,6 +487,10 @@ export const DAYS = [
             "url": "https://hallstattschifffahrt.at/uploads/downloads/Fahrplan-Bahnhof-2027.pdf"
           },
           {
+            "name": "Bad Ischl 站位圖（© OpenStreetMap contributors）",
+            "url": "https://www.openstreetmap.org/#map=20/47.711602/13.627044"
+          },
+          {
             "name": "Lahn 往 Bad Ischl",
             "url": "https://fahrplan.oebb.at/bin/query.exe/en?S=Hallstatt+Lahn&Z=Bad+Ischl+Bahnhof&date=11.05.2027&time=17:00&start=1"
           }
@@ -496,7 +500,7 @@ export const DAYS = [
     "summary": [
       "07:15",
       "150 → Bad Ischl → 火車 → 渡船進村 → Lahn 544 續駛 541 → 150",
-      "06:20 離店，07:15 出發，10:04 REX70 3410，11:00 優先進村、12:00 備船，17:03 搭 544，18:00 Bad Ischl 外帶晚餐，150 優先 18:24，備 18:54／19:24。",
+      "06:20 離店，07:15 出發，10:04 REX70 3410，11:00 優先進村、12:00 備船，17:03 搭 544，17:50 Bad Ischl 外帶晚餐，150 主班 18:24，備 18:54／19:24。",
       "平日表已列・前晚複查"
     ],
     "source": null,
@@ -2451,18 +2455,18 @@ export const HOURLY = {
     {
       "time": "17:45",
       "title": "Bad Ischl Bahnhof 轉車",
-      "detail": "C 站下車，預留 10 分找往 Salzburg Hbf 的 150 公車 E 站，依現場看板。先確認站位，再開餐，不離站買餐。",
+      "detail": "C 站下車，沿站內人行動線循 D、E 標示到 E 站，核對 150 往 Salzburg Hbf。地圖上 C、E 中心直線約 16 公尺，步行估 1–2 分，含下車、找站共留 5 分，非官方實測。依現場看板，不穿越車道。",
       "meals": []
     },
     {
-      "time": "18:00",
+      "time": "17:50",
       "title": "Bad Ischl 外帶晚餐",
-      "detail": "每人 €5–8，吃滿 20 分。若提早到站可提早開餐。18:00 開吃約 18:20 吃完，直接等 18:54。",
+      "detail": "在 E 站附近吃預先買好的外帶餐，每人 €5–8。預留 20 分，18:10 吃完，候車 14 分。晚到也不縮短用餐。",
       "meals": []
     },
     {
       "time": "18:24",
-      "title": "150 往 Salzburg Hbf｜提早吃完才搭",
+      "title": "主班｜150 往 Salzburg Hbf",
       "detail": "E 站出發，19:44 到站。備班 18:54–20:14、19:24–20:39，擇一搭乘。回房步行約 10 分。",
       "meals": []
     },
@@ -2475,7 +2479,7 @@ export const HOURLY = {
     {
       "time": "19:24",
       "title": "第二備班｜150 回薩爾茲堡",
-      "detail": "20:39 抵達。若 19:14 後還在找站或排隊人多，不追車，查 19:54–21:09，約 21:19 回房。",
+      "detail": "20:39 抵達。若 19:14 尚未就位，不追車，查 19:54–21:09，約 21:19 回房。",
       "meals": []
     },
     {

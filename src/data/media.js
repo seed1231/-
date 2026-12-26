@@ -265,7 +265,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Hallstatt',
     coords: '47.56° N, 13.65° E',
-    note: "經 Bad Ischl 搭火車，優先 11:00 渡船進村，湖岸散步，17:03 從 Lahn 搭 544 續駛 541，18:00 Bad Ischl 外帶晚餐，150 優先 18:24，備 18:54／19:24。",
+    note: "經 Bad Ischl 搭火車，優先 11:00 渡船進村，湖岸散步，17:03 從 Lahn 搭 544 續駛 541，17:50 Bad Ischl 外帶晚餐，150 主班 18:24，備 18:54／19:24。",
   },
   瓦豪河谷: {
     photoIndex: 7,
