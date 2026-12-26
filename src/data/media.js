@@ -233,7 +233,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Salzburg',
     coords: '47.80° N, 13.05° E',
-    note: "09:15 搭 150 赴聖吉爾根，十二角峰營運待確認。預計搭船至 Markt，船班待確認，天候不佳搭 150 直返。",
+    note: "09:15 搭 150 赴聖吉爾根，十二角峰營運待確認。預計搭船至 Markt，船班待確認。Strobl 接 18:41 的 150，早回可搭 18:11。天候不佳搭 150 直返。",
   },
   庫倫洛夫: {
     photoIndex: 6,
@@ -241,7 +241,7 @@ export const LANDMARKS = {
     country: '捷克',
     en: 'Český Krumlov',
     coords: '48.81° N, 14.32° E',
-    note: '5/8 下午走城堡庭院與斗篷橋。5/9 週日 08:40 沿拉特朗街走到木橋，從河岸回拍城堡塔。',
+    note: '5/8 14:15 參觀博物館與彩繪塔，15:10 庭院，16:00 斗篷橋。5/9 週日 08:40 沿拉特朗街走到木橋，從河岸回拍城堡塔。',
   },
   布拉格: {
     photoIndex: 3,
@@ -249,7 +249,7 @@ export const LANDMARKS = {
     country: '捷克',
     en: 'Prague',
     coords: '50.08° N, 14.44° E',
-    note: '5/4 週二清晨從老城走到查理大橋拍無人晨光大片，過橋後接坎帕島與小城區。',
+    note: '5/4 週二 07:00 離店，07:30 到查理大橋自行晨拍，過橋後接坎帕島與小城區。',
   },
   國王湖: {
     photoIndex: 4,
@@ -257,7 +257,7 @@ export const LANDMARKS = {
     country: '德國',
     en: 'Königssee',
     coords: '47.5892° N, 12.9890° E',
-    note: "5/10 06:30 離店，07:10 搭 840 直達國王湖，10:35 排回船，實際船班待確認。12:56 早班、13:26 優先往鹽礦，13:56 保底。",
+    note: "5/10 06:30 離店，07:10 搭 840 直達國王湖，首船 10:35 排回船，備船最遲 10:50，實際回船待確認。13:26 或 13:56 往鹽礦，16:30 已開賣未訂。",
   },
   哈修塔特: {
     photoIndex: 0,
@@ -281,7 +281,7 @@ export const LANDMARKS = {
     country: '捷克',
     en: 'Karlovy Vary',
     coords: '50.2249° N, 12.8819° E',
-    note: '5/7 選配一日遊：沿特普拉河彩色建築漫步磨坊溫泉迴廊，持溫泉杯試飲天然礦泉。',
+    note: '5/7 備案往返車次待確認，沿特普拉河彩色建築漫步磨坊溫泉迴廊，持溫泉杯試飲天然礦泉。',
   },
   塞切尼溫泉: {
     photoIndex: 9,
@@ -305,7 +305,7 @@ export const LANDMARKS = {
     country: '台灣',
     en: 'Taoyuan Departure',
     coords: '25.0777° N, 121.2328° E',
-    note: '4/25 23:35 桃園 T2 起飛，展開 22 天中歐慢旅。',
+    note: 'BR65 暫列 4/25 23:35 桃園 T2 起飛，展開 22 天中歐慢旅。',
   },
   維也納初抵達: {
     photoIndex: 2, at: 1, country: '奧地利', en: 'Vienna', coords: '48.21° N, 16.37° E',
@@ -317,7 +317,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Prunksaal Vienna',
     coords: '48.2052° N, 16.3685° E',
-    note: "4/26 先在中央車站寄物，逛聖史蒂芬大教堂，12:35 步行去午餐，13:45 回教堂入內，4/28 安排圖書館大廳。",
+    note: "4/26 先在中央車站寄物，逛聖史蒂芬大教堂，12:05 步行去午餐，13:15 回教堂入內，14:05 逛霍夫堡，4/28 安排圖書館大廳。",
   },
   布達佩斯鏈橋: {
     photoIndex: 13,
@@ -333,7 +333,7 @@ export const LANDMARKS = {
     country: '匈牙利',
     en: "Fisherman's Bastion",
     coords: '47.5022° N, 19.0348° E',
-    note: "5/1 06:05 離店，07:00 拍漁人堡晨光。",
+    note: "5/1 06:40 離店，07:35 拍漁人堡晨光。",
   },
   米拉貝爾花園: {
     photoIndex: 15,
@@ -341,7 +341,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Mirabell Gardens',
     coords: '47.8055° N, 13.0422° E',
-    note: '5/9 午後抵薩爾茲堡，漫步巴洛克花園遙望霍亨薩爾茲堡要塞。',
+    note: '5/9 抵薩爾茲堡，先採買後約 17:30 入住。米拉貝爾花園留到 5/13 早上。',
   },
   布拉格城堡: {
     photoIndex: 17,
@@ -446,6 +446,19 @@ export const COUNTRY_LABELS = [
 ];
 
 // 6 narrative chapters across the 22-day journey
+export function salzburgHighlights({ alternate, swapped, lakeCruise = true } = {}) {
+  const leg = alternate
+    ? '5/10 雨備，步行至自然博物館、莫札特出生地'
+    : '5/10 搭 840 直達國王湖，車程約 67 分';
+  const lakeDate = swapped ? '5/11' : '5/12';
+  const hallstatt = (swapped ? '5/12' : '5/11') + ' 哈修塔特';
+  const highlight = lakeDate + (lakeCruise
+    ? ' 聖吉爾根，十二角峰纜車與聖沃夫岡湖遊船待確認'
+    : ' 聖吉爾根，十二角峰纜車待確認，15:04 搭 150 直返');
+  const order = swapped ? [highlight, hallstatt] : [hallstatt, highlight];
+  return { leg, highlight, summary: [leg, ...order].join('。') + '。' };
+}
+
 export const CHAPTERS = [
   {
     code: '01',
@@ -500,7 +513,7 @@ export const CHAPTERS = [
     startIndex: 14,
     endIndex: 17,
     photo: './images/hallstatt.webp',
-    summary: '平日走訪國王湖、哈修塔特與聖吉爾根。十二角峰纜車待確認，遊船為主、直返備用。前晚確認湖上天氣、船班及轉車。',
+    summary: salzburgHighlights().summary,
   },
   {
     code: '06',

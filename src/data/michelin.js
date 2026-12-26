@@ -290,11 +290,11 @@ export const MICHELIN_RESTAURANTS = [
     "subtitle": "Café Imperial",
     "award": "精選餐廳",
     "rating": "4.6★",
-    "hoursNote": "每天 07–23。市區版 17:30 待確認，卡羅維瓦利版取消或改晚。餐後搭 B 轉 C 回房。",
+    "hoursNote": "每天 07–23。市區版 17:30 待確認，溫泉鎮雙程車票確認後才取消。市區版 19:45 前離席搭 B 轉 C，20:25 回房。",
     "transitTip": "火藥塔步行約 7 分，僅市區版訂位。",
     "date": "5/7",
     "dayNumber": 12,
-    "tip": "每天 07–23。市區版 17:30 待確認，卡羅維瓦利版取消或改晚。餐後搭 B 轉 C 回房。",
+    "tip": "每天 07–23。市區版 17:30 待確認，溫泉鎮雙程車票確認後才取消。市區版 19:45 前離席搭 B 轉 C，20:25 回房。",
     "mapQuery": "Cafe Imperial Na Porici 15 Prague"
   },
   {

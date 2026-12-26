@@ -56,7 +56,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/food/bp_paprika.jpg",
     "url": "https://www.paprikavendeglo.hu/en/",
     "when": "4/30 12:00 · 約 4,500–6,500 HUF（NT$420–600）",
-    "info": "12–23。11:30 若想立刻入座會太早，先走公園。週五預約 12:00。",
+    "info": "12–23。11:20 前離開浴場，步行約 25 分直達餐廳。週五 12:00 訂位待確認，午餐後再逛公園。",
     "dishes": [
       {
         "name": "Csirkepaprikás（經典匈牙利紅椒奶油燉雞）",
@@ -106,7 +106,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/hungarikum_bisztro.jpg",
     "url": "https://hungarikumbisztro.hu/hu/",
     "when": "5/2 12:00 · 約 11,500–15,200 HUF（NT$1,060–1,400）",
-    "info": "午餐 12–14:30，晚餐 18–22。正午第一輪先訂，無確認信就換 Kisharang。",
+    "info": "午餐 12–14:30，晚餐 18–22。正午第一輪先訂，無確認信先查 Kisharang，有位才去，否則吃備餐。",
     "dishes": [
       {
         "name": "Ropogós kacsacomb（招牌脆皮烤鴨腿配洋蔥馬鈴薯＆紫甘藍）",
@@ -146,7 +146,7 @@ export const EXTRA_MEALS = {
         "note": "薩爾茲堡經典三座雪山熱甜點｜約 €16"
       }
     ],
-    "orderTip": "位於 Müllner Hauptstraße 河畔，建議提前 3–5 天於官網訂位，確保返城直接入座。",
+    "orderTip": "雨備才訂 Müllner Hauptstraße 8 原店。18:00 從教堂廣場沿河步行 25–35 分，先核對訂位回覆。",
     "mapQuery": "Baerenwirt Mullner Hauptstrasse 8 Salzburg"
   },
   "EX-S2": {
@@ -226,11 +226,11 @@ export const EXTRA_MEALS = {
   },
   "EX-V2": {
     "city": "薩爾茲堡",
-    "name": "NORDSEE 老城外帶（Getreidegasse 11）",
+    "name": "NORDSEE 選購外帶（Getreidegasse 11）",
     "dishPhoto": "./images/food/wien_nordsee.jpg",
     "url": "https://salzburg-altstadt.at/de/branchenverzeichnis/nordsee_c_9257",
-    "when": "5/13 11:15 · 約 €10–14（NT$350–490）",
-    "info": "老城商家頁目前列每日 10:00–20:00。11:25 還未點餐改隨身備餐，11:50 出發，最晚 11:55 離開。餐品與價格依分店當日供應。",
+    "when": "5/13 11:15 決定是否繞店 · 約 €10–14（NT$350–490）",
+    "info": "一般每日 10:00–20:00。優先帶自備餐。11:25 前能點餐才買現成品，排隊、點餐、取餐、結帳共抓 15 分，11:40 離店。回站留 20 分吃，價格依現場。",
     "dishes": [
       {
         "name": "Bremer / Backfisch Baguette（酥炸鮮魚排塔塔醬堡）",
@@ -292,7 +292,7 @@ export const OTHER_VENUES = [
   },
   {
     "day": "5/2",
-    "note": "週日市集待確認。未開就略過，10:30 往 Astoria。",
+    "note": "週日市集待確認。09:15–10:00 逛市集，未開就略過。10:35 離開會堂，10:50 到 Astoria。",
     "url": "https://szimpla.hu/",
     "name": "Szimpla Kert",
     "i": 43
@@ -305,8 +305,8 @@ export const OTHER_VENUES = [
     "i": 44
   },
   {
-    "day": "5/11 備",
-    "note": "地區觀光頁列週二 11:30–17，週三四休。可作週二午餐替代，換日要重查。",
+    "day": "哈修塔特日備選（限週二）",
+    "note": "地區觀光頁列週二 11:30–17，週三四休。5/11 可作午餐替代，若換到 5/12 週三就吃備餐。",
     "url": "https://www.salzkammergut.at/en/oesterreich-gastronomie/detail/430010537/zum-bader.html",
     "name": "Zum Bader",
     "i": 45
@@ -327,7 +327,7 @@ export const OTHER_VENUES = [
   },
   {
     "day": "5/7 備",
-    "note": "Café Pupp 每日 11–19，13:30 可。若搭 16:30 巴士，13:40 未入座就取消咖啡，14:40 前離開回車站。",
+    "note": "Café Pupp 每日 11–19，13:30 可。若搭 16:30 巴士（班次待確認），13:40 未入座就取消咖啡，14:40 前離開回車站。",
     "url": "https://www.pupp.cz/cafe-pupp",
     "name": "Café Pupp",
     "i": 48

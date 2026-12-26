@@ -11,7 +11,7 @@ test('check intermediate cutoffs separately from the protected route',()=>{
  assert.equal(check(16,'first').finish,'11:19');
  assert.equal(check(16,'first').late,19);
  assert.equal(check(17,'first').late,36);
- assert.equal(check(17,'dinner').late,6);
+ assert.equal(check(17,'dinner').late,30);
  assert.ok(check(17,'snack').late===0);
  assert.equal(check(15,'mine').spare-check(15,'mine').extra,6);
  assert.deepEqual(decisionChecks(20),[]);

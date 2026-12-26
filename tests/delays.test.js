@@ -70,10 +70,10 @@ test('unmitigated late windows are identified across all 25 routes', () => {
     const rows = Array.from({length:25}, (_,i)=>simulateDay(i,mode)).flat();
     assert.ok(rows.length >= 75);
     const expected={
-      all:['午餐到霍夫堡','取箱入住','浴場直走 Paprika','午餐到聖殿'],
+      all:['機場列車到寄物處','寄物到大教堂','午餐到霍夫堡','取箱入住','SPAR 採買、回房及泡麵','浴場直走 Paprika','午餐、音樂之家外觀、城堡、英雄廣場、M1、歌劇院外觀至晚餐','午餐到聖殿','預估到 A13，無固定班次','老城午餐到出生地'],
       meal:['午餐到霍夫堡','午餐到聖殿'],
-      transit:[],
-      queue:['午餐到霍夫堡','浴場直走 Paprika','午餐到聖殿'],
+      transit:['機場列車到寄物處','寄物到大教堂','午餐到霍夫堡','預估到 A13，無固定班次'],
+      queue:['午餐到霍夫堡','浴場直走 Paprika','午餐到聖殿','預估到 A13，無固定班次'],
     };
     assert.deepEqual(rows.filter(r=>r.late).map(r=>r.label),expected[mode]);
   }
@@ -94,7 +94,7 @@ test('Vienna includes four consecutive daytime delays and another transfer befor
 });
 
 test('Hallstatt second backup has fourteen minutes and Salzburg retains ten after consecutive delays', () => {
-  for (const [plan, margins] of [[16, [10,29,41,13,14,36]], [18, [10,10,95,10,40]]]) {
+  for (const [plan, margins] of [[16, [10,29,41,13,14,36]], [18, [10,20,95,10,40]]]) {
     const rows = simulateDay(plan, 'all', 20);
     assert.deepEqual(rows.map(row => row.spare - row.extra - row.carry), margins);
     assert.ok(rows.every(row => !row.late && !row.missed && !row.conditional));

@@ -48,7 +48,7 @@ export function useTripState() {
   const [dayIndex, setDayIndex] = useState(getInitialDayIndex);
   const [tripState, setTripState] = useState(loadSavedState);
   const [selectedCity, setSelectedCity] = useState(() => {
-    const initial = DAYS[getInitialDayIndex()];
+    const initial = resolveDay(dayIndex, tripState);
     return LANDMARKS[initial?.city] ? initial.city : '維也納';
   });
   const [announcement, setAnnouncement] = useState('');
@@ -90,11 +90,12 @@ export function useTripState() {
       }
       const note = LANDMARKS[city].note;
       if (city === '薩爾茲堡' || city === '哈修塔特') {
-        return `${DAYS[getLandmarkDay(city)].day} ${note}`;
+        const day = getCurrentDay(getLandmarkDay(city));
+        return `${day.day} ${day.plan === 24 ? day.summary[2] + ' 十二角峰營運待確認。' : note}`;
       }
       return note;
     },
-    [tripState.alternate, getLandmarkDay]
+    [tripState.alternate, getLandmarkDay, getCurrentDay]
   );
 
   const selectDay = useCallback(
@@ -129,27 +130,25 @@ export function useTripState() {
   );
 
   const toggleSwap = useCallback(() => {
-    setTripState((prev) => {
-      const nextSwapped = !prev.swapped;
-      const nextTimes = { ...prev.times };
-      delete nextTimes.ferryArrive;
-      delete nextTimes.hallstattTrain;
-      const next = { ...prev, swapped: nextSwapped, times: nextTimes };
-      persist(next);
-      announce(nextSwapped ? '已交換 5/11 與 5/12 行程。' : '已恢復原本日期。');
-      return next;
-    });
-  }, [persist, announce]);
+    const times = { ...tripState.times };
+    delete times.ferryArrive;
+    delete times.hallstattTrain;
+    delete times.badIschlArrival;
+    delete times.salzburgBus;
+    const next = { ...tripState, swapped: !tripState.swapped, times };
+    setTripState(next);
+    if (dayIndex === 16 || dayIndex === 17) setSelectedCity(resolveDay(dayIndex, next).city);
+    persist(next);
+    announce(next.swapped ? '已交換 5/11 與 5/12 行程。' : '已恢復原本日期。');
+  }, [tripState, dayIndex, persist, announce]);
 
   const toggleAlternate = useCallback(() => {
-    setTripState((prev) => {
-      const nextAlternate = !prev.alternate;
-      const next = { ...prev, alternate: nextAlternate };
-      persist(next);
-      announce(nextAlternate ? '5/10 已切換為薩爾茲堡雨天備案。' : '5/10 已恢復德國國王湖一日遊。');
-      return next;
-    });
-  }, [persist, announce]);
+    const next = { ...tripState, alternate: !tripState.alternate };
+    setTripState(next);
+    if (dayIndex === 15) setSelectedCity(resolveDay(dayIndex, next).city);
+    persist(next);
+    announce(next.alternate ? '5/10 已切換為薩爾茲堡雨天備案。' : '5/10 已恢復德國國王湖一日遊。');
+  }, [tripState, dayIndex, persist, announce]);
 
   const toggleLakeCruise = useCallback(() => {
     const next = { ...tripState, lakeCruise: !tripState.lakeCruise };

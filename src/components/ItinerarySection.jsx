@@ -275,7 +275,7 @@ export function ItinerarySection({
             <div className="weather-notice" role="region" aria-label="湖區回程選擇">
               <div className="weather-notice-copy">
                 <strong>{tripState.lakeCruise ? '主線搭船・預算已含兩人船票 NT$826' : '直返備案・雙人預算已減 NT$826'}</strong>
-                <p>優先搭 13:30 的船，備班 15:00，兩班均待確認。若下雨、累了或停航，從聖吉爾根搭 15:04 的 150 回薩爾茲堡，備班 15:34。</p>
+                <p>2027 船表待確認。13:30、15:00 是 2026 參考時間。若停航、疲累或 13:50 未下山，從聖吉爾根搭 150 直返，15:04、15:34、16:04。</p>
               </div>
               <button type="button" className="btn-secondary" aria-pressed={!!tripState.lakeCruise} onClick={onToggleLakeCruise}>
                 {tripState.lakeCruise ? '改搭 150 直返' : '恢復搭船主線'}
@@ -316,7 +316,7 @@ export function ItinerarySection({
                 </strong>
                 <p>
                   {isKarlovyVary
-                    ? '搭 RegioJet 單程約 2h15m，漫步彩色溫泉迴廊；隨時可切回布拉格。'
+                    ? 'RegioJet 08:30 去、16:30 回均待確認。取得雙程票前保留布拉格訂位。'
                     : '體力充裕想多訪溫泉鄉，可一鍵切換完整時程與地圖座標。'}
                 </p>
               </div>
@@ -625,10 +625,10 @@ export function ItinerarySection({
               <h3>{dayIndex === 0 ? '長程夜班機飛往維也納' : dayIndex === 20 ? '機上過夜，隔日抵台' : '平安返抵台灣'}</h3>
               <p>
                 {dayIndex === 0
-                  ? 'BR65 23:35 自桃園機場 T2 起飛，隔日當地時間 07:05 抵達維也納國際機場，航廈依機票。'
+                  ? 'BR65 暫列 23:35 自桃園機場 T2 起飛，隔日當地時間 07:05 抵達維也納國際機場，時間與航廈待確認。'
                   : dayIndex === 20
-                    ? '07:10 退房，07:30 離店，08:23 REX7，預計 09:00 到 T3。BR66 12:30 起飛，隔日 06:30 抵台。'
-                    : '06:30 抵達桃園機場 T2，入境領箱後步行至 A13，09:15 機捷返家目標。'}
+                    ? '07:10 退房，07:30 離店，08:23 REX7，預計 09:00 到 T3。BR66 暫列 12:30 起飛，隔日 06:30 抵台，待確認。'
+                    : 'BR66 預計 06:30 抵達桃園機場 T2，入境領箱後步行至 A13，預估 08:00 到站，依目的地選班。'}
               </p>
             </div>
           )}
@@ -648,7 +648,7 @@ export function ItinerarySection({
               <figcaption>
                 <div className="sidebar-photo-info">
                   <strong>{featuredPhoto.title}</strong>
-                  <p>{isAltSalzburg ? activeDay.summary[2] : getLandmarkNote(featuredCity)}</p>
+                  <p>{isAltSalzburg || activeDay.plan === 24 ? activeDay.summary[2] : getLandmarkNote(featuredCity)}</p>
                 </div>
                 <div className="sidebar-photo-footer">
                   <button

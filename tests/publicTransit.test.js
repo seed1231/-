@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveDay } from '../src/data/tripData.js';
-import { DAY_PLACE_IDS } from '../src/data/geoPlaces.js';
-import { simulateDay } from '../src/data/delays.js';
+import { DAY_PLACE_IDS, GEO_PLACES, LEG_TRANSIT_LABELS } from '../src/data/geoPlaces.js';
+import { simulateDay, emergencyActions } from '../src/data/delays.js';
+import { routeNotes } from '../src/data/routeNotes.js';
+import { SLOT_PHOTO_GUIDES } from '../src/data/photoSpots.js';
 import { TICKETS } from '../src/data/tickets.js';
 import { tripRating } from '../src/data/tripRating.js';
 test('95 point route protects rest and keeps the six bookings',()=>{
@@ -17,8 +19,11 @@ test('direct return preserves fallback notes for all short margins',()=>{
  const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i,{lakeCruise:false}).plan)).flat();
  assert.equal(rows.length,78);
  assert.deepEqual(rows.filter(r=>r.spare-r.carry-r.extra<15).map(r=>r.label),[
-  '午餐到霍夫堡','取箱入住','車站採買與泡麵晚餐','浴場直走 Paprika','午餐到聖殿','聖殿、鞋子、國會、M2 對岸、晚餐',
-  '黃金巷至 Kuchyň','午餐途經博物館至老城','總站搭 150','進村、湖畔散步及 Lahn 站候車','544 續駛 541、外帶晚餐轉 150','退房、寄物及老城散步','回站取箱、採買及上車','抵站、步行入住至晚餐','中央站地下電車站搭 18 路'
+  '自助託運後到登機門','機場列車到寄物處','寄物到大教堂','午餐到霍夫堡','取箱入住','車站採買與泡麵晚餐','SPAR 採買、回房及泡麵','浴場直走 Paprika','午餐、音樂之家外觀、城堡、英雄廣場、M1、歌劇院外觀至晚餐',
+  '縮短市集，經會堂外觀到 Astoria','Astoria 搭 M2 至 Kossuth Lajos tér 赴午餐','午餐到聖殿',
+  '黃金巷至 Kuchyň','高堡至 Alma','延誤時午餐後直赴老城查票','晚餐後返房（準時才夜拍）','新世界巷至 PHO 100','延誤保留火藥塔與市民會館外觀，步行至帝國咖啡廳',
+  '帝國咖啡廳晚餐與轉車延誤回房','Praha hl.n. 搭 IC 533','09:40 開始退房，10:05 帶箱出發搭 FlixBus','抵站採買、入住與晚餐備案',
+  '總站搭 150','進村、湖畔散步及 Lahn 站候車','544 續駛 541、外帶晚餐轉 150','退房、寄物及老城散步','抵站、步行入住至晚餐','中央站地下電車站搭 18 路','預估到 A13，無固定班次'
  ]);
  assert.equal(rows.filter(r=>r.protection).length,22);
  for(const r of rows) {
@@ -27,11 +32,43 @@ test('direct return preserves fallback notes for all short margins',()=>{
  }
 });
 
+test('Budapest market, river walk and transit targets distinguish walking from boarding', () => {
+  assert.match(LEG_TRANSIT_LABELS['central-market-bp->chain-bridge'], /16:00 離開市場.*2 號電車.*待查/);
+  assert.match(LEG_TRANSIT_LABELS['b-back->vigado'], /M2.*Deák.*25–30 分/);
+  assert.doesNotMatch(GEO_PLACES.vigado.note, /核對票面/);
+  assert.equal(SLOT_PHOTO_GUIDES['2027-04-29|20:00'].mapQuery, GEO_PLACES.vigado.query);
+  assert.match(LEG_TRANSIT_LABELS['heroes-square->budapest-opera'], /15:50 離開.*M1/);
+  assert.match(routeNotes[7], /10:35.*10:50 到 Astoria.*11:00/);
+});
+
+test('D8 keeps the full Sunday walk on time and explicitly drops the crossing after consecutive delays', () => {
+  const [morning,,,river] = simulateDay(7,'all',0);
+  assert.deepEqual([morning.parts.市集, morning.parts.會堂外觀, morning.duration, morning.spare, morning.finish],
+    [45,25,110,0,'10:50']);
+  assert.deepEqual([river.parts.鞋履,river.parts.國會,river.parts.對岸拍照,river.duration,river.finish],
+    [15,30,45,225,'17:55']);
+  const [early,metro,lunch,short,dinner] = simulateDay(7);
+  assert.deepEqual([early.parts.市集, early.parts.會堂外觀, early.extra, early.finish, early.spare-early.extra],
+    [25,25,20,'10:50',0]);
+  assert.equal(metro.parts.找月台,10);
+  assert.deepEqual([lunch.finish, short.carry,short.extra,short.duration,short.finish,short.spare-short.carry-short.extra],
+    ['14:34',24,60,160,'18:14',16]);
+  assert.match(short.label,/不過河/);
+  assert.equal(short.parts.對岸拍照, undefined);
+  assert.equal(dinner.carry,0);
+});
+
+test('Prague and Krumlov alternatives account for luggage, dinner and return travel', () => {
+  assert.match(emergencyActions[8], /主班.*20:30.*備班.*車上.*直接休息/);
+  assert.match(routeNotes[12], /19:45 前離席.*20:25 回房/);
+  assert.match(LEG_TRANSIT_LABELS['cloak-bridge->meal-c1'], /取箱.*入住.*40–55 分.*Depo/);
+});
+
 test('river break, lake delays and later Hallstatt return protect the booked stays', () => {
   assert.ok(DAY_PLACE_IDS[9].includes('narodni-divadlo'));
   assert.deepEqual(resolveDay(9).meals, ['EX-P1', 'P-R2']);
   assert.deepEqual(resolveDay(9).schedule.filter(s=>s.mealKind).map(s=>s.time), ['12:00','17:00']);
-  assert.equal(TICKETS[9].length,1);
+  assert.deepEqual(TICKETS[9].map(t=>t[0]),['查班次','查開放','訂位']);
   assert.match(JSON.stringify(resolveDay(11)), /天文鐘/);
   assert.match(JSON.stringify(resolveDay(12)), /火藥塔/);
   assert.ok(!resolveDay(16).meals.includes('H-R1'));
@@ -73,7 +110,7 @@ test('default cruise and emergency replay cover the full itinerary', () => {
   assert.equal(resolveDay(17).plan,17);
   assert.ok(resolveDay(17).schedule.some(s=>s.time==='18:41'));
   assert.equal(resolveDay(17,{lakeCruise:false}).plan,24);
-  for(const [minutes,count,late,low,min] of [[20,80,4,8,-40],[30,80,37,50,-60]]) {
+  for(const [minutes,count,late,low,min] of [[20,80,9,13,-46],[30,80,43,57,-86]]) {
     const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i).plan,'all',minutes)).flat();
     const margins=rows.map(r=>r.spare-r.carry-r.extra);
     assert.deepEqual([rows.length,rows.filter(r=>r.late).length,margins.filter(n=>n<10).length,Math.min(...margins)],[count,late,low,min]);

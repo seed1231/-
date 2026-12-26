@@ -35,7 +35,7 @@ export const PACKING_IMPORTANT_NOTES = [
     id: 'note-holiday',
     tag: '假日公休',
     title: '德奧週日＆5/8 捷克解放日商店休市備案',
-    body: "5/8 捷克大型店舖有營業限制，前晚先備餐。週日另查車站超市當日營業時間。",
+    body: "5/8 捷克大型店舖有營業限制。5/7 至 Palladium 地下二樓 Albert 先買 5/8、5/9 早餐及午餐，若改溫泉鎮就提前 5/6。5/9 週日複查 Salzburg Hbf 的 SPAR，先買 D16–D18 常溫餐。",
   },
   {
     id: 'note-taxfree',

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { salzburgHighlights } from '../data/media';
 import {
   ArrowLeft,
   ArrowRight,
@@ -51,7 +52,7 @@ const STOPS = [
     dates: '5/3–5/7 · 5 晚深遊',
     dayIndex: 8,
     leg: "IC 533 09:20–11:49 → 庫倫洛夫",
-    highlight: '查理大橋日出・布拉格城堡・伏爾塔瓦河畔',
+    highlight: '查理大橋晨拍・布拉格城堡・伏爾塔瓦河畔',
     photo: './images/prague_charles_bridge.jpg',
   },
   {
@@ -76,8 +77,6 @@ const STOPS = [
     lng: 13.0458,
     dates: '5/9–5/12 · 4 晚基地',
     dayIndex: 14,
-    leg: "840 直達約 67 分 → 德國國王湖",
-    highlight: '十二角峰纜車・聖沃夫岡湖遊船（備案直返）・米拉貝爾花園',
     photo: './images/salzburg.webp',
   },
   {
@@ -89,7 +88,7 @@ const STOPS = [
     lng: 12.989,
     dates: '5/10 · 跨境一日遊',
     dayIndex: 15,
-    leg: "船班待確認，12:56／13:26／13:56 往鹽礦",
+    leg: "09:00 首船已公布，備船與回程時間待確認。13:26 往鹽礦，早班 12:56、備班 13:56。",
     highlight: '紅蔥頭教堂・回音壁・德奧阿爾卑斯峽灣',
     photo: './images/koenigssee.jpg',
   },
@@ -100,7 +99,6 @@ const STOPS = [
     en: 'Hallstatt',
     lat: 47.5622,
     lng: 13.6494,
-    dates: "5/11 或換日 · 湖區一日遊",
     dayIndex: 16,
     leg: "17:03 Lahn 544 → 17:50 Bad Ischl 外帶晚餐，150 主班 18:24，備 18:54／19:24；5/13 RJX 13161 14:07 → 維也納",
     highlight: '渡船進村・明信片觀景點・湖畔野餐',
@@ -214,11 +212,15 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
   const tileErrorsRef = useRef(0);
 
   const stop = STOPS[activeStopIdx];
-  const activeStop = stop.dayIndex === 16
-    ? { ...stop, dayIndex: tripState.swapped ? 17 : 16, dates: (tripState.swapped ? '5/12' : '5/11') + ' · 湖區一日遊' }
-    : tripState.alternate && stop.dayIndex === 15
-      ? { ...stop, dates: '5/10 已改薩爾茲堡雨備', leg: '跨境路線僅供參考' }
-      : stop;
+  let activeStop = stop;
+  if (stop.dayIndex === 14) {
+    const { leg, highlight } = salzburgHighlights(tripState);
+    activeStop = { ...stop, leg, highlight };
+  } else if (tripState.alternate && stop.dayIndex === 15) {
+    activeStop = { ...stop, dates: '5/10 已改薩爾茲堡雨備', leg: '國王湖跨境路線僅供參考' };
+  } else if (stop.dayIndex === 16) {
+    activeStop = { ...stop, dayIndex: tripState.swapped ? 17 : 16, dates: (tripState.swapped ? '5/12' : '5/11') + ' · 湖區一日遊' };
+  }
   const activeStamp = STAMPS.find((s) => s.code === activeStop.code) || STAMPS[0];
 
   useEffect(() => {
@@ -481,7 +483,7 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
                   className="pass-jump-btn"
                   onClick={() => onJumpToDay(activeStop.dayIndex)}
                 >
-                  <span>前往{activeStop.name}行程</span>
+                  <span>前往{tripState.alternate && stop.dayIndex === 15 ? '薩爾茲堡雨備' : activeStop.name}行程</span>
                   <ArrowRight size={14} weight="bold" aria-hidden="true" />
                 </button>
               </div>
@@ -549,7 +551,7 @@ export function InteractivePassportStage({ onJumpToDay, onStartAtlasTour, reduce
                   <h4>
                     {activeStop.name} <small>{activeStop.en}</small>
                   </h4>
-                  <p className="tsh-hi">{activeStop.highlight}</p>
+                  <p className="tsh-hi" style={stop.dayIndex === 14 ? { whiteSpace: 'normal' } : undefined}>{activeStop.highlight}</p>
                   <div className="tsh-leg">
                     <Train size={13} weight="fill" aria-hidden="true" />
                     <span>{activeStop.leg}</span>

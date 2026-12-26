@@ -25,8 +25,8 @@ export const DAYS = [
     "summary": [
       "23:35",
       "桃園 T2 → 維也納",
-      "19:15 到航廈，先查櫃檯開放時間。",
-      "BR65 已列班・航廈依票面"
+      "交通穩定且已線上報到，19:45 到 T2，否則 19:15。",
+      "BR65 依公開班表暫列・航班與機捷待確認"
     ],
     "source": null,
     "meals": []
@@ -47,8 +47,8 @@ export const DAYS = [
             "url": "https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/important-information-for-airport-travellers-2026-2027-1118558"
           },
           {
-            "name": "住宿合作寄存",
-            "url": "https://help.smartments.com/hc/de/articles/36189934294173-Fr%C3%BCheres-Einchecken-und-Gep%C3%A4ckaufbewahrung"
+            "name": "smartments 寄物說明・查 luggage storage",
+            "url": "https://smartments.com/en/get-in-touch/"
           },
           {
             "name": "維也納七日票",
@@ -60,8 +60,8 @@ export const DAYS = [
     "summary": [
       "07:05",
       "機場 → Wien Hbf → 老城",
-      "寄物後看教堂外觀，12:50 午餐，13:45 教堂入內，14:35 霍夫堡。",
-      "BR65、RJ752 已列班・入境後選車"
+      "寄物後看教堂外觀，12:20 午餐，13:15 教堂入內，14:05 霍夫堡。",
+      "RJ752 已列班・BR65 抵達時間待確認"
     ],
     "source": null,
     "meals": [
@@ -97,7 +97,7 @@ export const DAYS = [
     "summary": [
       "08:15",
       "美泉宮短版 → 凱旋門坡頂 → U4 → 納許市場 → 市政廳",
-      "08:15 出門，10:00 入宮，12:00 Café Gloriette 輕食，預計 14:35 搭 U4，納許市場後可選 STEFFL，17:45 晚餐。",
+      "08:15 出門，10:00 入宮，12:00 Café Gloriette 輕食，14:35 或後班 U4，納許市場後可選 STEFFL，17:45 晚餐。",
       "入場時段待確認・午餐現場候位"
     ],
     "source": null,
@@ -122,7 +122,7 @@ export const DAYS = [
     "summary": [
       "09:30",
       "上美景宮 → 國家圖書館 → Musikverein",
-      "14:20 大廳入內，17:00 外帶，19:00 到場，20:15–22:05 音樂會。",
+      "13:45 歌劇院外拍，14:20 到圖書館，17:00 外帶，19:00 報到，20:15 音樂會。",
       "場次已公布・票況待確認"
     ],
     "source": null,
@@ -140,7 +140,7 @@ export const DAYS = [
     "stay": "B1",
     "blocks": [
       {
-        "text": "前晚備午餐，車上吃。14:35 還沒寄好就跳過市場。記下 BKK 72 小時票起算分鐘，5/2 同時到期。",
+        "text": "前一天先買隔日車上餐。市內交通依 BKK 一月同星期樣本估計，出發日查 BudapestGO。14:35 還沒寄好就跳過市場。記下 BKK 72 小時票起算分鐘，5/2 同時到期。",
         "sources": [
           {
             "name": "MÁV 第 4 頁",
@@ -152,8 +152,8 @@ export const DAYS = [
     "summary": [
       "09:40",
       "RJX 1269・Wien Hbf → Budapest-Keleti",
-      "08:15 退房，08:30 離店，09:40–12:29 直達，Kelenföld 不下車。",
-      "指定日已列班・票價及座位待確認"
+      "08:15 退房，08:30 離店，09:40–12:29 直達，Kelenföld 不下車。13:20 到飯店，18:45 房內晚餐。",
+      "RJX 已列班・BKK 市區班次與火車票位待確認"
     ],
     "source": null,
     "meals": [
@@ -169,15 +169,15 @@ export const DAYS = [
     "stay": "B1",
     "blocks": [
       {
-        "text": "先備妥隔日常溫餐及點心。查池區維護。先吃午餐再走公園，兩座音樂建築都只看外觀。晚餐後步行回房。",
+        "text": "先備妥隔日常溫餐及點心。查池區維護及 BudapestGO 改道。先吃午餐再走公園，兩座音樂建築都只看外觀。晚餐後步行回房。",
         "sources": []
       }
     ],
     "summary": [
       "07:55",
       "溫泉 → Paprika → 音樂之家 → 城堡 → 英雄廣場 → Opera",
-      "10:40 更衣，12:00 午餐，18:15 晚餐。",
-      "浴場開放與餐位待確認"
+      "10:40 更衣，12:00 午餐，14:00 音樂之家，14:35 城堡，15:25 英雄廣場，18:15 晚餐。",
+      "浴場、餐位與市內班次待確認"
     ],
     "source": null,
     "meals": [
@@ -199,10 +199,10 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "06:05",
+      "06:40",
       "漁人堡 → 城堡山 → 16 號公車 → Cabrio → Deák → 夜船",
-      "10:40 離開城堡，12:30 午餐，16:45 自備晚餐，最晚 17:40 動身，18:40 到碼頭。",
-      "20:00 已列船班・假日公車與午餐待確認"
+      "06:40 離店，07:35 漁人堡，10:40 離開城堡，12:30 午餐，16:45 自備晚餐，最晚 17:40 動身，18:40 到碼頭。",
+      "20:00 已列船班・假日市區交通與午餐待確認"
     ],
     "source": null,
     "meals": [
@@ -225,8 +225,8 @@ export const DAYS = [
     "summary": [
       "09:00",
       "Szimpla → 煙草街外觀 → 聖殿 → 鞋履 → 國會 → Batthyány tér",
-      "10:30 往 Astoria，14:10 聖殿，最晚 17:15 離開對岸。",
-      "市集、聖殿開放與餐位待確認"
+      "09:00 出門，10:50 到 Astoria，14:10 聖殿，最晚 17:15 離開對岸。",
+      "市集、聖殿、餐位與當日 M2 待確認"
     ],
     "source": null,
     "meals": [
@@ -256,7 +256,7 @@ export const DAYS = [
       "09:30",
       "EC 278・Nyugati → Praha hl.n.",
       "07:50 退房，08:05 離店，09:30 → 16:23，前晚備車上餐及晚餐備糧，入住後早睡。",
-      "指定日已列班・票價及座位待確認"
+      "EC 已列班・兩市班次與火車票位待確認"
     ],
     "source": null,
     "meals": []
@@ -282,8 +282,8 @@ export const DAYS = [
     "summary": [
       "07:00",
       "查理大橋 → 小城 → 國家劇院河畔 → Kantýna",
-      "07:00 離店，07:30 查理大橋自行拍照，12:00 內用午餐，午後自由休息，17:00 晚餐。",
-      "電車路線與餐廳座位待確認"
+      "07:00 離店，07:30 查理大橋自行拍照，可晚 15 分出發。11:40 離開華倫斯坦花園，12:00 內用午餐，午後自由休息，17:00 晚餐。",
+      "PID 電車班次、路線與餐廳座位待確認"
     ],
     "source": null,
     "meals": [
@@ -300,15 +300,15 @@ export const DAYS = [
     "stay": "P1",
     "blocks": [
       {
-        "text": "先查禮拜和入口，教堂排太久就縮短舊皇宮，11:10 黃金巷、11:50 往午餐店，雨天略過南花園。",
+        "text": "先查禮拜和入口，教堂排太久就縮短舊皇宮，11:10 黃金巷，11:50 往午餐店，遇雨或擁擠提前至 11:40，雨天略過南花園。",
         "sources": []
       }
     ],
     "summary": [
       "07:50",
       "城堡 → 黃金巷 → 南花園 → 小城廣場",
-      "07:50 出門，12:30 Kuchyň 午餐後視開放狀況短走，16:30 下坡，搭 22 回住宿區買晚餐。",
-      "花園開放待確認"
+      "07:50 出門，持票且電車正常可改 08:00。12:30 Kuchyň 午餐後視開放狀況短走，16:30 下坡，搭 22 回住宿區買晚餐。",
+      "PID 市區班次與花園開放待確認"
     ],
     "source": null,
     "meals": [
@@ -328,7 +328,7 @@ export const DAYS = [
         "sources": [
           {
             "name": "PID 手機票",
-            "url": "https://pid.cz/en/travel-information/airport-and-stations/"
+            "url": "https://pid.cz/en/tickets-and-fare/how-to-buy-ticket/"
           }
         ]
       }
@@ -336,8 +336,8 @@ export const DAYS = [
     "summary": [
       "09:30",
       "高堡 → 天文鐘 → Karlín → 十字軍廣場",
-      "15:40 檢查交通票，16:25 從天文鐘直赴 Karlín，17:45 晚餐，19:50 前結帳。",
-      "規劃時間"
+      "14:15 尚未離席就直赴老城，不繞博物館。15:40 檢查交通票，16:25 從天文鐘直赴 Karlín，17:45 晚餐，19:50 前結帳。",
+      "PID 市區班次待確認"
     ],
     "source": null,
     "meals": [
@@ -354,7 +354,7 @@ export const DAYS = [
     "stay": "P1",
     "blocks": [
       {
-        "text": "不繞山坡。若改溫泉鎮，先處理市區餐廳訂位。",
+        "text": "新世界巷最遲 10:05 離開。保留清湯河粉，下午延誤先縮短休息，至少留 25 分看火藥塔和市民會館。17:00 前往晚餐，19:45 前離席，20:25 回房。",
         "sources": []
       }
     ],
@@ -362,7 +362,7 @@ export const DAYS = [
       "08:25",
       "新世界巷 → Smíchov → 火藥塔 → 市民會館",
       "08:25 出門，09:55 動身去午餐。13:30 Albert 採買，保留火藥塔，17:30 帝國咖啡廳待訂。",
-      "咖啡廳訂位待確認"
+      "PID 市區班次與咖啡廳訂位待確認"
     ],
     "source": null,
     "meals": [
@@ -379,7 +379,7 @@ export const DAYS = [
     "stay": "C1",
     "blocks": [
       {
-        "text": "5/8 捷克假日，5/7 先買早餐和兩日常溫午餐。提前約好 Pension Faber 寄物與交鑰匙。晚到優先吃飯，只看城堡庭院及斗篷橋。",
+        "text": "5/8 捷克假日，5/7 先買早餐和兩日常溫午餐，若改溫泉鎮則 5/6 採買。提前約好 Pension Faber 寄物與交鑰匙。晚到優先吃飯，只看城堡庭院及斗篷橋。",
         "sources": [
           {
             "name": "捷克勝利日大型店舖限制",
@@ -395,8 +395,8 @@ export const DAYS = [
     "summary": [
       "09:20",
       "Praha hl.n. → Český Krumlov 火車站",
-      "07:30 退房，07:45 離店，08:30 前到站。IC 533 直達 09:20–11:49，拖箱步行至 Faber。",
-      "指定日已列班・票價及座位待確認"
+      "07:20 退房，07:35 離店，08:10 到站，08:30 就位。IC 533 直達 09:20–11:49，拖箱步行至 Faber。14:15 逛館塔，15:10 庭院。",
+      "IC 已列班・PID 假日班次與火車票位待確認"
     ],
     "source": null,
     "meals": [
@@ -412,7 +412,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "5/9 預計 10:00 前退房，以訂單為準。10:30 帶箱往 AN，若票面是 Špičák 就改走票面站點。兩段分票。認明 Wissensturm，預留至少 80 分鐘取箱、午餐和轉車。延誤先查票種，ÖBB 與 WESTbahn 不保證互通。晚到先採買，花園及啤酒館可略。",
+        "text": "5/9 預計 10:00 前退房，以訂單為準。10:05 帶箱往 AN，若票面是 Špičák 就改走票面站點。兩段分票。認明 Wissensturm，預留至少 80 分鐘取箱、午餐和轉車。延誤先查票種，ÖBB 與 WESTbahn 不保證互通。先買足 D16–D18 常溫餐。18:00 未安頓就吃外帶，取消啤酒館。米拉貝爾花園留 D19。",
         "sources": [
           {
             "name": "FlixBus 路線頁",
@@ -428,7 +428,7 @@ export const DAYS = [
     "summary": [
       "11:45",
       "CK AN → Linz Wissensturm → Linz Hbf → Salzburg Hbf",
-      "08:00 早餐，08:40 晨拍，09:40 開始退房，10:30 拖箱往 AN。FlixBus 11:45–13:00，13:30 林茲午餐，WESTbahn WB732 15:26–16:38。",
+      "08:00 早餐，08:40 晨拍，09:40 開始退房，10:05 拖箱往 AN。FlixBus 11:45–13:00，13:30 林茲午餐，WESTbahn WB732 15:26–16:38。",
       "指定日已列班・票價及座位待確認"
     ],
     "source": null,
@@ -445,7 +445,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "840 住宿票只到國界。自備簡餐，取消湖魚午餐。船約每半小時一班，已購票仍需排隊。若 09:30 仍未上船，留在岸邊。",
+        "text": "840 住宿票只到國界。自備簡餐，取消湖魚午餐。首船後約每半小時一班，分班待確認，持票仍需排隊。09:10 未到碼頭或 09:30 仍未上船，就留在岸邊。",
         "sources": [
           {
             "name": "840 官方表第 2、1 頁",
@@ -457,8 +457,8 @@ export const DAYS = [
     "summary": [
       "07:10",
       "840 直達 → St. Bartholomä → 鹽礦",
-      "06:30 出門，07:10 搭 840，09:00 優先上船，10:35 排回船。13:26 往鹽礦，早班 12:56、備班 13:56，16:15 報到，16:30 場待確認，早回 18:22，保留 19:22。",
-      "840 與船班間隔已公布・實際開船及鹽礦場次待確認"
+      "06:30 出門，07:10 搭 840，09:00 首船，10:35 排回船，備船旅客最遲 10:50 排隊。13:26 往鹽礦，早班 12:56、備班 13:56，16:15 報到，16:30 導覽，19:22 回程，早回選項 18:22。",
+      "840 與首船已公布・備船與回船時間待確認・鹽礦已開賣未訂"
     ],
     "source": null,
     "meals": []
@@ -472,7 +472,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "帶歐元現金、午餐、常溫外帶晚餐和住宿交通票。火車、單程渡船及 544／541 另核票。停航查 541 去程，回程從村南 Lahn 搭車。",
+        "text": "帶歐元現金、午餐、常溫外帶晚餐和住宿交通票。火車、單程渡船及 544／541 另核票。若停航就在 Bad Ischl 換 541 去 Lahn。回程 17:03 直通，晚班在 Gosaumühle 僅 8 分換車。",
         "sources": [
           {
             "name": "150 平日表",
@@ -500,7 +500,7 @@ export const DAYS = [
     "summary": [
       "07:15",
       "150 → Bad Ischl → 火車 → 渡船進村 → Lahn 544 續駛 541 → 150",
-      "06:20 離店，07:15 出發，10:04 REX70 3410，11:00 優先進村、12:00 備船，17:03 搭 544，17:50 Bad Ischl 外帶晚餐，150 主班 18:24，備 18:54／19:24。",
+      "06:20 離店（願換班可 06:35），07:15 出發，10:04 REX70 3410，11:00 優先進村、12:00 備船，17:03 搭 544，17:50 Bad Ischl 外帶晚餐，150 主班 18:24，備 18:54／19:24。",
       "平日表已列・前晚複查"
     ],
     "source": null,
@@ -515,7 +515,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "有效住宿交通票涵蓋 150 與 546。纜車和船另付。前晚查天氣及營運，備好簡餐。船班沿用 2026 年五月平日表試算，2027 待確認。若無船，從聖吉爾根搭 150 直返。",
+        "text": "有效住宿交通票涵蓋 150 與 546。纜車和船另付。前晚查天氣及營運，備好簡餐。截至 2026/12/27，官網僅列船期到 2027/1/3。13:30、15:00 是 2026 年五月平日參考，2027 五月待確認。若無船，從聖吉爾根搭 150 直返。",
         "sources": [
           {
             "name": "Salzburg Verkehr",
@@ -527,7 +527,7 @@ export const DAYS = [
     "summary": [
       "09:15",
       "聖吉爾根 → 十二角峰 → 聖沃夫岡 Markt → Strobl → 薩爾茲堡",
-      "08:35 出門，09:15 搭 150，13:30 或 15:00 搭船（待確認），17:15 搭 546，18:41 轉 150。",
+      "08:35 出門，09:15 搭 150，13:30 或 15:00 搭船（待確認），17:15 搭 546，18:41 轉 150，18:01 前吃完就位可搭 18:11。",
       "公車平日表已列・纜車營運與船班待確認"
     ],
     "source": null,
@@ -542,14 +542,14 @@ export const DAYS = [
     "stay": "V2",
     "blocks": [
       {
-        "text": "車站寄物後輕裝逛老城。午餐晚就改隨身備餐，11:55 前離開。取箱後在 Salzburg Hbf 買兩日餐食，抵維也納直接入住。",
+        "text": "先寄物，花園留足 35 分，輕裝逛老城。11:15 起回站，最晚 11:35 動身。午餐帶著走，取箱後在 Salzburg Hbf 買今晚及明日兩餐。",
         "sources": []
       }
     ],
     "summary": [
       "14:07",
       "Salzburg Hbf 寄物 → 老城 → Salzburg Hbf 取箱與採買 → Wien Hbf → B&B → 公園選去 → B&B",
-      "07:30 退房，07:45 離店，11:15 老城外帶，RJX 13161 14:07–16:32，17:05 入住，18:30 房內泡麵。",
+      "07:30 退房，07:45 離店，08:40 花園，12:00 站內自備午餐，RJX 13161 14:07–16:32，17:05 入住，18:30 房內泡麵。",
       "指定日已列班・票價及座位待確認"
     ],
     "source": null,
@@ -566,14 +566,14 @@ export const DAYS = [
     "stay": "V2",
     "blocks": [
       {
-        "text": "午晚餐前晚買好，大行李留飯店。中央車站搭電車，西站才搭火車。10:00 入內，11:30 離開修道院，12:10 在岸上吃自備午餐。",
+        "text": "午晚餐在前一天的 Salzburg Hbf 買好，大行李留飯店。中央車站搭電車，西站才搭火車。10:00 入內，11:30 離開修道院，12:10 在岸上吃自備午餐。",
         "sources": []
       }
     ],
     "summary": [
       "08:18",
       "Wien Westbahnhof → Melk → Krems/Stein → Spittelau",
-      "07:00 離店，07:28 搭 18 路（備 07:34、07:40），西站 08:18–09:21 直達 Melk。10:00–11:30 修道院入內，12:45 到碼頭報到，13:50–15:30 搭船，17:52 火車回城。",
+      "07:00 離店，07:28 搭 18 路（備 07:34、07:40），西站 08:18–09:21 直達 Melk。10:00–11:30 修道院入內，12:45 到碼頭報到，13:50–15:30 搭船，票種允許可搭 16:52 或 17:22，從容搭 17:52。",
       "5/14 電車與列車已列班，DDSG 依 2027 旺季表，餘位、月台及船席待確認"
     ],
     "source": null,
@@ -588,7 +588,7 @@ export const DAYS = [
     "stay": "",
     "blocks": [
       {
-        "text": "先查機場直達列車與下一班。VAB1 另購票，若改搭巴士要另查車程並提前離店。",
+        "text": "行前向長榮確認人工託運安排，現場看螢幕找地勤。先查機場直達列車與下一班。VAB1 另購票，若改搭巴士要另查車程並提前離店。",
         "sources": [
           {
             "name": "機場巴士 VAB1",
@@ -605,7 +605,7 @@ export const DAYS = [
       "07:30",
       "Wien Hbf → Flughafen Wien → 桃園",
       "07:10 退房，07:30 離店，08:23 REX7 直達，備 08:42／08:53。預計 09:00 到 T3，09:05 後或需排隊就略過退稅，09:20 停止辦理，09:30 人工託運。11:30 到登機門。",
-      "機場列車與 BR66 已列班・出發前複查，月台及櫃檯待當天確認"
+      "機場列車已列班，BR66 依季表暫列，航班、月台與櫃號待確認"
     ],
     "source": null,
     "meals": []
@@ -626,8 +626,8 @@ export const DAYS = [
     "summary": [
       "06:30",
       "桃園 T2 → 機捷 A13",
-      "06:30 落地，領箱後 09:15 前往機捷。",
-      "機捷與返家接續待確認"
+      "預計 06:30 落地，約 08:00 到 A13，通關後按目的地方向搭車。",
+      "BR66 到達時間、機捷與返家接續待確認"
     ],
     "source": null,
     "meals": []
@@ -642,13 +642,13 @@ export const STAYS = {
     "dates": "4/26 → 4/29，3 晚",
     "address": "Gertrude-Fröhlich-Sandner-Straße 15, 1100 Wien",
     "price": "房價 €228.52（NT$8,065）＋現場稅 €9.98 → 全包 €238.50（約 NT$8,415｜均 NT$2,805／晚）",
-    "info": "已訂，附小廚房與洗衣設備。先到 Wien Hbf 地下層（Gleis 1/2 方向 Schließfächer）寄物，下午自助入住。smartments 列有小廚房，入住先核對煮水器具。",
+    "info": "已訂，附洗衣設備，無現場寄物，先存好入住指引。先到 Wien Hbf 地下層（Gleis 1/2 方向 Schließfächer）寄物，下午自助入住。",
     "city": "維也納",
     "station": "Wien Hbf",
     "walk": "中央車站步行約 3 分",
     "origin": "Wien Hauptbahnhof",
     "destination": "smartments Wien Hauptbahnhof",
-    "bookingTip": "已確認訂房（3 晚實付 NT$8,065＋到店城市稅 €9.98）！出發前留意自助入住密碼信件／Hotelbird App 通知，4/26 早上抵站先用 Wien Hbf 寄物櫃。",
+    "bookingTip": "已確認訂房（3 晚實付 NT$8,065＋到店城市稅 €9.98）！出發前存好飯店寄來的自助入住指引，4/26 早上抵站先用 Wien Hbf 寄物櫃。",
     "bookingLinks": [
       {
         "label": "Booking 飯店詳情",
@@ -671,7 +671,7 @@ export const STAYS = {
     "dates": "4/29 → 5/3，4 晚",
     "address": "Dohány utca 64, 1074 Budapest",
     "price": "房價 €344（NT$12,560）＋現場 4% 稅約 €13.8 → 全包約 €357.8（約 NT$13,045｜均 NT$3,261／晚）",
-    "info": "從 Keleti 搭 M2 一站，拖箱含下車買票留 35–40 分，寄物到 Dohány utca 64 正門內的 24 小時櫃檯。前往 Nyugati 搭車約 12 分。The Honest 公共區有茶水，能否供泡麵用沸水待問，寄物時先確認。",
+    "info": "從 Keleti 搭 M2 一站，拖箱含下車買票留 35–50 分，寄物到 Dohány utca 64 正門內的 24 小時櫃檯。前往 Nyugati 搭 4 或 6 號電車，車程約 6 分，含拖箱及等車留 27 分。",
     "city": "布達佩斯",
     "station": "Blaha Lujza tér",
     "walk": "步行約 3 分",
@@ -700,7 +700,7 @@ export const STAYS = {
     "dates": "5/3 → 5/8，5 晚（純平日！）",
     "address": "Sokolská 33, 120 00 Praha 2",
     "price": "房價 €338.75（NT$11,856）＋現場稅 500 CZK（約 €20）→ 全包約 €358.8（約 NT$12,556｜均 NT$2,511／晚）",
-    "info": "已訂。C 線往 Háje 兩站到 I. P. Pavlova，前往 Florenc 是反向三站。Hotel Legie 訂房平台問答提到可借壺，出發前先詢問並預留，數量未保證。",
+    "info": "已訂。C 線往 Háje 兩站到 I. P. Pavlova，前往 Florenc 是反向三站。無壺就吃常溫餐。",
     "city": "布拉格",
     "station": "I. P. Pavlova（C 線地鐵＆22 號觀光電車）",
     "walk": "從地鐵站步行約 1 分",
@@ -708,6 +708,10 @@ export const STAYS = {
     "destination": "Hotel Legie, Sokolská 33, Prague",
     "bookingTip": "已確認訂房（5 晚 €338.75 ≈ NT$11,856，現場另付城市稅 50 CZK／人／晚）！出發前已備註面中庭安靜房（away from Sokolská street）。",
     "bookingLinks": [
+      {
+        "label": "櫃檯聯絡與借壺詢問",
+        "url": "https://hotellegie.cz/05.contact/"
+      },
       {
         "label": "Booking 飯店頁面",
         "url": "https://www.booking.com/hotel/cz/legie.zh-tw.html"
@@ -725,13 +729,13 @@ export const STAYS = {
     "dates": "5/8 → 5/9，1 晚",
     "address": "Latrán 38, 381 01 Český Krumlov",
     "price": "房價 €82.25（NT$2,879）＋現場稅 100 CZK（約 €4）→ 全包約 €86.3（約 NT$3,019｜評價 9.2★）",
-    "info": "已訂。城堡步行約 3 分，前一天約好在 Latrán 38 正門交箱及取鑰匙，提早寄物待確認。5/9 09:40 開始退房，10:00 前交鑰匙（依訂單）。退房後行李隨身，10:30 拖箱往 AN 留 25 分。",
+    "info": "已訂。城堡步行約 3 分，5/7 先約 5/8 12:40–13:00 在 Latrán 38 正門交箱及取鑰匙，提早寄物待確認。5/9 09:40 開始退房，10:00 前交鑰匙（依訂單）。退房後行李隨身，10:05 拖箱往 AN 留 25 分。",
     "city": "庫倫洛夫",
     "station": "Český Krumlov 火車站",
     "walk": "抵達拖箱步行留 40–50 分，隔日至 AN 客運站留 25 分",
     "origin": "Český Krumlov railway station",
     "destination": "Pension Faber, Latrán 38, Český Krumlov",
-    "bookingTip": "已確認訂房（€82.25 ≈ NT$2,879，現場另付城市稅 50 CZK／人）！無 24h 櫃檯，5/8 巴士抵達前 30–60 分鐘務必用 Booking 訊息通知屋主交鑰匙；老宅無電梯，可先備 1 袋輕裝過夜包。",
+    "bookingTip": "已確認訂房（€82.25 ≈ NT$2,879，現場另付城市稅 50 CZK／人）！無 24h 櫃檯，5/8 火車抵達前 30–60 分鐘務必用 Booking 訊息通知屋主交鑰匙。老宅無電梯，可先備 1 袋輕裝過夜包。",
     "bookingLinks": [
       {
         "label": "Booking 民宿頁面",
@@ -750,7 +754,7 @@ export const STAYS = {
     "dates": "5/9 → 5/13，4 晚",
     "address": "Paracelsusstraße 12a, 5020 Salzburg",
     "price": "房價 €424.45（NT$14,200）＋現場稅 €37.20（含免費交通卡）→ 全包 €461.65（約 NT$15,502｜均 NT$3,876／晚）",
-    "info": "無櫃檯、無電梯，先索取門碼、寄物箱說明與電子交通卡。米拉貝爾花園步行約 9 分。Hotel Modus 訂房平台列有電熱壺，無櫃檯，先訊息核對房型，D15 入房再檢查。",
+    "info": "無櫃檯、無電梯，先索取門碼、寄物箱說明與電子交通卡。米拉貝爾花園步行約 9 分。",
     "city": "薩爾茲堡",
     "station": "Salzburg Hbf",
     "walk": "步行約 10 分",
@@ -781,11 +785,11 @@ export const STAYS = {
   "V2": {
     "name": "B&B Hotel Wien-Hbf（已訂 ✅）",
     "photo": "./images/hotels/bb_vienna.jpg",
-    "url": "https://www.hotel-bb.com/en/hotel/wien-hbf",
+    "url": hotWater.V2.url,
     "dates": "5/13 → 5/15，2 晚",
     "address": "Bloch-Bauer-Promenade 5, 1100 Wien",
     "price": "房價 €202.97（NT$7,104）＋現場 3.2% 稅約 €6.50 → 全包約 €209.5（約 NT$7,332｜均 NT$3,666／晚・免費取消）",
-    "info": "已訂。早到先帶箱休息，若需寄物先問櫃檯，備用 Wien Hbf 地下層 Schließfächer。5/15 07:10 退房、07:30 離店，搭 08:23 REX7，備 08:42／08:53。B&B Wien-Hbf 官網未保證熱水壺，行前詢問，入住再問可否取沸水。",
+    "info": "已訂。早到先帶箱休息，若需寄物先問櫃檯，備用 Wien Hbf 地下層 Schließfächer。5/15 07:10 退房、07:30 離店，搭 08:23 REX7，備 08:42／08:53。",
     "city": "維也納",
     "station": "Wien Hbf",
     "walk": "輕裝到中央車站約 10 分，找地下電車站約 10 分。拖箱到站留 20 分，找火車月台另留 15 分",
@@ -794,7 +798,7 @@ export const STAYS = {
     "bookingTip": "最便宜秘訣：直接沿用 B&B 官網 B&me 會員帳號直訂，同步比對 Google Hotels 與 Booking！",
     "bookingLinks": [
       {
-        "label": "B&B 官網直訂",
+        "label": "B&B 官網直訂（可能需驗證）",
         "url": "https://www.hotel-bb.com/en/hotel/wien-hbf"
       },
       {
@@ -827,8 +831,8 @@ export const MEALS = {
     "dishPhoto": "./images/food/trzesniewski.jpg",
     "venuePhoto": "./images/venues/trzesniewski.jpg",
     "url": "https://www.trzesniewski.at/filialen/dorotheergasse",
-    "when": "4/26 12:50 · 約 NT$250–400",
-    "info": "Dorotheergasse 店週一 08:30–19:30，12:50 可。點餐時看現場品項。",
+    "when": "4/26 12:20 · 約 NT$250–400",
+    "info": "Dorotheergasse 店週一 08:30–19:30，12:20 可。點餐時看現場品項。",
     "dishes": [
       {
         "name": "Speck mit Ei（培根蛋沙拉）",
@@ -851,7 +855,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/reinthalers.jpg",
     "url": "https://www.reinthalersbeisl.com/kontakt",
     "when": "4/27 17:45 · 約 NT$550–750",
-    "info": "Dorotheergasse 2–4 每天 11–23，熱食到 22:30。官網同頁有現場候位與電話說明，兩人先當現場排，17:45 排超過 20 分刪夜拍。",
+    "info": "Dorotheergasse 2–4 每天 11–23，熱食到 22:30。可於當地 09:00–12:00 致電詢位。17:45 若候位超過 20 分，延後或取消夜拍。",
     "dishes": [
       {
         "name": "Wiener Schnitzel（經典薄脆維也納炸排）",
@@ -869,7 +873,7 @@ export const MEALS = {
     "orderTip": "營業、點餐與付款方式依當天店家公告。"
   },
   "V-R3": {
-    "name": "Salm Bräu（上美景宮旁修道院啤酒館）",
+    "name": "Salm Bräu（下美景宮旁修道院啤酒館）",
     "dishPhoto": "./images/food/spareribs.jpg",
     "venuePhoto": "./images/venues/salm_braeu.jpg",
     "url": "https://salmbraeu.com/restaurant/",
@@ -966,7 +970,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/kisharang.jpg",
     "url": "https://kisharang.hu/kapcsolat/",
     "when": "備選・未排入主線 · 約 NT$300–450",
-    "info": "每天 11:30–22，Hungarikum 沒訂到就用這家。",
+    "info": "每天 11:30–22，Hungarikum 未訂到，可先確認此店有位再去，否則用備餐。",
     "dishes": [
       {
         "name": "Marhapörkölt galuskával（紅椒慢燉牛肉配麵疙瘩）",
@@ -989,7 +993,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/augustiner_hall.jpg",
     "url": "https://www.augustinerbier.at/oeffnungszeiten.html",
     "when": "5/9 18:45 · 單攤預算 €13（約 NT$455）",
-    "info": "週日 14:30–23，原文 15–22 過時。各熟食攤分開營業，備現金，18:45 用餐。18:00 未安頓改車站外帶。",
+    "info": "週日通常 14:30–23，5/9 各熟食攤營業待確認。備現金，18:45 用餐，20:25 吃完步行回房。18:00 未安頓改吃已買好的外帶。",
     "dishes": [
       {
         "name": "Schweinshaxe（脆皮烤豬腳／烤豬肉）",
@@ -1073,7 +1077,7 @@ export const MEALS = {
         "note": "山區經典暖胃前湯｜約 €7.5"
       }
     ],
-    "orderTip": "想吃更輕鬆家常也可挑旁邊小店 Zum Bader，或於湖畔外帶攤 Maik's 點心快速解饞。"
+    "orderTip": "Zum Bader 僅作週二備選，若換到週三就吃自備簡餐。"
   },
   "C-R1": {
     "name": "Restaurace Depo（舊釀酒廠寬敞餐館）",
@@ -1104,7 +1108,7 @@ export const MEALS = {
     "venuePhoto": "./images/venues/lokal_dlouha.jpg",
     "url": "https://lokal-dlouha.ambi.cz/",
     "when": "布拉格另日備選 · 約 NT$530–730",
-    "info": "5/3 在住宿附近外帶，另日有空再訂 Dlouhá 店。",
+    "info": "5/3 房內泡麵，另日有空再訂 Dlouhá 店。",
     "dishes": [
       {
         "name": "Svíčková na smetaně（現煮捷克奶油燉牛肉）",
@@ -1119,7 +1123,7 @@ export const MEALS = {
         "note": "熱騰騰現盛配手工鬆軟麵團｜約 NT$330"
       }
     ],
-    "orderTip": "官網可直接線上訂位！位在老城鬧區，吃完搭地鐵 C 線 2 站（約 8 分）直回 Hotel Legie。"
+    "orderTip": "官網可直接線上訂位。從老城回 Hotel Legie 可在 Náměstí Republiky 搭 B 至 Florenc 轉 C。"
   },
   "P-R2": {
     "name": "Kantýna（布拉格傳奇肉舖大食堂）",
@@ -1224,31 +1228,31 @@ export const HOURLY = {
     {
       "time": "17:45",
       "title": "出門前檢查（依住址提前）",
-      "detail": "依住家到機捷車站所需時間提前出門，搭到 A13 第二航廈，另留 30 分候車與轉乘。住家段待確認。",
+      "detail": "依住家交通倒推，另留 30 分候車、轉乘及進航廈。若從 A1 搭直達車到 A13，車程約 37 分，目標 19:45 抵 T2 可約 18:35 到 A1 候車。住家段與當日機捷班次待確認。",
       "meals": []
     },
     {
-      "time": "19:15",
-      "title": "抵達桃園機場 T2",
-      "detail": "先吃好晚餐。若搭長榮，先線上報到並確認可否當日自助託運。人工櫃檯若較晚開，提早到也未必能提早交運，排隊過長就詢問地勤。",
+      "time": "19:45",
+      "title": "桃園機場 T2 報到目標",
+      "detail": "已線上報到且接駁穩定才採 19:45。若需人工協助或交通難預估，改抓 19:15。依 BR65 暫列 23:35 推算，長程人工服務 20:05–22:35，人工行李託運 18–20 櫃為 21:05–22:35。已取得登機證可先看 16、17 櫃自助託運，依現場開放及地勤指示。",
       "meals": []
     },
     {
       "time": "20:35",
-      "title": "直接安檢出境",
-      "detail": "交運後直接過安檢找登機門。若 20:35 尚未辦妥，向地勤確認截止時間。",
+      "title": "自助託運後安檢出境｜人工另計",
+      "detail": "20:35 是自助託運順利的預估進度。需人工交運就先確認 21:05 開櫃及排隊位置，略過購物。辦妥託運就直接過安檢、出境找登機門。",
       "meals": []
     },
     {
       "time": "22:00",
       "title": "抵達登機門",
-      "detail": "目標已到登機門，依登機證和現場廣播提早就位。",
+      "detail": "22:00 為自助託運順利的目標。人工交運後直接前往，按登機證時間就位。",
       "meals": []
     },
     {
       "time": "23:35",
-      "title": "長榮 BR65 桃園起飛",
-      "detail": "BR65 已列班・航廈依票面時間。維也納當地隔日 07:05 抵達。",
+      "title": "長榮 BR65 桃園起飛｜時間待確認",
+      "detail": "公開班表列桃園 T2 起飛，維也納當地隔日 07:05 抵達 T3。長榮當日班次、航廈與時間依電子機票和改班通知複核。",
       "cost": "來回機票 NT$33,153／人（已購）",
       "meals": []
     }
@@ -1257,69 +1261,69 @@ export const HOURLY = {
     {
       "time": "07:05",
       "title": "抵達維也納",
-      "detail": "依機票核對航廈，預留入境、採指紋與領行李時間。",
+      "detail": "依機票核對航廈，預留入境、採指紋與領行李時間。 領箱後就選下一班可從容搭上的直達車，不必等到 10:02。",
       "meals": []
     },
     {
       "time": "10:02",
-      "title": "RJ752 直達 Wien Hbf",
-      "detail": "10:17 到。機場段另購。早到可搭 IC548 09:34–09:48 或 REX7 09:46–10:06，晚到改 REX7 10:16–10:36。VAB1 10:00–10:25 另付費。",
+      "title": "RJ752 直達 Wien Hbf｜參考班次",
+      "detail": "10:17 到，機場段另購。市區鐵路施工期間優先直達中央站，別沿用往 Wien Mitte 的舊路線。早到可搭 IC548 09:34–09:48 或 REX7 09:46–10:06，晚到改 REX7 10:16–10:36。VAB1 10:00–10:25 另付費。 抵站即找地下層寄物櫃，含拖箱找櫃及操作預留 25–35 分。",
       "meals": []
     },
     {
       "time": "11:02",
-      "title": "Wien Hbf 地下層寄物",
-      "detail": "Wien Hbf（Am Hauptbahnhof 1）地面大廳循 Gleis 1/2 方向往下一層 UG，找行李箱圖示 Schließfächer，不要下到月台。大箱走電梯，找不到就問 ÖBB Info。到站就辦，不必等到 11:02。Tamburi 螢幕選 Gepäck，按時長和尺寸選櫃，感應付款。XL 71×41×62、XXL 89×41×62 公分，含輪量尺寸。拍下櫃區與編號、存好取件碼。滿櫃先查住宿合作寄存，確認地址再走。",
+      "title": "Wien Hbf 地下層寄物｜完成目標",
+      "detail": "Wien Hbf（Am Hauptbahnhof 1）地面大廳循 Gleis 1/2 方向往下一層 UG，找行李箱圖示 Schließfächer，不要下到月台。大箱走電梯，找不到就問 ÖBB Info。到站就辦，不必等到 11:02。Tamburi 螢幕選 Gepäck，按時長和尺寸選櫃，感應付款。XL 71×41×62、XXL 89×41×62 公分，含輪量尺寸。拍下櫃區與編號、存好取件碼。住宿無現場寄物。滿櫃先查 Radical Storage 附近據點，確認容量、地址及取件時間再走。 11:25 未寄好就縮短教堂外拍，必要時直赴午餐。",
       "meals": []
     },
     {
-      "time": "12:25",
+      "time": "11:40",
       "title": "聖史蒂芬大教堂外觀",
-      "detail": "搭 U1 至 Stephansplatz。中午暫停一般觀光入內，先拍外觀。",
+      "detail": "Wien Hbf 搭 U1 至 Stephansplatz，例 11:31–11:36、11:34–11:40。提早到可拍正面及側巷約 20–25 分，午間暫停一般觀光入內。",
       "meals": []
     },
     {
-      "time": "12:35",
+      "time": "12:05",
       "title": "從教堂步行往午餐店",
-      "detail": "沿 Graben 往 Dorotheergasse，留 15 分步行及找店，12:50 吃午餐。",
+      "detail": "沿 Graben 往 Dorotheergasse，留 15 分步行及找店。",
       "meals": []
     },
     {
-      "time": "12:50",
+      "time": "12:20",
       "title": "Trzesniewski",
-      "detail": "認 Dorotheergasse 分店。約 13:30 吃完，沿 Graben 走回教堂。午餐拖到 13:50 後就略過回教堂，直接去霍夫堡。",
+      "detail": "認 Dorotheergasse 分店。預計 13:00 吃完，沿 Graben 回教堂。若 13:50 才吃完，直接往霍夫堡。",
       "meals": [
         "V-R1"
       ]
     },
     {
-      "time": "13:45",
+      "time": "13:15",
       "title": "聖史蒂芬大教堂入內",
-      "detail": "平日午後一般參觀從 13:00 起。按現場開放範圍參觀 30 分，不登塔。遇禮拜或排隊太久只看外觀，14:15 出發往霍夫堡。",
+      "detail": "週一午後正常 13:00 開放。13:15–13:45 看中殿，遇禮拜或排隊就縮短或只看外觀，不登塔。",
       "meals": []
     },
     {
-      "time": "14:35",
+      "time": "14:05",
       "title": "霍夫堡外圍",
-      "detail": "從教堂經 Graben、Kohlmarkt 到霍夫堡，步行留 20 分。穿過庭院走向英雄廣場。",
+      "detail": "13:45 從教堂經 Graben、Kohlmarkt 步行約 20 分。庭院與英雄廣場共留 55 分，不入館。若晚到可逛到 15:20，再搭後班車取箱。",
       "meals": []
     },
     {
       "time": "15:00",
       "title": "離開霍夫堡取行李",
-      "detail": "搭車約 16 分回 Wien Hbf，循 Gleis 1/2 方向回 UG 原櫃。刷電郵 QR 或輸入取件碼，取箱關門，兩人點清件數再走到 smartments。",
+      "detail": "步行至 Herrengasse，搭 U3 到 Stephansplatz 轉 U1，例 15:11–15:21 或 15:14–15:24。晚走就搭後班。到 Wien Hbf 循 Gleis 1/2 方向回 UG 原櫃，用 QR 或取件碼取箱，確認件數再走到 smartments。",
       "meals": []
     },
     {
       "time": "16:30",
       "title": "smartments 自助入住",
-      "detail": "15:00 起可入住。先存好門碼，確認能否煮水再採買。取箱晚就順延，晚餐在車站買。",
+      "detail": "15:00 起可入住。先存好飯店寄來的入住指引，確認能否煮水再採買。取箱晚就順延，晚餐在車站買。 若提早抵達且已可入住就先辦理。",
       "meals": []
     },
     {
       "time": "17:00",
       "title": "步行回 Wien Hbf 採買",
-      "detail": "從 smartments 往返抓 25 分，地面層 INTERSPAR-pronto 選購、結帳留 20 分。買水及明早早餐。",
+      "detail": "從 smartments 往返抓 25 分，地面層 INTERSPAR-pronto 選購、結帳留 20 分。買水及明早早餐。 若取箱時已分工購買，直接回房休息。",
       "meals": []
     },
     {
@@ -1339,31 +1343,31 @@ export const HOURLY = {
     {
       "time": "08:15",
       "title": "前往美泉宮",
-      "detail": "U1 轉 U4 至 Schönbrunn，交通約 39 分，找月台與等車再留 15 分。",
+      "detail": "從 Wien Hbf 搭 U1 至 Karlsplatz 轉 U4，例 08:35–08:51、08:37–08:54、08:49–09:08。含找月台、候車與步行共留 54 分，下車至宮門約 12–16 分已計入。若已持 10:00 票、熟路且免寄物才考慮 08:25 離店。",
       "meals": []
     },
     {
       "time": "09:09",
       "title": "正門與寄物",
-      "detail": "核對票面入口，先留 15 分找入口、寄物。提早抵達可在外拍照。大行李留飯店。進宮前循 Garderobe／Locker 標示寄背包及超過 A4 的包，離開宮殿前領回再走花園。",
+      "detail": "核對票面入口，先留 15 分找入口、寄物。提早抵達可在外拍照。大行李留飯店。進宮前循 Garderobe／Locker 標示寄背包及超過 A4 的包，離開宮殿前領回再走花園。 若 09:25 才到，先確認入口，取消外拍。",
       "meals": []
     },
     {
       "time": "10:00",
       "title": "美泉宮短版 State Apartments｜時段待確認",
-      "detail": "成人預估 €30，參觀約 40 分，另留 10 分出場。未取得合適時段就只逛一般花園。",
+      "detail": "成人預估 €30，參觀約 40 分，另留 10 分出場。未取得合適時段就只逛一般花園。 典禮廳修復期間仍可通行，當日展陳待確認。晚場先取消購物。",
       "meals": []
     },
     {
       "time": "10:50",
       "title": "巴洛克花園",
-      "detail": "沿花壇中軸往海神噴泉走 15 分，途中回望宮殿。",
+      "detail": "沿花壇中軸往海神噴泉走 15 分，途中回望宮殿。 僅走中軸，不含迷宮與動物園。",
       "meals": []
     },
     {
       "time": "11:05",
       "title": "海神噴泉與緩坡",
-      "detail": "沿曲折步道慢走上山約 30 分。下雨、路滑或體力不足就取消上坡與咖啡廳，改吃自備簡餐。",
+      "detail": "沿曲折步道慢走上山約 30 分。下雨、路滑或體力不足就取消上坡與咖啡廳，改吃自備簡餐。 若沿途多拍照，順延午餐並刪購物。",
       "meals": []
     },
     {
@@ -1383,7 +1387,7 @@ export const HOURLY = {
     {
       "time": "13:45",
       "title": "原路下坡",
-      "detail": "步行約 30 分回宮殿，沿途不用趕路。",
+      "detail": "步行約 30 分回宮殿，沿途不用趕路。 濕滑多留 10 分，略過購物。",
       "meals": []
     },
     {
@@ -1394,32 +1398,32 @@ export const HOURLY = {
     },
     {
       "time": "14:35",
-      "title": "U4 往 Heiligenstadt｜預估",
-      "detail": "在 Kettenbrückengasse 下車，含候車、出站與步行到市場共抓 30 分。出門前查 WienMobil 當日改道。",
+      "title": "U4 往 Heiligenstadt｜依到站時間選車",
+      "detail": "U4 至 Kettenbrückengasse 約 8 分，例 14:31、14:35、14:39。14:35 才到月台就搭後班。含候車及出站步行留 30 分，當天查 WienMobil 改道。",
       "meals": []
     },
     {
       "time": "15:05",
       "title": "納許市場 Naschmarkt",
-      "detail": "逛約 35 分。15:20 後才到就取消購物，若延誤再加重就穿過市場直接去 Karlsplatz。",
+      "detail": "逛約 35 分。15:20 後才到就取消購物，若延誤再加重就穿過市場直接去 Karlsplatz。 若想坐下品嘗，就略過兩個購物選項。",
       "meals": []
     },
     {
       "time": "15:45",
       "title": "購物街或 STEFFL｜選去一處",
-      "detail": "原路線步行 18 分至 Mariahilfer Straße 70，16:40 回地鐵入口。想買 Jellycat 才改走備案：15:45 從市場東端步行到 Karlsplatz，搭 U1 往 Leopoldau 至 Stephansplatz，走至 Kärntner Straße 19。估 16:15–16:50 逛 STEFFL，含結帳。先看 1F Marketplace，有空再上 4F Kids，排隊太長就放棄。",
+      "detail": "原路線步行 18 分至 Mariahilfer Straße 70，16:40 回地鐵入口。想買 Jellycat 才改走備案：15:45 從市場東端步行到 Karlsplatz，搭 U1 往 Leopoldau 至 Stephansplatz，走至 Kärntner Straße 19。估 16:15–16:50 逛 STEFFL，含結帳。先看 1F Marketplace，有空再上 4F Kids，排隊太長就放棄。 Karlsplatz U1 可查 15:57 或 16:00；若還在市場西端，改從 Kettenbrückengasse 搭 U4 轉 U1，例 15:47–15:56。",
       "meals": []
     },
     {
       "time": "16:50",
       "title": "出發去 Reinthaler’s Beisl",
-      "detail": "購物街搭 U3 至 Stephansplatz。STEFFL 備案最晚 16:50 離店，沿 Kärntner Straße 經 Graben 到 Dorotheergasse 2–4，步行抓 15 分。不購物就從 Karlsplatz 搭 U1 直赴晚餐區。提早抵達可在附近休息，17:45 用餐。",
+      "detail": "購物街搭 U3 至 Stephansplatz。STEFFL 備案最晚 16:50 離店，沿 Kärntner Straße 經 Graben 到 Dorotheergasse 2–4，步行抓 15 分。不購物就從 Karlsplatz 搭 U1 直赴晚餐區。提早抵達可在附近休息，17:45 用餐。 Neubaugasse 的 U3 例 16:50–16:55、16:53–16:58，出發前核對春季施工。",
       "meals": []
     },
     {
       "time": "17:45",
       "title": "Reinthaler’s Beisl",
-      "detail": "Dorotheergasse 2–4，現場候位。等超過 20 分或用餐延誤就取消市政廳夜拍。",
+      "detail": "Dorotheergasse 2–4，可事先電話詢位或現場排隊。約 19:40 結束，候位超過 20 分可延後或取消夜拍，保留完整用餐。",
       "meals": [
         "V-R2"
       ]
@@ -1427,7 +1431,7 @@ export const HOURLY = {
     {
       "time": "20:00",
       "title": "市政廳廣場｜選去",
-      "detail": "餐廳步行約 19 分。19:40 還沒離席或累了就直接回房。",
+      "detail": "從餐廳步行約 19 分，20:00 僅為拍照目標。Rathaus 搭 U2 轉 U1，例 20:36–20:47、20:41–20:52 回 Wien Hbf。累了直接從 Stephansplatz 搭 U1，例 19:52、19:57。",
       "meals": []
     }
   ],
@@ -1435,13 +1439,13 @@ export const HOURLY = {
     {
       "time": "09:30",
       "title": "走往上美景宮",
-      "detail": "從飯店步行 15 分。",
+      "detail": "從飯店步行 15 分。 早到可直接欣賞倒影池。",
       "meals": []
     },
     {
       "time": "10:00",
       "title": "上美景宮倒影池",
-      "detail": "只逛花園，宮內展覽需另購票。",
+      "detail": "只逛花園，宮內展覽需另購票。 扣掉往下宮步行，花園約留 40–45 分。",
       "meals": []
     },
     {
@@ -1459,27 +1463,27 @@ export const HOURLY = {
       ]
     },
     {
-      "time": "14:05",
+      "time": "13:45",
       "title": "國家歌劇院外觀",
-      "detail": "走約 17 分，只拍外觀。若延誤，直接到 Josefsplatz。",
+      "detail": "13:25 離席後步行約 17 分。外觀拍 20 分，14:05 走往 Josefsplatz，步行找入口留 10–15 分。若午餐晚就直接去圖書館。",
       "meals": []
     },
     {
       "time": "14:20",
       "title": "奧地利國家圖書館 Prunksaal",
-      "detail": "正常看 45 分，14:45 未入場就只看外觀，先找音樂廳入口。",
+      "detail": "先查當日閉館公告，驗票寄物留 15 分，正常看 45–60 分。14:45 才入場仍可看重點 30 分；屆時仍在排隊就只看外觀。離場與走到音樂廳留 30 分。",
       "meals": []
     },
     {
       "time": "16:05",
       "title": "卡爾教堂與音樂廳外觀",
-      "detail": "先認音樂廳入口，卡爾教堂視時間選看，16:40 動身去餐車。",
+      "detail": "先認音樂廳入口，卡爾教堂視時間選看，16:40 動身去餐車。 兩處扣步行約 20–25 分。先備好隔天火車午餐。",
       "meals": []
     },
     {
       "time": "17:00",
       "title": "Bitzinger Albertina",
-      "detail": "17:40 還沒點到就吃備餐。18:25 前離開，走約 9 分再找入口。",
+      "detail": "17:40 還沒點到就吃備餐。18:25 前離開，走約 9 分再找入口。 預計 17:50 吃完，可先坐下休息。",
       "meals": [
         "EX-V1"
       ]
@@ -1487,13 +1491,13 @@ export const HOURLY = {
     {
       "time": "19:00",
       "title": "金色大廳報到",
-      "detail": "先找 Großer Saal，依開門時間寄衣、驗票。若尚未開門就在入口休息。",
+      "detail": "先找 Großer Saal，依開門時間寄衣、驗票。若尚未開門就在入口休息。 持免換票電子票且認得入口，可 19:15–19:25 到場。換票及報到依票面。",
       "meals": []
     },
     {
       "time": "20:15",
       "title": "Wiener Mozart Orchester",
-      "detail": "預計 22:05 散場，回住宿搭車約 18 分。",
+      "detail": "已列 4/28 Großer Saal，票況待確認。22:05 為估計散場，取衣後走到 Karlsplatz 搭 U1 回 Wien Hbf，例 22:25–22:28、22:32–22:36、22:40–22:43，再步行回房。",
       "meals": []
     }
   ],
@@ -1507,13 +1511,13 @@ export const HOURLY = {
     {
       "time": "08:45",
       "title": "抵達 Wien Hbf",
-      "detail": "看電子看板找月台，核對兩人車廂和座號，準備車上點心。",
+      "detail": "看電子看板找月台，核對兩人車廂和座號，準備車上點心。 找月台 15 分、找車廂 10 分，09:10 就位。",
       "meals": []
     },
     {
       "time": "09:40",
       "title": "RJX 1269 直達 Keleti",
-      "detail": "到 Kelenföld 留在車上。錯過先核票，備 RJX 1161 11:40–14:29 或 EC145 12:42–15:35。",
+      "detail": "到 Kelenföld 留在車上。錯過先核票，備 RJX 1161 11:40–14:29 或 EC145 12:42–15:35。 改搭備班抵達後就略過市場。",
       "meals": []
     },
     {
@@ -1525,19 +1529,19 @@ export const HOURLY = {
     {
       "time": "12:29",
       "title": "Budapest-Keleti 下車",
-      "detail": "若 12:45 啟用 BKK 72 小時票，5/2 同時到期。",
+      "detail": "M2 往 Déli pályaudvar，一站到 Blaha Lujza tér，含下車、購票、拖箱及找出口留 35–50 分。若 12:45 啟用 BKK 72 小時票，5/2 同時到期。市內班次待查 BudapestGO。",
       "meals": []
     },
     {
-      "time": "14:25",
+      "time": "13:20",
       "title": "The Honest 寄行李",
-      "detail": "Keleti 搭 M2 一站至 Blaha Lujza tér，循 Erzsébet körút 往 Dohány utca，找 64 號 The Honest by chic&basic 正門。進門向 24 小時接待櫃檯出示訂房，問 luggage storage；房好就直接入住。寄好記件數與領取憑證，費用及空間以櫃檯為準。14:35 還沒好就留附近。",
+      "detail": "循 Erzsébet körút 往 Dohány utca 64，向 The Honest by chic&basic 正門內 24 小時櫃檯出示訂房。即到即辦，房好就入住，否則問 luggage storage。確認件數、費用和憑證。目標 13:45 前辦妥。無位先請櫃檯協助另找寄存，14:35 還沒辦妥就跳過市場。",
       "meals": []
     },
     {
       "time": "15:05",
       "title": "中央市場二樓點心選去",
-      "detail": "午餐已在車上吃，攤位有開再買點心。若晚到就直接去鏈橋。",
+      "detail": "行李辦好即可出發。從 Blaha 搭 4 或 6 號電車至 Rákóczi tér，轉 M4 往 Kelenföld 至 Fővám tér，查當日改道。全程抓 25–30 分，步行約 25–30 分。市場留 45–60 分，攤位有開才吃點心，16:00 往鏈橋。",
       "meals": [
         "EX-B1"
       ]
@@ -1545,25 +1549,25 @@ export const HOURLY = {
     {
       "time": "16:30",
       "title": "鏈橋",
-      "detail": "沿河搭車約 13 分，往 Pichler 步行約 19 分。",
+      "detail": "Fővám tér 搭 2 號沿河電車往 Jászai Mari tér，在 Széchenyi István tér 下，含候車步行留 25–30 分。16:30–16:55 在佩斯端拍照，走往 Pichler 約 19 分。過橋折返就跳過點心。",
       "meals": []
     },
     {
       "time": "17:15",
       "title": "Pichler 選去 → SPAR 採買",
-      "detail": "Kossuth Lajos u. 4，最多停 5 分，延誤就跳過。步行約 25 分至 Blaha Lujza tér，選購結帳留 20 分，再走約 10 分回房。另備勞動節早餐。回 The Honest 原櫃檯領回行李，再帶上房；若已入住就直接回房。",
+      "detail": "Kossuth Lajos u. 4，最多停 5 分，延誤就跳過。步行約 25 分至 Blaha Lujza tér，選購結帳留 20 分，再走約 10 分回房。另備勞動節早餐。回 The Honest 原櫃檯領回行李，再帶上房；若已入住就直接回房。 預留 30 分領箱、入住與核對熱水，順手買好 5/1 常溫餐。",
       "meals": []
     },
     {
-      "time": "18:15",
+      "time": "18:45",
       "title": "房內泡麵晚餐",
-      "detail": "依回房時間順延，晚了就取消河岸散步。",
+      "detail": "18:45 開始準備晚餐，約 18:55 開吃。若入住順利可提早，晚到略過河岸散步。",
       "meals": []
     },
     {
       "time": "20:00",
       "title": "Vigadó tér 河岸散步｜選去",
-      "detail": "若已順利入住且不累再去。回程從 Deák 搭 M2。",
+      "detail": "安頓好才去。Blaha Lujza tér 與 Deák Ferenc tér 間搭 M2，步行到河岸，回程反向。21:30 前回住宿，準備隔日泡湯。",
       "meals": []
     }
   ],
@@ -1571,7 +1575,7 @@ export const HOURLY = {
     {
       "time": "07:55",
       "title": "出發去溫泉",
-      "detail": "M2 轉 M1 至 Széchenyi fürdő，車程估 18 分。其餘 32 分含步行、等車、轉乘及找入口，先查 M1 施工改道。",
+      "detail": "Blaha Lujza tér 搭 M2 往 Déli，Deák Ferenc tér 轉 M1 往 Mexikói út，Széchenyi fürdő 下車。含步行、候車、轉乘和找入口留 50 分。4/30 班次及改道待確認。",
       "meals": []
     },
     {
@@ -1583,45 +1587,45 @@ export const HOURLY = {
     {
       "time": "10:40",
       "title": "沖洗更衣",
-      "detail": "若更衣室壅塞就 10:20 提早離池。沖洗更衣 30 分、出場 10 分，11:20 前離開，走到 Paprika 抓 25 分。11:30 還沒出場先聯絡餐廳。",
+      "detail": "見更衣區壅塞就 10:20 離池。沖洗 30 分、出場 10 分，11:20 前走往 Paprika，留 25 分。11:20 仍未出場就聯絡餐廳。",
       "meals": []
     },
     {
       "time": "12:00",
       "title": "Paprika Vendéglő",
-      "detail": "先預約。13:40 尚未離席就跳過音樂之家，直接走往城堡。",
+      "detail": "先預約，預計 13:40 離席。若 13:50 還沒離席就跳過音樂之家，直往城堡。",
       "meals": [
         "EX-B2"
       ]
     },
     {
-      "time": "13:55",
+      "time": "14:00",
       "meals": [],
       "title": "匈牙利音樂之家外觀",
-      "detail": "沿公園步道欣賞樹冠屋頂。晚到就略過。"
+      "detail": "午餐後步行約 15 分。14:00–14:20 看樹冠屋頂，再走 15 分至城堡。"
     },
     {
-      "time": "14:20",
+      "time": "14:35",
       "meals": [],
       "title": "沃伊達奇城堡",
-      "detail": "庭院與湖畔拍照約 30 分，不另購展覽票。"
+      "detail": "庭院與湖畔拍照 35 分，不另購展覽票，15:10 步行至英雄廣場。"
     },
     {
-      "time": "15:20",
+      "time": "15:25",
       "meals": [],
       "title": "英雄廣場",
-      "detail": "廣場拍照後搭 M1 至 Opera，候車與搭乘抓 30 分。"
+      "detail": "廣場拍照 25 分。15:50 離開廣場，走到 Hősök tere 搭 M1 往 Vörösmarty tér，在 Opera 下車，含候車與步行留 30 分。"
     },
     {
       "time": "16:30",
       "title": "歌劇院外觀",
-      "detail": "只拍外觀，沿途休息，預留 30 分步行赴晚餐。",
+      "detail": "外觀 15–20 分，沿途休息並備好隔天假日餐食，17:35 前動身，步行留 30 分。",
       "meals": []
     },
     {
       "time": "18:15",
       "title": "Gettó Gulyás",
-      "detail": "預約待確認。晚餐後回房，準備隔天的備餐，06:05 要出門。",
+      "detail": "預約待確認。約 19:55 離席，回房分裝隔天備餐，06:40 離店。",
       "meals": [
         "B-R2"
       ]
@@ -1629,15 +1633,15 @@ export const HOURLY = {
   ],
   "2027-05-01": [
     {
-      "time": "06:05",
+      "time": "06:40",
       "title": "離店",
-      "detail": "M2 轉 16 或 16A，搭車估 25 分。另有 30 分走到車站、等車轉乘及上堡，5/1 假日班次待查。",
+      "detail": "Blaha Lujza tér 搭 M2 往 Déli，在 Széll Kálmán tér 轉 16 或 16A 至 Szentháromság tér。含步行與候車估 55 分。5/1 假日班次待確認，若 M2 西段停駛，查 4 或 6 號電車到 Széll Kálmán tér 再轉上山。",
       "meals": []
     },
     {
-      "time": "07:00",
+      "time": "07:35",
       "title": "漁人堡晨光",
-      "detail": "先看免費區域，觀景台票務以現場為準。",
+      "detail": "先看免費區，觀景台票務依現場。至 09:10 共 95 分，扣移動留約 80 分拍照，晚到 20 分仍有約一小時。",
       "meals": []
     },
     {
@@ -1649,13 +1653,13 @@ export const HOURLY = {
     {
       "time": "09:40",
       "title": "布達城堡",
-      "detail": "從教堂步行約 15 分。王宮外圍及觀景留 60 分，依現場工區繞行，10:40 準時離開。",
+      "detail": "從教堂步行約 15 分。王宮外圍及觀景留 60 分，依現場工區繞行，10:40 準時離開。 若需繞路，略過遠端庭院。",
       "meals": []
     },
     {
       "time": "10:40",
       "title": "離開城堡赴 Cabrio",
-      "detail": "步行約 15 分到 Dísz tér，10:55 到站候車（非固定班次）。搭 16 號往 Deák Ferenc tér M，候車與搭車留 25 分，下車步行找店留 12 分。5/1 班次待確認，改道先查 BudapestGO，可能晚到先聯絡店家。",
+      "detail": "步行約 15 分到 Dísz tér，10:55 到站候車（非固定班次）。找 F00074 搭 16 號往 Deák Ferenc tér M，同名首站後約 2 分到終點 F00985 再下車。F00073 是反方向。這些是 BKK 站點代碼，現場以車頭方向為準。候車與搭車留 25 分，下車步行找店留 12 分。5/1 班次待確認，改道先查 BudapestGO，可能晚到先聯絡店家。 16A 不過河。11:00 查 BudapestGO，直達正常就等下一班 16。若改道且 M2 西段正常，才折返 Széll Kálmán tér 轉 M2 往 Örs vezér tere 到 Deák。",
       "meals": []
     },
     {
@@ -1668,38 +1672,38 @@ export const HOURLY = {
     },
     {
       "time": "15:55",
-      "title": "回到 Deák 廣場休息",
-      "detail": "餐後步行約 10 分即可回廣場，15:55 前核對碼頭編號。早到就休息。",
+      "title": "Deák 廣場休息｜核對船票",
+      "detail": "14:30 離席、步行 10 分就可到 Deák，不必等到 15:55。早到先坐下休息、確認船票公司及碼頭。",
       "meals": []
     },
     {
       "time": "16:45",
       "title": "佩斯自備晚餐與休息",
-      "detail": "D6 先備主食、水和點心。坐下吃 20 分，準時就 17:20 動身，延誤最晚 17:40，點心留到碼頭。",
+      "detail": "5/1 假日，先備輕食、水和點心。坐下吃 20 分，其餘留在岸邊。準時就 17:20 動身，最晚 17:40 離開。",
       "meals": []
     },
     {
       "time": "17:40",
       "title": "最晚出發去碼頭",
-      "detail": "優先 17:20 出發，依票面提前報到。",
+      "detail": "優先 17:20 從 Deák 出發。步行約 18 分，另留 22 分找碼頭及假日人潮。依票面提早報到。",
       "meals": []
     },
     {
       "time": "18:40",
       "title": "到船票指定碼頭",
-      "detail": "Vigadó tér 僅示意。核對公司、碼頭編號及報到截止，先驗票再拍照。",
+      "detail": "找 Legenda 的 Jane Haining rakpart 7 號碼頭，Vigadó tér 只是附近地標。依船票再核對碼頭和登船截止。早到先在附近休息。",
       "meals": []
     },
     {
       "time": "19:00",
       "title": "夜船驗票預留",
-      "detail": "18:40 為到場目標，最晚規劃 19:00 就位。實際報到依票面。",
+      "detail": "這是自行預留時間。依現場指示驗票，勿把 19:00 當成開船時間。",
       "meals": []
     },
     {
       "time": "20:00",
       "title": "Legenda 多瑙河夜航",
-      "detail": "選 Danube Legend。備選 20:20、20:40、21:00，改搭須另核票，勿買成晚宴船。",
+      "detail": "5/1 已列 Danube Legend 約一小時。備 20:20、20:40、21:00，須至碼頭詢問餘位和改票，勿買成晚宴船。散場走回 Deák，搭 M2 往 Örs vezér tere 至 Blaha Lujza tér，當晚分班待查。",
       "meals": []
     }
   ],
@@ -1707,25 +1711,25 @@ export const HOURLY = {
     {
       "time": "09:00",
       "title": "步行至 Szimpla 週日市集",
-      "detail": "營業待確認，停留 20 分，不排隊。",
+      "detail": "步行約 15 分，09:15–10:00 逛 45 分。例行週日市集，5/2 攤次待查。晚到就縮短，不排隊買早餐。",
       "meals": []
     },
     {
-      "time": "10:00",
+      "time": "10:10",
       "title": "煙草街猶太會堂外觀",
-      "detail": "只看外觀，步行到 Astoria。",
+      "detail": "從市集走約 10 分，10:10–10:35 拍外觀，不入內。10:35 離開，步行至 Astoria 留 15 分。",
       "meals": []
     },
     {
-      "time": "10:30",
-      "title": "Astoria 搭 M2",
-      "detail": "往 Kossuth Lajos tér，步行到午餐店。",
+      "time": "10:50",
+      "title": "抵達 Astoria，找 M2 月台",
+      "detail": "預留 10 分找月台，約 11:00 搭 M2 往 Déli 至 Kossuth Lajos tér，步行赴午餐。含候車及找店留 40 分，早到可先看國會。5/2 班次待查。",
       "meals": []
     },
     {
       "time": "12:00",
       "title": "Hungarikum Bisztró",
-      "detail": "只接受線上訂位，未訂到就改備餐。票效提醒在座位上看。",
+      "detail": "僅接受線上訂位。未訂到可先查 Kisharang，有位才去，否則吃備餐。留意 BKK 到期時間。",
       "meals": [
         "EX-B3"
       ]
@@ -1733,37 +1737,37 @@ export const HOURLY = {
     {
       "time": "13:45",
       "title": "檢查 BKK 票效期",
-      "detail": "用餐後檢查票效，若 4/29 12:45 啟用，今天 12:45 已到期，搭車前補票。",
+      "detail": "用餐後檢查票效，若 4/29 12:45 啟用，今天 12:45 已到期。下次搭 M2 前先買 24 小時票，涵蓋隔天到西站的電車。",
       "meals": []
     },
     {
       "time": "14:10",
       "title": "聖史蒂芬聖殿",
-      "detail": "午餐店步行約 9 分。週日中殿目前 13:30 開放，預留 10 分買票，14:20–14:55 看中殿，不登塔。遇宗教活動改看外觀，14:55 往河岸走 20 分。",
+      "detail": "從午餐店走約 9 分。週日中殿一般 13:00 開，留 10 分買票，14:20–14:55 看中殿，不登塔。遇宗教活動改看外觀。14:30 還在排隊就取消對岸，保留中殿與河岸。正常 14:55 往河岸走 20 分。",
       "meals": []
     },
     {
       "time": "15:15",
       "title": "多瑙河畔鞋子",
-      "detail": "沿河往北走，安靜參觀。",
+      "detail": "安靜參觀約 15 分，再沿河往北走 10 分至國會。多停留就順延國會拍照。",
       "meals": []
     },
     {
       "time": "15:40",
       "title": "國會大廈外觀",
-      "detail": "步行至 Kossuth Lajos tér 搭 M2 過河。",
+      "detail": "外觀約 25–30 分。到 Kossuth Lajos tér 搭 M2 往 Déli 一站到 Batthyány tér，含步行過河留 20–25 分。改道就留在佩斯。",
       "meals": []
     },
     {
       "time": "16:30",
       "title": "Batthyány tér",
-      "detail": "從對岸看國會，17:15 前搭 M2 回佩斯。晚了直接赴晚餐。",
+      "detail": "對岸看國會約 35–45 分，最晚 17:15 搭 M2 往 Örs vezér tere 回 Deák，再走往 Király 39，全程留 40 分。上車前核對新票。",
       "meals": []
     },
     {
       "time": "18:30",
       "title": "94’ Konyha & Bar",
-      "detail": "Király 39，晚餐後直接回房。",
+      "detail": "Király utca 39，週日晚間訂位待確認。先備好明日車上餐，約 20:10 吃完即可步行回房。",
       "meals": [
         "mich-b-94konyha"
       ]
@@ -1771,7 +1775,7 @@ export const HOURLY = {
     {
       "time": "21:05",
       "title": "最晚離席回住宿",
-      "detail": "先備明日車上餐、常溫麵包和堅果，確認 Legie 借壺回覆。吃完直接回房。",
+      "detail": "無須等到 21:05。回房分裝明日早餐和午餐、常溫麵包與堅果，確認 Legie 借壺回覆。",
       "meals": []
     }
   ],
@@ -1779,13 +1783,13 @@ export const HOURLY = {
     {
       "time": "07:50",
       "title": "退房前往西站",
-      "detail": "08:05 離店。拖箱到站與等車留 15 分，市區車程估 12 分，約 08:32 抵 Nyugati。另留 25 分找月台、放行李，勿去 Keleti。",
+      "detail": "08:05 離店，確認 24 小時票仍有效，否則先補票。往 Blaha Lujza tér M 搭 4 或 6 號電車往 Széll Kálmán tér M，Nyugati pályaudvar M 下。拖箱候車 15 分、市區交通留 12 分，約 08:32 到西站，再留 25 分找月台和放行李，08:57 就位。市區車程依一月平日樣本估，5/3 班次與改道待確認，當日查 BudapestGO。勿去 Keleti。",
       "meals": []
     },
     {
       "time": "09:30",
       "title": "EC 278",
-      "detail": "途經斯洛伐克，護照隨身，帶午餐。備 RJ276 11:30–18:23 或 RJ274 13:30–20:23，先核票。",
+      "detail": "途經斯洛伐克，護照隨身，帶午餐。備 RJ276 11:30–18:23 或 RJ274 13:30–20:23，先核票。 兩班備車都要在車上吃備用晚餐，若搭 13:30 班先在車站吃午餐。",
       "meals": []
     },
     {
@@ -1797,13 +1801,13 @@ export const HOURLY = {
     {
       "time": "16:23",
       "title": "抵達 Praha hl.n.",
-      "detail": "先查 C 線施工，往 Háje 兩站至 I. P. Pavlova。若 16:40 啟用 72 小時票，5/6 同時到期。出站準時才順路到 Tesco（含繞路結帳最多 10 分），拖箱不便或排隊就直接入住。",
+      "detail": "先查 C 線施工，往 Háje 兩站至 I. P. Pavlova。若 16:40 啟用 72 小時票，5/6 同時到期。出站準時才順路到 Tesco（含繞路結帳最多 10 分），拖箱不便或排隊就直接入住。 地鐵車程約 3 分，買票、找電梯、拖箱出站另留 30–35 分。市區交通以 PID 一月樣本估，5 月班次及改道待確認。",
       "meals": []
     },
     {
       "time": "18:30",
       "title": "完成入住，放行李休息",
-      "detail": "放好行李就休息。晚餐提前買好。",
+      "detail": "18:30 為最晚目標，抵達就入住。先確認能否借熱水壺，晚到不再採買。",
       "meals": []
     },
     {
@@ -1823,13 +1827,13 @@ export const HOURLY = {
     {
       "time": "07:00",
       "title": "從 Hotel Legie 步行至老城橋塔",
-      "detail": "往老城橋塔（Staroměstská mostecká věž）步行約 29 分，預計 07:30 抵達查理大橋老城端。拍照時間彈性，沿途不用趕路。",
+      "detail": "往老城橋塔（Staroměstská mostecká věž）步行約 29 分，預計 07:30 抵達查理大橋老城端。拍照時間彈性，沿途不用趕路。 若改 07:15 出門，07:45 左右才開始拍，用掉橋上預留的 15 分彈性，早餐照常。",
       "meals": []
     },
     {
       "time": "07:30",
       "title": "查理大橋自行拍照",
-      "detail": "07:30–08:30 從老城橋塔往小城方向走，在橋上輪流拍照。08:30–08:45 拍小城橋塔與巷弄，再留 15 分自由散步，09:00 前往坎帕島。貴重物品隨身帶。",
+      "detail": "07:30–08:30 從老城橋塔往小城方向走，在橋上輪流拍照。08:30–08:45 拍小城橋塔與巷弄，再留 15 分自由散步，09:00 前往坎帕島。貴重物品隨身帶。 只拍橋塔外觀，不登塔。走得慢可順延拍攝，把自由散步留作緩衝。",
       "meals": []
     },
     {
@@ -1841,7 +1845,7 @@ export const HOURLY = {
     {
       "time": "11:00",
       "title": "華倫斯坦花園",
-      "detail": "步行約 13 分，短逛 25 分。拍照晚結束或花園未開就直接往午餐。",
+      "detail": "從坎帕島步行約 13 分。11:00–11:40 慢逛 40 分，季節表平日 07:00–19:00，5/4 臨時管制待確認。最晚 11:40 動身，步行 8 分到餐廳仍有 12 分。晚到就縮短花園，臨時閉園改走小城巷弄。",
       "meals": []
     },
     {
@@ -1855,19 +1859,19 @@ export const HOURLY = {
     {
       "time": "14:00",
       "title": "22 號電車過河",
-      "detail": "結帳後從 Malostranské náměstí 搭往市中心方向，Národní divadlo 下車。含步行候車抓 35 分，當日查 PID。",
+      "detail": "14:00 是動身目標，從 Malostranské náměstí 搭 22 號往市中心至 Národní divadlo。一月平日車程樣本 6 分，含走路候車留 35 分。5 月班次與施工查 PID，晚到就搭下一班。",
       "meals": []
     },
     {
       "time": "15:30",
       "title": "河畔自由休息｜時間彈性",
-      "detail": "不用等到 15:30，抵達後就近休息。若午餐延誤或下雨，直接往晚餐區。",
+      "detail": "約 14:35 就可休息，至 16:05 約 90 分，15:30 不是集合時間。下雨或午餐晚結束可直接往晚餐區。",
       "meals": []
     },
     {
       "time": "16:05",
       "title": "國家劇院外觀與河畔",
-      "detail": "有餘力才拍劇院外觀，步行約 25 分赴晚餐，累了查 PID 搭電車到 Václavské náměstí。",
+      "detail": "劇院外觀拍 10–20 分，16:25 前動身，步行約 25 分到 Kantýna。累了可查 PID 搭 9 號至 Václavské náměstí。",
       "meals": []
     },
     {
@@ -1881,7 +1885,7 @@ export const HOURLY = {
     {
       "time": "19:35",
       "title": "直接回 Hotel Legie",
-      "detail": "用完餐直接回房，19:35 是最晚規劃出發時間。",
+      "detail": "約 18:35 用完餐就走，19:35 是最晚出發目標。可步行回房，或走到 Muzeum 搭 C 線往 Háje 一站至 I. P. Pavlova。",
       "meals": []
     }
   ],
@@ -1889,31 +1893,37 @@ export const HOURLY = {
     {
       "time": "07:50",
       "title": "出發上山",
-      "detail": "搭車到 Pražský hrad 約 22 分，再走約 18 分。預留安檢、買票與找入口。",
+      "detail": "到站候車留 15 分，I. P. Pavlova 搭 22 號到 Pražský hrad，車程估 22 分，再走約 18 分至教堂區，買票與安檢留 25 分。已有票、當日電車正常才可改 08:00 出發，最晚 08:15 上車，5 月班次及臨時管制待查。",
       "meals": []
     },
     {
       "time": "09:30",
       "title": "聖維特主教座堂",
-      "detail": "聖維特教堂看至 10:20，步行到舊皇宮留 10 分。若遇禮拜或排隊，先縮短舊皇宮。",
+      "detail": "聖維特教堂看至 10:20，步行到舊皇宮留 10 分。若遇禮拜或排隊，先縮短舊皇宮。 保留 50 分看主堂，不加登塔。夏季週三通常 09:00–17:00，特殊禮拜待確認。",
       "meals": []
     },
     {
       "time": "10:30",
       "title": "舊皇宮與庭院",
-      "detail": "舊皇宮留 30 分，11:00 走向黃金巷，移動留 10 分。",
+      "detail": "舊皇宮留 30 分，11:00 走向黃金巷，移動留 10 分。 若剩 15 分左右只看庭院。",
       "meals": []
     },
     {
       "time": "11:10",
       "title": "黃金巷",
-      "detail": "逛小屋、拍照 40 分，最晚 11:50 往西走，晚到縮短購物。",
+      "detail": "逛小屋、拍照 40 分，預計 11:50 往西走，最晚 12:00，晚到縮短購物。",
+      "meals": []
+    },
+    {
+      "time": "11:40",
+      "title": "雨天或人多｜提早折返",
+      "detail": "若石板路濕滑或人多，黃金巷保留 30 分，現在折返。平日順暢照 11:50 走。",
       "meals": []
     },
     {
       "time": "11:50",
       "title": "往城堡西側赴 Kuchyň",
-      "detail": "走回西側抓 15 分，再留 5 分找入口，可能晚到先聯絡餐廳。",
+      "detail": "走回西側抓 15 分，再留 5 分找入口，可能晚到先聯絡餐廳。 12:00 前一定要從黃金巷折返。",
       "meals": []
     },
     {
@@ -1927,13 +1937,13 @@ export const HOURLY = {
     {
       "time": "15:00",
       "title": "南花園短走｜選去",
-      "detail": "從第三庭院依標示進入，西側離開。15:15 未到入口或有管制就跳過。",
+      "detail": "城堡第三庭院循 Bull Staircase 進入，留 45–60 分看花園，西門只能出。15:15 未到入口或天候管制就直接下坡。",
       "meals": []
     },
     {
       "time": "16:30",
       "title": "小城廣場下坡",
-      "detail": "石板路慢走，接 22 電車回住宿區。",
+      "detail": "下坡到 Malostranské náměstí 留 25 分，搭 22 號至 I. P. Pavlova，車程樣本 14 分，含候車抓 30 分。改道就延後採買。",
       "meals": []
     },
     {
@@ -1953,7 +1963,7 @@ export const HOURLY = {
     {
       "time": "09:30",
       "title": "出發去高堡",
-      "detail": "從 I. P. Pavlova 搭 C 線往 Háje，一站到 Vyšehrad，車程估 4 分，出站步行約 14 分。早到就沿城牆散步，10:00 是參觀目標。",
+      "detail": "從 I. P. Pavlova 搭 C 線往 Háje 一站至 Vyšehrad，車程約 2 分，保守留 4 分，出站步行約 14 分。10:00 看城牆，走得慢可 10:10 開始。",
       "meals": []
     },
     {
@@ -1965,13 +1975,13 @@ export const HOURLY = {
     {
       "time": "11:15",
       "title": "離開高堡赴 Alma",
-      "detail": "搭車約 17 分，預留等車和找店時間。",
+      "detail": "從河側下坡至 Výtoň，搭 17 號往市中心，在 Národní divadlo 下車。一月樣本車程約 5 分，連步行、候車和找店抓 40–50 分，當日查 PID 改道。",
       "meals": []
     },
     {
       "time": "12:30",
       "title": "Alma",
-      "detail": "預訂午餐。14:25 未離席就略過博物館，直接搭車往老城廣場，保留 16:00 天文鐘報時。",
+      "detail": "預訂午餐，估 14:10 離席。14:15 尚未離席就略過國家博物館，直接往老城廣場，保留 16:00 天文鐘報時。",
       "meals": [
         "P-R4"
       ]
@@ -1979,31 +1989,31 @@ export const HOURLY = {
     {
       "time": "14:35",
       "title": "國家博物館外觀",
-      "detail": "從 Alma 步行約 19 分，拍外觀 10 分，14:45 沿瓦茨拉夫廣場步行往老城。若 14:15 尚未離席，改直往老城。",
+      "detail": "從 Alma 走約 19 分，僅拍外觀 10 分，14:45 前沿瓦茨拉夫廣場步行約 30 分到老城。晚到跳過。",
       "meals": []
     },
     {
       "time": "15:15",
       "title": "老城廣場",
-      "detail": "廣場與天文鐘共 70 分。先拍泰恩教堂外觀，15:50 在鐘前找位置，16:00 看報時，散場後再拍廣場。若人多或交通改道，16:05 先離開往 Karlín。",
+      "detail": "廣場與天文鐘共 70 分，自由拍照約 35–45 分。先拍泰恩教堂外觀，15:50 在鐘前找位置，16:00 看報時，散場後再拍廣場。若人多或交通改道，16:05 先離開往 Karlín。",
       "meals": []
     },
     {
       "time": "15:40",
       "title": "檢查 PID 票效期",
-      "detail": "先查 PID 效期。若 5/3 16:40 啟用，今天 16:40 到期。提前買好接續票，手機票至少提前 60 秒啟用，顯示有效才進站。",
+      "detail": "若 5/3 16:40 啟用 72 小時票，今天 16:40 到期。避免中途失效，進站前換 24 小時票，手機票至少提前 1 分啟用，顯示有效才進站。",
       "meals": []
     },
     {
       "time": "16:25",
       "title": "天文鐘直赴 Karlín",
-      "detail": "不再繞路。往 Náměstí Republiky，查 PID 搭 B 線至 Křižíkova，再走到 Sugo。進站前確認車票生效，17:45 晚餐。",
+      "detail": "散場擁擠可 16:05 先走。往 Náměstí Republiky，查 PID 搭 B 線往 Černý Most 至 Křižíkova，再走到 Sugo。進站前確認車票生效，17:45 晚餐。",
       "meals": []
     },
     {
       "time": "17:45",
       "title": "Sugo Pasta Bar",
-      "detail": "手工義大利麵選乾拌。19:50 未結帳就直接回飯店，取消十字軍廣場夜拍。",
+      "detail": "手工義大利麵選乾拌，估 19:25 結束。19:50 未結帳就直接回飯店，取消十字軍廣場夜拍。",
       "meals": [
         "mich-p-sugo"
       ]
@@ -2011,7 +2021,7 @@ export const HOURLY = {
     {
       "time": "21:10",
       "title": "十字軍廣場｜選去",
-      "detail": "19:50 未結帳或累了就搭 B 轉 C 回房。",
+      "detail": "21:10 是最晚抵達目標，可早到拍 20–30 分。從 Křižíkova 搭 B 往 Zličín 到 Můstek，走到老城橋塔。回程走到 Staroměstská 搭 A 往 Depo Hostivař 至 Muzeum，轉 C 往 Háje 到 I. P. Pavlova。各段步行候車另留 20–30 分。19:50 尚未結帳、下雨或累了，取消夜拍，從 Křižíkova 搭 B 到 Florenc 轉 C 直接回房。",
       "meals": []
     }
   ],
@@ -2019,25 +2029,25 @@ export const HOURLY = {
     {
       "time": "08:25",
       "title": "從 Hotel Legie 出門",
-      "detail": "搭車約 29 分，留 15 分找站與走到巷口。",
+      "detail": "I. P. Pavlova 搭 22 號往 Bílá Hora 或 Vypich，Pohořelec 下車。交通估 29 分，候車和走到巷口另留 15 分。5 月實際班次及施工待 PID 確認。",
       "meals": []
     },
     {
       "time": "09:15",
       "title": "新世界巷",
-      "detail": "沿 Nový Svět 的彩色屋舍慢走 40 分，不繞鹿壕。09:55 離開。",
+      "detail": "沿 Nový Svět 慢拍 40 分，晚到保留 25 分，不繞鹿壕。09:55 出發，最遲 10:05 離開。",
       "meals": []
     },
     {
       "time": "09:55",
       "title": "直赴 Smíchov 午餐",
-      "detail": "往 PHO 100，搭車含等車估 30 分。",
+      "detail": "走到 Brusnice 搭 22 號至 Malostranská，轉 12 或 20 號到 Anděl。不追 6 分鐘內的轉乘，優先抓 10 分以上。連步行、候車和找店抓 40–50 分，PHO 100 平日通常 11:00 開。",
       "meals": []
     },
     {
       "time": "11:10",
       "title": "PHO 100",
-      "detail": "清湯河粉，內用 60 分，候餐與結帳另計。Nádražní 300/100，客滿改到 Anděl 商場。",
+      "detail": "清湯河粉，內用 60 分，候餐與結帳另計，約 12:40 結束。Nádražní 300/100，不接受訂位，排隊過久先找 Anděl 附近同類清湯河粉。",
       "meals": [
         "mich-p-pho100"
       ]
@@ -2045,31 +2055,31 @@ export const HOURLY = {
     {
       "time": "13:30",
       "title": "Palladium 地下二樓 Albert 採買",
-      "detail": "PHO 100 後搭 B 線至 Náměstí Republiky。找店、採買及結帳抓 25 分，買 5/8 早餐、午餐及 5/9 早餐、林茲站內餐，選常溫品。先查當日營業，未開就近買麵包。",
+      "detail": "PHO 100 後在 Anděl 搭 B 線往 Černý Most 至 Náměstí Republiky，車上約 6 分。找店、採買及結帳抓 25 分，買 5/8 早餐、午餐及 5/9 早餐、林茲站內餐，選常溫品。先查當日營業，未開就近買麵包。",
       "meals": []
     },
     {
       "time": "14:45",
       "title": "火藥塔與市民會館",
-      "detail": "商場步行約 5 分，先拍兩處外觀。採買晚就縮短下午休息。",
+      "detail": "商場步行約 5 分，14:45–15:20 拍兩處外觀，不含登塔及導覽。採買晚就挪用下午休息，至少留 25 分拍照。",
       "meals": []
     },
     {
       "time": "15:20",
       "title": "市民會館周邊休息",
-      "detail": "確認 Faber 交鑰匙及 Depo 假日營業，飲料候位超過 10 分就跳過。",
+      "detail": "確認 Faber 交箱與 Depo 假日營業，飲料等超過 10 分就略過。前面延誤先縮短休息。",
       "meals": []
     },
     {
-      "time": "16:35",
+      "time": "17:00",
       "meals": [],
       "title": "步行赴晚餐",
-      "detail": "往 Café Imperial 約 7 分，先確認入口，沿街休息。"
+      "detail": "往 Café Imperial 約 7 分，含找入口留 10 分。17:10 到店，等 17:30 用餐。"
     },
     {
       "time": "17:30",
       "title": "Café Imperial",
-      "detail": "市區版目標 17:30，待確認。行李先整理好，若只能訂更晚先查對街備案。",
+      "detail": "需先確認 17:30 正餐訂位。正常 19:30 用完就回飯店。若只剩晚場先查對街備案，勿久候。",
       "meals": [
         "mich-p-imperial"
       ]
@@ -2077,57 +2087,69 @@ export const HOURLY = {
     {
       "time": "20:25",
       "title": "返回飯店整理行李",
-      "detail": "餐後直接搭車約 16 分，早離席就早回去。隔天 07:30 搬行李。",
+      "detail": "20:25 是回房目標。5/6 的 24 小時票若已到期就補 90 分票。19:45 前離席，Náměstí Republiky 搭 B 往 Černý Most 到 Florenc，轉 C 往 Háje 至 I. P. Pavlova。含步行等車抓 35–40 分。收好大行李，隔天 07:20 退房。",
+      "meals": []
+    },
+    {
+      "time": "21:20",
+      "title": "延誤備案｜最晚回房目標",
+      "detail": "僅限餐廳及轉車都延誤。結帳後直接回房，不加夜拍或採買。準時仍以 20:25 回房為目標。",
       "meals": []
     }
   ],
   "2027-05-08": [
     {
-      "time": "07:30",
+      "time": "07:20",
       "title": "退房並搬行李",
-      "detail": "07:45 離店。I. P. Pavlova 搭地鐵 C 往 Letňany，在 Hlavní nádraží 下。拖箱進出站與搭車留 25 分，等車另留 10 分，估 08:20 到，08:30 是候車目標。",
+      "detail": "07:35 離店。I. P. Pavlova 搭 C 線往 Letňany，到 Hlavní nádraží 下車。拖箱進出站與搭車留 25 分，等車另留 10 分，約 08:10 到站。先查 PID 假日改道及電梯，啟用 30 分票，超過 25×45×70 cm 的行李另補票。08:00 前仍未上車就查替代路線。",
       "meals": []
     },
     {
       "time": "08:30",
       "title": "Praha hl.n. 候車",
-      "detail": "確認大廳看板、月台與車廂。假日先訂座。",
+      "detail": "抵達就看大廳看板，找月台和車廂留 20 分，08:30 為就位目標。月台尚未公布就在看板附近等。假日先訂座。",
       "meals": []
     },
     {
       "time": "09:20",
       "title": "IC 533 直達庫倫洛夫",
-      "detail": "抵達前 30–60 分通知屋主。誤車查 ČD 下一組接駁，晚到刪登塔。",
+      "detail": "11:49 到站，抵達前 30–60 分通知屋主。誤車先核票。備 10:20 EC 333 在 České Budějovice 11:59 到，12:09 轉 GW 8107，12:54 抵達。拖箱僅 10 分換車，不穩就查 10:45–14:06 轉車方案，晚到取消登塔。",
       "meals": []
     },
     {
       "time": "11:49",
       "title": "Český Krumlov 火車站",
-      "detail": "拖箱走 40–50 分至 Latrán 38 的 Pension Faber 正門。5/7 先用訂房訊息約 12:40 左右交箱及取鑰匙，抵站再通知屋主（+420 608 97 37 00）。未確認前不視為可寄放，勿把箱子留門口。",
+      "detail": "取箱 10 分，拖箱走石板路 40–50 分，約 12:39–12:49 到 Latrán 38 的 Pension Faber 正門。前一天先約 5/8 12:40–13:00 交箱及取鑰匙，抵站再通知屋主（+420 608 97 37 00）。未確認前不得把行李留在門口。",
       "meals": []
     },
     {
       "time": "13:30",
       "title": "自備午餐與休息",
-      "detail": "用餐 20 分。屋主未到先吃常溫簡餐，保留城堡庭院。若屋主未到，備用 Port 1560（Pivovarská 27）自助寄物櫃，旅遊局列 24 小時開放，空位及尺寸待現場確認。也可問修道院院內 Caffé Klášter（Klášterní dvůr 67）能否寄放、費用及最後取件時間。5/8 假日營業待確認。若不能寄就帶箱等屋主。",
+      "detail": "寄妥即可先吃，13:50 前動身，走到塔、排隊買票留 25 分。用餐 20 分。屋主未到先吃常溫簡餐，保留城堡庭院。若屋主未到，備用 Port 1560（Pivovarská 27）自助寄物櫃，旅遊局列 24 小時開放，空位及尺寸待現場確認。也可問修道院院內 Caffé Klášter（Klášterní dvůr 67）能否寄放、費用及最後取件時間。5/8 假日營業待確認。若不能寄就帶箱等屋主。",
       "meals": []
     },
     {
-      "time": "15:00",
-      "title": "城堡庭院與彩繪塔",
-      "detail": "開放依公告，先別買緊接巴士的導覽。",
+      "time": "14:15",
+      "title": "城堡博物館與彩繪塔",
+      "detail": "2027 年 5 月官表 09:00–16:30，館塔自遊約 55 分至 15:10，無需跟導覽。排隊延誤縮短庭院，14:30 尚未入場就只看庭院與斗篷橋。",
+      "meals": []
+    },
+    {
+      "time": "15:10",
+      "title": "城堡庭院",
+      "detail": "預留 50 分，逛到 16:00 往斗篷橋。晚到先保留橋上河景。",
       "meals": []
     },
     {
       "time": "16:00",
       "title": "斗篷橋與老城",
-      "detail": "步行約 4 分至橋，晚餐前確認明日乘車點。如寄在 Port 1560 或咖啡館，先回原處於約定時間取回並送回 Faber，再續逛；寄在 Faber 就回原約定處領箱入住。",
+      "detail": "晚餐前共 105 分，先扣取箱及入住 40–55 分，橋與老城約可留 50–65 分。步行約 4 分至橋，晚餐前確認明日乘車點。如寄在 Port 1560 或咖啡館，先回原處於約定時間取回並送回 Faber，再續逛；寄在 Faber 就回原約定處領箱入住。",
       "meals": []
     },
     {
       "time": "17:45",
       "title": "Restaurace Depo",
-      "detail": "5/8 假日先確認訂位。若無位就改備餐，不連排兩家。假日營業與座位待回覆，無位改就近外帶，不依賴大型超市。",
+      "detail": "5/8 假日先確認訂位。約 19:25 吃完。無位就近外帶或吃備餐，不連排兩家，不依賴大型超市。",
       "meals": [
         "C-R1"
       ]
@@ -2143,19 +2165,19 @@ export const HOURLY = {
     {
       "time": "07:30",
       "title": "起床、盥洗",
-      "detail": "前晚先收好大件行李、存好車票與上車站定位。",
+      "detail": "前晚先收好大件行李、存好車票與上車站定位。 若已打包可 07:45 起床，08:40 才出門。",
       "meals": []
     },
     {
       "time": "08:00",
       "title": "房內自備早餐",
-      "detail": "用 5/7 預先買好的常溫食品，留 40 分吃早餐和整理。",
+      "detail": "用 5/7 預購的常溫食品（溫泉鎮備案提前 5/6 買），吃早餐和整理各留 20 分。",
       "meals": []
     },
     {
       "time": "08:40",
       "title": "拉特朗街、木橋與河畔晨拍",
-      "detail": "從 Pension Faber（Latrán 38）輕裝出發，沿 Latrán 走到 Lazebnický most 木橋，拍河岸與城堡塔。09:10 折返，09:25 前回房。雨天可省略。",
+      "detail": "從 Pension Faber（Latrán 38）輕裝出發，留 30 分沿 Latrán 走到 Lazebnický most 木橋，拍河岸與城堡塔。09:10 折返，09:25 前回房。雨天可省略。",
       "meals": []
     },
     {
@@ -2172,32 +2194,32 @@ export const HOURLY = {
     },
     {
       "time": "10:00",
-      "title": "帶箱休息或買外帶點心",
-      "detail": "行李隨身，兩人輪流看箱，在 Latrán 38 附近休息。點心只買現成品，遇排隊、下雨或沒有座位就直接去車站。",
+      "title": "核對上車站與行李",
+      "detail": "交鑰匙後帶箱確認車票和證件，留 5 分，取消排隊買點心。",
+      "meals": []
+    },
+    {
+      "time": "10:05",
+      "title": "帶行李出發至 AN 客運總站",
+      "detail": "石板路拖箱留 25 分，預計 10:30 抵達 Český Krumlov autobusové nádraží（AN），Nemocniční 586。Špičák 是另一站，依實際票面上車。",
       "meals": []
     },
     {
       "time": "10:30",
-      "title": "帶行李出發至 AN 客運總站",
-      "detail": "最晚此時出發，石板路拖箱留 25 分。導航 Český Krumlov autobusové nádraží（AN），Nemocniční 586。先核對車票，Špičák 是另一站。",
-      "meals": []
-    },
-    {
-      "time": "10:55",
       "title": "抵達 AN、找上車月台",
-      "detail": "留 10 分核對站牌、電子看板和車票上的路線及目的地 Linz，月台依現場公告。",
+      "detail": "留 10 分核對電子看板、車票及往 Linz 的月台，依現場公告。",
       "meals": []
     },
     {
-      "time": "11:05",
+      "time": "10:40",
       "title": "月台候車",
-      "detail": "距發車 40 分，包含 25 分彈性時間及 15 分驗票、裝箱。留在站牌附近，備妥車票及護照，車到就排隊。",
+      "detail": "距發車 65 分，含 15 分驗票及裝箱。拖箱和找站各慢 20 分仍有 10 分。備妥車票和護照，留在月台附近。",
       "meals": []
     },
     {
       "time": "11:45",
       "title": "FlixBus 往 Linz Wissensturm",
-      "detail": "車底行李先核規格。下車站選 Linz central train station (Wissensturm)。",
+      "detail": "11:45–13:00 直達 Linz central train station (Wissensturm)。先核車底行李規格。09:35、13:35 停 Industriezeile，換車要重算。若提前得知停駛，可重查 CK 火車站 12:56 GW 8106 到 České Budějovice 13:42，轉 14:05 Sp 3 至 Linz 16:24，重買後段票、取消啤酒館。",
       "meals": []
     },
     {
@@ -2209,43 +2231,43 @@ export const HOURLY = {
     {
       "time": "13:30",
       "title": "站內自備午餐",
-      "detail": "吃 20 分鐘，若塞車順延。14:06 後才到林茲就查可改搭的後班。",
+      "detail": "林茲站內吃 20 分，13:50 吃完仍有 96 分。14:06 後抵達就查後班，保留取箱、午餐及換車共 80 分。",
       "meals": []
     },
     {
       "time": "15:26",
       "title": "WESTbahn WB732",
-      "detail": "至 Salzburg Hbf。另有 15:30 IC646，限提前確認另購，不當作臨時轉車。",
+      "detail": "16:38 抵 Salzburg Hbf。林茲暫列 6A–F，現場看板優先。備 WB918 15:56–17:08 或 WB11976 16:26–17:38，分票改搭先核票。15:30 IC646 只差 4 分且不同公司，不當作臨時接駁。",
       "meals": []
     },
     {
       "time": "16:38",
       "title": "Salzburg Hbf 採買",
-      "detail": "SPAR 留 20 分買 D16 備糧、哈修塔特日午餐和外帶晚餐（每人 €5–8，常溫麵包、即食鮪魚包、堅果，確認保存期限）、早餐和 D19–20 應急常溫餐。晚到一併買晚餐，無熱水用即食餐。",
+      "detail": "下車進站留 10 分，到 SPAR（Südtiroler Platz 1）選購結帳 20 分。週日當日營業待複查。買足 D16–D18 的早餐、午晚餐及點心，含國王湖日泡麵配菜、哈修塔特日外帶晚餐（每人 €5–8）、聖吉爾根日兩餐，另備 D19–20 應急餐。挑可常溫保存的麵包、即食鮪魚包和堅果，確認效期。晚到一併買今晚外帶。",
       "meals": []
     },
     {
-      "time": "17:20",
+      "time": "17:30",
       "title": "Hotel Modus 自助入住",
-      "detail": "拖箱步行 20 分，無電梯，先存密碼。入住核對熱水。",
+      "detail": "從車站拖箱步行約 20 分。先存自助入住密碼，無電梯，搬箱、安頓及檢查熱水留 25 分。",
       "meals": []
     },
     {
-      "time": "17:50",
-      "title": "米拉貝爾花園｜選去",
-      "detail": "準時才經花園和橋前往啤酒館。",
+      "time": "17:55",
+      "title": "往啤酒館｜安頓後再出發",
+      "detail": "步行經 Müllner Steg 至 Augustiner，含找路約 35 分，正常 18:30 到。18:00 未安頓改房內吃外帶。米拉貝爾花園留 D19。",
       "meals": []
     },
     {
       "time": "18:45",
       "title": "Augustiner Bräu Mülln",
-      "detail": "現金單攤，內用 60 分另計排隊點餐。排隊過久吃備餐。明早 06:30 出門。",
+      "detail": "現金單攤，內用 60 分另計排隊點餐。排隊久改吃備餐。約 20:25 離席，步行約 22 分，20:47 回飯店，明早 06:30 出門。",
       "meals": [
         "S-R1"
       ]
     },
     {
-      "time": "19:40",
+      "time": "19:45",
       "title": "晚到備案｜房內用餐結束目標",
       "detail": "僅限改吃車站外帶時。已到啤酒館就照原定用餐，不重複吃。",
       "meals": []
@@ -2255,19 +2277,19 @@ export const HOURLY = {
     {
       "time": "06:30",
       "title": "帶護照正本離店",
-      "detail": "從 Hotel Modus 步行約 10 分到 Salzburg Hbf。前往 Forum 1 兩棟大樓之間、麥當勞對面的 J 站，依當日公告核對站牌。找站與確認車票留 15 分，約 06:55 就位，距發車 15 分。前晚先備早餐、簡餐與回房晚餐。住宿卡只到邊境，向司機確認德國段與鹽礦中停票。",
+      "detail": "Hotel Modus 步行約 10 分到 Salzburg Hbf，找 Engelbert-Weiß-Weg 的 J 站（Forum 1 兩棟樓之間）。找站核票 15 分，06:55 就位。早晨若多花 20 分會錯過，前晚認站並備好早餐與簡餐。住宿交通票只到國界，向司機確認德國段及鹽礦中停。",
       "meals": []
     },
     {
       "time": "07:10",
       "title": "J 月台搭 840 直達",
-      "detail": "08:17 到 Königssee。錯過可查 08:10 → 09:17，但須重新評估排船時間。",
+      "detail": "08:17 到 Königssee Seestraße。若改搭 08:10→09:17，距推估備船只剩 13 分，未達提前 20 分要求，改走湖岸。",
       "meals": []
     },
     {
       "time": "08:17",
-      "title": "Königssee Parkplatz",
-      "detail": "走 8 分到 Seelände。預購船票，至少提早 20 分抵達碼頭，留 10 分找入口驗票。若錯過 07:10 公車，改查 08:10，只走湖岸。",
+      "title": "Königssee Seestraße（停車場）",
+      "detail": "步行 8 分到 Seelände，另留 10 分找入口驗票。預計 08:35 完成，距 08:40 目標僅 5 分。先預購，不再排購票或買早餐。",
       "meals": []
     },
     {
@@ -2279,97 +2301,103 @@ export const HOURLY = {
     {
       "time": "09:30",
       "title": "國王湖備船｜推估，只搭一班",
-      "detail": "09:00 首班，約每半小時一班。09:30 尚未搭上就留岸邊，不追船。航程約 35 分，不去 Salet。",
+      "detail": "09:10 還沒到碼頭就留岸邊。09:00 後約每半小時一班，先問船公司能否改搭，逾時原票不保證有效。09:30 未上船就留岸邊。單程約 35 分，不去 Salet。",
       "meals": []
     },
     {
       "time": "10:05",
       "title": "備船抵紅蔥頭教堂｜估抵",
-      "detail": "只有搭 09:30 備船才用此時間，湖岸拍照約 15 分，10:20 折返，不走遠。",
+      "detail": "只有搭 09:30 備船才用此時間。隊伍正常可看教堂外觀與湖岸至 10:45，10:50 排回船。若人潮多或去程延誤，10:20 起就往回船碼頭。",
       "meals": []
     },
     {
       "time": "10:35",
-      "title": "排隊搭回船",
-      "detail": "最晚此時排隊。10:15 起約每半小時一班，能早搭就早搭。目標 11:45 前，備用回船估 12:15，均待確認。",
+      "title": "首船旅客排回船",
+      "detail": "搭首船在此時排隊，搭備船依現場最遲 10:50 排隊。10:15 起約每半小時一班。目標 11:45 前上船，12:15 為備用估時，實際待確認。",
       "meals": []
     },
     {
       "time": "12:15",
       "title": "回船備用時間｜推估",
-      "detail": "約 35 分到岸。若仍未登船，先聯絡鹽礦評估改場，保留午餐，不用跑。",
+      "detail": "這是預估回程目標。航程 35 分、下船 5 分、步行 8 分，約 13:03 到公車站。仍未登船就聯絡鹽礦評估改場。",
       "meals": []
     },
     {
       "time": "12:25",
       "title": "回岸自備午餐｜時間可前後移",
-      "detail": "已回岸就先吃 20 分，再確認站牌。若搭 12:15 回船則午餐順延，未吃完就帶到鹽礦，不重複用餐。",
+      "detail": "已回岸才開始吃。若 13:03 才到站，吃到 13:23 距主班只剩 3 分，吃完搭 13:56，或先搭 13:26 到礦區再吃。兩者擇一。",
       "meals": []
     },
     {
       "time": "12:56",
       "title": "840 早班選項",
-      "detail": "提前吃完且 12:41 已就位才搭，13:22 抵達。否則按原定 13:26。",
+      "detail": "12:41 前已吃完且到站才搭，13:22 到 Salzbergwerk（B305）。按 12:25 開餐會吃到 12:45，不必趕。",
       "meals": []
     },
     {
       "time": "13:05",
-      "title": "晚船回站目標",
-      "detail": "13:11 前就位可搭 13:26。較晚先補點心，搭 13:56 到鹽礦再吃。",
+      "title": "回站檢查點",
+      "detail": "只檢查是否到站。13:11 前就位可搭 13:26。想在車站吃滿 20 分則改搭 13:56，午餐只吃一次。",
       "meals": []
     },
     {
       "time": "13:26",
       "title": "840 主班往鹽礦",
-      "detail": "13:52 到鹽礦。13:11 尚未就位，改 13:56，不追車。",
+      "detail": "13:52 到 Salzbergwerk（B305），走 7 分約 13:59 到入口，距報到 136 分，可吃簡餐與休息。",
       "meals": []
     },
     {
       "time": "13:56",
       "title": "840 保底班｜往 Salzbergwerk",
-      "detail": "14:22 抵達。14:56 備班約 15:22 到站。",
+      "detail": "14:22 到 B305。應急 14:56→15:22，步行 7 分到入口後距報到 46 分。車與找路各晚 20 分只剩 6 分，還不含午餐。",
       "meals": []
     },
     {
       "time": "14:29",
       "title": "確認入口與回程站",
-      "detail": "13:56 上車，14:22 抵達。未吃午餐先吃 20 分。若只能搭 14:56，先聯絡鹽礦改場。",
+      "detail": "搭 13:56 到此時抵入口。補午餐 20 分後距 16:15 尚有 86 分，可認回程站與休息，不另排遠處景點。",
       "meals": []
     },
     {
       "time": "16:15",
       "title": "鹽礦報到期限",
-      "detail": "提早到入口等候。",
+      "detail": "16:00 到入口附近整理隨身物，16:15 前完成報到，若票面要求更早則依票面。",
       "meals": []
     },
     {
       "time": "16:30",
-      "title": "鹽礦導覽｜場次待確認",
-      "detail": "預留導覽更衣 90 分、離場 15 分、步行 2 分。",
+      "title": "鹽礦導覽｜已開賣，尚未訂票",
+      "detail": "售票頁先填 2 位成人，再選 5/10。查核時 16:00、16:30 和 16:50 均可選，成人 €27.50，餘位依即時畫面。導覽與更衣 90 分、離場 15 分、步行 2 分，估 18:17 才到站。",
+      "meals": []
+    },
+    {
+      "time": "18:20",
+      "title": "等晚班時先吃備糧",
+      "detail": "已到站且不搭早班，就在站旁吃常溫麵包、堅果，回飯店再吃泡麵。導覽延長則到站再吃。",
       "meals": []
     },
     {
       "time": "18:22",
       "title": "840 早回選項",
-      "detail": "18:07 前已在站牌才搭，19:04 抵達。否則吃隨身點心等下一班。",
+      "detail": "18:07 已到 B305 站才搭，19:04 抵 Salzburg Hbf。正常估 18:17 才到站，直接等 19:22。",
       "meals": []
     },
     {
       "time": "19:22",
       "title": "840 回程｜最晚直達 Salzburg Hbf",
-      "detail": "20:04 到站，直接步行回房，不再採買。早班和本班只搭一班。",
+      "detail": "19:07 前到 B305 就位，20:04 抵 Salzburg Hbf。19:52 需轉車，不能當作直達。回房步行約 10 分，早晚班擇一。",
       "meals": []
     },
     {
       "time": "20:15",
       "title": "房內泡麵晚餐",
-      "detail": "早回可提前。D15 已備糧，不再跑超市。",
+      "detail": "約 20:25 開吃，早回可提前。D15 已買好常溫配餐，不再跑超市。",
       "meals": []
     },
     {
       "time": "22:00",
       "title": "最晚休息目標",
-      "detail": "隔日餐食已備妥，直接早休。",
+      "detail": "把明日午晚餐及水裝好，直接早休。",
       "meals": []
     }
   ],
@@ -2377,37 +2405,43 @@ export const HOURLY = {
     {
       "time": "06:20",
       "title": "離店",
-      "detail": "帶現金、自備午餐及 D15 於 Salzburg Hbf 的 SPAR 預買的外帶晚餐，步行約 10 分到 Salzburg Hbf，找 F 站和候車留 15 分。06:45 就位。若錯過 07:15 改查 07:45 並重查火車。",
+      "detail": "帶現金與 D15 預買的常溫午晚餐。步行 10 分到 Salzburg Hbf，找 F 站留 15 分，06:45 就位。已認站且願意換班可 06:35 出門，07:00 就位。07:05 未到就看 07:45。",
       "meals": []
     },
     {
       "time": "07:15",
       "title": "150 往 Bad Ischl",
-      "detail": "08:45 到，確認月台再休息。備 07:45–09:15 或 150X 08:00–09:13，誤點重查銜接。",
+      "detail": "08:45 到 Bad Ischl E 站，轉火車有 79 分。備 07:45→09:15 或 08:00 的 150X→09:13。若搭 07:45 且車與找月台各晚 20 分，加基本步行 10 分要到 10:05，別追 10:04。",
+      "meals": []
+    },
+    {
+      "time": "09:50",
+      "title": "若渡船停航｜改搭 541",
+      "detail": "在 Bad Ischl 上火車前決定。搭 541 直達 Hallstatt Lahn，09:50→10:24 或 10:14→10:54，另核票。沿湖南端走向中央廣場與觀景點，下午仍到 Lahn 搭車。",
       "meals": []
     },
     {
       "time": "10:04",
       "title": "REX70 3410 往 Hallstatt",
-      "detail": "10:24 抵站，走到碼頭。10:45 未就位改 12:00。",
+      "detail": "表定 1 月台，10:24 抵站。錯過可核票改搭 IC 1118 10:28→10:54，直接接 12:00 船。",
       "meals": []
     },
     {
       "time": "10:24",
       "title": "下車轉渡船",
-      "detail": "準備歐元現金，不追 10:30。優先搭 11:00。",
+      "detail": "下車步行 7 分、排隊與備現金 8 分，約 10:39 就位。不追只隔 6 分鐘的 10:30 船。",
       "meals": []
     },
     {
       "time": "11:00",
       "title": "優先渡船進村",
-      "detail": "約 11:07 抵 Markt，先認回程碼頭，沿湖散步、拍照至午餐。",
+      "detail": "約 11:07 到 Markt，至 16:10 扣午餐 20 分仍有 283 分含步行。先沿湖散步、拍照至午餐。",
       "meals": []
     },
     {
       "time": "12:00",
       "title": "備用渡船｜錯過早船才搭",
-      "detail": "約 12:07 到 Markt。先吃自備餐，觀景點和廣場順延，保留沿湖散步。回程走南岸 Lahn 搭公車。",
+      "detail": "約 12:07 到 Markt，扣午餐後至 16:10 仍有 223 分含步行。先吃自備餐，觀景點、廣場照走，縮短自由時間。",
       "meals": []
     },
     {
@@ -2419,7 +2453,7 @@ export const HOURLY = {
     {
       "time": "12:45",
       "title": "經典觀景點",
-      "detail": "沿湖北行到 Gosaumühlstraße 觀景點，往返留 15 分，慢慢拍照後回到中央廣場。遇人潮就順延，不折返碼頭。",
+      "detail": "沿湖北行至 Gosaumühlstraße 觀景點，往返抓 15 分、拍照 40 分，13:40 抵中央廣場。人多從自由時間回補。",
       "meals": []
     },
     {
@@ -2437,19 +2471,19 @@ export const HOURLY = {
     {
       "time": "16:10",
       "title": "沿湖往 Hallstatt Lahn",
-      "detail": "沿 Seestraße 往南走，經南岸湖濱到 Seelände。沿湖南行的前 10 分也能看湖景，再留 10 分找站。最晚 16:30 結束拍照，不回 Markt 搭船。",
+      "detail": "沿 Seestraße 往南至 Seelände，沿湖看景走 10 分，再留 10 分找站。最晚 16:30 起走，16:50 就位還有 13 分。不折回碼頭。",
       "meals": []
     },
     {
       "time": "16:30",
       "title": "Hallstatt Lahn（Seelände）候車",
-      "detail": "找 544 往 Hallstatt Gosaumühle 續駛 541 Bad Ischl。預先核票，別等在 Hallstatt Bahnhof。若車站人多，先確認排隊位置。",
+      "detail": "確認 544 往 Hallstatt Gosaumühle 續駛 541 Bad Ischl。預先核票，表定留 33 分候車，旺季可能客滿，別在 Hallstatt Bahnhof 等。",
       "meals": []
     },
     {
       "time": "17:03",
       "title": "544 續駛 541 至 Bad Ischl",
-      "detail": "ÖBB 列零次轉乘，表定 17:45 到 Bad Ischl Bahnhof（Busterminal）C 站。上車先確認直通，除非司機指示，途中不用換車。若客滿，查 18:03 的 544 轉 541，須另確認轉乘，勿當直達。",
+      "detail": "表定直通，17:45 抵 Bad Ischl C 站，上車先向司機核對。錯過就先在 Lahn 吃晚餐（17:15–17:35），17:48 前回站。18:03 的 544 到 Gosaumühle 18:12 下車，從 3 站換至 2 站搭 18:20 的 541，僅 8 分，先問能否接上。錯過則原地等 19:20。19:03 從 Lahn 出發同樣只留 8 分，不刻意等。若 18:45 到 Bad Ischl，改搭 19:24。若 19:45 到，改搭 20:24→21:39，另查 21:24→22:39。若錯過 19:20 的 541，後續直達未核到，立刻請司機協助查詢。",
       "meals": []
     },
     {
@@ -2461,7 +2495,7 @@ export const HOURLY = {
     {
       "time": "17:50",
       "title": "Bad Ischl 外帶晚餐",
-      "detail": "在 E 站附近吃預先買好的外帶餐，每人 €5–8。預留 20 分，18:10 吃完，候車 14 分。晚到也不縮短用餐。",
+      "detail": "在 E 站附近吃預買外帶，每人 €5–8。吃滿 20 分，18:10 完成，距主班 14 分，另查排隊位置。已在 Lahn 用餐就略過。",
       "meals": []
     },
     {
@@ -2473,13 +2507,13 @@ export const HOURLY = {
     {
       "time": "18:54",
       "title": "第一備班｜150 回薩爾茲堡",
-      "detail": "18:44 前就位，20:14 抵達。已搭早班就略過。",
+      "detail": "18:44 前就位，20:14 抵達。抵站、找站或用餐其中一段晚 20 分，18:30 吃完仍有 24 分。已搭早班就略過。",
       "meals": []
     },
     {
       "time": "19:24",
       "title": "第二備班｜150 回薩爾茲堡",
-      "detail": "20:39 抵達。若 19:14 尚未就位，不追車，查 19:54–21:09，約 21:19 回房。",
+      "detail": "抵站、找站、用餐各晚 20 分，19:10 完成，距發車 14 分。20:39 抵達。19:14 未就位就查 19:54→21:09，約 21:19 回房。",
       "meals": []
     },
     {
@@ -2491,7 +2525,7 @@ export const HOURLY = {
     {
       "time": "22:05",
       "title": "最晚休息目標",
-      "detail": "確認明日餐食和天氣，能早睡就早睡。",
+      "detail": "依回程車次調整，先分裝明日午晚餐及水，核對湖區天氣。",
       "meals": []
     }
   ],
@@ -2499,97 +2533,103 @@ export const HOURLY = {
     {
       "time": "08:35",
       "title": "Hotel Modus 出發",
-      "detail": "前晚備好午晚餐和水。走 10 分到 Salzburg Hbf，另留 15 分找 F 站，約 09:00 就位，距開車 15 分。",
+      "detail": "帶好 D15 預買的午晚餐和水。步行 10 分到 Salzburg Hbf，找 F 站留 15 分，09:00 就位，距發車 15 分。",
       "meals": []
     },
     {
       "time": "09:15",
       "title": "搭 150 直達聖吉爾根",
-      "detail": "Salzburg Hbf F → St. Gilgen Busbahnhof 10:04，備 09:45–10:34。上車前核對方向與當日異動。",
+      "detail": "Salzburg Hbf F 站→St. Gilgen Busbahnhof（Raiffeisenplatz）10:04 到。備 09:45→10:34，山上活動順延 30 分，保留觀景與午餐。",
       "meals": []
     },
     {
       "time": "10:04",
       "title": "步行至十二角峰纜車站",
-      "detail": "走 10 分，買票排隊估 10 分。濃霧、強風、停駛或太晚抵達就留在湖畔。",
+      "detail": "走 10 分、購票排隊估 10 分，距 10:28 僅 4 分。到場依序搭乘，排隊久就順延，強風、濃霧或停駛改逛湖岸。",
       "meals": []
     },
     {
       "time": "10:28",
       "title": "十二角峰纜車上山｜營運待確認",
-      "detail": "Zwölferhorn Seilbahn 來回估 €37，單程約 11 分。先查下山末班，別買成 Schafbergbahn。",
+      "detail": "這是規劃時間。Zwölferhorn 來回暫估 €37、單程約 11 分。官網營運時間僅列至 2027/3/31，季票 4/1–11/1 的效期不能確認五月營運。先查風況，不要買成 Schafbergbahn。",
       "meals": []
     },
     {
       "time": "10:39",
       "title": "山頂觀景",
-      "detail": "山站旁賞湖景 45 分，不走長程步道。早上候車較久就縮短觀景。",
+      "detail": "山站旁看湖景 45 分，不另排長程步道。雲霧濃就提早下山。",
       "meals": []
     },
     {
       "time": "11:24",
       "title": "自備簡餐",
-      "detail": "自備午餐，若山上不適合用餐則到下站吃，不排餐廳。",
+      "detail": "用餐留 20 分，山上不適合就改山下吃，不排餐廳。下山或用餐晚了，先減少湖岸自由時間。",
       "meals": []
     },
     {
       "time": "11:44",
       "title": "纜車下山",
-      "detail": "候車約 10 分、搭車 11 分。若天候轉差、疲累或 13:50 還沒下山，改走直返路線。",
+      "detail": "候車 10 分、搭乘 11 分，約 12:05 回山下，步行 10 分到湖邊。",
       "meals": []
     },
     {
       "time": "12:15",
       "title": "聖吉爾根湖畔｜決定是否搭船",
-      "detail": "下站走約 10 分到湖畔。先確認天氣、船班與回程車，停航或疲累改走湖岸後搭 150。",
+      "detail": "到 13:15 尚有 60 分，可找碼頭、上洗手間。改在山下用餐估 12:35 就位。下山晚先縮短湖畔散步。停航或疲累直接搭 150 返程。",
       "meals": []
     },
     {
       "time": "13:30",
       "title": "優先搭早船｜待確認",
-      "detail": "僅在已確認、提早到場時搭，約 14:15 抵 Markt。2026 五月平日參考，2027 待確認。錯過早船就查 15:00 備船，無船就直返。",
+      "detail": "2026 年五月平日參考，2027 待確認。確認停 St. Wolfgang Markt，別在前一站 Schafbergbahn 下。估 14:15 到，扣下船及移動後可逛約 85–95 分。",
       "meals": []
     },
     {
       "time": "15:00",
       "title": "備用晚船｜待確認",
-      "detail": "只搭一班。估 15:45 抵 Markt，票價約 €11.80。未能上船就回聖吉爾根車站，查 15:34 或 16:04 的 150。",
+      "detail": "2026 參考 €11.80，2027 票價及班次待確認。估 15:45 到 Markt，16:05 前僅 20 分，先核回程。未能上船就回聖吉爾根車站查 15:34 或 16:04。",
       "meals": []
     },
     {
       "time": "16:05",
       "title": "結束湖畔散步",
-      "detail": "搭早船才繞白馬飯店與教堂。晚船或延誤直接往 Markt 站。",
+      "detail": "早船才繞白馬飯店、教堂及湖岸。晚船到就先找 Markt 站牌，只在附近短逛。",
       "meals": []
     },
     {
       "time": "16:40",
       "title": "Markt 候車目標",
-      "detail": "先認往 Strobl 的站牌。若有時間先補點心。",
+      "detail": "認明 St. Wolfgang Markt（Pilgergasse）往 Strobl。距開車 35 分，在附近休息，17:00 前回站。",
       "meals": []
     },
     {
       "time": "17:15",
       "title": "546 往 Strobl",
-      "detail": "備班 18:15–18:24 接 19:40。主班 17:24 到 Strobl，先找 B 站。錯過改查 17:32 → 17:41。",
+      "detail": "17:24 抵 Strobl D 站，循站牌到 B 站。備 17:32→17:41，另有 18:15→18:24 接 19:40。",
       "meals": []
     },
     {
       "time": "17:30",
       "title": "Strobl 自備晚餐",
-      "detail": "搭 17:15 且 18:05 前就位才吃整份。若改搭 17:32 或晚到，只吃隨身點心，回房補足。",
+      "detail": "先找 B 站再吃滿 20 分。找站若花 10 分就 17:34–17:54 吃。若搭 17:32 的 546，約 17:51–18:11 吃，距 18:41 仍有 30 分。",
+      "meals": []
+    },
+    {
+      "time": "18:11",
+      "title": "150 早回選項",
+      "detail": "僅在 18:01 前已吃完並到 B 站才搭，19:14 抵 Salzburg Hbf。否則照原定 18:41，不縮短用餐。",
       "meals": []
     },
     {
       "time": "18:41",
       "title": "150 回 Salzburg Hbf",
-      "detail": "B 站上車，估 19:44 到 Salzburg Hbf。錯過搭 19:11–20:14 或 19:40–20:39，回房時間順延。",
+      "detail": "從 B 站搭 150，19:44 抵 Salzburg Hbf。備 19:11→20:14、19:40→20:39。已搭早班就略過。",
       "meals": []
     },
     {
       "time": "20:30",
       "title": "回住宿休息",
-      "detail": "19:44 抵站後走約 10 分回房，未吃完的備餐在房內補足。20:30 是一般目標，19:11 備班改抓 21:00。",
+      "detail": "主班估 19:54 回房，20:30 是休息目標。兩班備車約 20:24 或 20:49 回房，再晚不採買，先確認明日行李。",
       "meals": []
     }
   ],
@@ -2603,93 +2643,93 @@ export const HOURLY = {
     {
       "time": "08:00",
       "title": "Salzburg Hbf 寄放行李",
-      "detail": "進正門沿月台下方中央通道直走，近 Gleis 6／7 右側找 WC、候車室及失物招領處，往內找 Schließfächer／Tamburi，不上月台。預留 20 分，選櫃刷卡、填電郵。兩人都截圖保存 QR、取件碼及櫃號。超過 3 小時按兩個 XXL 估 €16，依含輪尺寸和現價選櫃。若無櫃，僅在已確認退房後可寄取時用飯店休息室寄物箱，提前回飯店取箱。否則留站、不拖箱走石板路。",
+      "detail": "進正門沿月台下方中央通道直走，以 Gleis 6／7 附近為找櫃起點，右側找 WC、候車室及失物招領處，往內找 Schließfächer／Tamburi，不上月台。櫃位、尺寸與空位依現場。預留 20 分，選櫃刷卡、填電郵。兩人都截圖保存 QR、取件碼及櫃號。超過 3 小時按兩個 XXL 估 €16，依含輪尺寸和現價選櫃。若無櫃，僅在已確認退房後可寄取時用飯店休息室寄物箱，提前回飯店取箱。否則留站、不拖箱走石板路。",
       "meals": []
     },
     {
-      "time": "08:30",
+      "time": "08:20",
       "title": "輕裝步行往米拉貝爾花園",
-      "detail": "沿 Rainerstraße 往 Mirabellplatz，留 20 分。寄物晚就整段順延，保留花園和老城，優先縮短等餐。",
+      "detail": "沿 Rainerstraße 往 Mirabellplatz，留 20 分。寄物較慢就跳過外帶店。若 09:00 才能離站，保留花園和廣場，沿街只拍重點。",
       "meals": []
     },
     {
-      "time": "08:50",
+      "time": "08:40",
       "title": "米拉貝爾花園",
-      "detail": "花園中軸拍要塞，含往河畔步行共 25 分。",
+      "detail": "08:40–09:15 留 35 分逛花園中軸、拍要塞。橘園整修範圍依當日公告。09:15 從南側離開，步行 10 分到橋。",
       "meals": []
     },
     {
-      "time": "09:15",
+      "time": "09:25",
       "title": "馬卡特橋 Makartsteg",
-      "detail": "過橋拍薩爾察赫河與老城天際線，再步行到購物街。",
+      "detail": "留 20 分過橋拍河岸與老城天際線，含走到購物街。",
       "meals": []
     },
     {
-      "time": "09:35",
+      "time": "09:45",
       "title": "格特萊德街 Getreidegasse",
       "detail": "留 25 分看鐵藝招牌和巷弄，走往 9 號黃屋。",
       "meals": []
     },
     {
-      "time": "10:00",
+      "time": "10:10",
       "title": "莫札特出生地外觀",
-      "detail": "拍黃色立面，不排隊入館。10:10 步行往主教座堂。",
+      "detail": "拍黃色立面 10 分，不入館。10:20 步行往主教座堂。",
       "meals": []
     },
     {
-      "time": "10:20",
+      "time": "10:30",
       "title": "薩爾茲堡主教座堂廣場",
       "detail": "留 15 分看外觀，往南側 Kapitelplatz。",
       "meals": []
     },
     {
-      "time": "10:35",
+      "time": "10:45",
       "title": "Kapitelplatz 金球與要塞",
       "detail": "從廣場取景，不登要塞。",
       "meals": []
     },
     {
-      "time": "10:50",
+      "time": "11:00",
       "title": "主教宮廣場與莫札特廣場",
-      "detail": "穿過 Residenzplatz 看莫札特雕像，11:05 離開，留 10 分回 Getreidegasse 11。",
+      "detail": "穿過 Residenzplatz 到莫札特雕像，留 15 分。正常 11:15 往車站，若不繞外帶店可多留至 11:35。",
       "meals": []
     },
     {
       "time": "11:15",
-      "title": "NORDSEE 老城外帶",
-      "detail": "11:25 未點餐就吃隨身備餐。若老城結束晚於 11:25，不再排隊。最晚 11:55 出發，沒吃完留在車站或上車再吃，保留 20 分用餐。",
+      "title": "步行回車站｜NORDSEE 順路選買",
+      "detail": "優先帶自備餐。從莫札特廣場經馬卡特橋、Mirabellplatz、Rainerstraße 回 Salzburg Hbf 正門，估 35–40 分。若早到並順路經 Getreidegasse 11，11:25 前能點餐才買，點餐、取餐和結帳合計留 15 分，不在老城等座。",
       "meals": [
         "EX-V2"
       ]
     },
     {
-      "time": "11:50",
-      "title": "步行回 Salzburg Hbf",
-      "detail": "經馬卡特橋、Mirabellplatz、Rainerstraße 走回正門，抓 30 分。11:55 為最晚離開時間。若寄在飯店，略過排隊，直接回飯店取箱再去車站。",
+      "time": "11:35",
+      "title": "最晚離開莫札特廣場",
+      "detail": "已在回程就繼續走。若已點餐，最晚 11:40 取餐離店，再走 30 分回站。若行李寄在飯店，11:15 直接先去取箱。",
       "meals": []
     },
     {
-      "time": "11:55",
-      "title": "最晚離開老城｜已在路上就繼續走",
-      "detail": "不等餐，帶備餐回站。若抵達月台已距發車不足 30 分鐘，留到上車再吃。",
+      "time": "12:00",
+      "title": "Salzburg Hbf 站內午餐｜20 分",
+      "detail": "自備或吃剛買的外帶，擇一。晚到可順延取箱與採買。時間不足先取箱、跳過採買，找好月台再吃，必要時上車後補。",
       "meals": []
     },
     {
       "time": "12:20",
       "title": "原櫃取箱",
-      "detail": "回 Gleis 6／7 旁候車室內原機台，掃 QR 或輸入 Abholcode。清點箱子、洗手間留 15 分。先取箱再採買。",
+      "detail": "依早上留存的櫃號與位置回原寄物機，掃 QR 或輸入 Abholcode。清點箱子、洗手間留 15 分。先取箱再採買。",
       "meals": []
     },
     {
       "time": "12:35",
       "title": "Salzburg Hbf 站內 SPAR 採買",
-      "detail": "找 Südtiroler Platz 1 的 SPAR。兩人輪流看箱，選購及結帳留 25 分。買今晚泡麵配菜、明日兩餐及水，只選可常溫保存食品。若無熱水就吃即食餐。13:00 後才取回箱子或結帳隊伍過長就略過採買，用預備糧。13:35 停止選購，13:45 前離店，缺貨用隨身備糧。",
+      "detail": "找 Südtiroler Platz 1 的 SPAR。兩人輪流看箱，選購及結帳留 25 分。買今晚泡麵配菜、明日兩餐及水，只選可常溫保存食品。若無熱水就吃即食餐。13:00 後才取回箱子或結帳隊伍過長就略過採買，用預備糧。13:25 停止選購，13:35 前離店，缺貨用隨身備糧。",
       "meals": []
     },
     {
       "time": "13:00",
       "title": "站內休息、確認車廂",
-      "detail": "買好後在站內休息，有需要在此吃完外帶。看出發看板核對 RJX 13161，找月台與車廂留 12 分，目標 13:40 就位。若已晚就直接上月台，不追車。",
+      "detail": "對照看板找 RJX 13161 月台與車廂，留 12 分。正常 13:28 前動身、13:40 就位。13:35 才離開超市也要直接上月台，預計 13:47 就位。",
       "meals": []
     },
     {
@@ -2713,7 +2753,7 @@ export const HOURLY = {
     {
       "time": "17:20",
       "title": "Helmut-Zilk-Park｜選去",
-      "detail": "17:30 前安頓好且有體力才去。步行來回留 30 分、散步 15 分，18:00 往回走，18:15 前回房。",
+      "detail": "17:30 前安頓好且有體力才去。步行來回留 30 分，散步 15 分，最晚 18:00 往回走，18:15 前回房。",
       "meals": []
     },
     {
@@ -2739,13 +2779,13 @@ export const HOURLY = {
     {
       "time": "07:28",
       "title": "18 路電車往 Wien Westbahnhof",
-      "detail": "07:44 在 Wien Westbahnhof（Neubaugürtel Mitte/Westeingang）下車。循 ÖBB／Bahnsteige 指標找月台約 12 分，07:56 就位，距火車開車 22 分。備班 07:34–07:50、07:40–07:56，扣除找月台時間各剩 16、10 分。",
+      "detail": "07:44 在 Wien Westbahnhof（Neubaugürtel Mitte/Westeingang）下車。循 ÖBB／Bahnsteige 指標找月台約 12 分，07:56 就位，距火車開車 22 分。備班 07:34–07:50、07:40–07:56，扣除找月台時間各剩 16、10 分。 暫列中央站地下 H 站上、西站 B 站下，請核對看板。",
       "meals": []
     },
     {
       "time": "08:18",
       "title": "西站 CJX5 直達 Melk",
-      "detail": "在 Wien Westbahnhof 上車，車程 63 分，免轉車。錯過先核票，下一班直達 09:18–10:21；改搭時只看修道院重點，仍以 11:30 離院為準。",
+      "detail": "在 Wien Westbahnhof 上車，暫列 3 月台，車程 63 分。錯過先核票，改搭 09:18–10:21，留 39 分上坡買票。備班才改 11:00–12:00 看修道院重點，12:30 到碼頭，先核船席和報到期限，12:40–13:00 岸上午餐。票面要求較早就提早離院。",
       "meals": []
     },
     {
@@ -2757,18 +2797,18 @@ export const HOURLY = {
     {
       "time": "09:40",
       "title": "修道院入口與購票",
-      "detail": "第一進庭院找 Kassa，預留 20 分買票、洗手間及確認入口。散客自行參觀，10:00 是規劃時間。",
+      "detail": "第一進庭院找 Kassa，預留 20 分買票、洗手間及確認入口。散客自行參觀，10:00 是規劃時間。 圖書館修復期間部分開放，依現場動線。",
       "meals": []
     },
     {
       "time": "10:00",
       "title": "梅爾克修道院入內｜90 分",
-      "detail": "先看博物館、大理石廳、觀景露台與圖書館，最後看教堂。11:20 往出口，11:30 離開。不另排導覽或花園。",
+      "detail": "主班 10:00–11:30 看博物館、大理石廳、觀景露台、圖書館開放區與教堂。11:20 往出口。備班才改 11:00–12:00，不另排導覽或花園。",
       "meals": []
     },
     {
       "time": "11:30",
-      "title": "穿過梅爾克老城，步行至 Hafenspitz",
+      "title": "主班離院，步行至 Hafenspitz",
       "detail": "沿老城步行區下坡，過綠色升降橋，循 Fährstraße 往多瑙河碼頭。步行留 30 分，不繞路購物。",
       "meals": []
     },
@@ -2781,19 +2821,19 @@ export const HOURLY = {
     {
       "time": "12:10",
       "title": "岸上自備午餐｜20 分",
-      "detail": "吃前晚在 Wien Hbf 買好的簡餐。12:30 吃完，至報到留 15 分。DDSG 船上禁止食用自帶餐飲。",
+      "detail": "吃 5/13 在 Salzburg Hbf 的 SPAR 買好的簡餐。12:30 吃完，至報到留 15 分。備班最晚 13:00 吃完。DDSG 船上不吃自帶餐飲。",
       "meals": []
     },
     {
       "time": "12:45",
       "title": "碼頭報到目標",
-      "detail": "這是自訂到場時間，實際驗票及登船依船票和現場指示。全線停航則回 Melk Bahnhof 查往維也納的火車。",
+      "detail": "12:45 是主班自訂目標，依船票規定提前。若已知停航，步行回 Melk Bahnhof，核票後可查 CJX5 13:40–14:42 或 14:40–15:42 直達維也納西站。",
       "meals": []
     },
     {
       "time": "13:50",
       "title": "DDSG 瓦豪河谷遊船",
-      "detail": "Melk/Hafenspitz → Krems/Stein，船上看杜倫施坦藍塔，中途不換船。若錯過，先問售票處能否改搭 14:35–16:25，另核餘位、票差及改票規定，不能直接持原票上船。",
+      "detail": "MS Dürnstein 13:50–15:30 到 Krems/Stein，途中看杜倫施坦藍塔，不換船。錯過先問能否改搭 MS Austria 14:35–16:25，核餘位、票差與改票規則。",
       "meals": []
     },
     {
@@ -2806,25 +2846,31 @@ export const HOURLY = {
       "time": "16:30",
       "meals": [],
       "title": "Krems/Donau Bahnhof 到站目標",
-      "detail": "搭主船可查 16:52、17:22，原定 17:52。若改搭 14:35 備船，約 17:25 到站，直接等 17:52。"
+      "detail": "16:30 已在正確月台，距 16:52 有 22 分。只在票種允許時提早搭車，三班擇一。備船 16:25 才靠岸，約 17:25 到站，不追 17:22，搭 17:52。"
+    },
+    {
+      "time": "16:52",
+      "title": "REX4 提早回城｜有彈性票才搭",
+      "detail": "16:42 前已就位才搭 16:52–17:53，17:15 在車上吃備餐 20 分。Spittelau 下車，走到 Heiligenstädter Straße 轉 D 電車 18:10–18:46 到 Wien Hbf Ost（Karl-Popper-Straße）。也可搭 17:22–18:26，接 18:40–19:15 的 D 電車。已上車就跳過原班。",
+      "meals": []
     },
     {
       "time": "17:52",
       "meals": [],
-      "title": "REX4 2855 往 Wien Spittelau",
-      "detail": "往 Wien Franz-Josefs-Bahnhof，在 Spittelau 提前下車。備 18:22–19:26。"
+      "title": "REX4 2855 往 Wien Spittelau｜原定班次",
+      "detail": "17:52–18:53 往 Wien Franz-Josefs-Bahnhof，在 Spittelau 提前下車。錯過核票改 18:22–19:26，接 19:41–20:13 的 D 電車至 Hbf Ost。"
     },
     {
       "time": "17:55",
       "title": "回維也納列車自備晚餐",
-      "detail": "依實際發車順延。提早搭上車就提早吃。到 Spittelau 前收好餐點，吃不完回房再補。",
+      "detail": "搭 17:52 才按這個時間吃。搭 16:52 可 17:15 吃，搭 17:22 可 17:40 吃，搭 18:22 就 18:25 吃。只吃一次，收好餐點再下車。",
       "meals": []
     },
     {
       "time": "18:53",
       "meals": [],
-      "title": "Spittelau 轉 U4、U1",
-      "detail": "U4 到 Karlsplatz 轉 U1，Südtiroler Platz／Hauptbahnhof 下車，步行回住宿。"
+      "title": "原班抵 Spittelau，轉 U4、U1",
+      "detail": "18:53 到站，搭 U4 往 Hütteldorf 19:05–19:16 到 Karlsplatz，換 U1 往南 19:29–19:32 到 Südtiroler Platz／Hauptbahnhof。兩次轉乘含步行各 12、13 分，再走 20 分回房。想少轉車可至 Heiligenstädter Straße 搭 D 電車 19:11–19:45 到 Hbf Ost。"
     },
     {
       "time": "20:45",
@@ -2843,7 +2889,7 @@ export const HOURLY = {
     {
       "time": "07:30",
       "title": "離店步行至 Wien Hbf",
-      "detail": "出門前吃完早餐。拖箱步行 20 分，07:50 到站，找月台留 15 分，08:05 就位，距發車 18 分。若鐵路停駛查 Hbf Süd 的 VAB1，另購票。",
+      "detail": "早餐後從 Bloch-Bauer-Promenade 5 經 Maria-Lassnig-Straße、Karl-Popper-Straße 入站，跟 Bahnsteige 指標，今天不用下到電車站。拖箱 20 分，07:50 到站，找月台留 15 分，08:05 就位，餘 18 分。若鐵路停駛查 Hbf Süd 的 VAB1，另購票。",
       "meals": []
     },
     {
@@ -2855,7 +2901,7 @@ export const HOURLY = {
     {
       "time": "08:23",
       "title": "REX7 直達機場",
-      "detail": "備班依序為 08:42–08:57 RJ 655、08:53–09:15 REX7。再晚查 09:13–09:27 IC 543，可能晚於目標。各班擇一，核對票種、月台與即時到站。",
+      "detail": "主班 08:23–08:45 暫列 10C–E。備班 08:42–08:57 RJ 655 暫列 6C–E、08:53–09:15 REX7 暫列 9A–B。改車重看月台與票種。再晚查 09:13–09:27 IC 543，約 09:42 才到 T3。",
       "meals": []
     },
     {
@@ -2879,7 +2925,7 @@ export const HOURLY = {
     {
       "time": "09:30",
       "title": "長榮人工報到與託運",
-      "detail": "12:30 起飛，依現行規則人工服務 09:30–11:30，櫃號看當日螢幕。備妥護照與機票，交運後直接安檢、出境。",
+      "detail": "按 BR66 暫列 12:30 起飛推算，T3 人工服務 09:30–11:30。僅能人工交運，先向長榮地勤說明，確認受理櫃號。344–348 是自助託運區。備妥護照與機票，交運後直接安檢、出境。",
       "meals": []
     },
     {
@@ -2902,16 +2948,16 @@ export const HOURLY = {
     },
     {
       "time": "12:30",
-      "title": "長榮 BR66 起飛",
-      "detail": "隔日抵達，時間依機票。",
+      "title": "長榮 BR66 起飛｜時間待確認",
+      "detail": "依目前季表，隔日約 06:30 抵台，起降時間與航廈以電子機票及長榮通知為準。",
       "meals": []
     }
   ],
   "2027-05-16": [
     {
       "time": "06:30",
-      "title": "BR66 抵達桃園",
-      "detail": "下機、入境、領箱與通關到機捷估 90 分。",
+      "title": "BR66 抵達桃園｜預計",
+      "detail": "以電子機票與當日廣播為準。下機入境約 35 分、領箱約 35 分、通關步行至機捷約 20 分。",
       "meals": []
     },
     {
@@ -2921,9 +2967,9 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "09:15",
-      "title": "A13 機捷返家",
-      "detail": "依實際入境時間搭機捷返家。午餐與晚餐返家自理。",
+      "time": "08:00",
+      "title": "A13 機捷返家｜抵站估時",
+      "detail": "通關後直接往 A13，不必等固定時刻。往台北車站看北上直達或普通車，往高鐵桃園看老街溪方向並確認停 A18。依返家目的地與當日看板選車，五月逐班待確認。午晚餐自理。",
       "meals": []
     }
   ]
@@ -2934,13 +2980,13 @@ const directReturnAfternoon = [
     {
       "time": "12:30",
       "title": "聖吉爾根湖岸與老街",
-      "detail": "沿碼頭湖濱散步到莫札特廣場，坐下看湖。天氣差就近室內休息，纜車停駛也不用等船。",
+      "detail": "湖濱到莫札特廣場約可逛 90 分。晚出門版 13:00 開始，仍有 60 分。天氣差就近室內休息。",
       "meals": []
     },
     {
       "time": "14:00",
       "title": "走回 St. Gilgen Busbahnhof",
-      "detail": "預留 15 分步行和 10 分找往 Salzburg Hbf 的站牌。晚下山就不逛老街。",
+      "detail": "步行 15 分、找站 10 分，14:25 就位。熟路可 14:15 離開，14:40 就位餘 24 分。晚下山先減老街時間。",
       "meals": []
     },
     {
@@ -2952,46 +2998,58 @@ const directReturnAfternoon = [
     {
       "time": "16:45",
       "title": "Hotel Modus 休息",
-      "detail": "從總站步行約 10 分。先休息，確認返維也納列車與行李。",
+      "detail": "從總站步行約 10 分，主班約 16:06 回房。16:45 是休息目標，第二備班約 17:06 回房。",
       "meals": []
     },
     {
       "time": "18:00",
       "title": "住宿自備晚餐",
-      "detail": "不用等晚班車，前晚先備妥。若想外帶，在回房路上先買。",
+      "detail": "前晚分裝 D15 採買的常溫餐，選擇在回房路上外帶就不重複用餐。確認翌日行程及行李。",
       "meals": []
     }
   ];
 
 export const HOURLY_ALTERNATE = [
   {
+    "time": "09:05",
+    "title": "Hotel Modus 雨備出發",
+    "detail": "步行留 20–25 分，雨勢大直接往自然博物館。先核對已購票券退改。",
+    "meals": []
+  },
+  {
     "time": "09:30",
     "title": "米拉貝爾花園",
-    "detail": "雨大直接前往自然博物館。",
+    "detail": "花園走約 30 分，10:00 前往自然博物館，步行 20 分、入場排隊 10 分。大雨跳過花園。",
     "meals": []
   },
   {
     "time": "10:30",
     "title": "Haus der Natur",
-    "detail": "依開放時間參觀。",
+    "detail": "一般 09:00–17:00，特殊閉館另查。逛到 11:55，留 20 分步行到糧食街。",
     "meals": []
   },
   {
-    "time": "11:45",
+    "time": "12:15",
     "title": "糧食街午餐",
-    "detail": "附近內用，延誤先縮短或取消出生地。",
+    "detail": "內用 60 分加排隊、點餐及結帳，約 14:10 吃完，步行 10 分。延誤先順延出生地。",
     "meals": []
   },
   {
     "time": "14:50",
     "title": "莫札特出生地",
-    "detail": "先查票，之後看大教堂外觀。",
+    "detail": "參觀約 60 分，15:50 起散步至大教堂外觀。特殊閉館改逛老街。",
+    "meals": []
+  },
+  {
+    "time": "18:00",
+    "title": "教堂廣場出發",
+    "detail": "沿河步行 25–35 分，雨大提早出發。若改在老城吃飯，先取消原訂位。",
     "meals": []
   },
   {
     "time": "18:45",
     "title": "Bärenwirt",
-    "detail": "只在雨備版安排，確認訂位後再去。",
+    "detail": "只在雨備版安排，訂 Müllner Hauptstraße 8 原店，勿選 Waagplatz。約 20:25 吃完，走 25–30 分回 Modus。",
     "meals": [
       "EX-S1"
     ]
@@ -3000,7 +3058,7 @@ export const HOURLY_ALTERNATE = [
 
 export const ALTERNATE_SALZBURG_BLOCKS = [
   {
-    "text": "取消國王湖前先確認鹽礦、船票與餐廳的改退規則。",
+    "text": "雨備才走老城，停用國王湖、鹽礦和當晚泡麵。先核對船票、鹽礦與餐廳退改。",
     "sources": []
   }
 ];
@@ -3009,31 +3067,31 @@ export const HOURLY_KARLOVY_VARY = [
   {
     "time": "07:00",
     "title": "離店",
-    "detail": "I. P. Pavlova 搭 C 線三站到 Florenc，約 14 分，先查施工。",
+    "detail": "I. P. Pavlova 搭 C 線往 Letňany 三站至 Florenc，一月樣本車程約 4 分，含走路、候車、出站、找月台及驗票共抓 49 分。前晚查 PID 施工。",
     "meals": []
   },
   {
     "time": "08:30",
     "title": "RegioJet 去程候選",
-    "detail": "班次及下車站待確認。",
+    "detail": "5/7 班次及下車站待確認，依票面調整。去回程均有合適班次才切換備案。",
     "meals": []
   },
   {
     "time": "11:00",
     "title": "磨坊溫泉迴廊",
-    "detail": "抵達時間依票面調整，晚抵達就縮短迴廊停留。",
+    "detail": "若 11:00 才下客運，另留步行 15–25 分，迴廊可逛約 20–30 分。晚到縮短散步。",
     "meals": []
   },
   {
     "time": "11:45",
     "title": "溫泉區自備午餐",
-    "detail": "出發前準備。延誤略過熱泉迴廊與咖啡。",
+    "detail": "自備吃 20 分，餘 55 分沿河慢走，延誤略過熱泉迴廊與咖啡。",
     "meals": []
   },
   {
     "time": "13:00",
     "title": "熱泉迴廊",
-    "detail": "按現場開放範圍參觀。",
+    "detail": "按現場開放範圍參觀 10–15 分，預留 15–20 分步行至 Pupp。",
     "meals": []
   },
   {
@@ -3045,20 +3103,20 @@ export const HOURLY_KARLOVY_VARY = [
   {
     "time": "16:30",
     "title": "RegioJet 回程候選",
-    "detail": "班次待確認，前晚準備晚餐。",
+    "detail": "5/7 回程車次與車站待確認。前晚準備晚餐，若車上不能用餐就提早在站內吃。",
     "meals": []
   },
   {
     "time": "17:30",
     "title": "回程自備晚餐",
-    "detail": "依車上飲食規定，若不便用餐則抵達後再吃。",
+    "detail": "車上允許才吃，已在站內吃過就略過。到 Florenc 搭 C 線往 Háje 三站回 I. P. Pavlova。",
     "meals": []
   }
 ];
 
 export const KARLOVY_VARY_BLOCKS = [
   {
-    "text": "07:00 離店，08:30 去、16:30 回都須核票。取消市區晚餐訂位。",
+    "text": "07:00 離店，5/7 的 08:30 去、16:30 回均待確認。雙程有票再決定是否取消市區訂位，會放棄新世界巷、PHO 100、火藥塔、市民會館及帝國咖啡廳。5/8–9 備餐改在 5/6 買。客運另估每人 €16，票價待確認，餐費以實付替代市區版。",
     "sources": []
   }
 ];
@@ -3068,16 +3126,16 @@ const kv = {
   "summary": [
     "07:00",
     "Florenc ↔ Karlovy Vary",
-    "07:00 離店，08:30 去、16:30 回都須核票。取消市區晚餐訂位。",
-    "往返巴士待確認"
+    "07:00 離店，5/7 的 08:30 去、16:30 回均待確認。雙程有票再決定是否取消市區訂位，會放棄新世界巷、PHO 100、火藥塔、市民會館及帝國咖啡廳。5/8–9 備餐改在 5/6 買。客運另估每人 €16，票價待確認，餐費以實付替代市區版。",
+    "往返巴士與 PID 市區班次待確認"
   ]
 };
 const rain = {
   "title": "薩爾茲堡雨天備案",
   "summary": [
-    "09:30",
+    "09:05",
     "Hotel Modus → 老城",
-    "取消國王湖前先確認鹽礦、船票與餐廳的改退規則。",
+    "09:05 離店，10:30 自然博物館，12:15 午餐，14:50 莫札特出生地，18:00 步行赴 18:45 晚餐。",
     "規劃時間"
   ]
 };
@@ -3087,6 +3145,19 @@ export function resolveDay(position, state = {}) {
   const bodyIndex = state.swapped && [16, 17].includes(position) ? 33 - position : position;
   const body = DAYS[bodyIndex];
   const result = { ...body, id, day, weekday, bodyIndex, schedule: HOURLY[body.id], plan: bodyIndex };
+  if (bodyIndex === 11 && state.karlovyVary) {
+    result.earlyShopping = true;
+    result.summary = [...body.summary];
+    result.summary[2] = '14:15 未離席直赴老城，16:00 看報時，16:05 先走往 Palladium 備餐，17:45 乾拌麵晚餐。';
+    result.schedule = result.schedule.map(slot => {
+      if (slot.time === '15:15') return { ...slot, detail: '15:50 前到天文鐘找位置，看完 16:00 報時於 16:05 動身，步行 20 分到 Náměstí Republiky 旁的 Palladium。' };
+      if (slot.time === '16:25') return {
+        ...slot, title: 'Palladium 採買後往 Karlín',
+        detail: '地下二樓 Albert，買 5/7 備餐及 5/8–9 常溫餐。購物結帳共 25 分，16:50 往地鐵站，確認 24 小時票已生效，搭 B 線往 Černý Most 至 Křižíkova。排隊太長先去 Sugo，晚餐後取消夜拍，回房前補買。',
+      };
+      return slot;
+    });
+  }
   if (bodyIndex === 12 && state.karlovyVary) {
     Object.assign(result, kv, { city: '卡羅維瓦利', plan: 22, schedule: HOURLY_KARLOVY_VARY, blocks: KARLOVY_VARY_BLOCKS });
   }
@@ -3095,16 +3166,38 @@ export function resolveDay(position, state = {}) {
   }
   if (bodyIndex === 17 && !(state.lakeCruise ?? true)) {
     result.plan = 24;
-    result.blocks = [{ ...body.blocks[0], text: '直返備案不搭船。有效住宿交通票涵蓋 150，纜車另付。確認往 Salzburg Hbf 方向站牌。' }];
+    result.blocks = [{ ...body.blocks[0], text: '直返備案不搭船。有效住宿交通票涵蓋 150，纜車另付。若確定纜車開放，可 09:05 離店、09:45 搭車，依下方晚出門版調整。' }];
     result.title = '十二角峰纜車與聖吉爾根湖畔｜直返備案';
-    result.schedule = [...result.schedule.filter(slot => slot.time <= '12:15'), ...directReturnAfternoon];
+    const morningNotes = {
+      '08:35': '確認不搭船且纜車營運，才可改 09:05 離店。',
+      '09:15': '晚出門版只搭 09:45，以下到午餐順延 30 分。',
+      '10:04': '晚出門版 10:34 到站。',
+      '10:28': '晚出門版 10:58 為上山目標。',
+      '10:39': '晚出門版 11:09–11:54 看景。',
+      '11:24': '晚出門版 11:54–12:14 午餐。',
+      '11:44': '晚出門版 12:14 開始等下山纜車，約 12:45 到湖邊。',
+    };
+    result.schedule = [...result.schedule.filter(slot => slot.time <= '12:15').map(slot => ({
+      ...slot,
+      title: slot.time === '12:15' ? '聖吉爾根湖畔｜直返' : slot.title,
+      detail: slot.time === '12:15'
+        ? '直返版不搭船。晚出門版約 12:45 到湖邊，先查往 Salzburg Hbf 的 150，晚下山就縮短老街。'
+        : slot.detail + (morningNotes[slot.time] ?? ''),
+    })), ...directReturnAfternoon];
     result.summary = ['09:15', '聖吉爾根 → 十二角峰 → 湖畔老街 → 薩爾茲堡',
-      '08:35 出門，09:15 搭 150，14:00 離開湖畔，15:04 直返，15:56 抵總站，備班 15:34。',
+      '08:35 出門，09:15 搭 150。纜車確認營運可改 09:05 離店搭 09:45。14:00 回站，15:04 直返，15:56 抵總站，備 15:34、16:04。',
       '纜車營運待確認，直返已扣除船票預算'];
   }
   if (state.swapped && [16, 17].includes(position)) {
     result.summary = [...result.summary];
-    result.summary[3] = '已換日・班次及訂位待確認';
+    result.summary[3] = '已換日・' + result.summary[3];
+    result.blocks = result.blocks.map(block => ({
+      ...block,
+      sources: block.sources.map(source => ({
+        ...source,
+        url: source.url.replace(/date=1[12]\.05\.2027/, 'date=' + id.slice(-2) + '.05.2027'),
+      })),
+    }));
   }
   result.schedule = withMealTiming(result.plan, result.schedule).map(slot => {
     const rule = cutoffs[result.plan]?.find(item => item.slot === slot.time);

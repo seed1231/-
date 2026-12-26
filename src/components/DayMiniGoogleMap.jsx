@@ -68,6 +68,14 @@ function cleanName(name = '') {
 function shortRouteTag(hint = '', mode = 'walk') {
   const t = String(hint);
   if (/待確認/.test(t)) return /纜車/.test(t) ? '纜車待確認' : /遊船/.test(t) ? '遊船待確認' : '待確認';
+  if (/U3 轉 U1/.test(t)) return 'U3→U1';
+  if (/U2 轉 U1/.test(t)) return 'U2→U1';
+  if (/搭 U3/.test(t)) return 'U3 地鐵';
+  if (/M2 轉 M1/.test(t)) return 'M2→M1';
+  if (/M2.*16A/.test(t)) return 'M2→16／16A';
+  if (/電車.*轉 M4/.test(t)) return '4／6→M4';
+  if (/22.*轉 12 或 20/.test(t)) return '22→12／20';
+  if (/544 續駛 541/.test(t)) return '544→541 直通';
   if (/大眾運輸/.test(t)) return t.split('／')[0].replace('大眾運輸約 ', '搭車 ');
   const bus = t.match(/^(840|546|150)/);
   if (bus) return bus[1] + ' 公車';
@@ -86,6 +94,10 @@ function shortRouteTag(hint = '', mode = 'walk') {
   if (/U1/.test(t) && /U4/.test(t)) return `U1→U4 ${dur}`.trim();
   if (/U1/.test(t)) return `U1地鐵 ${dur}`.trim();
   if (/U4/.test(t)) return `U4地鐵 ${dur}`.trim();
+  if (/地鐵 A.*轉 C/.test(t)) return 'A→C 地鐵';
+  if (/B(?: 線)?.*轉 C/.test(t)) return 'B→C 地鐵';
+  const pragueMetro = t.match(/地鐵\s*([ABC])\b/);
+  if (pragueMetro) return (pragueMetro[1] + '線地鐵 ' + dur).trim();
   if (/B\s*線/.test(t)) return `B線地鐵 ${dur}`.trim();
   if (/C\s*線/.test(t)) return `C線地鐵 ${dur}`.trim();
   if (/纜車/.test(t)) return `纜車 ${dur}`.trim();

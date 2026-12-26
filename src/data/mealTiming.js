@@ -21,10 +21,10 @@ export const mealParts = {
 
 const meals = [
   ['16:30 packed'],
-  ['12:50 sandwich','18:00 noodles'],
+  ['12:20 sandwich','18:00 noodles'],
   ['12:00 cafe','17:45 walkIn'],
   ['11:45 table','17:00 sausage'],
-  ['11:00 packed','18:15 noodles'],
+  ['11:00 packed','18:45 noodles'],
   ['12:00 table','18:15 table'],
   ['16:45 packed'],
   ['12:00 table'],
@@ -38,9 +38,9 @@ const meals = [
   ['12:25 packed','20:15 noodles'],
   ['12:15 packed','17:50 packed'],
   ['11:24 packed','17:30 packed'],
-  ['11:15 quickFish','18:30 noodles'],
+  ['12:00 packed','18:30 noodles'],
   ['12:10 packed','17:55 packed'],
-  [], [], ['11:45 packed','17:30 packed'], ['11:45 walkIn','18:45 table'], ['11:24 packed','18:00 packed'],
+  [], [], ['11:45 packed','17:30 packed'], ['12:15 walkIn','18:45 table'], ['11:24 packed','18:00 packed'],
 ];
 
 export function withMealTiming(plan, slots) {
@@ -51,7 +51,7 @@ export function withMealTiming(plan, slots) {
       if (meal?.purchasePlan != null && slot === slots[0]) {
         return { ...slot, detail: slot.detail + '晚餐用 D15 站內採買的備糧。' + shops[meal.shop].note };
       }
-      if (!meal || !/採買|抵達 Praha|840 早回/.test(slot.title)) return slot;
+      if (!meal || !/採買|抵達 Praha/.test(slot.title)) return slot;
       return { ...slot, detail: slot.detail + shops[meal.shop].note + '2027 當日時間及熟食供應待確認。' };
     }
     const parts = mealParts[kind];

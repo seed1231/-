@@ -80,10 +80,10 @@ function findHotelSlotIndex(schedule) {
 const TRANSIT_PASS_CARDS = [
   { city: '奧地利城際＆機場', pass: 'ÖBB App（Railjet 早鳥＋西站 CJX5 直達 Melk與 DDSG 順流遊船）' },
   { city: '維也納市區', pass: 'WienMobil 比較 7 日票與短期票，機場段另計' },
-  { city: '布達佩斯市區', pass: 'BudapestGO 72 小時票，5/2 中午查效期並補票' },
+  { city: '布達佩斯市區', pass: 'BudapestGO 72 小時票，5/2 原票到期後再搭車前補 24 小時票。旅行日班次待確認' },
   { city: '薩爾茲堡', pass: '住宿票含 150 至 Bad Ischl 及 546 至聖沃夫岡，840 德國段與船票另付' },
-  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 IC533 09:20，5/9 10:30 帶箱往 AN，FlixBus 11:45 到 Linz Wissensturm 轉 WB732 15:26' },
-  { city: '布拉格市區', pass: 'PID 72 小時票，5/6 下午補票。旅拍後搭 22 號電車到國家劇院' },
+  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 IC533 09:20，5/9 10:05 帶箱往 AN，FlixBus 11:45 到 Linz Wissensturm 轉 WB732 15:26' },
+  { city: '布拉格市區', pass: 'PID 72h，5/6 接續 24h，5/7 晚補 90 分，5/8 補 30 分及大件行李票。五月市區逐班待確認' },
 ];
 
 export function FullTourBrochure({
@@ -266,11 +266,11 @@ export function FullTourBrochure({
               <span className="flight-leg-badge">去程</span>
               <div className="flight-port">
                 <strong>台北桃園 TPE（T2）</strong>
-                <small>建議 19:15 抵達航廈</small>
+                <small>已報到且交通穩定 19:45 到，否則 19:15</small>
               </div>
               <div className="flight-clock">
                 <strong>2027/04/25（日）</strong>
-                <span>23:35 起飛</span>
+                <span>BR65 23:35 待確認</span>
               </div>
               <div className="flight-arrow-cell">
                 <AirplaneTilt size={16} weight="fill" aria-hidden="true" />
@@ -278,11 +278,11 @@ export function FullTourBrochure({
               </div>
               <div className="flight-port">
                 <strong>維也納 VIE（航廈依機票）</strong>
-                <small>直達 Wien Hbf 約 15 分，班次待確認</small>
+                <small>10:02 RJ752 至 Wien Hbf，早到可搭前班</small>
               </div>
               <div className="flight-clock">
                 <strong>2027/04/26（一）</strong>
-                <span>07:05 抵達</span>
+                <span>預計 07:05 抵達</span>
               </div>
             </div>
 
@@ -294,7 +294,7 @@ export function FullTourBrochure({
               </div>
               <div className="flight-clock">
                 <strong>2027/05/15（六）</strong>
-                <span>12:30 起飛</span>
+                <span>BR66 12:30 待確認</span>
               </div>
               <div className="flight-arrow-cell">
                 <AirplaneTilt size={16} weight="fill" aria-hidden="true" />
@@ -302,11 +302,11 @@ export function FullTourBrochure({
               </div>
               <div className="flight-port">
                 <strong>台北桃園 TPE（T2）</strong>
-                <small>領箱後步行至 A13，09:15 機捷返家目標</small>
+                <small>領箱後步行至 A13，預估 08:00 到站，依目的地選班</small>
               </div>
               <div className="flight-clock">
                 <strong>2027/05/16（日）</strong>
-                <span>06:30 抵達</span>
+                <span>預計 06:30 抵達</span>
               </div>
             </div>
           </div>
@@ -532,7 +532,7 @@ export function FullTourBrochure({
                                     rel="noopener noreferrer"
                                     className="inline-ext-link"
                                   >
-                                    <span>住宿官網</span>
+                                    <span>住宿資訊</span>
                                     <ArrowSquareOut size={12} weight="regular" aria-hidden="true" />
                                   </a>
                                 </div>
@@ -807,7 +807,7 @@ export function FullTourBrochure({
               <MapPin size={18} weight="regular" aria-hidden="true" />
               <h3>德語區週日／國定假日商店公休＆車站例外補貨</h3>
               <p>
-                假日先查營業。5/8 捷克大型商店有營業限制，前晚備餐。週日優先查車站超市。
+                假日先查營業。5/8 捷克大型商店有營業限制，{tripState.karlovyVary ? '5/6 前往 Palladium 提前備餐' : '5/7 前往 Palladium 備餐'}。週日優先查車站超市。
               </p>
             </div>
           </div>

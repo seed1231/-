@@ -1,3 +1,4 @@
+import { cityFeeds, cityReferences } from '../data/cityTimetables';
 import { airportRun } from '../data/airport.js';
 import { routeNotes } from '../data/routeNotes';
 import { useState } from 'react';
@@ -18,12 +19,37 @@ export function TimeMargins({ day }) {
   return <>
     <section className="day-pace" aria-label="交通與行程提醒">
       <b>交通與行程提醒</b>
-      <p>{route}</p>
+      <p>{route}{day.earlyShopping && '。明天改去溫泉鎮，16:05 看完報時先走往 Palladium 地下二樓 Albert，16:50 前結帳。'}</p>
       <small>{day.summary[3]} · 市區交通為估計，出發前查改道</small>
     </section>
+    <CityTimetables key={day.plan} day={day} />
     <CutoffGuide day={day} />
     {day.plan !== 19 && day.plan !== 20 && <OptionalChecks key={day.plan} day={day} meals={meals} />}
   </>;
+}
+
+function CityTimetables({ day }) {
+  const rows = cityReferences(day);
+  if (!rows.length) return null;
+  return <details className="time-margins city-samples">
+    <summary>{day.day} 市區逐班待確認 · 查看 1 月同星期樣本</summary>
+    <p>2026/12/27 查核。以下只用來估算車程與班距，請按旅行日期重查。箭頭前為上車、後為到站，未計步行和轉乘。</p>
+    {[...new Set(rows.map(row => row.city))].map(city => {
+      const feed = cityFeeds[city];
+      return <section key={city}>
+        <b>{feed.name}</b>
+        <p>{feed.note}</p>
+        <p><a href={feed.planner} target="_blank" rel="noreferrer">查 {day.day} 班次 ↗</a>　<a href={feed.source} target="_blank" rel="noreferrer">班表來源 ↗</a></p>
+        {rows.filter(row => row.city === city).map(({ route, times, date, note }) =>
+          <div key={route+times}>
+            <b>{route}</b>
+            <p><strong>{date} 樣本</strong><br />{times.split('、').map(pair => <span key={pair}>{pair}</span>)}</p>
+            <small>{note}</small>
+          </div>)}
+        <small>{city === 'PID' ? 'Prague Integrated Transport（PID），CC BY' : 'BKK Budapest'} · GTFS 公開時刻資料，擷取至分鐘。</small>
+      </section>;
+    })}
+  </details>;
 }
 
 function OptionalChecks({day,meals}) {
@@ -31,7 +57,8 @@ function OptionalChecks({day,meals}) {
   return <details className="time-margins" onToggle={event => setShow(event.currentTarget.open)}>
     <summary>選用 · 其他時段的延誤試算</summary>
     {show && <>
-    <p>{[16,18].includes(day.plan) ? "含早晨離店、轉乘或寄物延誤。" : "不含上方已列的早晨出發路段。"}</p>
+    <p>{timeMargins(day.plan).some(row => row.scheduledOnly) ? "不含上方另列的早晨出發路段。" : "依下方列出的各段試算。"}</p>
+    {day.earlyShopping && <p>16:25 的試算按延誤後略過採買、直接去吃晚餐計算。改在晚餐後補買並取消夜拍。</p>}
     <DayMargins plan={day.plan} />
     <EmergencyPlan plan={day.plan} />
     {day.plan !== 20 && meals.length > 0 && <details className="time-margins">
@@ -76,7 +103,7 @@ function DayMargins({ plan }) {
           <small>{Object.entries(r.parts).map(([k, n]) => k + ' ' + n + ' 分').join('、')}。{r.delays.join('＋') || '無額外事件'}，另加 {r.extra} 分。</small>
         </div>)}
       </>}
-      <p><b>保底路線</b>　按兩人同行估算。每個列出的延誤各加 20 分，同日保留中間活動，超時累加。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。延誤時略過市場購物，直接往車站。晚餐只算到店候位。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算，沿湖走到 Lahn 搭公車。晚餐按找到站牌就開吃估，回程按 19:24 備班算。正常 17:50–18:10 吃外帶晚餐，距 18:24 主班留 14 分。' : plan === 18 ? '保留 165 分老城動線。錯過午餐截止就改吃車上備餐，採買太晚改用備糧，不再繞回維也納車站。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
+      <p><b>保底路線</b>　按兩人同行估算。每個列出的延誤各加 20 分，同日保留中間活動，超時累加。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。延誤時略過市場購物，直接往車站。晚餐只算到店候位。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算，沿湖走到 Lahn 搭公車。晚餐按找到站牌就開吃估，回程按 19:24 備班算。正常 17:50–18:10 吃外帶晚餐，距 18:24 主班留 14 分。' : plan === 18 ? '花園及老城共 175 分。離店和寄物都延誤時保留花園 35 分，街區少走 30 分，合計 145 分。正常 12:00 在站內吃，來不及就改吃車上備餐，採買太晚改用備糧，不再繞回維也納車站。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
       {rows.map(row => (
         <div key={row.from}>
           <b>{row.from}–{row.to}　{row.label}</b>
@@ -116,7 +143,7 @@ function EmergencyPlan({ plan }) {
 }
 
 const bags = {
-  1: ['11:02','15:00'], 2: ['09:09'], 4: ['14:25','17:15'],
+  1: ['11:02','15:00'], 2: ['09:09'], 4: ['13:20','17:15'],
   13: ['11:49','13:30','16:00'], 18: ['08:00','12:20']
 };
 export function CutoffGuide({day}) {

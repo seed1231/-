@@ -50,3 +50,6 @@
 .cutoff-guide strong { font-variant-numeric: tabular-nums; }
 .cutoff-guide small { display: block; font-size: .9rem; }
 .cutoff-guide a { display: inline-flex; align-items: center; min-height: 44px; color: #115c50; text-decoration: underline; }
+.city-samples section { padding-block: .4rem 1rem; }
+.city-samples a { display: inline-block; padding-block: .65rem; color: #07594e; text-decoration: underline; }
+.city-samples span { display: inline-block; margin-right: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }

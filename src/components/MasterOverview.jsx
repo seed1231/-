@@ -4,21 +4,23 @@ import {
   ArrowRight,
   ArrowSquareOut,
   Bed,
+  Boat,
   Bus,
   MapPinLine,
   Train,
 } from '@phosphor-icons/react';
-import { TICKETS } from '../data/tickets';
+import { ticketsForDay } from '../data/tickets';
 import { DAYS, STAYS } from '../data/tripData';
 
 const hubs = {
-  0: 'tpe-t2', 1: 'vie-airport', 4: 'wien-hbf', 6: 'vigado', 8: 'nyugati',
+  0: 'tpe-t2', 1: 'vie-airport', 4: 'wien-hbf', 6: 'legenda-dock7', 8: 'nyugati',
   13: 'praha-hl-n', 14: 'ck-bus-station', 15: 'salzburg-hbf', 16: 'salzburg-hbf',
   17: 'salzburg-hbf', 24: 'salzburg-hbf', 18: 'salzburg-hbf', 19: 'wien-west', 20: 'wien-hbf', 22: 'florenc-station',
 };
 
 function ModeIcon({ mode }) {
   if (mode === 'flight') return <AirplaneTilt size={17} weight="regular" aria-hidden="true" />;
+  if (mode === 'boat') return <Boat size={17} weight="regular" aria-hidden="true" />;
   if (mode === 'bus') return <Bus size={17} weight="regular" aria-hidden="true" />;
   return <Train size={17} weight="regular" aria-hidden="true" />;
 }
@@ -41,7 +43,7 @@ export function MasterOverview({
               {compact ? '交通與行程總覽' : '一眼看懂：交通班次與 22 天行程總覽'}
             </h2>
             <p className="section-sub">
-              {compact ? '班次與預訂狀態請以當日票券及官方公告為準。' : <>整理全旅程 {legs.length} 段跨城／國際／瓦豪遊船移動班次與完整 22 天每日重點，點選任一天直接進入逐時行程與 Google 地圖導覽。</>}
+              {compact ? '班次與預訂狀態請以當日票券及官方公告為準。' : <>整理全旅程 {legs.length} 段關鍵交通（跨城、國際及遊船）與完整 22 天每日重點，點選任一天直接進入逐時行程與 Google 地圖導覽。</>}
             </p>
           </div>
 
@@ -73,9 +75,12 @@ export function MasterOverview({
             {legs.map((d) => {
               const effectiveDayIndex = DAYS.findIndex(date => date.id === d.id);
               const [time, route, detail, status] = d.summary;
-              const primary = TICKETS[d.plan]?.find(([kind]) => kind === '訂票' || kind === '選購');
-              const leg = { time, route, detail, status, placeId: hubs[d.plan], source: primary?.[2],
-                mode: [0,20].includes(d.plan) ? 'flight' : [14,15,16,17,22].includes(d.plan) ? 'bus' : 'train' };
+              const service = d.plan === 6 ? d.schedule.find(slot => slot.title.includes('Legenda'))
+                : d.plan === 1 ? d.schedule.find(slot => slot.title.includes('RJ752')) : null;
+              const primary = ticketsForDay(d).find(([kind]) => kind === '訂票' || kind === '選購');
+              const leg = { time: service?.time ?? time, route, status, placeId: hubs[d.plan], source: primary?.[2],
+                detail: d.plan === 1 ? `${time} 抵達 VIE，RJ752 為參考班次。${detail}` : detail,
+                mode: d.plan === 6 ? 'boat' : [0,20].includes(d.plan) ? 'flight' : [14,15,16,17,22,24].includes(d.plan) ? 'bus' : 'train' };
               const isPending = status.includes('待確認');
               return (
                 <article key={d.id} className="transit-blueprint-card">

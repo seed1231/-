@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ArrowRight, ArrowUpRight, MapTrifold } from '@phosphor-icons/react';
-import { CHAPTERS } from '../data/media';
+import { CHAPTERS, salzburgHighlights } from '../data/media';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -131,10 +131,10 @@ export function ChapterRail({
                   <h3>
                     {chapter.city} · {chapter.title}
                   </h3>
-                  <p>{chapter.startIndex === 14 && tripState.alternate
-                    ? '薩爾茲堡改走自然博物館與莫札特出生地，湖區保留哈修塔特及聖吉爾根。'
+                  <p>{chapter.startIndex === 14
+                    ? salzburgHighlights(tripState).summary
                     : chapter.startIndex === 8 && tripState.karlovyVary
-                      ? '查理大橋晨拍、布拉格城堡與高堡。5/7 從 Florenc 出發，往返卡羅維瓦利。'
+                      ? '查理大橋晨拍、布拉格城堡與高堡。5/7 從 Florenc 出發，往返卡羅維瓦利，雙程客運待確認。'
                       : chapter.summary}</p>
                 </div>
               </button>

@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { resolveDay } from '../src/data/tripData.js';
+import { TICKETS } from '../src/data/tickets.js';
+import { BUDGET_CATEGORIES } from '../src/data/budget.js';
+import { DAY_PLACE_IDS, LEG_TRANSIT_LABELS } from '../src/data/geoPlaces.js';
+import { simulateDay, decisionChecks } from '../src/data/delays.js';
+const at = (d,t) => d.schedule.find(s => s.time===t);
+test('Königssee recovery protects lunch, the salt mine and direct return without extra shopping', () => {
+  const d = resolveDay(15);
+  assert.match(at(d,'10:05').detail,/10:45.*10:50/);
+  assert.match(at(d,'12:25').detail,/13:03.*13:23.*13:56/);
+  assert.match(at(d,'16:30').detail,/€27\.50/);
+  assert.match(JSON.stringify(TICKETS[15]),/16:30.*已開賣.*未訂/);
+  assert.match(JSON.stringify(BUDGET_CATEGORIES),/鹽礦[^}]+€27\.50[^}]+963/);
+  assert.ok(!DAY_PLACE_IDS[15].includes('sbShop'));
+  assert.doesNotMatch(at(d,'18:22').detail,/Südtiroler/);
+  assert.equal(at(d,'20:15').mealKind,'noodles');
+});
+test('Salzburg rain plan allows the museum, sit-down lunch and dinner on foot', () => {
+  const d = resolveDay(15,{alternate:true});
+  assert.equal(d.schedule[0].time,'09:05');
+  assert.equal(at(d,'12:15').mealMinutes,115);
+  assert.match(at(d,'18:45').detail,/Müllner Hauptstraße 8/);
+  assert.match(LEG_TRANSIT_LABELS['salzburg-dom->baren'],/25–35/);
+});
+test('Hallstatt keeps 06:20, flags the eight-minute bus change and updates dated references when swapped', () => {
+  const d = resolveDay(16);
+  assert.match(at(d,'06:20').detail,/06:35/);
+  assert.match(at(d,'10:04').detail,/10:28.*10:54/);
+  assert.match(at(d,'17:03').detail,/18:12.*18:20.*8 分.*19:20.*20:24/);
+  assert.equal(at(d,'17:50').mealMinutes,20);
+  const other=resolveDay(17,{swapped:true});
+  assert.equal(other.plan,16);
+  assert.doesNotMatch(JSON.stringify(other.blocks),/date=11\.05\.2027/);
+  assert.match(JSON.stringify(other.blocks),/date=12\.05\.2027/);
+});
+test('Strobl has an optional earlier bus and the second 546 still allows dinner', () => {
+  const d = resolveDay(17);
+  assert.match(at(d,'17:30').detail,/17:51.*18:11/);
+  assert.match(at(d,'18:11').detail,/18:01.*19:14/);
+  assert.match(at(d,'13:30').title,/待確認/);
+  const back = decisionChecks(17).find(r=>r.id==='dinner');
+  assert.match(back.fallback,/19:11/);
+  assert.ok(simulateDay(17).find(r=>r.from==='17:15').spare >= 40);
+  const direct=resolveDay(16,{swapped:true,lakeCruise:false});
+  assert.equal(direct.plan,24);
+  assert.match(at(direct,'08:35').detail,/09:05/);
+  assert.match(at(direct,'12:15').detail,/12:45/);
+  assert.doesNotMatch(at(direct,'12:15').detail,/登船|排船/);
+  assert.match(at(direct,'14:00').detail,/14:15.*14:40/);
+});

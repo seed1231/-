@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {resolveDay} from '../src/data/tripData.js';
 import {timeMargins} from '../src/data/timeMargins.js';
 import {LEG_TRANSIT_LABELS} from '../src/data/geoPlaces.js';
-const starts={3:'08:15',5:'08:15',9:'07:50',10:'07:00',11:'07:50',13:'08:25',14:'07:30',16:'06:30',17:'06:20',18:'08:35',19:'07:30',20:'07:00'};
+const starts={3:'08:15',5:'08:15',9:'07:50',10:'07:00',11:'07:50',13:'08:25',14:'07:20',16:'06:30',17:'06:20',18:'08:35',19:'07:30',20:'07:00'};
 test('12 revised starts align across normal routes and both lake options',()=>{
  for(const [day,time] of Object.entries(starts)){
   const d=resolveDay(day-1);
@@ -11,7 +11,7 @@ test('12 revised starts align across normal routes and both lake options',()=>{
   assert.ok(d.summary.join(' ').includes(time),day);
   const w=timeMargins(day-1)[0];
   assert.equal(w.from,time);
-  assert.ok(w.spare>=(d.plan===19 ? 8 : 15) && w.scheduledOnly === ![16,18].includes(d.plan),day);
+  assert.ok(w.spare>=(d.plan===19 ? 8 : 15) && w.scheduledOnly === ![13,16,18].includes(d.plan),day);
  }
  assert.equal(resolveDay(17,{lakeCruise:false}).schedule[0].time,'08:35');
  assert.equal(resolveDay(16,{swapped:true}).schedule[0].time,'08:35');
@@ -50,10 +50,10 @@ test('late starts align with the previous evening, maps and fixed departures',()
 
 test('D15 returns to Faber before checkout and walks to AN with luggage',()=>{
  const day=resolveDay(14);
- assert.deepEqual(day.schedule.slice(0,13).map(x=>x.time),['07:30','08:00','08:40','09:25','09:40','10:00','10:30','10:55','11:05','11:45','13:00','13:30','15:26']);
+ assert.deepEqual(day.schedule.slice(0,13).map(x=>x.time),['07:30','08:00','08:40','09:25','09:40','10:00','10:05','10:30','10:40','11:45','13:00','13:30','15:26']);
  assert.match(getSlotPhotoGuide(day.id,'08:40').spot,/Lazebnický/);
  assert.match(day.schedule[6].detail,/Nemocniční 586/);
- assert.match(LEG_TRANSIT_LABELS['ck-back->ck-bus-station'],/10:30.*10:55/);
- assert.equal(timeMargins(14)[0].spare,25);
+ assert.match(LEG_TRANSIT_LABELS['ck-back->ck-bus-station'],/10:05.*10:30/);
+ assert.equal(timeMargins(14)[0].spare,50);
  assert.doesNotMatch(JSON.stringify(day),/09:30 退房|09:50 離店|10:15 到|65 分空檔/);
 });

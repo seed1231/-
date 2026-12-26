@@ -10,7 +10,7 @@ import {
   MapPin,
   X,
 } from '@phosphor-icons/react';
-import { TICKETS } from '../data/tickets';
+import { ticketsForDay } from '../data/tickets';
 import { DAYS, MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
 import { MICHELIN_RESTAURANTS } from '../data/michelin';
 import { EXTRA_MEALS, OTHER_VENUES } from '../data/extraMeals';
@@ -53,22 +53,23 @@ export function CommandSearch({
     DAYS.forEach((_, idx) => {
       const d = getCurrentDay(idx);
       const slots = d.schedule;
-      const slotText = slots.map((s) => `${s.title} ${s.meals.map(code=>guideLevels[code]).filter(Boolean).join(' ')} ${s.detail} ${s.cost || ''}`).join(' ');
+      const links = ticketsForDay(d);
+      const slotText = slots.map((s) => `${s.time} ${s.title} ${s.meals.map(code=>guideLevels[code]).filter(Boolean).join(' ')} ${s.detail} ${s.cost || ''}`).join(' ');
       items.push({
         id: `day-${idx}`,
         type: 'day',
         badge: `Day ${String(idx + 1).padStart(2, '0')} · ${d.day}`,
         title: `${d.city}｜${d.title}`,
         sub: d.summary?.[2] || d.summary?.[1] || '',
-        haystack: `day ${idx + 1} ${d.day} ${d.city} ${d.title} ${slotText} ${d.summary.join(" ")} ${(TICKETS[d.plan] || []).map(([kind,label]) => kind + label).join(" ")}`.toLowerCase(),
+        haystack: `day ${idx + 1} ${d.day} ${d.city} ${d.title} ${slotText} ${d.summary.join(" ")} ${links.map(([kind,label]) => kind + label).join(" ")}`.toLowerCase(),
         action: () => onJumpToDay(idx, 'hourly'),
       });
-      if (TICKETS[d.plan]) items.push({
+      if (links.length) items.push({
         id: `ticket-${idx}`, type: 'ticket',
         badge: `Day ${idx+1} · ${d.day} · 票券`,
         title: `${d.city}｜交通與訂票`,
-        sub: TICKETS[d.plan].map(([, name]) => name).join(' · '),
-        haystack: `票務 門票 車票 班次 ${d.title} ${TICKETS[d.plan].map(([kind, name]) => kind + name).join(' ')}`,
+        sub: links.map(([, name]) => name).join(' · '),
+        haystack: `票務 門票 車票 班次 ${d.title} ${links.map(([kind, name]) => kind + name).join(' ')}`,
         action: () => onJumpToDay(idx, 'notes'),
       });
     });

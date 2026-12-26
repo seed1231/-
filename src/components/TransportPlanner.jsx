@@ -22,14 +22,20 @@ export function TransportPlanner({
     );
     const start = parseClock(times.koenigsseeArrive);
     const end = parseClock(times.koenigsseeStop);
-    const span = start === null || end === null ? null : end - start;
-    const isWarning = start >= 570 || end > 821 || (span !== null && span <= 0);
-    const resultText = span === null ? '請填抵達碼頭及回站時間。09:00 首班優先，12:56／13:26／13:56 搭 840。'
-      : span <= 0 ? '請檢查時間順序。'
-      : end > 821 ? '距 13:56 不足 15 分或已發車，別跑。錯過先聯絡鹽礦，14:56 班即使已吃午餐仍只剩約 6 分。未確認改場就取消入內。'
-      : start >= 570 ? '09:30 還沒上船就留湖岸，13:56 搭 840。'
-      : end > 791 ? '先搭 13:56 的 840，到鹽礦再吃自備餐，16:15 報到。'
-      : '12:41 前吃完且就位可搭 12:56，13:11 前就位可搭 13:26，否則選 13:56。實際船班待確認。';
+    const invalid = start !== null && end !== null && start >= end;
+    const isWarning = invalid || start > parseClock('08:40') || end > parseClock('13:11');
+    const boat = start > parseClock('09:10')
+      ? '09:10 後才到碼頭就留在湖岸，不追船。'
+      : start > parseClock('08:40')
+        ? '已過首船就位目標，先問能否改搭 09:30 備船（待確認）。不能改或 09:30 仍未登船就留岸邊。'
+        : '08:40 前驗票就位，優先搭 09:00 首船。備船與回船時間待確認。';
+    const bus = end === null ? '走回公車站時再填到站時間。'
+      : end > parseClock('13:41')
+        ? '距 13:56 不足 15 分或已發車，先聯絡鹽礦。若搭 14:56，公車及找路各晚 20 分只剩 6 分報到，還沒算午餐。無法趕上或改場就取消入內。'
+        : end > parseClock('13:11')
+          ? '放棄 13:26，改搭 13:56。還沒吃就帶到鹽礦旁，16:15 前報到。'
+          : '12:41 前吃完且就位可搭 12:56。13:11 前就位搭 13:26，到鹽礦再吃。若 13:03 才到站又想先吃，改搭 13:56。';
+    const resultText = invalid ? '請檢查時間順序。' : boat + bus;
 
     return (
       <details className="planner-box">

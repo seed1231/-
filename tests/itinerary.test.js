@@ -99,7 +99,7 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
 });
 
 test('allow for checkout, luggage and boarding before onward travel', () => {
-  for (const [i, time] of [[4,'08:15'],[8,'07:50'],[13,'07:30'],[14,'09:40'],[18,'07:30'],[20,'07:30']]) {
+  for (const [i, time] of [[4,'08:15'],[8,'07:50'],[13,'07:20'],[14,'09:40'],[18,'07:30'],[20,'07:30']]) {
     assert.ok(resolveDay(i).schedule.some(s => s.time === time), DAYS[i].day);
   }
   assert.deepEqual(DAY_PLACE_IDS[18].slice(-8,-2), ['nordsee-salz','salz-pickup','sbShop','salzburg-hbf','wien-hbf','stay-v2']);
@@ -132,8 +132,8 @@ test('short normal windows remain explicit and have fallback instructions', () =
   assert.ok(main.length >= 52);
   const short = [...main, ...timeMargins(22), ...timeMargins(23), ...timeMargins(24)].filter(w => w.scheduledOnly ? w.spare < 10 : w.delayed < 0);
   assert.deepEqual(short.map(w => [w.label,w.spare]), [
-    ["午餐到霍夫堡",0], ["浴場直走 Paprika",15], ["午餐到聖殿",16],
-    ["中央站地下電車站搭 18 路",8]
+    ["機場列車到寄物處",15], ["寄物到大教堂",19], ["午餐到霍夫堡",0], ["浴場直走 Paprika",15], ["午餐到聖殿",16],
+    ["中央站地下電車站搭 18 路",8], ["預估到 A13，無固定班次",0]
   ]);
   for(const w of short) assert.ok(w.fallback);
 });
@@ -190,7 +190,7 @@ test('Vienna hilltop lunch, walking legs and U4 match the day plan', () => {
 test('Salzburg Old Town is walked between locker visits before the direct train', () => {
   const day=resolveDay(18);
   const ids=DAY_PLACE_IDS[18];
-  assert.deepEqual(day.schedule.filter(x=>x.mealMinutes).map(x=>[x.time,x.mealMinutes]),[['11:15',35],['18:30',30]]);
+  assert.deepEqual(day.schedule.filter(x=>x.mealMinutes).map(x=>[x.time,x.mealMinutes]),[['12:00',20],['18:30',30]]);
   assert.deepEqual(day.schedule.filter(s=>s.title.includes('B&B 入住')).map(s=>s.time),['17:05']);
   assert.ok(day.schedule.find(s=>s.time==='14:07').title.includes('RJX 13161'));
   assert.ok(day.schedule.find(s=>s.time==='12:20').detail.includes('Abholcode'));
