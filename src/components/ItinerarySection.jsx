@@ -1,5 +1,4 @@
 import { DiningPlan } from './DiningPlan';
-import { guideLevels } from '../data/guideMeals';
 import { GuideLabels } from './GuideLabels';
 import { useCompactLayout } from '../hooks/useCompactLayout';
 import { MobileDayControls } from './MobileDayControls';
@@ -253,11 +252,6 @@ export function ItinerarySection({
             <h1 id="day-title" className="day-title" tabIndex={-1}>
               {activeDay.title}
             </h1>
-            {activePanel !== 'hourly' && activeDay.meals.some(code => guideLevels[code]) && (
-              <button type="button" className="day-photo-summary-pill" onClick={() => setActivePanel('hourly')}>
-                查看米其林指南餐次（{activeDay.meals.filter(code => guideLevels[code]).length}）
-              </button>
-            )}
             {dayPhotoSummary.count > 0 && (
               <button
                 type="button"
