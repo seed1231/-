@@ -538,23 +538,14 @@ export const DAYS = [
     "stay": "V2",
     "blocks": [
       {
-        "text": "入住確認熱水，車站買今晚配菜和明日兩餐。STEFFL 只作缺貨補買備案，未確認有貨就不進城。公園選去，不另訂餐廳。",
-        "sources": [
-          {
-            "name": "STEFFL｜Jellycat 樓層",
-            "url": "https://www.steffl-vienna.at/en/brands/jellycat"
-          },
-          {
-            "name": "STEFFL｜聯絡店家查庫存",
-            "url": "https://www.steffl-vienna.at/en/contact"
-          }
-        ]
+        "text": "入住後確認熱水，休息到 16:30。步行到中央車站買今晚配菜和明日兩餐，回程視體力逛公園。",
+        "sources": []
       }
     ],
     "summary": [
       "09:07",
       "Salzburg Hbf → Wien Hbf → B&B → INTERSPAR-pronto → 公園選去 → B&B",
-      "07:40 退房，07:55 離店，RJX 11861 09:07–11:32，入住休息，15:20 可選 STEFFL 補買，18:30 房內泡麵。",
+      "07:40 退房，07:55 離店，RJX 11861 09:07–11:32，入住休息，16:30 步行去車站採買，18:30 房內泡麵。",
       "指定日已列班・票價及座位待確認"
     ],
     "source": null,
@@ -2599,18 +2590,12 @@ export const HOURLY = {
       "time": "15:00",
       "meals": [],
       "title": "B&B 入住",
-      "detail": "先放行李、確認熱水。預設休息到 16:30，若需補買 Jellycat，先問店家有沒有指定款。"
-    },
-    {
-      "time": "15:20",
-      "title": "STEFFL 補買｜僅限已確認有貨",
-      "detail": "4/27 沒買到才考慮。15:20 還不能離店就取消。輕裝步行到 Wien Hbf，搭 U1 往 Leopoldau 至 Stephansplatz，走至 STEFFL。估 16:00 到，直往已確認的樓層，含結帳最多 15 分。16:15 一定離店，搭 U1 往 Oberlaa 回 Hauptbahnhof，約 16:50 到車站超市。兩人來回數位單程票另計 €12.40。",
-      "meals": []
+      "detail": "放好行李、確認熱水，休息到 16:30。若無熱水，採買時一起買外帶晚餐。"
     },
     {
       "time": "16:30",
       "title": "Wien Hbf 採買 → 公園選去",
-      "detail": "主線 16:30 從 B&B 出發，來回步行共 40 分。補買者從 U1 直接到超市。兩線約 16:50 會合，INTERSPAR-pronto 選購結帳留 20 分。先買今晚配菜及明天兩份常溫餐。17:20 前買好才經 Helmut-Zilk-Park 短走，否則直接回房。",
+      "detail": "從 B&B 步行約 20 分，16:50 到 Wien Hbf 地面層 INTERSPAR-pronto（EG134）。選購和結帳留 20 分，買今晚配菜、明天午晚餐和水。17:20 前結帳且有體力才到 Helmut-Zilk-Park 散步最多 15 分，最晚 17:50 往飯店走。下雨或累了就直接走約 20 分回房。",
       "meals": []
     },
     {

@@ -1323,7 +1323,7 @@ export const GEO_PLACES = {
     "lat": 48.2067,
     "lng": 16.3716,
     "zoom": 17,
-    "note": "Kärntner Straße 19，1F Marketplace、4F Kids。4/27 選去，5/13 僅補買。",
+    "note": "Kärntner Straße 19，1F Marketplace、4F Kids。4/27 選去。",
     "query": "STEFFL Kärntner Straße 19, 1010 Wien"
   },
   "pichler-bp": {
@@ -2162,7 +2162,6 @@ export const DAY_PLACE_IDS = {
 export function shoppingRouteIds(plan) {
   const ids = DAY_PLACE_IDS[plan];
   if (plan === 2) return ids.map(id => id === 'maria' ? 'steffl-jellycat' : id);
-  if (plan === 18) return ids.flatMap(id => id === 'pronto' ? ['steffl-jellycat', id] : [id]);
   return ids;
 }
 
@@ -2241,8 +2240,6 @@ export const LEG_TRANSIT_LABELS = {
   "stephansdom->meal-v1": "12:35 沿 Graben 步行往 Dorotheergasse，留 15 分找店",
   "naschmarkt->steffl-jellycat": "15:45 市場東端步行到 Karlsplatz，U1 到 Stephansplatz，估 16:15 抵達",
   "steffl-jellycat->meal-v2": "16:50 前離店，步行至 Dorotheergasse 2–4 留 15 分，17:45 晚餐",
-  "stay-v2->steffl-jellycat": "確認有貨才於 15:20 出發，步行至 Wien Hbf，U1 到 Stephansplatz，估 16:00 抵達",
-  "steffl-jellycat->pronto": "16:15 前離店，U1 往 Oberlaa 至 Hauptbahnhof，估 16:50 到超市 EG134",
   "meal-v1->hofburg": "步行約 6 分",
   "hofburg->wien-back": "大眾運輸約 16 分／步行約 39 分",
   "wien-back->stay-v1": "地下層原櫃取箱，再步行拖箱留 10 分",

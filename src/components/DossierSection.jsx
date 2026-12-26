@@ -715,7 +715,7 @@ export function DossierSection({
                   <span className="sp-en-kicker">VIENNA KOHLMARKT · GRABEN · STEFFL · SPITTELBERG</span>
                   <h2 id="luxury-bags-title">維也納輕奢包款推薦（{LUXURY_BAGS.length} 品牌）・歐元定價＆退稅備註</h2>
                   <p>
-                    以下品牌僅供比價。4/27 選去 STEFFL 以 Jellycat 為主，5/13 只作補買備案。商品價格及退稅依實際結帳為準。
+                    以下品牌僅供比價。4/27 選去 STEFFL 以 Jellycat 為主。商品價格及退稅依實際結帳為準。
                   </p>
                 </div>
               </div>
