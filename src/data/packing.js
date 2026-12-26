@@ -188,7 +188,7 @@ export const PACKING_GROUPS = [
         name: '防風防潑水連帽外套（或風衣＋輕羽絨內搭）',
         carry: '隨身',
         priority: '必帶',
-        note: '5/4 清晨 06:15 布拉格旅拍（8–13°C）、5/10 國王湖船上與山區早晚溫差極大。',
+        note: '5/4 清晨 06:15 出門、06:45 查理大橋自行拍照（8–13°C）、5/10 國王湖船上與山區早晚溫差極大。',
       },
       {
         id: 'pack-concert',
@@ -199,7 +199,7 @@ export const PACKING_GROUPS = [
       },
       {
         id: 'pack-photoshoot',
-        name: '5/4 布拉格清晨旅拍造型穿搭＋好脫穿保暖披肩',
+        name: '5/4 查理大橋自行拍照穿搭＋好脫穿保暖披肩',
         carry: '託運',
         priority: '行程專屬',
         note: '搭配查理大橋晨光色調，拍攝空檔披上保暖不著涼。',

@@ -7,13 +7,6 @@ import { budgetForRoute } from '../data/budget';
 // 彈性選配與採買參考（另計，不納入基本旅費總額）
 const OPTIONAL_BUDGETS = [
   {
-    tag: '選配旅拍',
-    title: '5/4 布拉格清晨 2h 旅拍攝影師',
-    range: '單人分攤約 NT$4,400–6,650',
-    fx: '整組約 €250–380 ÷ 2',
-    detail: '06:15–08:15 查理大橋＋小城橋塔＋坎帕島黃金空景，視攝影師方案與精修張數調整。',
-  },
-  {
     tag: '選配交通',
     title: '卡羅維瓦利一日遊備案',
     range: '單人約 NT$560',
@@ -119,7 +112,7 @@ export function BudgetVisualizer({ reducedMotion, lakeCruise }) {
             <span className="sp-en-kicker">INTERACTIVE BUDGET TELEMETRY · BASE PLAN ESTIMATE</span>
             <h2 id="budget-viz-title">22 天總旅費互動結構分析</h2>
             <p className="budget-viz-sub">
-              按兩人同房分攤，{lakeCruise ? '搭船主線已含湖船每人 NT$413。' : '直返備案已扣除湖船每人 NT$413。'}交通、餐食和門票為估算，台灣機場往返、旅拍、換日與備案另計。點類別查看明細。
+              按兩人同房分攤，{lakeCruise ? '搭船主線已含湖船每人 NT$413。' : '直返備案已扣除湖船每人 NT$413。'}交通、餐食和門票為估算，台灣機場往返、換日與備案另計。點類別查看明細。
             </p>
           </div>
 

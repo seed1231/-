@@ -787,7 +787,7 @@ export function FullTourBrochure({
               <ForkKnife size={18} weight="regular" aria-hidden="true" />
               <h3>22 天總旅費精算（含已購機票 NT$33,153）</h3>
               <p>
-                {tripState.lakeCruise ? '搭船主線已含湖船票' : '直返備案已扣除湖船票'}，初估每人 NT${routeTotal.toLocaleString()}。票價、替代行程及餐食另依實際購買調整，旅拍與購物另計。
+                {tripState.lakeCruise ? '搭船主線已含湖船票' : '直返備案已扣除湖船票'}，初估每人 NT${routeTotal.toLocaleString()}。票價、替代行程及餐食另依實際購買調整，購物另計。
               </p>
             </div>
             <div className="brochure-note-card">

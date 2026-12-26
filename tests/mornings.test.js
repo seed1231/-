@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {resolveDay} from '../src/data/tripData.js';
 import {timeMargins} from '../src/data/timeMargins.js';
 import {LEG_TRANSIT_LABELS} from '../src/data/geoPlaces.js';
-const starts={3:'08:15',5:'08:15',9:'07:50',10:'05:00',11:'07:50',13:'08:25',14:'07:30',16:'06:10',17:'06:25',18:'08:25',19:'07:40',20:'07:00'};
+const starts={3:'08:15',5:'08:15',9:'07:50',10:'06:15',11:'07:50',13:'08:25',14:'07:30',16:'06:10',17:'06:35',18:'08:35',19:'07:40',20:'07:00'};
 test('12 revised starts align across normal routes and both lake options',()=>{
  for(const [day,time] of Object.entries(starts)){
   const d=resolveDay(day-1);
@@ -13,8 +13,8 @@ test('12 revised starts align across normal routes and both lake options',()=>{
   assert.equal(w.from,time);
   assert.ok(w.spare>=(d.plan===19 ? 8 : 15) && w.scheduledOnly,day);
  }
- assert.equal(resolveDay(17,{lakeCruise:false}).schedule[0].time,'08:25');
- assert.equal(resolveDay(16,{swapped:true}).schedule[0].time,'08:25');
+ assert.equal(resolveDay(17,{lakeCruise:false}).schedule[0].time,'08:35');
+ assert.equal(resolveDay(16,{swapped:true}).schedule[0].time,'08:35');
  assert.equal(timeMargins(19)[1].spare,22);
  assert.match(LEG_TRANSIT_LABELS['wien-hbf->wien-west'],/07:28.*07:44.*07:34.*07:40/);
 });
@@ -23,4 +23,15 @@ test('bags have physical drop-off and collection instructions',()=>{
   const text=JSON.stringify(resolveDay(day-1).schedule);
   for(const word of keywords) assert.ok(text.includes(word),day+word);
  }
+});
+
+import {getSlotPhotoGuide} from '../src/data/photoSpots.js';
+test('self-guided Charles Bridge morning keeps the garden and lunch',()=>{
+ const day=resolveDay(9);
+ assert.deepEqual(day.schedule.slice(0,5).map(x=>x.time),['06:15','06:45','08:30','11:00','12:00']);
+ assert.match(day.schedule[1].title,/自行拍照/);
+ assert.match(day.schedule[4].title,/U Glaubiců/);
+ assert.match(getSlotPhotoGuide(day.id,'06:45').spot,/查理大橋/);
+ assert.doesNotMatch(JSON.stringify([resolveDay(8),day]),/攝影師|集合點|05:00/);
+ for(const plan of [16,17,24])assert.equal(timeMargins(plan)[0].spare,15);
 });
