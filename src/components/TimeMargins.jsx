@@ -31,7 +31,7 @@ function OptionalChecks({day,meals}) {
   return <details className="time-margins" onToggle={event => setShow(event.currentTarget.open)}>
     <summary>選用 · 其他時段的延誤試算</summary>
     {show && <>
-    <p>不含上方已列的早晨出發路段。</p>
+    <p>{[16,18].includes(day.plan) ? "含早晨離店、轉乘或寄物延誤。" : "不含上方已列的早晨出發路段。"}</p>
     <DayMargins plan={day.plan} />
     <EmergencyPlan plan={day.plan} />
     {day.plan !== 20 && meals.length > 0 && <details className="time-margins">
@@ -76,7 +76,7 @@ function DayMargins({ plan }) {
           <small>{Object.entries(r.parts).map(([k, n]) => k + ' ' + n + ' 分').join('、')}。{r.delays.join('＋') || '無額外事件'}，另加 {r.extra} 分。</small>
         </div>)}
       </>}
-      <p><b>保底路線</b>　按兩人同行估算。每個列出的延誤各加 20 分，同日保留中間活動，超時累加。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。延誤時略過市場購物，直接往車站。晚餐只算到店候位。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
+      <p><b>保底路線</b>　按兩人同行估算。每個列出的延誤各加 20 分，同日保留中間活動，超時累加。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。延誤時略過市場購物，直接往車站。晚餐只算到店候位。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算，沿湖走到 Lahn 搭公車。' : plan === 18 ? '保留 165 分老城動線。錯過午餐截止就改吃車上備餐，採買太晚改用備糧，不再繞回維也納車站。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
       {rows.map(row => (
         <div key={row.from}>
           <b>{row.from}–{row.to}　{row.label}</b>
@@ -117,7 +117,7 @@ function EmergencyPlan({ plan }) {
 
 const bags = {
   1: ['11:02','15:00'], 2: ['09:09'], 4: ['14:25','17:15'],
-  13: ['11:49','13:30','16:00'], 18: ['08:10','12:20']
+  13: ['11:49','13:30','16:00'], 18: ['08:00','12:20']
 };
 export function CutoffGuide({day}) {
   const morning = timeMargins(day.plan).filter(row=>row.scheduledOnly);

@@ -36,7 +36,7 @@ const meals = [
   ['13:30 packed','17:45 table'],
   ['13:30 packed','18:45 stalls'],
   ['12:25 packed','20:15 noodles'],
-  ['12:15 packed','19:30 noodles'],
+  ['12:15 packed','20:30 noodles'],
   ['11:24 packed','17:30 packed'],
   ['11:15 quickFish','18:30 noodles'],
   ['12:10 packed','17:55 packed'],
@@ -48,7 +48,10 @@ export function withMealTiming(plan, slots) {
     const kind = restaurantPlans[slot.meals[0]]?.kind ?? meals[plan].find(key => key.startsWith(slot.time))?.split(' ')[1];
     if (!kind) {
       const meal = roomMeals[plan];
-      if (!meal || !/採買|抵達 Praha|840 早回|150 回薩爾茲堡/.test(slot.title)) return slot;
+      if (meal?.purchasePlan != null && slot === slots[0]) {
+        return { ...slot, detail: slot.detail + '晚餐用 D15 站內採買的備糧。' + shops[meal.shop].note };
+      }
+      if (!meal || !/採買|抵達 Praha|840 早回/.test(slot.title)) return slot;
       return { ...slot, detail: slot.detail + shops[meal.shop].note + '2027 當日時間及熟食供應待確認。' };
     }
     const parts = mealParts[kind];

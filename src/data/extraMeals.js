@@ -230,7 +230,7 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/wien_nordsee.jpg",
     "url": "https://salzburg-altstadt.at/de/branchenverzeichnis/nordsee_c_9257",
     "when": "5/13 11:15 · 約 €10–14（NT$350–490）",
-    "info": "老城商家頁目前列每日 10:00–20:00。11:25 還未點餐改買麵包，11:50 離開。餐品與價格依分店當日供應。",
+    "info": "老城商家頁目前列每日 10:00–20:00。11:25 還未點餐改隨身備餐，11:50 出發，最晚 11:55 離開。餐品與價格依分店當日供應。",
     "dishes": [
       {
         "name": "Bremer / Backfisch Baguette（酥炸鮮魚排塔塔醬堡）",

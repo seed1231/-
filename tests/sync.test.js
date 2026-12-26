@@ -139,7 +139,7 @@ test('six room dinners have shopping routes, water notes and replacement food', 
   for (const {plan, stay, schedule} of dinners) {
     const meal = roomMeals[plan];
     assert.equal(stay, meal.stay);
-    assert.ok(DAY_PLACE_IDS[plan].includes(meal.shop));
+    assert.ok(DAY_PLACE_IDS[meal.purchasePlan ?? plan].includes(meal.shop));
     for (const item of [shops[meal.shop], hotWater[stay]]) {
       assert.ok(schedule.some(slot => slot.detail.includes(item.note)));
       assert.ok(TICKETS[plan].some(link => link[2] === item.url));

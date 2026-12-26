@@ -3,7 +3,7 @@ export const shops = {
   pronto: {
     name: 'INTERSPAR-pronto Wien Hbf', city: '維也納',
     query: 'INTERSPAR-pronto Am Hauptbahnhof 1 EG134 Wien', lat: 48.1852, lng: 16.3763,
-    note: '中央車站地面層 EG134。週一參考 06:00–23:00，週四安排 17:00 左右採買，行前再查當日關門時間。',
+    note: '中央車站地面層 EG134。週一參考 06:00–23:00，行前再查當日關門時間。',
     url: 'https://www.spar.at/standorte/interspar-wien-favoriten-1100-am-hauptbahnhof-eg134-1',
   },
   blaha: {
@@ -21,7 +21,7 @@ export const shops = {
   sbShop: {
     name: 'SPAR Salzburg Hbf', city: '薩爾茲堡',
     query: 'SPAR Südtiroler Platz 1 Salzburg Hauptbahnhof', lat: 47.813, lng: 13.0458,
-    note: '站內 Südtiroler Platz 1，週日參考 08:00–23:00，週一、二 06:00–23:00。別走到 13 號 EUROSPAR。',
+    note: '站內 Südtiroler Platz 1，週日參考 08:00–23:00，週一、二 06:00–23:00，週四午間出發前複查。別走到 13 號 EUROSPAR。',
     url: 'https://www.spar.at/standorte/spar-salzburg-5020-suedtirolerplatz-1',
   },
 };
@@ -40,6 +40,6 @@ export const roomMeals = {
   4: { stay: 'B1', shop: 'blaha', price: 150, side: '水果', backup: '麵包＋香蕉' },
   8: { stay: 'P1', shop: 'tesco', price: 150, side: '即食水煮蛋', backup: '前晚備的常溫麵包＋堅果' },
   15: { stay: 'S1', shop: 'sbShop', price: 180, side: '熟蛋＋蔬菜', backup: '蔬菜三明治或預存的常溫麵包' },
-  16: { stay: 'S1', shop: 'sbShop', price: 210, side: '即食熟食', backup: '即食捲餅或預存的餅乾＋堅果' },
-  18: { stay: 'V2', shop: 'pronto', price: 210, side: '烤雞＋沙拉', backup: '熟食餐盒或三明治' },
+  16: { stay: 'S1', shop: 'sbShop', purchasePlan: 14, price: 210, side: '常溫配菜', backup: '即食捲餅或預存的餅乾＋堅果' },
+  18: { stay: 'V2', shop: 'sbShop', price: 210, side: '常溫調理包', backup: '常溫麵包和堅果' },
 };

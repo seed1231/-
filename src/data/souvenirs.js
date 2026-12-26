@@ -12,7 +12,7 @@ export const SOUVENIR_GUIDES = [
   },
   {
     title: '避開德語區週日休市（反轉路線已完美閃過 5/6 升天節！）',
-    text: "布拉格市區日與薩爾茲堡抵達日可視時間採買，5/13 入住後就近採買。",
+    text: "布拉格市區日與薩爾茲堡抵達日可視時間採買，5/13 在薩爾茲堡站順買。",
   },
 ];
 
@@ -27,7 +27,7 @@ export const SOUVENIRS = [
     en: 'Manner Neapolitaner Wafers',
     price: '約 €1.3–1.8／包（NT$45–65）',
     where: 'Wien Hbf 站內 INTERSPAR pronto／Billa 超市',
-    dayHint: '5/13 入住後視體力採買',
+    dayHint: '5/13 薩爾茲堡站時間充裕才買',
     luggage: '隨身／託運皆可',
     tip: '認明經典粉紅包裝原味榛果，也有 400g 鐵盒與袋裝迷你包，超適合分送親友同事。',
     mapQuery: 'INTERSPAR pronto Wien Hauptbahnhof',
@@ -69,7 +69,7 @@ export const SOUVENIRS = [
     en: 'Sonnentor Organic Herbal Tea / Julius Meinl Tea',
     price: '約 €3.5–5.5／盒（NT$120–190）',
     where: '瑪麗亞希爾夫大街／Wien Hbf 超市＆Sonnentor 門市',
-    dayHint: '4/27 逛街或 5/13 維也納車站順買',
+    dayHint: '4/27 逛街或 5/13 薩爾茲堡站順買',
     luggage: '輕巧不佔重',
     tip: '特別為不喝咖啡旅人精選！奧地利國民有機品牌 Sonnentor 莓果、蘋果肉桂、洋甘菊茶包包裝可愛又好喝。',
     mapQuery: 'Sonnentor Wien Landstraße',

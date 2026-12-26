@@ -472,7 +472,7 @@ export const DAYS = [
     "stay": "S1",
     "blocks": [
       {
-        "text": "備歐元現金及簡餐。150 用住宿交通票，火車與渡船另購。停航時查 Bad Ischl 至 Hallstatt Lahn 的 541（09:50、10:14），回程 544 17:03–17:45。",
+        "text": "帶歐元現金、午餐、晚間點心和住宿交通票。火車、單程渡船及 544／541 另核票。停航查 541 去程，回程從村南 Lahn 搭車。",
         "sources": [
           {
             "name": "150 平日表",
@@ -487,16 +487,16 @@ export const DAYS = [
             "url": "https://hallstattschifffahrt.at/uploads/downloads/Fahrplan-Bahnhof-2027.pdf"
           },
           {
-            "name": "村往車站",
-            "url": "https://hallstattschifffahrt.at/uploads/downloads/Fahrplan-Markt-2027.pdf"
+            "name": "Lahn 往 Bad Ischl",
+            "url": "https://fahrplan.oebb.at/bin/query.exe/en?S=Hallstatt+Lahn&Z=Bad+Ischl+Bahnhof&date=11.05.2027&time=17:00&start=1"
           }
         ]
       }
     ],
     "summary": [
       "07:15",
-      "150 → Bad Ischl → 火車 → 渡船",
-      "06:35 離店，07:15 出發，10:04 REX70 3410，11:00 優先進村、12:00 備船，15:15 回船接 16:07 R70 3427，17:54 搭 150。",
+      "150 → Bad Ischl → 火車 → 渡船進村 → Lahn 544 續駛 541 → 150",
+      "06:20 離店，07:15 出發，10:04 REX70 3410，11:00 優先進村、12:00 備船，17:03 搭 544，18:54 轉 150，20:30 回房用餐。",
       "平日表已列・前晚複查"
     ],
     "source": null,
@@ -538,14 +538,14 @@ export const DAYS = [
     "stay": "V2",
     "blocks": [
       {
-        "text": "車站寄物後輕裝逛老城。11:50 離開，12:20 取箱，12:47 月台就位。入住後確認熱水。步行到中央車站買今晚配菜和明日兩餐，回程視體力逛公園。",
+        "text": "車站寄物後輕裝逛老城。午餐晚就改隨身備餐，11:55 前離開。取箱後在 Salzburg Hbf 買兩日餐食，抵維也納直接入住。",
         "sources": []
       }
     ],
     "summary": [
-      "13:07",
-      "Salzburg Hbf 寄物 → 老城 → Salzburg Hbf → Wien Hbf → B&B → INTERSPAR-pronto → 公園選去 → B&B",
-      "07:40 退房，07:55 離店，11:15 老城外帶，RJX 11865 13:07–15:32，16:05 入住，16:30 步行去車站採買，18:30 房內泡麵。",
+      "14:07",
+      "Salzburg Hbf 寄物 → 老城 → Salzburg Hbf 取箱與採買 → Wien Hbf → B&B → 公園選去 → B&B",
+      "07:30 退房，07:45 離店，11:15 老城外帶，RJX 13161 14:07–16:32，17:05 入住，18:30 房內泡麵。",
       "指定日已列班・票價及座位待確認"
     ],
     "source": null,
@@ -2217,7 +2217,7 @@ export const HOURLY = {
     {
       "time": "16:38",
       "title": "Salzburg Hbf 採買",
-      "detail": "SPAR 留 20 分買 D16、D17 備糧及早餐。晚到一併買晚餐，無熱水用即食餐。",
+      "detail": "SPAR 留 20 分買 D16、D17 備糧、早餐和 D19–20 應急常溫餐。晚到一併買晚餐，無熱水用即食餐。",
       "meals": []
     },
     {
@@ -2371,9 +2371,9 @@ export const HOURLY = {
   ],
   "2027-05-11": [
     {
-      "time": "06:35",
+      "time": "06:20",
       "title": "離店",
-      "detail": "帶現金、早餐及自備午餐，步行約 10 分到 Salzburg Hbf，找 F 站和候車留 15 分，約 07:00 就緒，距開車 15 分。",
+      "detail": "帶現金、自備午餐及傍晚點心，步行約 10 分到 Salzburg Hbf，找 F 站和候車留 15 分。06:45 就位。若錯過 07:15 改查 07:45 並重查火車。",
       "meals": []
     },
     {
@@ -2403,7 +2403,7 @@ export const HOURLY = {
     {
       "time": "12:00",
       "title": "備用渡船｜錯過早船才搭",
-      "detail": "約 12:07 抵 Markt。先認回程碼頭，若客滿先查回程組合。",
+      "detail": "約 12:07 到 Markt。先吃自備餐，觀景點和廣場順延，保留沿湖散步。回程走南岸 Lahn 搭公車。",
       "meals": []
     },
     {
@@ -2415,55 +2415,61 @@ export const HOURLY = {
     {
       "time": "12:45",
       "title": "經典觀景點",
-      "detail": "沿湖來回抓 15 分，尊重民宅。晚到就近拍 8 分鐘，不繞南岸。",
+      "detail": "沿湖北行到 Gosaumühlstraße 觀景點，往返留 15 分，慢慢拍照後回到中央廣場。遇人潮就順延，不折返碼頭。",
       "meals": []
     },
     {
       "time": "13:40",
-      "title": "中央廣場、湖畔木屋與休息",
-      "detail": "若船班異常或排隊人潮多，13:40 直接排 14:15 早船。正常就回 Marktplatz，逛廣場、沿湖慢走。14:30 結束拍攝，走回 Markt 碼頭。若人潮多就先排隊。",
+      "title": "中央廣場、木屋與休息",
+      "detail": "Marktplatz 周邊慢逛，保留原有觀景時間。若搭中午船，按抵達時間順延。",
       "meals": []
     },
     {
       "time": "14:40",
-      "title": "Markt 碼頭候船",
-      "detail": "到 Markt 找往 Bahnhof 的船，排隊留 35 分。人潮多提早回碼頭。",
+      "title": "湖畔散步與自由時間",
+      "detail": "沿 Seestraße 向南看湖景，坐下休息、吃點心。晚進村可用這段補足拍照和廣場時間。",
       "meals": []
     },
     {
-      "time": "15:15",
-      "title": "渡船往車站",
-      "detail": "約 15:22 抵站，距 16:07 火車 45 分。滿船改查 15:45，不趕 16:07。",
+      "time": "16:10",
+      "title": "沿湖往 Hallstatt Lahn",
+      "detail": "沿 Seestraße 往南走，經南岸湖濱到 Seelände。沿湖南行的前 10 分也能看湖景，再留 10 分找站。最晚 16:30 結束拍照，不回 Markt 搭船。",
       "meals": []
     },
     {
-      "time": "15:30",
-      "title": "車站補給",
-      "detail": "先確認月台。吃前晚備妥的點心，晚到就放到車上吃，不在車站找店。",
+      "time": "16:30",
+      "title": "Hallstatt Lahn（Seelände）候車",
+      "detail": "找 544 往 Hallstatt Gosaumühle 續駛 541 Bad Ischl。預先核票，別等在 Hallstatt Bahnhof。若車站人多，先確認排隊位置。",
       "meals": []
     },
     {
-      "time": "16:07",
-      "title": "火車往 Bad Ischl",
-      "detail": "預計 16:48 到，勿搭往 Bad Aussee 方向。",
+      "time": "17:03",
+      "title": "544 續駛 541 至 Bad Ischl",
+      "detail": "ÖBB 列零次轉乘，表定 17:45 到 Bad Ischl Bahnhof（Busterminal）C 站。上車先確認直通，除非司機指示，途中不用換車。若客滿，查 18:03 的 544 轉 541，須另確認轉乘，勿當直達。",
       "meals": []
     },
     {
-      "time": "17:54",
+      "time": "17:45",
+      "title": "Bad Ischl 轉車與點心",
+      "detail": "先從 C 站走到 E 站，留 10 分確認往 Salzburg Hbf 的 150，吃隨身點心。18:39 尚未就位就查下一班。",
+      "meals": []
+    },
+    {
+      "time": "18:54",
       "title": "150 回薩爾茲堡",
-      "detail": "19:14 到 Salzburg Hbf。備 18:24、18:54、19:24。晚到直接回房吃備餐。",
+      "detail": "E 站出發，20:14 抵 Salzburg Hbf，站位依現場。備 19:24–20:39 或 19:54–21:09。回房步行約 10 分，不用再採買。",
       "meals": []
     },
     {
-      "time": "19:30",
+      "time": "20:30",
       "title": "房內泡麵晚餐｜可順延",
-      "detail": "若已在途中吃過備餐就直接休息。",
+      "detail": "晚到就用 D15 備糧。若途中已吃完備餐，不重複吃。",
       "meals": []
     },
     {
-      "time": "21:10",
-      "title": "早休目標",
-      "detail": "備妥明日餐食、水和現金。",
+      "time": "22:05",
+      "title": "最晚休息目標",
+      "detail": "用餐後確認明日餐食和天氣，能早睡就早睡。",
       "meals": []
     }
   ],
@@ -2567,13 +2573,13 @@ export const HOURLY = {
   ],
   "2027-05-13": [
     {
-      "time": "07:40",
+      "time": "07:30",
       "title": "Hotel Modus 退房",
-      "detail": "前晚整理行李、查寄物櫃與車票。07:55 離店，拖箱步行約 15 分至 Salzburg Hbf 的 Südtiroler Platz 正門。",
+      "detail": "前晚整理行李、查寄物櫃與車票。07:45 離店，拖箱步行約 15 分至 Salzburg Hbf 的 Südtiroler Platz 正門。",
       "meals": []
     },
     {
-      "time": "08:10",
+      "time": "08:00",
       "title": "Salzburg Hbf 寄放行李",
       "detail": "進正門沿月台下方中央通道直走，近 Gleis 6／7 右側找 WC、候車室及失物招領處，往內找 Schließfächer／Tamburi，不上月台。預留 20 分，選櫃刷卡、填電郵。兩人都截圖保存 QR、取件碼及櫃號。超過 3 小時按兩個 XXL 估 €16，依含輪尺寸和現價選櫃。若無櫃，僅在已確認退房後可寄取時用飯店休息室寄物箱，提前回飯店取箱。否則留站、不拖箱走石板路。",
       "meals": []
@@ -2581,7 +2587,7 @@ export const HOURLY = {
     {
       "time": "08:30",
       "title": "輕裝步行往米拉貝爾花園",
-      "detail": "沿 Rainerstraße 往 Mirabellplatz，留 20 分。08:45 仍在辦寄物，或 D15 已拍夠就縮短花園。",
+      "detail": "沿 Rainerstraße 往 Mirabellplatz，留 20 分。寄物晚就整段順延，保留花園和老城，優先縮短等餐。",
       "meals": []
     },
     {
@@ -2629,7 +2635,7 @@ export const HOURLY = {
     {
       "time": "11:15",
       "title": "NORDSEE 老城外帶",
-      "detail": "排到 11:25 還沒點餐就買現成麵包。11:50 一定離開，未吃完帶去車站。若改寄飯店，11:15 直接帶走，先回飯店取箱再到車站。",
+      "detail": "11:25 未點餐就吃隨身備餐。若老城結束晚於 11:25，不再排隊。最晚 11:55 出發，沒吃完留在車站或上車再吃，保留 20 分用餐。",
       "meals": [
         "EX-V2"
       ]
@@ -2637,49 +2643,67 @@ export const HOURLY = {
     {
       "time": "11:50",
       "title": "步行回 Salzburg Hbf",
-      "detail": "經馬卡特橋、Mirabellplatz、Rainerstraße 回 Südtiroler Platz，留 30 分，不再購物。",
+      "detail": "經馬卡特橋、Mirabellplatz、Rainerstraße 走回正門，抓 30 分。11:55 為最晚離開時間。若寄在飯店，略過排隊，直接回飯店取箱再去車站。",
+      "meals": []
+    },
+    {
+      "time": "11:55",
+      "title": "最晚離開老城｜已在路上就繼續走",
+      "detail": "不等餐，帶備餐回站。若抵達月台已距發車不足 30 分鐘，留到上車再吃。",
       "meals": []
     },
     {
       "time": "12:20",
       "title": "原櫃取箱",
-      "detail": "回 Gleis 6／7 旁候車室內原機台，掃 QR 或選 Abholcode 輸入取件碼。清點行李、洗手間留 15 分。12:35 看電子看板，找月台與車廂留 12 分，12:47 就位。",
+      "detail": "回 Gleis 6／7 旁候車室內原機台，掃 QR 或輸入 Abholcode。清點箱子、洗手間留 15 分。先取箱再採買。",
       "meals": []
     },
     {
-      "time": "13:07",
-      "title": "RJX 11865 直達 Wien Hbf",
-      "detail": "列車往 Flughafen Wien，在 Wien Hbf 下車，15:32 到。出發月台看當天看板。若 15:45 後才抵達維也納，先在車站買兩日餐食再入住。錯過不追 13:11，核對票種、必要時另購 14:07 RJX 13161，16:32 到站就先採買再入住，略過公園。",
+      "time": "12:35",
+      "title": "Salzburg Hbf 站內 SPAR 採買",
+      "detail": "找 Südtiroler Platz 1 的 SPAR。兩人輪流看箱，選購及結帳留 25 分。買今晚泡麵配菜、明日兩餐及水，只選可常溫保存食品。若無熱水就吃即食餐。13:00 後才取回箱子或結帳隊伍過長就略過採買，用預備糧。13:35 停止選購，13:45 前離店，缺貨用隨身備糧。",
       "meals": []
     },
     {
-      "time": "15:32",
-      "title": "抵 Wien Hbf",
-      "detail": "下車找出口 13 分。15:45 從 Karl-Popper-Straße 出口拖箱走 20 分至 Bloch-Bauer-Promenade 5。",
+      "time": "13:00",
+      "title": "站內休息、確認車廂",
+      "detail": "買好後在站內休息，有需要在此吃完外帶。看出發看板核對 RJX 13161，找月台與車廂留 12 分，目標 13:40 就位。若已晚就直接上月台，不追車。",
       "meals": []
     },
     {
-      "time": "16:05",
+      "time": "14:07",
+      "title": "RJX 13161 直達 Wien Hbf",
+      "detail": "午餐若移到車上，放妥行李後吃備餐 20 分。16:32 到維也納中央車站，出發月台當天核對。若已買舊班次先確認能否改票。錯過不追 14:11，核票改查 15:07 RJX 11867，17:32 抵達，晚餐可改在車上吃備餐。",
+      "meals": []
+    },
+    {
+      "time": "16:32",
+      "title": "抵 Wien Hbf｜直接往飯店",
+      "detail": "找出口留 13 分，從 Karl-Popper-Straße 出口拖箱走 20 分至 Bloch-Bauer-Promenade 5。已在薩爾茲堡買好餐食，不用繞回車站。",
+      "meals": []
+    },
+    {
+      "time": "17:05",
       "title": "B&B 入住",
-      "detail": "放行李、確認熱水。無熱水就在車站一起買外帶晚餐。",
+      "detail": "先備妥訂單和證件。報到、放行李及確認熱水抓 15 分，有排隊就略過散步。",
       "meals": []
     },
     {
-      "time": "16:30",
-      "title": "Wien Hbf 採買 → 公園選去",
-      "detail": "步行約 20 分，16:50 到 Wien Hbf 地面層 INTERSPAR-pronto（EG134）。選購結帳留 25 分，買今晚配菜、明天午晚餐和水。17:15 前結帳才走 15 分去 Helmut-Zilk-Park，散步 15 分，17:45 走回飯店。累了或下雨直接回房。",
+      "time": "17:20",
+      "title": "Helmut-Zilk-Park｜選去",
+      "detail": "17:30 前安頓好且有體力才去。步行來回留 30 分、散步 15 分，18:00 往回走，18:15 前回房。",
       "meals": []
     },
     {
       "time": "18:30",
       "title": "房內泡麵晚餐",
-      "detail": "晚到直接吃外帶，不再出門。",
+      "detail": "無熱水或入住太晚就用常溫即食餐，不再出門。",
       "meals": []
     },
     {
       "time": "20:00",
       "title": "整理隔日備餐",
-      "detail": "分裝明天午餐、車上晚餐和水，確認早班車。",
+      "detail": "分裝明天午餐、車上晚餐和水，確認西站車次。",
       "meals": []
     }
   ],

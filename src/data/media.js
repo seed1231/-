@@ -265,7 +265,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Hallstatt',
     coords: '47.56° N, 13.65° E',
-    note: "經 Bad Ischl 搭火車，優先 11:00 渡船進村，湖岸散步，15:15 從 Markt 搭回船。",
+    note: "經 Bad Ischl 搭火車，優先 11:00 渡船進村，湖岸散步，17:03 從 Lahn 搭 544 續駛 541，18:54 轉 150。",
   },
   瓦豪河谷: {
     photoIndex: 7,
@@ -369,7 +369,7 @@ export const LANDMARKS = {
   },
   薩爾茲堡老城與維也納: {
     photoIndex: 2, at: 18, country: '奧地利', en: 'Vienna', coords: '48.18° N, 16.38° E',
-    note: '5/13 輕裝走老城，13:07 直達維也納，入住後採買瓦豪河谷兩餐，公園選去。',
+    note: '5/13 輕裝走老城，取箱後站內採買，14:07 直達維也納，公園選去。',
   },
   維也納告別啟程: {
     photoIndex: 21,

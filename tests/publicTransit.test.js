@@ -15,10 +15,10 @@ test('95 point route protects rest and keeps the six bookings',()=>{
 });
 test('direct return preserves fallback notes for all short margins',()=>{
  const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i,{lakeCruise:false}).plan)).flat();
- assert.equal(rows.length,79);
+ assert.equal(rows.length,78);
  assert.deepEqual(rows.filter(r=>r.spare-r.carry-r.extra<15).map(r=>r.label),[
   '午餐到霍夫堡','取箱入住','車站採買與泡麵晚餐','浴場直走 Paprika','午餐到聖殿','聖殿、鞋子、國會、M2 對岸、晚餐',
-  '黃金巷至 Kuchyň','午餐途經博物館至老城','回船接火車','老城午餐、回站取箱及上車','RJX 11865 抵達至入住','車站採買兩日餐食','中央站地下電車站搭 18 路'
+  '黃金巷至 Kuchyň','午餐途經博物館至老城','總站搭 150','進村、湖畔散步及 Lahn 站候車','150 回程與泡麵晚餐','退房、寄物及老城散步','回站取箱、採買及上車','抵站、步行入住至晚餐','中央站地下電車站搭 18 路'
  ]);
  assert.equal(rows.filter(r=>r.protection).length,21);
  for(const r of rows) {
@@ -39,8 +39,8 @@ test('river break, lake delays and later Hallstatt return protect the booked sta
   assert.deepEqual([lake.extra, lake.parts.多等一班, lake.finish, lake.spare-lake.extra],[60,30,'13:23',33]);
   const mine = simulateDay(15).find(r=>r.to==='16:15');
   assert.deepEqual([mine.parts.自備午餐,mine.finish,mine.spare-mine.extra],[20,'15:29',46]);
-  const ferry = simulateDay(16).find(r=>r.to==='16:07');
-  assert.deepEqual([ferry.from,ferry.extra,ferry.spare-ferry.extra],['15:15',40,-4]);
+  const ferry = simulateDay(16).find(r=>r.to==='17:03');
+  assert.deepEqual([ferry.from,ferry.extra,ferry.spare-ferry.extra],['12:00',60,13]);
   for (const i of [2,3,5,6,7,9,10,11,12]) {
     assert.ok(simulateDay(i).some(r=>r.parts.用餐===60 || r.parts.午餐===60), i);
   }
@@ -73,7 +73,7 @@ test('default cruise and emergency replay cover the full itinerary', () => {
   assert.equal(resolveDay(17).plan,17);
   assert.ok(resolveDay(17).schedule.some(s=>s.time==='18:41'));
   assert.equal(resolveDay(17,{lakeCruise:false}).plan,24);
-  for(const [minutes,count,late,low,min] of [[20,81,8,12,-40],[30,81,39,51,-60]]) {
+  for(const [minutes,count,late,low,min] of [[20,80,4,8,-40],[30,80,38,51,-60]]) {
     const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i).plan,'all',minutes)).flat();
     const margins=rows.map(r=>r.spare-r.carry-r.extra);
     assert.deepEqual([rows.length,rows.filter(r=>r.late).length,margins.filter(n=>n<10).length,Math.min(...margins)],[count,late,low,min]);

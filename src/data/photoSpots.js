@@ -234,9 +234,9 @@ export const SLOT_PHOTO_GUIDES = {
       "旅拍首選"
     ],
     "photo": "./images/photospots/hallstatt_lakefront.jpg",
-    "spot": "Markt 碼頭旁看湖，不往南繞行",
+    "spot": "Markt 碼頭旁看湖，再沿岸向南",
     "mapQuery": "Hallstatt Markt Schiffstation",
-    "tip": "午餐準時結束才在 Markt 碼頭旁拍湖景，14:40 先排回船。"
+    "tip": "拍湖景後沿 Seestraße 往 Lahn，從南岸回望村莊。"
   },
   "2027-05-12|10:39": {
     "tags": [

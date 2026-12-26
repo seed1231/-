@@ -69,39 +69,39 @@ export function TransportPlanner({
   }
 
   if (bodyIndex === 16) {
-    const arrive = parseClock(times.ferryArrive);
-    const train = parseClock(times.hallstattTrain);
-    const diff = arrive === null || train === null ? null : train - arrive;
-    const isWarning = diff !== null && diff < 19;
+    const arrive = parseClock(times.badIschlArrival ?? '17:45');
+    const bus = parseClock(times.salzburgBus ?? '18:54');
+    const diff = arrive === null || bus === null ? null : bus - arrive;
+    const isWarning = diff !== null && diff < 25;
     const resultText =
       diff === null
-        ? '15:15 回船，16:07 火車，行前複查。'
-        : diff < 19
-          ? '下船找月台留 9 分，剩不到 10 分。若搭 15:45 渡船就核票改查 17:03 IC 1119 接 18:54 的 150。'
+        ? '17:03 從 Lahn 出發，17:45 抵 C 站，18:54 從 E 站搭 150。'
+        : diff < 25
+          ? '步行找站留 10 分，另留 15 分候車。時間不足就查 19:24 或 19:54。'
           : `兩段間預留 ${diff} 分鐘。請再核對當天班次。`;
 
     return (
       <details className="planner-box">
         <summary className="planner-summary">
           <SlidersHorizontal size={16} weight="regular" aria-hidden="true" />
-          <span>檢查渡船與回程火車轉乘</span>
+          <span>檢查 Bad Ischl 公車轉乘</span>
         </summary>
         <div className="planner-content">
           <div className="planner-time-grid">
             <label className="planner-field">
-              <span>船抵站側碼頭</span>
+              <span>544 續駛 541 抵 C 站</span>
               <input
                 type="time"
-                value={times.ferryArrive || ''}
-                onChange={(e) => onTimeChange('ferryArrive', e.target.value)}
+                value={times.badIschlArrival ?? '17:45'}
+                onChange={(e) => onTimeChange('badIschlArrival', e.target.value)}
               />
             </label>
             <label className="planner-field">
-              <span>火車自 Hallstatt Bahnhof 發車</span>
+              <span>150 自 E 站出發</span>
               <input
                 type="time"
-                value={times.hallstattTrain || ''}
-                onChange={(e) => onTimeChange('hallstattTrain', e.target.value)}
+                value={times.salzburgBus ?? '18:54'}
+                onChange={(e) => onTimeChange('salzburgBus', e.target.value)}
               />
             </label>
           </div>
@@ -114,7 +114,7 @@ export function TransportPlanner({
             rel="noopener noreferrer"
             className="inline-ext-link"
           >
-            <span>Hallstatt Lahn 公車備案</span>
+            <span>Hallstatt Lahn 公車資訊</span>
             <ArrowSquareOut size={14} weight="regular" aria-hidden="true" />
           </a>
         </div>

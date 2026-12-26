@@ -10,8 +10,6 @@ test('check intermediate cutoffs separately from the protected route',()=>{
  assert.equal(check(6,'pack').late,0);
  assert.equal(check(16,'first').finish,'11:19');
  assert.equal(check(16,'first').late,19);
- assert.equal(check(16,'next').finish,'16:41');
- assert.equal(check(16,'next').late,34);
  assert.equal(check(17,'first').late,36);
  assert.equal(check(17,'dinner').late,6);
  assert.ok(check(17,'snack').late===0);
