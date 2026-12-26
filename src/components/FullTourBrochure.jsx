@@ -56,34 +56,29 @@ function googleMapSearch(query) {
 
 // Match a timeline slot to a relevant attraction/transport stop on that day (for inline map jump)
 function matchSlotPlace(slot, places) {
-  const hay = `${slot.title || ''} ${slot.detail || ''}`.toLowerCase();
-  const candidates = places.filter((p) => p.category === 'attraction' || p.category === 'transport');
-  for (const p of candidates) {
-    const cleanZh = p.name.replace(/\s*\([^)]*\)/g, '').replace(/（[^）]*）/g, '').trim();
-    const tokens = [
-      ...cleanZh.split(/[・＆與、\s]+/).filter((t) => t.length >= 2),
-      ...(p.en ? p.en.toLowerCase().split(/[\s,]+/).filter((t) => t.length >= 4 && !['vienna', 'prague', 'budapest', 'salzburg', 'austria', 'station'].includes(t)) : []),
-    ];
-    if (tokens.some((tok) => hay.includes(tok.toLowerCase()))) {
-      return p;
-    }
-  }
+  if (slot.placeId) return places.find(p => p.id === slot.placeId);
+  // Details also mention alternative routes. Only match an unambiguous name in the title.
+  const title = slot.title.toLowerCase();
+  const matches = places.filter(p => {
+    if (!['attraction', 'transport'].includes(p.category)) return false;
+    const name = p.name.split(/[（(・]/)[0].trim();
+    return [name, p.en].some(part => part?.length >= 2 && title.includes(part.toLowerCase()));
+  });
+  if (matches.length === 1) return matches[0];
   return null;
 }
 
 // Identify the exact check-in / hotel arrival slot in a day's schedule (if any)
 function findHotelSlotIndex(schedule) {
-  const priority = schedule.findIndex((s) => /回飯店入住|入住|寄行李|抵達\s*B&B|寄放行李|放行李/.test(s.title));
-  if (priority >= 0) return priority;
-  return -1;
+  return schedule.findIndex(s => /入住|抵達\s*B&B/.test(s.title));
 }
 
 const TRANSIT_PASS_CARDS = [
   { city: '奧地利城際＆機場', pass: 'ÖBB App（Railjet 早鳥＋西站 CJX5 直達 Melk與 DDSG 順流遊船）' },
   { city: '維也納市區', pass: 'WienMobil 比較 7 日票與短期票，機場段另計' },
-  { city: '布達佩斯市區', pass: 'BudapestGO 72 小時票，5/2 原票到期後再搭車前補 24 小時票。旅行日班次待確認' },
+  { city: '布達佩斯市區', pass: 'Keleti 大箱優先查 7／8E。BudapestGO 72 小時票，5/2 原票到期後再搭車前補 24 小時票。旅行日班次待確認' },
   { city: '薩爾茲堡', pass: '住宿票含 150 至 Bad Ischl 及 546 至聖沃夫岡，840 德國段與船票另付' },
-  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 IC533 09:20，5/9 10:05 帶箱往 AN，FlixBus 11:45 到 Linz Wissensturm 轉 WB732 15:26' },
+  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 IC533 09:20，5/9 10:05 帶箱往 AN，11:45 搭 FlixBus，13:00 抵 Linz Wissensturm，步行入站轉 15:26 WB732' },
   { city: '布拉格市區', pass: 'PID 72h，5/6 接續 24h，5/7 晚補 90 分，5/8 補 30 分及大件行李票。五月市區逐班待確認' },
 ];
 
@@ -94,7 +89,7 @@ export function FullTourBrochure({
   onOpenPlaceInGoogleMap,
 }) {
   const { total: routeTotal } = budgetForRoute(tripState.lakeCruise);
-  const mapRoutes = useMapRoutes();
+  const mapRoutes = useMapRoutes(tripState.karlovyVary);
   const [visibleDay, setVisibleDay] = useState(0);
   const railPillsRef = useRef(null);
   const pillRefs = useRef([]);
@@ -475,7 +470,7 @@ export function FullTourBrochure({
                                   <button
                                     type="button"
                                     className="bslot-pin-btn"
-                                    onClick={() => onOpenPlaceInGoogleMap(stayPlaceId)}
+                                    onClick={() => onOpenPlaceInGoogleMap(stayPlaceId, idx)}
                                   >
                                     <MapPin size={12} weight="fill" aria-hidden="true" />
                                     <span>座標</span>
@@ -573,7 +568,7 @@ export function FullTourBrochure({
                                         <button
                                           type="button"
                                           className="bslot-pin-btn"
-                                          onClick={() => onOpenPlaceInGoogleMap(matchedPlace.id)}
+                                          onClick={() => onOpenPlaceInGoogleMap(matchedPlace.id, idx)}
                                         >
                                           <MapPin size={11} weight="fill" aria-hidden="true" />
                                           <span>地圖座標</span>

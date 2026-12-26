@@ -132,8 +132,8 @@ test('short normal windows remain explicit and have fallback instructions', () =
   assert.ok(main.length >= 52);
   const short = [...main, ...timeMargins(22), ...timeMargins(23), ...timeMargins(24)].filter(w => w.scheduledOnly ? w.spare < 10 : w.delayed < 0);
   assert.deepEqual(short.map(w => [w.label,w.spare]), [
-    ["機場列車到寄物處",15], ["寄物到大教堂",19], ["午餐到霍夫堡",0], ["浴場直走 Paprika",15], ["午餐到聖殿",16],
-    ["中央站地下電車站搭 18 路",8], ["預估到 A13，無固定班次",0]
+    ["機場列車到寄物處",15], ["寄物到大教堂",19], ["午餐到霍夫堡",0], ["浴場直走 Paprika",15], ["夜船碼頭",5], ["午餐到聖殿",16],
+    ["總站搭 150",15], ["中央站地下電車站搭 18 路",8], ["預估到 A13，無固定班次",0]
   ]);
   for(const w of short) assert.ok(w.fallback);
 });

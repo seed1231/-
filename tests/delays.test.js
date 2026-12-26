@@ -52,7 +52,7 @@ test('delays stop at a missed train, alternate windows remain conditional', () =
 test('fixed links retain penalties and expose missed services before fallback', () => {
   for (const [plan, label, extra] of [
     [6,'夜船驗票',20], [15,'抵湖至去程船',40], [15,'鹽礦到回程站牌',20],
-    [16,'Bad Ischl 轉火車',40], [16,'下火車轉船',20], [18,'回站取箱、採買及上車',40],
+    [16,'Bad Ischl 轉火車（改搭 IC 1118）',40], [16,'下火車轉船',20], [18,'回站取箱、採買及上車',40],
     [17,'赴總站搭 150',0], [24,'十二角峰往返與湖岸直返',100], [17,'十二角峰至登船（纜車待確認）',100], [17,'下船轉 546',40], [17,'Strobl 轉 150',40],
     [22,'咖啡店到回程客運',40],
   ]) {
@@ -70,9 +70,9 @@ test('unmitigated late windows are identified across all 25 routes', () => {
     const rows = Array.from({length:25}, (_,i)=>simulateDay(i,mode)).flat();
     assert.ok(rows.length >= 75);
     const expected={
-      all:['機場列車到寄物處','寄物到大教堂','午餐到霍夫堡','取箱入住','SPAR 採買、回房及泡麵','浴場直走 Paprika','午餐、音樂之家外觀、城堡、英雄廣場、M1、歌劇院外觀至晚餐','午餐到聖殿','預估到 A13，無固定班次','老城午餐到出生地'],
+      all:['機場列車到寄物處','寄物到大教堂','午餐到霍夫堡','取箱入住','車站採買與泡麵晚餐','浴場直走 Paprika','午餐、音樂之家外觀、城堡、英雄廣場、M1、歌劇院外觀至晚餐','夜船碼頭','午餐到聖殿','預估到 A13，無固定班次','老城午餐到出生地'],
       meal:['午餐到霍夫堡','午餐到聖殿'],
-      transit:['機場列車到寄物處','寄物到大教堂','午餐到霍夫堡','預估到 A13，無固定班次'],
+      transit:['機場列車到寄物處','寄物到大教堂','午餐到霍夫堡','夜船碼頭','預估到 A13，無固定班次'],
       queue:['午餐到霍夫堡','浴場直走 Paprika','午餐到聖殿','預估到 A13，無固定班次'],
     };
     assert.deepEqual(rows.filter(r=>r.late).map(r=>r.label),expected[mode]);
@@ -94,7 +94,7 @@ test('Vienna includes four consecutive daytime delays and another transfer befor
 });
 
 test('Hallstatt second backup has fourteen minutes and Salzburg retains ten after consecutive delays', () => {
-  for (const [plan, margins] of [[16, [10,29,41,13,14,36]], [18, [10,20,95,10,40]]]) {
+  for (const [plan, margins] of [[16, [25,23,11,18,14,36]], [18, [10,20,95,10,40]]]) {
     const rows = simulateDay(plan, 'all', 20);
     assert.deepEqual(rows.map(row => row.spare - row.extra - row.carry), margins);
     assert.ok(rows.every(row => !row.late && !row.missed && !row.conditional));

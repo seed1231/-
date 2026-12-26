@@ -26,39 +26,42 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 1 · 住宿確認（取消條件依訂單）',
     items: [
-      { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 ✅）＆ V2 B&B Wien-Hbf（5/13–15 已訂 ✅）', hint: '兩段皆已訂房！V1 無現場寄物，先存好入住指引，先量行李含輪尺寸，地下層循 Gleis 1/2 找 Schließfächer，帶感應卡、存取件碼。V2 16:32 到站，17:05 入住' },
-      { id: 'stay-budapest', label: '布達佩斯 The Honest Budapest（4/29–5/3 已訂 NT$12,560 ✅）', hint: 'Dohány utca 64｜進門問 24 小時櫃檯寄物，記得回原櫃檯領箱。走至 Blaha Lujza tér 搭 M2 紅線 1 站直達 Keleti 火車站。5/1 勞動節查假日班次與改道' },
+      { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 ✅）＆ V2 B&B Wien-Hbf（5/13–15 已訂 ✅）', hint: '兩段已訂。V1 無現場寄物，4/26 在 Wien Hbf 往 Gleis 1/2 下地下層找 Schließfächer。含輪量尺寸，兩個 XXL 超過 3 小時預留 €16。取件碼兩人各存一份。V2 5/13 17:05 入住。' },
+      { id: 'stay-budapest', label: '布達佩斯 The Honest Budapest（4/29–5/3 已訂 NT$12,560 ✅）', hint: 'Keleti 拖大箱先查站前 8E 或 7 往 Blaha Lujza tér，M2 有樓梯。Dohány utca 64 正門內問 24 小時櫃檯，拍下寄物憑證，17:55 回原櫃檯領箱。5/1 查假日改道。' },
       { id: 'stay-prague', label: '布拉格 Hotel Legie（5/3–8 已訂 €338.75 ≈ NT$11,856 ✅）', hint: 'Sokolská 33｜I. P. Pavlova 地鐵 C 線＆22 號電車門口 1 分鐘！' },
-      { id: 'stay-ck', label: '庫倫洛夫 Pension Faber（5/8–9 已訂 €82.25 ≈ NT$2,879 ✅）', hint: 'Latrán 38｜IC 533 到 CK 火車站，拖箱步行留 40–50 分；先約 12:40–13:00 正門交箱，抵站再聯絡。備 Port 1560（Pivovarská 27）自助櫃。' },
-      { id: 'stay-salzburg', label: '薩爾茲堡 Hotel Modus（5/9–13 已訂 NT$14,200 ✅）', hint: 'Paracelsusstraße 12a｜無櫃檯，步行 10 分抵車站＋免費送 Guest Mobility Ticket 全邦交通卡' },
+      { id: 'stay-ck', label: '庫倫洛夫 Pension Faber（5/8–9 已訂 €82.25 ≈ NT$2,879 ✅）', hint: 'Latrán 38 無常駐櫃檯。5/7 分開確認 12:40–13:00 寄箱、鑰匙盒密碼與最早入房時間。火車站拖箱留 40–50 分。備 Port 1560（Pivovarská 27）24 小時自助櫃，空位與尺寸待查。' },
+      { id: 'stay-salzburg', label: '薩爾茲堡 Hotel Modus（5/9–13 已訂 NT$14,200 ✅）', hint: 'Paracelsusstraße 12a 自助入住，無電梯。到站輕裝 10 分，入住拖箱約 20 分。先存入住碼，確認住宿交通票及熱水。' },
     ],
   },
   {
     stage: '階段 2 · 出發前 60–90 天搶跨國早鳥火車＆音樂會',
     items: [
+      { id: 'prep-etias-2027', label: '2 月底與出發前複查 ETIAS', hint: '確認適用日與資格，4/25 票券頁附歐盟官方查詢。' },
       { id: 'train-vie-bud', label: 'ÖBB 早鳥：4/29 維也納 → 布達佩斯（RJX 1269 09:40）', hint: '約 €15–29／人' },
       { id: 'train-bud-szg', label: 'ČD / MÁV 早鳥：5/3 布達佩斯西站 → 布拉格（09:30–16:23）', hint: 'EC 278 免轉車，約 €20–32／人' },
-      { id: 'salzburg-locker', label: '5/12 晚上確認 Salzburg Hbf 寄物櫃', hint: 'Tamburi 預約 5/13 08:00 起，量含輪尺寸，兩個 XXL 估 €16。若額滿先問 Modus。早上備常溫餐，取箱後站內 SPAR 採買，13:35 前離店。' },
+      { id: 'salzburg-locker', label: '5/12 晚上確認 Salzburg Hbf 寄物櫃', hint: '5/13 08:00 走正門進站，沿月台下通道到 Gleis 6/7 與 WC 附近找 Tamburi。兩個 XXL 估 €16。滿櫃先問 Modus。回站 12:00–12:15 開始午餐，12:50 前取回箱子，13:35 前離開超市。' },
       { id: 'train-salz-vie-1407', label: 'ÖBB RJX 13161 早鳥：5/13 薩爾茲堡 → 維也納（14:07–16:32）', hint: '劃位、核票，票價暫估 €19–29／人。備 15:07 RJX 11867，先確認票種。' },
-      { id: 'ticket-musikverein', label: '2027/2 月搶 4/28 維也納金色大廳20:15 場＆確認 ETIAS', hint: '票價與開賣依場館或主辦方。ETIAS 是否適用待歐盟公告。' },
+      { id: 'ticket-musikverein', label: '4/28 金色大廳 20:15 場次與入場規定', hint: '先查票況。外食與飲品不得帶入會場，4/29 車上餐在 4/26 或 4/27 先買好留房。4/28 晚餐在進場前吃完。' },
     ],
   },
   {
     stage: '階段 3 · 出發前 2–4 週預訂場次、餐廳與巴士',
     items: [
-      { id: 'bath-paprika', label: '4/30 塞切尼溫泉及 Paprika 午餐', hint: '確認開放池區，預購入場，08:45 到場換裝。先約 Paprika 12:00，用餐前留 25 分步行。' },
-      { id: 'legenda-ship', label: '5/1 Legenda 多瑙河夜航', hint: '5/1 售票頁曾列 20:00 Danube Legend。4/30 核對船票、報到時間及 Jane Haining rakpart 7 號碼頭。改班須到碼頭詢位。' },
-      { id: 'lake-return', label: '5/10 國王湖方案 06:30 離店，07:10 搭 840，帶護照、簡餐，10:35 排回船', hint: '08:40 前驗票就位，09:00 首船，約 09:30 備船待確認。09:10 還沒到碼頭就留岸。13:26 主班，12:41 前吃完午餐且就位才搭 12:56，13:56 保底。' },
+      { id: 'bath-paprika', label: '4/30 塞切尼溫泉及 Paprika 午餐', hint: '確認開放池區，建議一般票。08:45 到 Bath 入口，兩人共加一間更衣間。10:40 離池，12:00 Paprika。' },
+      { id: 'legenda-ship', label: '5/1 Legenda 多瑙河夜航', hint: '4/30 確認 5/1 勞動節營業、船票及報到時間。17:20 往 Jane Haining rakpart 7 號碼頭，18:05–18:25 岸邊吃預買備餐。20:00 Danube Legend 曾列班，改班須詢位。' },
+      { id: 'lake-return', label: '5/10 國王湖方案 06:30 離店，07:10 搭 840，帶護照、簡餐，10:35 排回船', hint: '前晚先認 J 站。08:40 是建議到棧橋時間，09:00 首船，09:30 備船為推估。13:03 才回站就先搭 13:26 到礦區吃，或吃完搭 13:56。18:07 未到站不追 18:22，19:07 前到 B305 搭 19:22 最晚直達。' },
       { id: 'palace-short', label: '美泉宮短版 State Apartments', hint: '4/27 10:00 待確認。先訂時段，08:15 出發。' },
-      { id: 'lake-cash', label: '哈修塔特備歐元現金，聖沃夫岡確認住宿交通票', hint: '哈修塔特日 06:20 出門，11:00 渡船優先、12:00 備班，買單程，17:03 Lahn 搭 544 續駛 541，17:50 Bad Ischl 外帶晚餐，150 主班 18:24，備 18:54／19:24。聖沃夫岡湖日 08:35 出門，09:15 搭 150。搭船版 17:15 搭 546，備 17:32，到 Strobl 吃備餐，18:41 轉 150。直返版在 St. Gilgen 搭 15:04 的 150，備 15:34、16:04。' },
+      { id: 'lake-cash', label: '哈修塔特備歐元現金，聖沃夫岡確認住宿交通票', hint: '哈修塔特日認好 F 站可 06:35 出門，否則 06:20。11:00 渡船，備 12:00。施工期間 16:10 最晚起走，16:45 前到 Lahn，17:03 搭 544 續駛 541。17:50 在 Bad Ischl 吃預買晚餐。18:24 搭 150，備 18:54／19:24。聖吉爾根日 08:35 出門，09:15 搭 150。五月纜車待確認。' },
+      { id: 'strobl-150', label: '聖沃夫岡湖日核對船班與 Strobl 回程', hint: '13:30 搭船，備 15:00。17:15 搭 546，備 17:32。Strobl 從 D 到 B，約 17:34–17:54 吃飯。18:01 前吃完就位可搭 18:11，18:31 前搭主班 18:41，19:01 前搭 19:11，再備 19:40。' },
+      { id: 'gilgen-direct', label: '聖吉爾根不搭船，查 150 直返', hint: '從 St. Gilgen Busbahnhof 搭 15:04，備 15:34／16:04，無須前往 Strobl。' },
       { id: 'library-hall', label: '4/28 國家圖書館 Prunksaal', hint: '14:20 到場，約 14:35 入館，14:45 仍在排隊就略過。' },
-      { id: 'ticket-saltmine', label: '5/10 國王湖方案鹽礦 16:30 門票', hint: '已開賣，尚未訂位。選兩位成人，每人 €27.50，16:15 前報到。選雨備時先查退改。' },
-      { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK 火車 IC 533（09:20–11:49）', hint: '5/7 備餐，若去溫泉鎮則改 5/6。07:20 退房，07:35 離店，核對 C 線假日時刻及電梯，08:10 到 Praha hl.n. 查月台。' },
-      { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → Linz FlixBus（11:45–13:00）＆ 轉火車赴薩爾茲堡', hint: '確認退房期限，09:40 搬箱、10:00 前退房，10:05 步行至 CK AN（Nemocniční 586），與 Špičák 不同，依票面上車。Wissensturm 步行到 Linz Hbf，另訂 15:26 WB732。' },
+      { id: 'ticket-saltmine', label: '5/10 國王湖方案鹽礦 16:30 門票', hint: '已開賣，尚未訂位。先確認兩位成人、日期與場次，每人 €27.50，16:15 前到坑口。個人網購票不可退換，切換雨備不會取消原票。' },
+      { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK 火車 IC 533（09:20–11:49）', hint: '07:20 退房，07:35 離店，核對 C 線假日時刻、行李票及電梯，08:10 到 Praha hl.n. 查月台。誤車先核票，優先查 10:45 班，在 České Budějovice 留 33 分轉車。' },
+      { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → Linz FlixBus（11:45–13:00）＆ 轉火車赴薩爾茲堡', hint: '09:40 搬箱退房，10:05 走到 AN（Nemocniční 586）。確認上車站及每人 20 kg 大箱、7 kg 隨身額度。Wissensturm 步行到 Linz Hbf，另訂 15:26 WB732。若停駛改鐵路 16:24 才到林茲，優先查 17:56。' },
       {
         id: 'book-restaurants',
         label: '確認主線餐廳訂位與假日營業',
-        hint: "4/27 Café Gloriette（前晚備三明治，候位最多 20 分）、4/30 Gettó Gulyás、5/1 備妥簡餐、5/2 Hungarikum（提前 3–4 週）、5/7 市區版 PHO 100 現場候位、5/8 Depo（未訂到再問 Šatlava）。5/10、湖區日與 5/14 前晚備好簡餐",
+        hint: "4/27 Café Gloriette（輕食現場候位，等滿 20 分吃備餐）、4/30 Gettó Gulyás、5/1 備妥簡餐、5/2 Hungarikum（提前 3–4 週）、5/7 市區版 PHO 100 現場候位、5/8 Depo（未訂到再問 Šatlava）。5/10、湖區日與 5/14 前晚備好簡餐",
       },
     ],
   },
@@ -66,18 +69,24 @@ export const CHECKLIST_GROUPS = [
     stage: '階段 4 · 出發前 1 週必備 App、交通確認與隨身清單',
     items: [
       { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（以大眾運輸為主）；選國王湖方案跨境德國務必帶護照正本！' },
-      { id: 'prep-noodles', label: '主線 D2、5、9、16、19 泡麵，哈修塔特日備用｜兩人 12 包＋耐熱碗筷', hint: 'D16 雨備晚餐改 Bärenwirt，不煮泡麵。D15 在 Salzburg Hbf 的 SPAR 買 D16–18 常溫簡餐，含哈修塔特日外帶晚餐。D19 補 D20 兩餐。泡麵選無肉無奶、沖泡即食款。先問住宿能否取沸水，獲准才用自備雙電壓壺。無熱水改外帶，另備常溫麵包和堅果。' },
-      { id: 'holiday-food', label: '5/1 與 5/8 假日餐食、取鑰匙及寄物', hint: '4/30 前備餐，確認 Cabrio 限桌及假日營業。5/7 在 Palladium 地下二樓 Albert 買兩日常溫餐，若去溫泉鎮就提前至 5/6，約好 Faber 寄物、早退房及 Depo 晚餐。' },
+      { id: 'prep-noodles', label: '主線 D2、5、9、16、19 泡麵，哈修塔特日備用｜兩人 12 包＋耐熱碗筷', hint: 'D16 雨備晚餐改 Bärenwirt，不煮泡麵。D15 在 Salzburg Hbf 的 SPAR 先買當晚外帶備餐與 D16–18 常溫簡餐，含哈修塔特日外帶晚餐。D19 先在 Salzburg Hbf 買 D20 兩餐，缺餐在 Wien Hbf 補。泡麵選無肉無奶、沖泡即食款。先問住宿能否取沸水，獲准才用自備雙電壓壺。無熱水改外帶，另備常溫麵包和堅果。' },
+      { id: 'holiday-food', label: '5/1 與 5/8 假日餐食、取鑰匙及寄物', hint: '最晚 4/30 備好兩份餐，確認 Cabrio 限桌及假日營業。5/7 在 Palladium 地下二樓 Albert 買兩日常溫餐，若去溫泉鎮就提前至 5/6，分別確認 Faber 寄箱、取匙、退房及 Depo 假日餐位。' },
       { id: 'rail-may', label: '用旅行日核對 ÖBB，存下轉乘和機場備班', hint: '5/14 07:00 離店，18 路 07:28（備 07:34／07:40）接西站 08:18 CJX5，備 09:18。5/15 07:30 離店，08:23 REX7，備 08:42／08:53 直達機場。' },
-      { id: 'prep-water', label: '確認五間住宿熱水與四間分店當日營業時間', hint: 'smartments 核對廚具、Honest 問茶水區、Legie 預借壺、Modus 確認房內壺、B&B 問取水。各日附查詢連結。D8 備車上餐、D15 先買 D16–18 常溫備糧、D19 買隔天兩餐。冷藏熟食當餐買。' },
+      { id: 'prep-water', label: '確認五間住宿熱水與各站超市當日營業時間', hint: 'smartments 核對廚具、Honest 問茶水區、Legie 預借壺、Modus 確認房內壺、B&B 問取水。各日附查詢連結。D8 上午到 Tesco Astoria 買 D9 車上餐。D15 在 Südtiroler Platz 1 先買備糧，17:15 仍未離店或 18:00 未安頓就取消啤酒館。D19 買隔天兩餐。冷藏熟食當餐買。' },
       { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 梅爾克修道院 10:00 自遊與 DDSG 13:50 至 Krems/Stein 船票＆5/9 領薩爾茲堡免費交通卡', hint: returnPlan },
     ],
   },
 ];
 
 function activeItems(group, rows) {
-  if (rows.some(row => row.key === 'king')) return group.items;
-  return group.items.filter(item => item.id !== 'lake-return' && item.id !== 'ticket-saltmine');
+  const king = rows.some(row => row.key === 'king');
+  const cruise = rows.some(row => row.key === 'ship');
+  return group.items.filter(item => {
+    if (['lake-return', 'ticket-saltmine'].includes(item.id)) return king;
+    if (item.id === 'strobl-150') return cruise;
+    if (item.id === 'gilgen-direct') return !cruise;
+    return true;
+  });
 }
 
 export function checklistStats(rows, checkedMap) {

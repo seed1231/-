@@ -14,11 +14,13 @@ export const cityFeeds = {
 
 const samples = {
   4: [
-    {"day": 5, "route": "地鐵 M2｜Keleti pályaudvar → Blaha Lujza tér", "date": "2027-01-07", "times": "12:45→12:47、12:50→12:52、12:55→12:56", "note": "往 Déli pályaudvar。拖箱轉乘，先購票或啟用 72 小時票，再搭一站。", "city": "BKK"},
-    {"day": 5, "route": "電車 4｜Blaha Lujza tér M → Rákóczi tér M", "date": "2027-01-07", "times": "14:40→14:41、14:45→14:46、14:50→14:51", "note": "往 Újbuda-központ M。選去市場。4、6 號先到先搭，下一站轉 M4。", "city": "BKK"},
-    {"day": 5, "route": "電車 6｜Blaha Lujza tér M → Rákóczi tér M", "date": "2027-01-07", "times": "14:38→14:39、14:43→14:44、14:48→14:49", "note": "往 Móricz Zsigmond körtér M。選去市場。與 4 號擇一，預留走到地下月台的時間。", "city": "BKK"},
-    {"day": 5, "route": "地鐵 M4｜Rákóczi tér → Fővám tér", "date": "2027-01-07", "times": "14:50→14:53、14:54→14:57、14:58→15:01", "note": "往 Kelenföld vasútállomás。選去市場。轉乘抓約 8–10 分，出站步行到市場。", "city": "BKK"},
-    {"day": 5, "route": "電車 2｜Fővám tér M → Széchenyi István tér", "date": "2027-01-07", "times": "16:03→16:09、16:08→16:14、16:13→16:19", "note": "往 Jászai Mari tér。16:00 離開市場。佩斯端拍鏈橋，延誤先略過 Pichler。", "city": "BKK"},
+    {"day": 5, "route": "公車 8E｜Keleti pályaudvar M → Blaha Lujza tér M", "date": "2027-01-07", "times": "12:42→12:45、12:52→12:55、13:02→13:05", "note": "大箱優先。F01314 往 Kelenföld vasútállomás M，一站到 F01166。先購票或啟用 72 小時票。", "city": "BKK"},
+    {"day": 5, "route": "公車 7｜Keleti pályaudvar M → Blaha Lujza tér M", "date": "2027-01-07", "times": "12:43→12:46、12:53→12:56、13:03→13:06", "note": "與 8E 先到先搭。F01314 往 Albertfalva vasútállomás，經 Huszár utca 共兩站到 F01166。", "city": "BKK"},
+    {"day": 5, "route": "地鐵 M2｜Keleti pályaudvar → Blaha Lujza tér", "date": "2027-01-07", "times": "12:45→12:47、12:50→12:52、12:55→12:56", "note": "往 Déli pályaudvar。輕裝備案。兩站皆非全程無階梯，大箱優先搭街面 8E 或 7。", "city": "BKK"},
+    {"day": 5, "route": "電車 4｜Blaha Lujza tér M → Rákóczi tér M", "date": "2027-01-07", "times": "13:50→13:51、13:55→13:56、14:00→14:01", "note": "往 Újbuda-központ M。選去市場。4、6 號先到先搭，下一站轉 M4。", "city": "BKK"},
+    {"day": 5, "route": "電車 6｜Blaha Lujza tér M → Rákóczi tér M", "date": "2027-01-07", "times": "13:48→13:49、13:53→13:54、13:58→13:59", "note": "往 Móricz Zsigmond körtér M。選去市場。與 4 號擇一，預留走到地下月台的時間。", "city": "BKK"},
+    {"day": 5, "route": "地鐵 M4｜Rákóczi tér → Fővám tér", "date": "2027-01-07", "times": "13:58→14:01、14:02→14:05、14:06→14:09", "note": "往 Kelenföld vasútállomás。選去市場。轉乘抓約 8–10 分，出站步行到市場。", "city": "BKK"},
+    {"day": 5, "route": "電車 2｜Fővám tér M → Széchenyi István tér", "date": "2027-01-07", "times": "15:43→15:49、15:48→15:54、15:53→15:59", "note": "往 Jászai Mari tér。15:40 離開市場。佩斯端拍鏈橋，延誤先略過 Pichler。", "city": "BKK"},
     {"day": 5, "route": "地鐵 M2｜Blaha Lujza tér → Deák Ferenc tér", "date": "2027-01-07", "times": "20:07→20:10、20:12→20:15、20:17→20:20", "note": "往 Déli pályaudvar。選去河岸。20:00 安頓好才出發，出站步行到 Vigadó tér。", "city": "BKK"},
     {"day": 5, "route": "地鐵 M2｜Deák Ferenc tér → Blaha Lujza tér", "date": "2027-01-07", "times": "21:00→21:03、21:05→21:08、21:10→21:13", "note": "往 Örs vezér tere。選去河岸的回程。含步行，21:30 前回住宿。", "city": "BKK"},
   ],
@@ -45,9 +47,9 @@ const samples = {
     {"day": 7, "route": "地鐵 M2｜Deák Ferenc tér → Blaha Lujza tér", "date": "2027-01-16", "times": "22:20→22:23、22:30→22:33、22:40→22:43", "note": "往 Örs vezér tere。改搭 21:00 夜航的回程參考，另查假日末班。", "city": "BKK"},
   ],
   7: [
-    {"day": 8, "route": "地鐵 M2｜Astoria → Kossuth Lajos tér", "date": "2027-01-17", "times": "10:58→11:02、11:03→11:07、11:08→11:12", "note": "往 Déli pályaudvar。10:50 到站，下車步行至午餐地點。", "city": "BKK"},
+    {"day": 8, "route": "地鐵 M2｜Astoria → Kossuth Lajos tér", "date": "2027-01-17", "times": "10:58→11:02、11:03→11:07、11:08→11:12", "note": "往 Déli pályaudvar。10:45 離開 Tesco，10:50 到站。下車後步行至午餐地點。", "city": "BKK"},
     {"day": 8, "route": "地鐵 M2｜Kossuth Lajos tér → Batthyány tér", "date": "2027-01-17", "times": "16:12→16:13、16:17→16:18、16:22→16:23", "note": "往 Déli pályaudvar。先確認 72 小時票效期，過期先補票。改道就留在佩斯。", "city": "BKK"},
-    {"day": 8, "route": "地鐵 M2｜Batthyány tér → Deák Ferenc tér", "date": "2027-01-17", "times": "17:06→17:10、17:11→17:15、17:16→17:20", "note": "往 Örs vezér tere。末列已晚於 17:15，選前兩班，另備回程車票，出站步行去 Király 39。", "city": "BKK"},
+    {"day": 8, "route": "地鐵 M2｜Batthyány tér → Deák Ferenc tér", "date": "2027-01-17", "times": "17:06→17:10、17:11→17:15、17:16→17:20", "note": "往 Örs vezér tere。17:10 前回月台，末列已晚於 17:15，提早就位選前兩班，另備回程車票，出站步行去 Király 39。", "city": "BKK"},
   ],
   8: [
     {"day": 9, "route": "電車 4｜Blaha Lujza tér M → Nyugati pályaudvar M", "date": "2027-01-18", "times": "08:14→08:20、08:18→08:24、08:22→08:28", "note": "往 Széll Kálmán tér M。08:05 離店，拖箱上車。4、6 先到先搭，去西站搭 09:30 火車。", "city": "BKK"},
@@ -69,7 +71,7 @@ const samples = {
   11: [
     {"day": 12, "route": "地鐵 C｜I. P. Pavlova → Vyšehrad", "date": "2027-01-07", "times": "09:36→09:38、09:39→09:40、09:41→09:43", "note": "往 Kačerov／Háje。高堡出口還要走約 14 分。", "city": "PID"},
     {"day": 12, "route": "電車 17｜Výtoň → Národní divadlo", "date": "2027-01-07", "times": "11:30→11:35、11:35→11:40、11:40→11:45", "note": "往 Vozovna Kobylisy／Kobylisy。樣本 A 站牌上、C 站牌下。先從河側下坡，再搭電車赴午餐。", "city": "PID"},
-    {"day": 12, "route": "地鐵 B｜Náměstí Republiky → Křižíkova", "date": "2027-01-07", "times": "16:42→16:45、16:45→16:48、16:47→16:50", "note": "往 Černý Most。鐘塔拍照後步行到站，換新票。", "city": "PID"},
+    {"day": 12, "route": "地鐵 B｜Náměstí Republiky → Křižíkova", "date": "2027-01-07", "times": "16:42→16:45、16:45→16:48、16:47→16:50", "note": "往 Černý Most。天文鐘報時後步行到站，手機票至少提早 1 分啟用，顯示有效再進站。溫泉鎮前日採買後另查 16:50 之後班次。", "city": "PID"},
     {"day": 12, "route": "地鐵 B｜Křižíkova → Můstek", "date": "2027-01-07", "times": "19:35→19:40、19:40→19:44、19:45→19:50", "note": "往 Zličín。選去十字軍廣場，從 Můstek 走至老城橋塔。", "city": "PID"},
     {"day": 12, "route": "地鐵 A｜Staroměstská → Muzeum", "date": "2027-01-07", "times": "21:41→21:44、21:48→21:51、21:56→21:59", "note": "往 Depo Hostivař。夜拍結束回程，在 Muzeum 轉 C。", "city": "PID"},
     {"day": 12, "route": "地鐵 C｜Muzeum → I. P. Pavlova", "date": "2027-01-07", "times": "21:56→21:57、22:03→22:04、22:12→22:13", "note": "往 Háje。夜拍後轉乘。21:51 抵達可等到 22:03 再搭。", "city": "PID"},
@@ -86,7 +88,7 @@ const samples = {
     {"day": 13, "route": "地鐵 C｜Florenc → I. P. Pavlova", "date": "2027-01-08", "times": "20:02→20:06、20:07→20:11、20:12→20:16", "note": "往 Háje。19:56 抵達先轉 C，已過期須在第一段進站前補票。", "city": "PID"},
   ],
   13: [
-    {"day": 14, "route": "地鐵 C｜I. P. Pavlova → Hlavní nádraží", "date": "2027-01-02", "times": "07:41→07:44、07:49→07:51、07:56→07:59", "note": "往 Letňany。1/2 週六樣本。5/8 為國定假日，先核改道與電梯。", "city": "PID"},
+    {"day": 14, "route": "地鐵 C｜I. P. Pavlova → Hlavní nádraží", "date": "2027-01-02", "times": "07:41→07:44、07:49→07:51、07:56→07:59", "note": "往 Letňany。1/2 週六樣本。5/8 為國定假日，先核改道與電梯。進站前確認 30 分票已生效，超限行李另補票。", "city": "PID"},
   ],
   22: [
     {"day": 13, "route": "地鐵 C｜I. P. Pavlova → Florenc", "date": "2027-01-08", "times": "07:10→07:14、07:12→07:16、07:14→07:18", "note": "往 Letňany。溫泉鎮備案，出站後留時間找客運月台。", "city": "PID"},

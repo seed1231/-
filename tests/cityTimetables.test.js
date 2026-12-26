@@ -5,7 +5,7 @@ import {cityReferences, cityFeeds} from '../src/data/cityTimetables.js';
 
 test('winter reference trips are distinct from spring travel dates, with matched days of week',()=>{
   const rows = Array.from({length:22},(_,i)=>cityReferences(resolveDay(i))).flat().concat(cityReferences(resolveDay(12,{karlovyVary:true})));
-  for(const [city,count] of [['BKK',30],['PID',27]]) {
+  for(const [city,count] of [['BKK',32],['PID',27]]) {
     const samples=rows.filter(r=>r.city===city);
     assert.equal(samples.length,count);
     for(const s of samples) {

@@ -20,7 +20,7 @@ export const MICHELIN_RESTAURANTS = [
     subtitle: '美泉宮凱旋門坡頂咖啡廳',
     award: '景觀輕食',
     price: '估 €19–27／人，預留 €23（NT$805）',
-    bookingEase: '現場候位，訂位須店家回覆確認',
+    bookingEase: '僅 Sisi Buffet 接受訂位，平日午餐現場候位',
     hoursNote: '官網列每日 09:00 至天黑，出發前再核對。',
     transitTip: '在凱旋門中央，用餐後原路下坡，經正門往 U4 Schönbrunn。',
     dayHint: '4/27 12:00',
@@ -324,11 +324,11 @@ export const MICHELIN_RESTAURANTS = [
     "subtitle": "94' Konyha & Bar",
     "award": "精選餐廳",
     "rating": "4.6★",
-    "hoursNote": "指南列 Király 39 週二至日 12–23，週一休。18:30 訂位待確認，餐後直接回房。",
-    "transitTip": "Király 39，晚餐後直接回房。",
+    "hoursNote": "Király 39 週二至日 12–23，週一休。18:30 訂位待確認。5/3 車餐已備齊就直接回房。",
+    "transitTip": "Király 39，若缺車餐，晚餐後到 Tesco Rákóczi út 20 補買再回房。",
     "date": "5/2",
     "dayNumber": 7,
-    "tip": "指南列 Király 39 週二至日 12–23，週一休。18:30 訂位待確認，餐後直接回房。",
+    "tip": "Király 39 週二至日 12–23，週一休。18:30 訂位待確認。5/3 車餐已備齊就直接回房。",
     "mapQuery": "94' Konyha & Bar Kiraly utca 39 Budapest"
   },
   {

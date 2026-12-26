@@ -77,7 +77,7 @@ export function ItinerarySection({
 }) {
   const stageRef = useRef(null);
   const gmapSidebarRef = useRef(null);
-  const mapRoutes = useMapRoutes();
+  const mapRoutes = useMapRoutes(activeDay.earlyShopping);
   const [mapStepIdx, setMapStepIdx] = useState(0);
   const [mapViewMode, setMapViewMode] = useState('pin'); // 'pin' | 'route'
   const compact = useCompactLayout();

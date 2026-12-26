@@ -3,7 +3,7 @@ export const shops = {
   pronto: {
     name: 'INTERSPAR-pronto Wien Hbf', city: '維也納',
     query: 'INTERSPAR-pronto Am Hauptbahnhof 1 EG134 Wien', lat: 48.1852, lng: 16.3763,
-    note: '中央車站地面層 EG134。週一參考 06:00–23:00，行前再查當日關門時間。',
+    note: '中央車站地面層 EG134。每日參考 06:00–23:00，行前再查當日關門時間。',
     url: 'https://hauptbahnhofcity.oebb.at/de/shops/interspar-pronto',
   },
   blaha: {

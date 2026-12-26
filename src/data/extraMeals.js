@@ -6,7 +6,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/bitzinger_vienna.jpg",
     "url": "https://bitzinger.wien/de/wuerstelstand",
     "when": "4/28 17:00 · 約 €8–12（NT$280–420）",
-    "info": "認 Albertina 店，官網列每日營業至凌晨。17:00 到攤，17:40 未點到改備餐。18:25 前離開。",
+    "info": "認 Albertina 店，官網列每日營業至凌晨。17:00 到攤，17:40 未點到改備餐。18:25 前離開，入館前吃完，音樂廳禁止外帶食物及飲料。",
     "dishes": [
       {
         "name": "Käsekrainer（維也納爆汁起司烤香腸）",
@@ -30,8 +30,8 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/bp_langos_dish.jpg",
     "venuePhoto": "./images/food/bp_langos.jpg",
     "url": "https://piaconline.hu/en/opening-hours/",
-    "when": "4/29 15:05 · 約 3,500–5,500 HUF（NT$320–500）",
-    "info": "中央市場週四到 18，二樓各攤自行收攤。車上先吃午餐，市場點心選去，不保證每攤開到閉市。",
+    "when": "4/29 14:15 · 約 3,500–5,500 HUF（NT$320–500）",
+    "info": "中央市場週四到 18，二樓各攤自行收攤。車上先吃午餐，市場點心選去，15:40 離開，不保證每攤開到閉市。",
     "dishes": [
       {
         "name": "Sajtos-tejfölös Lángos（起司酸奶蒜香炸餅）",
@@ -106,7 +106,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/hungarikum_bisztro.jpg",
     "url": "https://hungarikumbisztro.hu/hu/",
     "when": "5/2 12:00 · 約 11,500–15,200 HUF（NT$1,060–1,400）",
-    "info": "午餐 12–14:30，晚餐 18–22。正午第一輪先訂，無確認信先查 Kisharang，有位才去，否則吃備餐。",
+    "info": "午餐 12–14:30，晚餐 18–22。正午第一輪先訂，無確認信改到 Kisharang 現場候位，該店不接受訂位，等太久就吃備餐。",
     "dishes": [
       {
         "name": "Ropogós kacsacomb（招牌脆皮烤鴨腿配洋蔥馬鈴薯＆紫甘藍）",
@@ -156,7 +156,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/zwettlers.jpg",
     "url": "https://www.zwettlers.com/zh-hans/%E8%81%94%E7%B3%BB%E6%88%91%E4%BB%AC/",
     "when": "另日備選 · 約 €18–25（NT$630–875）",
-    "info": "湖區日直返後回房吃，搭船則在 Strobl 吃備餐，不排老城訂位。",
+    "info": "湖區日直返後回房吃，搭船則在 Strobl 站 17:34–17:54 吃備餐，不排老城訂位。",
     "dishes": [
       {
         "name": "Zwiebelrostbraten（焦糖洋蔥嫩烤牛排）",
@@ -230,7 +230,7 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/wien_nordsee.jpg",
     "url": "https://salzburg-altstadt.at/de/branchenverzeichnis/nordsee_c_9257",
     "when": "5/13 11:15 決定是否繞店 · 約 €10–14（NT$350–490）",
-    "info": "一般每日 10:00–20:00。優先帶自備餐。11:25 前能點餐才買現成品，排隊、點餐、取餐、結帳共抓 15 分，11:40 離店。回站留 20 分吃，價格依現場。",
+    "info": "一般每日 10:00–20:00。優先帶自備餐。11:25 前能點餐才買現成品，排隊、點餐、取餐、結帳共抓 15 分，11:40 離店，步行約 30 分回站。12:00–12:15 之間開始午餐，吃滿 20 分，12:50 前取好箱。",
     "dishes": [
       {
         "name": "Bremer / Backfisch Baguette（酥炸鮮魚排塔塔醬堡）",
@@ -278,7 +278,7 @@ export const EXTRA_MEALS = {
 export const OTHER_VENUES = [
   {
     "day": "4/29",
-    "note": "Kossuth Lajos u. 4。店家頁可確認品項，17:15 當日營業未定。非必要，排太久就刪。",
+    "note": "Kossuth Lajos u. 4。店家頁可確認品項，16:55 當日營業未定。只留 5 分，需排隊就直接去 SPAR。",
     "url": "https://www.pichlerbudapest.com/chimney-cake/",
     "name": "Pichler Chimney Cake & Gelato",
     "i": 41
@@ -292,7 +292,7 @@ export const OTHER_VENUES = [
   },
   {
     "day": "5/2",
-    "note": "週日市集待確認。09:15–10:00 逛市集，未開就略過。10:35 離開會堂，10:50 到 Astoria。",
+    "note": "週日市集待確認。09:15–09:45 逛市集，未開就略過。10:15 離開會堂，10:25 Tesco 採買，10:50 到 Astoria。",
     "url": "https://szimpla.hu/",
     "name": "Szimpla Kert",
     "i": 43
@@ -306,7 +306,7 @@ export const OTHER_VENUES = [
   },
   {
     "day": "哈修塔特日備選（限週二）",
-    "note": "地區觀光頁列週二 11:30–17，週三四休。5/11 可作午餐替代，若換到 5/12 週三就吃備餐。",
+    "note": "地區觀光頁列週二 11:30–17，週三四休。5/11 只在順路有現成外帶時選購，主線 12:15 吃自備餐。5/12 週三換日不繞店。14:40 沿湖往南，最晚 16:10 走向 Lahn。",
     "url": "https://www.salzkammergut.at/en/oesterreich-gastronomie/detail/430010537/zum-bader.html",
     "name": "Zum Bader",
     "i": 45

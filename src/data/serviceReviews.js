@@ -10,17 +10,17 @@ function before(iso, days = 1) {
 
 const cityBackups = {
   BKK: {
-    4: 'M2 到 Blaha Lujza tér 寄箱。14:35 還沒辦妥或 4／6 轉 M4 不順，就跳過市場，先查去鏈橋的路線。',
+    4: 'Keleti 拖箱先查站前 8E 或 7 往 Blaha Lujza tér。M2 只搭一站，沿途有樓梯。14:35 還沒辦妥或 4／6 轉 M4 不順，就跳過市場，先查去鏈橋的路線。16:35 離橋，晚到就省 Pichler。',
     5: 'M2 轉 M1 受阻就查替代線，縮短泡湯，10:40 開始更衣，保留 12:00 Paprika。下午可少走公園。',
     6: 'M2 西段停駛先查 4／6 到 Széll Kálmán tér 轉 16／16A 上山。回程搭 16 過河，16A 不過河。16 改道可折回搭 M2，先確認西段正常。',
-    7: 'Astoria 的 M2 改道就查替代線或步行往 Hungarikum，提早離開會堂。下午取消過河拍國會，留在佩斯。',
+    7: '09:45 離開市集，會堂外拍後到 Astoria 的 Tesco 買明日車餐，10:50 到地鐵。M2 改道就提早步行往 Hungarikum。下午取消過河拍國會，留在佩斯。',
     8: '4／6 改道就依 BudapestGO 提早出門到 Nyugati，勿去 Keleti。若錯過 09:30 EC 278，先核票再選 11:30 或 13:30。',
   },
   PID: {
     8: 'C 線往 Háje 到 I. P. Pavlova。停駛或電梯故障就用 PID 查無障礙替代線，省略 Tesco，先入住。',
     9: '小城廣場 22 改道就依 PID 找過河替代線，縮短河畔休息，保留 17:00 晚餐。回程可步行或搭 C 線。',
     10: '22 不停 Pražský hrad 就查能否到 Pohořelec 再步行入城堡。遇改道先略過南花園，保留 Kuchyň 午餐。',
-    11: 'C 線或 17 改道就縮短高堡，提早查到 Alma 的替代線。午餐後時間不足跳過博物館外觀，保留天文鐘與 Sugo。',
+    11: 'C 線或 17 改道就縮短高堡，提早查到 Alma 的替代線。瓦茨拉夫廣場與 Muzeum 周邊工程預計到 2027 年 6 月。14:15 未離席或遇繞路，直接去老城，保留 16:00 天文鐘與 17:45 Sugo。',
     12: '22 改道就跳過新世界巷，先查往 Anděl 的路線，保留 11:10 PHO 100。回程查 B 轉 C。',
     13: '當日 07:00 再核 C 線及電梯。異常就用 PID 查無障礙路線並提早離店，目標 08:10 到 Praha hl.n.，搭 09:20 IC 533。',
     22: 'C 線到 Florenc 不通就先查 PID 替代線。來不及提早到客運站就保留市區行程，先查車票退改。',
@@ -39,13 +39,17 @@ function cityReview(day, city, samples) {
     ? '核對 5/8 假日地鐵 C、電梯及接駁，並補查 5/3–7 缺少的班次。'
     : '依 14 天資料範圍試查當日地鐵、電車及改道，未列出就隔日再查。']);
   dates.push([before(day.id), '前晚逐段核對上下車站、方向與改道，出門前再看即時資訊。']);
+  const links = bkk ? [['BudapestGO 查路線', feed.planner], ['BKK 更新規則', feed.source]]
+    : [['PID 查路線', feed.planner], ['改道公告', s.pidChanges], ['電梯動態', s.lifts], ['PID 更新規則', feed.source]];
+  if (day.plan === 4) links.push(['無障礙交通', s.bkkAccess]);
+  if (day.plan === 7) links.push(['車票比價', s.bkkPrices], ['Tesco Astoria', s.tescoAstoria]);
+  if (day.plan === 11) links.push(['廣場工程進度', s.pragueWorks]);
   return {
     key: city.toLowerCase(), title: feed.name, dates,
     routes: [...new Set(samples.filter(row => row.city === city).map(row => row.route))],
     status: '逐班待確認。' + feed.note + ' 一月同星期樣本只供估時。',
     backup: cityBackups[city][day.plan],
-    links: bkk ? [['BudapestGO 查路線', feed.planner], ['BKK 更新規則', feed.source]]
-      : [['PID 查路線', feed.planner], ['改道公告', s.pidChanges], ['電梯動態', s.lifts], ['PID 更新規則', feed.source]],
+    links,
   };
 }
 
@@ -101,9 +105,9 @@ const koenigssee = {
   key: 'king', title: '國王湖往返船',
   status: '4/24–5/14 季前表已列 09:00 首船、10:15 首回。後續約每半小時視客量發船，09:30 備船與 11:45、12:15 回程均為估時。回船排隊，未見固定逐班公布日或 5/10 開賣日。網路配額約 15–20%，售罄仍可能有現場票，轉乘時間短勿排長隊。',
   dates: [['2027-01-05', '試查 5/10 往返票，選 09:00 出發。未開放就每月再查，出發前一個月改每週查。'], ['2027-04-24', '季前表生效，複查去程票與改班限制，未買到先準備留岸。'],
-    ['2027-05-09', '確認天氣與船票，隔天 08:40 前驗票，回程在碼頭看隊伍。']],
-  backup: '09:10 未到碼頭或 09:30 未上船就留岸。搭首船 10:35 排回船，備船最遲 10:50 排。回岸搭 13:26 或 13:56 的 840，保留 16:30 鹽礦。',
-  links: [['訂往返票', s.kingShop], ['季前船表 PDF', s.king], ['票價', s.kingFares], ['網售配額', s.kingOnline], ['回程規則', s.kingFaq], ['840 公車 PDF', s.bus840]],
+    ['2027-05-09', '找好 J 站，帶護照。確認船票、天氣及鹽礦，隔天 08:40 前到棧橋，19:22 搭 840 直返。']],
+  backup: '08:40 後先問船員能否搭原班，09:10 後才到碼頭或 09:30 未上船就留岸。搭首船 10:35 排回船，備船最遲 10:50 排。回岸搭 13:26 或 13:56 的 840，保留 16:30 鹽礦。16:15 前到坑口，個人網購票不可退換。18:07 未就位就等 19:22，錯過直達需反向經 Berchtesgaden Hbf、Freilassing 轉車。',
+  links: [['訂往返票', s.kingShop], ['季前船表 PDF', s.king], ['票價', s.kingFares], ['網售配額', s.kingOnline], ['回程規則', s.kingFaq], ['840 公車 PDF', s.bus840], ['鹽礦報到', s.saltArrival], ['鹽礦退換規定', s.saltRules]],
 };
 
 function lake(day) {
@@ -122,9 +126,9 @@ function lake(day) {
   return [horn, {
     key: 'ship', title: '聖沃夫岡湖遊船',
     status: '2027 年刊已公布，5/11、5/12 適用。第 20–21 頁 St. Gilgen → St. Wolfgang Markt 13:30–14:15，備 15:00–15:45。第 26 頁成人單程 €' + boatFareEUR.toFixed(2) + '。當早仍須查停航。',
-    dates,
+    dates: dates.map(([date]) => [date, '確認風況與船位，備兩餐。回程在 Strobl 的 B 站用餐，吃完就位以 18:01、18:31、19:01 為界，依序搭 18:11、18:41、19:11，另備 19:40。']),
     backup: '13:15 未就位先查 15:00。停航、疲累或 13:50 尚未下山就不搭船。' + bus,
-    links: [['2027 年刊 PDF', s.ship], ['船公司公告與購票', s.shipShop], ['150 公車 PDF', s.bus150]],
+    links: [['2027 年刊 PDF', s.ship], ['船公司公告與購票', s.shipShop], ['150 公車 PDF', s.bus150], ['查 546 及 150', s.rail]],
   }];
 }
 
@@ -133,28 +137,74 @@ export function reviewsForDay(day) {
   const reviews = [...new Set(samples.map(r => r.city))].map(city => cityReview(day, city, samples));
   switch (day.plan) {
     case 0: reviews.push(flight(true), airportMrt(true)); break;
-    case 1: reviews.push(flight(true)); break;
+    case 1:
+      reviews.push(flight(true), {
+        key: 'cathedral', title: '維也納中央站寄物與教堂',
+        dates: [['2027-04-24', '量大箱含輪尺寸，確認寄物櫃、教堂開放和機場直達車。']],
+        status: '11:02 目標寄妥，地下層循 Gleis 1/2 找櫃。13:15 到教堂，13:25 入中殿，每人 €8。14:15–15:10 霍夫堡，之後取箱。',
+        backup: '11:25 未寄妥就縮短外拍，遇禮拜或 13:50 才吃完就直接往霍夫堡。',
+        links: [['機場車資', s.airportFare], ['預約寄物', s.lockers], ['寄物費率', s.lockerFees], ['中殿開放與票價', s.cathedral]],
+      });
+      break;
+    case 3:
+      reviews.push({
+        key: 'concert', title: '金色大廳入場與隔日車餐',
+        dates: [['2027-04-26', '在中央站先買 4/29 常溫車餐留在房內，未買到就 4/27 補。'],
+          [before(day.id), '核對票面入口、領票與開門時間。確認車餐已放房間。']],
+        status: '場館禁止帶入外食及飲料。17:00 買晚餐，進場前吃完，19:00 到入口，20:15 開演。',
+        backup: '17:40 仍未點餐，先吃當日備餐。19:35 還在排隊就請工作人員指引，先入座。散場後查 Karlsplatz 的 U1，不追車。',
+        links: [['寄衣與飲食規定', s.concertRules], ['回程 U1', s.rail]],
+      });
+      break;
     case 6:
       reviews.push({
         key: 'legenda', title: 'Legenda 多瑙河夜航',
         status: '5/1 選日售票頁曾列 20:00 Danube Legend。購票時確認日期與餘位，勿以往年公開年表推算。',
-        dates: [[before(day.id), '核對票面、報到時間與 Jane Haining rakpart 7 號碼頭。']],
+        dates: [[before(day.id), '確認勞動節餐位與夜船報到時間，備兩份餐。17:20 從 Deák 出發，18:05–18:25 在 Jane Haining rakpart 7 號碼頭附近岸邊用餐。']],
         backup: '錯過主船到碼頭確認 20:20、20:40 或 21:00 能否改搭。無位就留在佩斯看河岸夜景，查 M2 回住宿。',
         links: [['選日查船', s.legenda], ['碼頭位置', s.legendaPier], ['BudapestGO', cityFeeds.BKK.planner]],
       });
       break;
     case 12: case 22: reviews.push(excursion); break;
+    case 13:
+      reviews.push({
+        key: 'faber', title: '庫倫洛夫寄物與取鑰匙',
+        dates: [['2027-04-24', '先問 Pension Faber 可否提前寄放兩件大箱，確認費用和取件方式。'],
+          [before(day.id), '分別確認 12:40–13:00 能否寄物、鑰匙盒密碼與最早入房時間。']],
+        status: 'Latrán 38 無常駐櫃檯，取鑰匙與寄物分開確認。09:20 IC 533 直達，錯過先核票再查 10:45 轉車方案。',
+        backup: 'Port 1560（Pivovarská 27）24 小時自助櫃，尺寸和空位待現場確認。不能寄箱就帶著行李聯絡民宿。14:30 未入館就只走庭院、斗篷橋。',
+        links: [['自助取匙', s.faber], ['旅遊局寄物資訊', s.port], ['火車查詢', s.rail]],
+      });
+      break;
+    case 14:
+      reviews.push({
+        key: 'linz', title: '林茲分票轉乘與週日採買',
+        dates: [[before(day.id), '確認 AN 站、行李額度、Wissensturm 下車及 WB732 票種。存好 Hotel Modus 入住碼，查站內 SPAR。']],
+        status: '11:45 客運接 15:26 火車，餘位與月台待確認。若客運停駛，改鐵路 16:24 到林茲就查 17:56 WB922，別追 16:26。',
+        backup: 'Südtiroler Platz 1 的 SPAR 先買今晚備餐與接下來三天的常溫餐。17:15 還在採買或 18:00 未安頓就用備餐，取消啤酒館。',
+        links: [['客運行李', s.flixBags], ['查轉乘', s.rail], ['站內 SPAR', s.salzburgShop]],
+      });
+      break;
     case 15: reviews.push(koenigssee); break;
     case 16:
       reviews.push({
         key: 'hallstatt', title: '哈修塔特火車與渡船',
-        status: '2027 船表已列 Bahnhof → Markt，優先 11:00、備 12:00。前晚只需核對異動、票券與天氣。',
-        dates: [[before(day.id), '查 10:04 REX70 3410 與渡船，備歐元現金。換日後依新日期查 ÖBB。']],
+        status: '2027 船表已列 Bahnhof → Markt，優先 11:00、備 12:00。Seestraße 近 Polreich 至 Kriegerdenkmal 路段預計施工到 2027/6/25，14:40 起沿湖南行，16:10 最晚起走，16:45 前到 Lahn 等 17:03。',
+        dates: [[before(day.id), '查 10:04 REX70 3410、渡船及施工通道。確認 F 站、歐元現金與兩份備餐，換日後按新日期查 ÖBB。']],
         backup: '停航就在 Bad Ischl 改搭 541 直達 Lahn，09:50 或 10:14。僅錯過火車可核票改搭 10:28 IC 1118 接 12:00 船。',
-        links: [['車站渡船 PDF', s.hallstatt], ['ÖBB 查火車及 541', s.rail], ['150 公車 PDF', s.bus150]],
+        links: [['湖岸施工公告', s.hallstattWorks], ['車站渡船 PDF', s.hallstatt], ['ÖBB 查火車及 541', s.rail], ['150 公車 PDF', s.bus150]],
       });
       break;
     case 17: case 24: reviews.push(...lake(day)); break;
+    case 18:
+      reviews.push({
+        key: 'salzburg', title: '薩爾茲堡老城與中央站寄物',
+        dates: [[before(day.id), '確認 08:00 寄物、老城工程與 14:07 列車。備好午餐。']],
+        status: 'Makartplatz 周邊施工，花園到橋留 15 分。最晚 11:35 回程，12:00–12:15 開始吃，12:50 前取回行李，搭 14:07 直達車。',
+        backup: '若需回飯店取箱就 11:15 出發。13:00 才取到大箱就取消站內採買，在 Wien Hbf 補買並略過公園。',
+        links: [['預約寄物', s.lockers], ['廣場工程', s.makartWorks], ['站內 SPAR', s.salzburgShop], ['查 RJX', s.rail]],
+      });
+      break;
     case 20: reviews.push(flight(false)); break;
     case 21: reviews.push(flight(false), airportMrt(false)); break;
   }

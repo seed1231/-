@@ -13,8 +13,10 @@ export function ShoppingMapProvider({ children }) {
   return <ShoppingMap.Provider value={value}>{children}</ShoppingMap.Provider>;
 }
 
-export function useMapRoutes() {
-  return useContext(ShoppingMap).routes;
+export function useMapRoutes(earlyShopping = false) {
+  const { routes } = useContext(ShoppingMap);
+  return useMemo(() => earlyShopping ? { ...routes, 11: shoppingRouteIds(11) } : routes,
+    [routes, earlyShopping]);
 }
 
 export function ShoppingMapOption({ plan }) {

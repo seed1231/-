@@ -247,10 +247,11 @@ export default function App() {
   );
 
   const handleOpenPlaceInGoogleMap = useCallback(
-    (placeId) => {
+    (placeId, dayIndex) => {
       navigateTo('map', { placeId });
+      if (Number.isInteger(dayIndex)) selectDay(dayIndex);
     },
-    [navigateTo]
+    [navigateTo, selectDay]
   );
 
   const handleJumpToDay = useCallback(

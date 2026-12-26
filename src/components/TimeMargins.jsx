@@ -3,7 +3,7 @@ import { cityFeeds, cityReferences } from '../data/cityTimetables';
 import { airportRun } from '../data/airport.js';
 import { routeNotes } from '../data/routeNotes';
 import { useState } from 'react';
-import { cutoffs } from '../data/cutoffs';
+import { routeCheckpoints } from '../data/cutoffs';
 import { timeMargins } from '../data/timeMargins';
 import { GEO_PLACES, buildGoogleDirectionsUrl } from '../data/geoPlaces';
 import { clock, decisionChecks, decisions, emergencyActions, simulateDay } from '../data/delays';
@@ -105,7 +105,7 @@ function DayMargins({ plan }) {
           <small>{Object.entries(r.parts).map(([k, n]) => k + ' ' + n + ' 分').join('、')}。{r.delays.join('＋') || '無額外事件'}，另加 {r.extra} 分。</small>
         </div>)}
       </>}
-      <p><b>保底路線</b>　按兩人同行估算。每個列出的延誤各加 20 分，同日保留中間活動，超時累加。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。延誤時略過市場購物，直接往車站。晚餐只算到店候位。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算，沿湖走到 Lahn 搭公車。晚餐按找到站牌就開吃估，回程按 19:24 備班算。正常 17:50–18:10 吃外帶晚餐，距 18:24 主班留 14 分。' : plan === 18 ? '花園及老城共 175 分。離店和寄物都延誤時保留花園 35 分，街區少走 30 分，合計 145 分。正常 12:00 在站內吃，來不及就改吃車上備餐，採買太晚改用備糧，不再繞回維也納車站。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
+      <p><b>保底路線</b>　按兩人同行估算。每個列出的延誤各加 20 分，同日保留中間活動，超時累加。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。延誤時略過市場購物，直接往車站。晚餐只算到店候位。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算，沿湖走到 Lahn 搭公車。晚餐按找到站牌就開吃估，回程按 19:24 備班算。正常 17:50–18:10 吃外帶晚餐，距 18:24 主班留 14 分。' : plan === 18 ? '花園及老城共 175 分。離店和寄物都延誤時保留花園 35 分，街區少走 30 分，合計 145 分。正常 12:00–12:15 開始站內午餐，12:50 前取箱。來不及就上車吃備餐，仍缺餐改在 Wien Hbf 補買，取消公園。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
       {rows.map(row => (
         <div key={row.from}>
           <b>{row.from}–{row.to}　{row.label}</b>
@@ -144,13 +144,17 @@ function EmergencyPlan({ plan }) {
   );
 }
 
-const bags = {
-  1: ['11:02','15:00'], 2: ['09:09'], 4: ['13:20','17:15'],
-  13: ['11:49','13:30','16:00'], 18: ['08:00','12:20']
+// Use the stop's purpose so a retimed pickup stays visible on both itinerary views.
+const storageStops = {
+  1: /地下層寄物|霍夫堡取行李/,
+  2: /正門與寄物/,
+  4: /寄行李|領箱入住/,
+  13: /Český Krumlov 火車站|自備午餐與休息|斗篷橋與老城|Faber|寄箱/,
+  18: /寄放行李|原櫃取箱/,
 };
 export function CutoffGuide({day}) {
   const morning = timeMargins(day.plan).filter(row=>row.scheduledOnly);
-  const storage = day.schedule.filter(s=>bags[day.plan]?.includes(s.time));
+  const storage = day.schedule.filter(s=>storageStops[day.plan]?.test(s.title));
   return <>
     {morning.length > 0 && <section className="time-margins" aria-label="早上出發時間">
       <p><b>{day.schedule[0].time}　{day.schedule[0].title}</b></p>
@@ -177,10 +181,10 @@ function Actions({day}) {
     })}
     <p>擇一搭乘。09:05 後抵達或需排隊就略過退稅，09:20 停辦。09:30 請地勤指引人工託運，10:10 未交運立即求助。11:30 人工服務截止，目標在此之前已到登機門。</p>
   </section>;
-  const rows = cutoffs[day.plan] ?? [];
+  const rows = routeCheckpoints(day.plan);
   if (!rows.length) return null;
   return <details className="time-margins cutoff-guide" key={day.plan}>
-    <summary>放棄時間與備案 · {rows.length} 項<br /><strong>{rows.map(r => r.cutoff).join('　')}</strong></summary>
+    <summary>時間提醒與備案 · {rows.length} 項<br /><strong>{rows.map(r => r.cutoff).join('　')}</strong></summary>
     <p>班次以當天公告為準。</p>
     {rows.map(row => {
       const [from,to] = row.leg.map(id => GEO_PLACES[id]);

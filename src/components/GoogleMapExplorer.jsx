@@ -120,7 +120,7 @@ export function GoogleMapExplorer({
   const compact = useCompactLayout();
   const effectiveDayIndex = dayIndex;
   const effectiveDay = activeDay;
-  const mapRoutes = useMapRoutes();
+  const mapRoutes = useMapRoutes(activeDay.earlyShopping);
   const effectiveBodyIndex = activeDay.plan;
 
   const [scope, setScope] = useState('day'); // 'day' | 'city' | 'all'

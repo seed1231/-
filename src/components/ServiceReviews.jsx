@@ -9,7 +9,7 @@ const dateLabel = iso => iso.startsWith('2027-')
 function ReviewInfo({ review }) {
   return <section className="review-info">
     <p>{review.status}</p>
-    <p><b>交通備案</b>　{review.backup}</p>
+    <p><b>現場備案</b>　{review.backup}</p>
     <nav aria-label={review.title + '官方查詢'}>
       {review.links.map(([name, url]) => <a key={url} href={url} target="_blank" rel="noreferrer">{name} ↗</a>)}
     </nav>
@@ -24,7 +24,7 @@ export function DayReviews({ day }) {
   const reviews = reviewsForDay(day);
   if (!reviews.length) return null;
   return <details className="time-margins day-reviews">
-    <summary>班表公布進度、複查日期及備案</summary>
+    <summary>班表、寄物與施工複查及備案</summary>
     <small>2026/12/27 查核。下列日期為建議複查日，實際公布時間依營運方公告。</small>
     {reviews.map(review => <div key={review.key}>
       <b>{review.title}</b>
@@ -44,7 +44,7 @@ const periods = [
 
 export function ServiceCalendar({ rows, checkedMap, onToggleItem }) {
   return <section className="drawer-group service-calendar" aria-label="交通班表複查">
-    <h4>交通班表複查</h4>
+    <h4>交通班表複查・寄物與施工</h4>
     <p className="reservation-note">2026/12/27 查核。以下按建議複查日排序，官方公布進度請展開查看。未註明年份均為 2027 年，車船與航班時間採當地時間。選去項目確定不去即可勾選略過。</p>
     {periods.map(([label, end], i) => {
       const items = rows.filter(r => (!i || r.date >= periods[i - 1][1]) && r.date < end);
@@ -61,7 +61,7 @@ export function ServiceCalendar({ rows, checkedMap, onToggleItem }) {
                 <span className="drawer-checkbox" aria-hidden="true">{checked && <Check size={13} weight="bold" />}</span>
                 <span className="drawer-check-copy">
                   <strong><time dateTime={row.date}>{dateLabel(row.date)}</time>　{row.title}</strong>
-                  <small>{row.dayLabel} 搭乘 · {row.action}</small>
+                  <small>{row.dayLabel} · {row.action}</small>
                 </span>
               </button>
               <details className="review-more">

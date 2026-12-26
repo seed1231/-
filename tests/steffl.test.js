@@ -26,6 +26,6 @@ test('Vienna optional shopping leaves core routes and meals unchanged',()=>{
     assert.equal(u.searchParams.get('travelmode'),n===1?'walking':'transit');
    }
  }
- assert.equal(SINGLE_TOTAL*2,228833);
+ assert.equal(SINGLE_TOTAL*2,229767);
  assert.doesNotMatch(JSON.stringify([SOUVENIRS.find(x=>x.id==='at-jellycat'),LUXURY_BAG_NOTES]),/4\/26|5\/13/);
 });

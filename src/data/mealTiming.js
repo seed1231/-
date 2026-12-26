@@ -26,7 +26,7 @@ const meals = [
   ['11:45 table','17:00 sausage'],
   ['11:00 packed','18:45 noodles'],
   ['12:00 table','18:15 table'],
-  ['16:45 packed'],
+  ['18:05 packed'],
   ['12:00 table'],
   ['12:00 packed','18:35 noodles'],
   ['12:00 table','17:00 counter'],
@@ -37,7 +37,7 @@ const meals = [
   ['13:30 packed','18:45 stalls'],
   ['12:25 packed','20:15 noodles'],
   ['12:15 packed','17:50 packed'],
-  ['11:24 packed','17:30 packed'],
+  ['11:24 packed','17:34 packed'],
   ['12:00 packed','18:30 noodles'],
   ['12:10 packed','17:55 packed'],
   [], [], ['11:45 packed','17:30 packed'], ['12:15 walkIn','18:45 table'], ['11:24 packed','18:00 packed'],
@@ -52,7 +52,7 @@ export function withMealTiming(plan, slots) {
         return { ...slot, detail: slot.detail + '晚餐用 D15 站內採買的備糧。' + shops[meal.shop].note };
       }
       if (!meal || !/採買|抵達 Praha/.test(slot.title)) return slot;
-      return { ...slot, detail: slot.detail + shops[meal.shop].note + '2027 當日時間及熟食供應待確認。' };
+      return { ...slot, detail: slot.detail + shops[slot.shop ?? meal.shop].note + '2027 當日時間及熟食供應待確認。' };
     }
     const parts = mealParts[kind];
     const total = Object.values(parts).reduce((a,b)=>a+b,0);

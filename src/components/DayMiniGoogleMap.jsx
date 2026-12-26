@@ -67,6 +67,7 @@ function cleanName(name = '') {
 
 function shortRouteTag(hint = '', mode = 'walk') {
   const t = String(hint);
+  if (/8E/.test(t)) return /待確認/.test(t) ? '8E／7 待確認' : '8E／7 公車';
   if (/待確認/.test(t)) return /纜車/.test(t) ? '纜車待確認' : /遊船/.test(t) ? '遊船待確認' : '待確認';
   if (/U3 轉 U1/.test(t)) return 'U3→U1';
   if (/U2 轉 U1/.test(t)) return 'U2→U1';
@@ -243,7 +244,7 @@ export function DayMiniGoogleMap({
   onStepChange,
   onExpandFullMap,
 }) {
-  const mapRoutes = useMapRoutes();
+  const mapRoutes = useMapRoutes(activeDay.earlyShopping);
   const places = useMemo(() => {
     const ids = isAltSalzburg
       ? ALTERNATE_SALZBURG_PLACE_IDS
