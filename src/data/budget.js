@@ -193,8 +193,8 @@ const RAW_BUDGET_CATEGORIES = [
         ...diningCosts('mich-p-pho100', 145, 'mich-p-imperial'),
       },
       {
-        tag: '5/13 維也納',
-        ...roomDay(18, '午 Nordsee 車站鮭魚', 420, '€12', '先備隔日兩餐'),
+        tag: '5/13 薩爾茲堡、維也納',
+        ...roomDay(18, '午 NORDSEE 老城外帶', 420, '€12', '先備隔日兩餐'),
       },
       {
         tag: "5/14 瓦豪",
@@ -236,7 +236,7 @@ const RAW_BUDGET_CATEGORIES = [
       {
         tag: '4/26 寄物',
         name: 'Wien Hbf 車站數位寄物櫃（smartments 15:00 起可入住，16:30 目標入住）',
-        fx: '暫留 €5／人，按櫃型另補，5/8、5/13 備用寄物另計',
+        fx: '暫留 €5／人，按櫃型另補，5/8 備用寄物另計',
         single: 175,
         note: 'smartments 無現場行李房，11:02 目標到地下層（Gleis 1/2 方向）寄物，數位櫃可預約，實價依尺寸與時長',
       },
@@ -325,11 +325,18 @@ const RAW_BUDGET_CATEGORIES = [
         note: "09:15 出發。搭船版 17:15 從 Markt 回程，直返版 15:04 從聖吉爾根出發。",
       },
       {
+        tag: '5/13 寄物',
+        name: 'Salzburg Hbf・Tamburi 寄物',
+        fx: '每人估 €8，兩人兩個 XXL 共 €16',
+        single: 280,
+        note: '超過 3 小時按 24 小時計，實價視箱型及可用櫃位。',
+      },
+      {
         tag: '5/13 跨城',
-        name: "ÖBB RJX 11861 往 Wien Hbf",
+        name: "ÖBB RJX 11865 往 Wien Hbf",
         fx: '€19–29（估 €24）',
         single: 840,
-        note: "09:07–11:32，備 10:07",
+        note: "13:07–15:32，備 14:07–16:32，改搭先核票，票價待確認",
       },
       {
         tag: "5/13–5/14",

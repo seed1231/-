@@ -11,6 +11,7 @@ export const mealParts = {
   stalls: { 排隊: 15, 點餐: 10, 等餐: 10, 用餐: 60, 結帳: 5 },
   sandwich: { 排隊: 10, 點餐: 5, 結帳: 5, 外帶用餐: 20 },
   sausage: { 排隊: 15, 點餐: 5, 等餐: 5, 結帳: 5, 外帶用餐: 20 },
+  quickFish: { 排隊: 5, 點餐: 3, 等餐: 5, 結帳: 2, 外帶用餐: 20 },
   takeaway: { 排隊: 10, 點餐: 5, 等餐: 5, 結帳: 5, 外帶用餐: 20 },
   shop: { 排隊: 5, 選購: 10, 結帳: 5, 回房: 10, 用餐: 20 },
   packed: { 自備用餐: 20 },
@@ -36,10 +37,10 @@ const meals = [
   ['13:30 packed','18:45 stalls'],
   ['12:25 packed','20:15 noodles'],
   ['12:15 packed','19:30 noodles'],
-  ['11:10 packed','17:30 packed'],
-  ['12:20 takeaway','18:30 noodles'],
+  ['11:24 packed','17:30 packed'],
+  ['11:15 quickFish','18:30 noodles'],
   ['12:10 packed','17:55 packed'],
-  [], [], ['11:45 packed','17:30 packed'], ['11:45 walkIn','18:45 table'], ['11:10 packed','18:00 packed'],
+  [], [], ['11:45 packed','17:30 packed'], ['11:45 walkIn','18:45 table'], ['11:24 packed','18:00 packed'],
 ];
 
 export function withMealTiming(plan, slots) {

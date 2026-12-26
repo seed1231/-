@@ -24,7 +24,7 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 1 · 住宿確認（取消條件依訂單）',
     items: [
-      { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 ✅）＆ V2 B&B Wien-Hbf（5/13–15 已訂 ✅）', hint: '兩段皆已訂房！V1 存入住碼，先量行李含輪尺寸，地下層循 Gleis 1/2 找 Schließfächer，帶感應卡、存取件碼。V2 帶箱休息，15:00 入住' },
+      { id: 'stay-vienna', label: '維也納 V1 smartments（4/26–29 已訂 ✅）＆ V2 B&B Wien-Hbf（5/13–15 已訂 ✅）', hint: '兩段皆已訂房！V1 存入住碼，先量行李含輪尺寸，地下層循 Gleis 1/2 找 Schließfächer，帶感應卡、存取件碼。V2 15:32 到站，16:05 入住' },
       { id: 'stay-budapest', label: '布達佩斯 The Honest Budapest（4/29–5/3 已訂 NT$12,560 ✅）', hint: 'Dohány utca 64｜進門問 24 小時櫃檯寄物，記得回原櫃檯領箱。走至 Blaha Lujza tér 搭 M2 紅線 1 站直達 Keleti 火車站（含 5/1 勞動節）' },
       { id: 'stay-prague', label: '布拉格 Hotel Legie（5/3–8 已訂 €338.75 ≈ NT$11,856 ✅）', hint: 'Sokolská 33｜I. P. Pavlova 地鐵 C 線＆22 號電車門口 1 分鐘！' },
       { id: 'stay-ck', label: '庫倫洛夫 Pension Faber（5/8–9 已訂 €82.25 ≈ NT$2,879 ✅）', hint: 'Latrán 38｜IC 533 到 CK 火車站，拖箱步行留 40–50 分；先約正門交箱，抵站再聯絡。備 Port 1560（Pivovarská 27）自助櫃。' },
@@ -36,14 +36,15 @@ export const CHECKLIST_GROUPS = [
     items: [
       { id: 'train-vie-bud', label: 'ÖBB 早鳥：4/29 維也納 → 布達佩斯（RJX 1269 09:40）', hint: '約 €15–29／人' },
       { id: 'train-bud-szg', label: 'ČD / MÁV 早鳥：5/3 布達佩斯西站 → 布拉格（09:30–16:23）', hint: 'EC 278 免轉車，約 €20–32／人' },
-      { id: 'train-prg-vie', label: 'ÖBB RJX 11861 早鳥：5/13 薩爾茲堡 → 維也納（09:07–11:32）', hint: '僅 2h 25m，約 €19–29／人' },
+      { id: 'salzburg-locker', label: '5/12 晚上確認 Salzburg Hbf 寄物櫃', hint: 'Tamburi 預約 5/13 08:10 起，量含輪尺寸，兩個 XXL 估 €16。若額滿，先問 Modus 退房後能否寄取。' },
+      { id: 'train-salz-vie-1307', label: 'ÖBB RJX 11865 早鳥：5/13 薩爾茲堡 → 維也納（13:07–15:32）', hint: '劃位、核票，票價暫估 €19–29／人。備 14:07 RJX 13161。' },
       { id: 'ticket-musikverein', label: '2027/2 月搶 4/28 維也納金色大廳20:15 場＆確認 ETIAS', hint: '票價與開賣依場館或主辦方。ETIAS 是否適用待歐盟公告。' },
     ],
   },
   {
     stage: '階段 3 · 出發前 2–4 週預訂場次、餐廳與巴士',
     items: [
-      { id: 'lake-return', label: '5/10 國王湖方案 06:30 離店，07:10 搭 840，帶護照、簡餐，10:35 排回船', hint: '09:00 首班優先。12:41 前吃完就搭 12:56，次選 13:26，13:56 保底。' },
+      { id: 'lake-return', label: '5/10 國王湖方案 06:30 離店，07:10 搭 840，帶護照、簡餐，10:35 排回船', hint: '09:00 首班優先。13:26 主班，12:41 前就位可搭 12:56，13:56 保底。' },
       { id: 'palace-short', label: '美泉宮短版 State Apartments', hint: '4/27 10:00 待確認。先訂時段，08:15 出發。' },
       { id: 'gilgen', label: '十二角峰與聖沃夫岡湖遊船', hint: '核對 13:30 或 15:00 船班（待確認）。停航改搭 15:04 的 150 直返。備好午晚餐。' },
       { id: 'lake-cash', label: '哈修塔特備歐元現金，聖沃夫岡確認住宿交通票', hint: '哈修塔特日 06:35 出門，11:00 渡船優先、12:00 備班，渡船只收現金。聖沃夫岡湖日 08:35 出門，09:15 搭 150。搭船版於 17:15 搭 546，18:41 轉 150。' },

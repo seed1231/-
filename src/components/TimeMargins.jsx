@@ -117,7 +117,7 @@ function EmergencyPlan({ plan }) {
 
 const bags = {
   1: ['11:02','15:00'], 2: ['09:09'], 4: ['14:25','17:15'],
-  13: ['11:49','13:30','16:00'], 18: ['13:50']
+  13: ['11:49','13:30','16:00'], 18: ['08:10','12:20']
 };
 export function CutoffGuide({day}) {
   const morning = timeMargins(day.plan).filter(row=>row.scheduledOnly);

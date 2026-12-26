@@ -102,7 +102,7 @@ const STOPS = [
     lng: 13.6494,
     dates: "5/11 或換日 · 湖區一日遊",
     dayIndex: 16,
-    leg: "5/13 RJX 11861 09:07 → 維也納",
+    leg: "5/13 RJX 11865 13:07 → 維也納",
     highlight: '渡船進村・明信片觀景點・湖畔野餐',
     photo: './images/hallstatt.webp',
   },

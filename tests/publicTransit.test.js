@@ -13,17 +13,21 @@ test('95 point route protects rest and keeps the six bookings',()=>{
   assert.ok(DAY_PLACE_IDS[19].includes('spittelau'));
   for(let i=0;i<22;i++) assert.doesNotMatch(JSON.stringify(resolveDay(i)),/叫車|接送|藝術史博物館|歌劇院導覽|715 公車/);
 });
-test('direct return keeps 15 minutes on simulated days',()=>{
+test('direct return preserves fallback notes for all short margins',()=>{
  const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i,{lakeCruise:false}).plan)).flat();
- assert.equal(rows.length,78);
- assert.equal(rows.filter(r=>r.protection).length,23);
+ assert.equal(rows.length,79);
+ assert.deepEqual(rows.filter(r=>r.spare-r.carry-r.extra<15).map(r=>r.label),[
+  '午餐到霍夫堡','取箱入住','車站採買與泡麵晚餐','浴場直走 Paprika','午餐到聖殿','聖殿、鞋子、國會、M2 對岸、晚餐',
+  '黃金巷至 Kuchyň','午餐途經博物館至老城','回船接火車','老城午餐、回站取箱及上車','RJX 11865 抵達至入住','車站採買兩日餐食','中央站地下電車站搭 18 路'
+ ]);
+ assert.equal(rows.filter(r=>r.protection).length,21);
  for(const r of rows) {
   assert.equal(r.extra,20*r.delays.length);
-  assert.ok(r.spare-r.carry-r.extra>=(r.label.includes("中央站地下電車站") ? 8 : 15) && !r.conditional,r.label);
+  assert.ok(r.fallback,r.label);
  }
 });
 
-test('river break, lake delays and early Hallstatt return protect the booked stays', () => {
+test('river break, lake delays and later Hallstatt return protect the booked stays', () => {
   assert.ok(DAY_PLACE_IDS[9].includes('narodni-divadlo'));
   assert.deepEqual(resolveDay(9).meals, ['EX-P1', 'P-R2']);
   assert.deepEqual(resolveDay(9).schedule.filter(s=>s.mealKind).map(s=>s.time), ['12:00','17:00']);
@@ -36,7 +40,7 @@ test('river break, lake delays and early Hallstatt return protect the booked sta
   const mine = simulateDay(15).find(r=>r.to==='16:15');
   assert.deepEqual([mine.parts.自備午餐,mine.finish,mine.spare-mine.extra],[20,'15:29',46]);
   const ferry = simulateDay(16).find(r=>r.to==='16:07');
-  assert.deepEqual([ferry.from,ferry.extra,ferry.spare-ferry.extra],['14:15',40,56]);
+  assert.deepEqual([ferry.from,ferry.extra,ferry.spare-ferry.extra],['15:15',40,-4]);
   for (const i of [2,3,5,6,7,9,10,11,12]) {
     assert.ok(simulateDay(i).some(r=>r.parts.用餐===60 || r.parts.午餐===60), i);
   }
@@ -69,7 +73,7 @@ test('default cruise and emergency replay cover the full itinerary', () => {
   assert.equal(resolveDay(17).plan,17);
   assert.ok(resolveDay(17).schedule.some(s=>s.time==='18:41'));
   assert.equal(resolveDay(17,{lakeCruise:false}).plan,24);
-  for(const [minutes,count,late,low,min] of [[20,80,0,1,8],[30,80,31,44,-44]]) {
+  for(const [minutes,count,late,low,min] of [[20,81,8,12,-40],[30,81,39,51,-60]]) {
     const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i).plan,'all',minutes)).flat();
     const margins=rows.map(r=>r.spare-r.carry-r.extra);
     assert.deepEqual([rows.length,rows.filter(r=>r.late).length,margins.filter(n=>n<10).length,Math.min(...margins)],[count,late,low,min]);

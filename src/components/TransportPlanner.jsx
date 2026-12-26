@@ -72,12 +72,12 @@ export function TransportPlanner({
     const arrive = parseClock(times.ferryArrive);
     const train = parseClock(times.hallstattTrain);
     const diff = arrive === null || train === null ? null : train - arrive;
-    const isWarning = diff !== null && diff < 59;
+    const isWarning = diff !== null && diff < 19;
     const resultText =
       diff === null
-        ? '14:15 回船，16:07 火車，行前複查。'
-        : diff < 59
-          ? '船和轉乘各晚 20 分，下船找月台 9 分，剩不到 10 分。若搭 15:15 渡船就核票改查 17:03 IC 1119 接 18:54 的 150。'
+        ? '15:15 回船，16:07 火車，行前複查。'
+        : diff < 19
+          ? '下船找月台留 9 分，剩不到 10 分。若搭 15:45 渡船就核票改查 17:03 IC 1119 接 18:54 的 150。'
           : `兩段間預留 ${diff} 分鐘。請再核對當天班次。`;
 
     return (

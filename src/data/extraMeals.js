@@ -225,13 +225,12 @@ export const EXTRA_MEALS = {
     "mapQuery": "U Glaubicu Malostranske namesti 266 Prague"
   },
   "EX-V2": {
-    "city": "維也納",
-    "name": "Nordsee Wien Hbf（中央車站現煎海鮮輕食）",
+    "city": "薩爾茲堡",
+    "name": "NORDSEE 老城外帶（Getreidegasse 11）",
     "dishPhoto": "./images/food/wien_nordsee.jpg",
-    "venuePhoto": "./images/venues/nordsee_wien.jpg",
-    "url": "https://hauptbahnhofcity.oebb.at/de/gastronomie/nordsee",
-    "when": "5/13 12:20 · 約 €10–14（NT$350–490）",
-    "info": "ÖBB 商場頁列每日 09–23，車站午餐可用。兩人輪流看箱，站內用餐後再步行去 B&B。",
+    "url": "https://salzburg-altstadt.at/de/branchenverzeichnis/nordsee_c_9257",
+    "when": "5/13 11:15 · 約 €10–14（NT$350–490）",
+    "info": "老城商家頁目前列每日 10:00–20:00。11:25 還未點餐改買麵包，11:50 離開。餐品與價格依分店當日供應。",
     "dishes": [
       {
         "name": "Bremer / Backfisch Baguette（酥炸鮮魚排塔塔醬堡）",
@@ -247,7 +246,7 @@ export const EXTRA_MEALS = {
       }
     ],
     "orderTip": "營業、點餐與付款方式依當天店家公告。",
-    "mapQuery": "NORDSEE Wien Hauptbahnhof"
+    "mapQuery": "NORDSEE Getreidegasse 11 Salzburg"
   },
   "EX-W1": {
     "city": "瓦豪河谷",

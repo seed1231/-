@@ -21,7 +21,7 @@ test('22 days, chronological timelines and valid linked stops and meals', () => 
   }
 });
 test('changes to bookings and transport are visible in both timeline and summary', () => {
-  for (const [i,time] of [[3,'20:15'],[4,'12:29'],[7,'14:50'],[15,'07:10'],[16,'14:15'],[17,'09:15'],[19,'15:30'],[20,'07:30']]) {
+  for (const [i,time] of [[3,'20:15'],[4,'12:29'],[7,'14:10'],[15,'07:10'],[16,'15:15'],[17,'09:15'],[19,'15:30'],[20,'07:30']]) {
     assert.ok(HOURLY[DAYS[i].id].some(s => s.time === time), time);
     assert.ok(DAYS[i].summary.join(' ').includes(time), time);
   }
@@ -102,7 +102,7 @@ test('allow for checkout, luggage and boarding before onward travel', () => {
   for (const [i, time] of [[4,'08:15'],[8,'07:50'],[13,'07:30'],[14,'09:40'],[18,'07:40'],[20,'07:30']]) {
     assert.ok(resolveDay(i).schedule.some(s => s.time === time), DAYS[i].day);
   }
-  assert.deepEqual(DAY_PLACE_IDS[18].slice(2,5), ['wien-hbf','nordsee-hbf','stay-v2']);
+  assert.deepEqual(DAY_PLACE_IDS[18].slice(-7,-3), ['nordsee-salz','salzburg-hbf','wien-hbf','stay-v2']);
   assert.doesNotMatch(JSON.stringify(resolveDay(1)), /備零錢/);
 });
 
@@ -127,11 +127,15 @@ test('every simulated window follows real slots, including weather and excursion
   assert.equal(timeMargins(24)[2].delayed, 19);
 });
 
-test('only the D20 tram has an eight-minute morning wait', () => {
+test('short normal windows remain explicit and have fallback instructions', () => {
   const main = DAYS.flatMap((_, i) => timeMargins(i));
   assert.ok(main.length >= 52);
   const short = [...main, ...timeMargins(22), ...timeMargins(23), ...timeMargins(24)].filter(w => w.scheduledOnly ? w.spare < 10 : w.delayed < 0);
-  assert.deepEqual(short.map(w => [w.label,w.spare]), [["中央站地下電車站搭 18 路",8]]);
+  assert.deepEqual(short.map(w => [w.label,w.spare]), [
+    ["午餐到霍夫堡",0], ["浴場直走 Paprika",15], ["午餐到聖殿",16],
+    ["RJX 11865 抵達至入住",0], ["中央站地下電車站搭 18 路",8]
+  ]);
+  for(const w of short) assert.ok(w.fallback);
 });
 
 test('Prague stays in the centre after lunch', () => {
@@ -181,4 +185,18 @@ test('Vienna hilltop lunch, walking legs and U4 match the day plan', () => {
   assert.deepEqual(DAY_PLACE_IDS[2].slice(2,10), ['palace-garden','neptune','gloriette','cafe-gloriette','palace-back','schonbrunn-u4','ketten-u4','naschmarkt']);
   assert.match(LEG_TRANSIT_LABELS['schonbrunn-u4->ketten-u4'],/U4/);
   assert.doesNotMatch(JSON.stringify(day), /Woracziczky|Pilgramgasse|11:10 離園/);
+});
+
+test('Salzburg Old Town is walked between locker visits before the direct train', () => {
+  const day=resolveDay(18);
+  const ids=DAY_PLACE_IDS[18];
+  assert.deepEqual(day.schedule.filter(x=>x.mealMinutes).map(x=>[x.time,x.mealMinutes]),[['11:15',35],['18:30',30]]);
+  assert.deepEqual(day.schedule.filter(s=>s.title.includes('B&B 入住')).map(s=>s.time),['16:05']);
+  assert.ok(day.schedule.find(s=>s.time==='13:07').detail.includes('14:07 RJX 13161'));
+  assert.ok(day.schedule.find(s=>s.time==='12:20').detail.includes('12:47'));
+  assert.ok(ids.indexOf('salz-lockers')<ids.indexOf('makart') && ids.indexOf('makart')<ids.indexOf('nordsee-salz'));
+  for (let i=1;i<ids.length;i++) {
+    const url=new URL(buildGoogleDirectionsUrl(GEO_PLACES[ids[i]],GEO_PLACES[ids[i-1]]));
+    assert.equal(url.searchParams.get('travelmode'),ids[i]==='wien-hbf'?'transit':'walking',ids[i]);
+  }
 });

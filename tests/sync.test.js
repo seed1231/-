@@ -29,7 +29,7 @@ test('all sixteen plan combinations keep meal times and rating breakdowns aligne
 });
 
 test('main trip includes palace, cable car and boat with provisional times', () => {
-  assert.equal(SINGLE_TOTAL * 2, 227056);
+  assert.equal(SINGLE_TOTAL * 2, 227616);
   for (const [index,pattern] of [[2,/美泉宮.*短版/],[17,/十二角峰.*遊船/]]) {
     const day = resolveDay(index);
     assert.match(day.title, pattern);
@@ -45,7 +45,7 @@ test('changing lake routes changes the boat ticket exactly once and keeps emerge
   for(const cruise of [true,false]) {
     const {categories,total}=budgetForRoute(cruise);
     const items=categories.flatMap(c=>c.items);
-    assert.equal(total*2,cruise ? 227056 : 226230);
+    assert.equal(total*2,cruise ? 227616 : 226790);
     assert.equal(items.filter(x=>x.id==='wolfgangsee').length,Number(cruise));
     assert.equal(items.reduce((s,x)=>s+x.single,0),total);
   }
@@ -97,7 +97,7 @@ test('Cabrio route, fallback and six independent priority reminders', () => {
     assert.ok(task.reminder.includes('台灣時間') && task.hint.includes('待確認'));
     assert.equal(task.url, plan.booking);
   }
-  assert.deepEqual(DAY_PLACE_IDS[6].slice(2,7),['buda-castle','disz-stop','deak-ferenc-ter','mich-cabrio','deak']);
+  assert.deepEqual(DAY_PLACE_IDS[6].slice(2,8),['matthias-ext','buda-castle','disz-stop','deak-ferenc-ter','mich-cabrio','deak']);
   assert.match(LEG_TRANSIT_LABELS['disz-stop->deak-ferenc-ter'],/16 號公車/);
   assert.match(reservationTasks[2].reminder,/3\/1 07:00/);
   assert.equal(reservationTasks[2].backupUrl,restaurantPlans['mich-b-cabrio'].site);

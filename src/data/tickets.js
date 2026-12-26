@@ -17,7 +17,7 @@ const airportMrt = ['查班次', '機捷 A13 第二航廈', 'https://www.tymetro
 const bkk = ['查班次', 'BudapestGO 路線與改道', 'https://go.bkk.hu/'];
 export const TICKETS = {
   0: [airportMrt, flights, ['查規定', '長榮桃園站報到與自助託運', 'https://www.evaair.com/zh-tw/fly-prepare/at-the-airport/worldwide-airports/?countryCode=TPE'], ['查規定', 'ETIAS 適用日期', 'https://travel-europe.europa.eu/etias']],
-  1: [rail, timetable, lockers, city],
+  1: [rail, timetable, lockers, city, ['參觀','聖史蒂芬大教堂開放時間','https://stephansdom-wien.at/']],
   2: [['訂票', '美泉宮短版 State Apartments・10:00 待確認', 'https://www.imperialtickets.com/en/schoenbrunn-palace/state-apartments-ticket/62?_locale=en'],
     ['查票種', '美泉宮短版・約 40 分', 'https://www.schoenbrunn.at/en/all-tickets/state-apartments'],
     ['查菜單', 'Café Gloriette 坡頂輕食', 'https://www.gloriette-cafe.at/kulinarik/'],
@@ -62,7 +62,7 @@ export const TICKETS = {
     ['訂票', '聖沃夫岡湖遊船・選 Tickets buchen（五月船班待確認）', 'https://www.5schaetze.at/de/wolfgangseeschifffahrt/preise-und-fahrplan.html'], bus150,
     ['查班次', '546 回程・平日表', 'https://www.ooevv.at/fileadmin/OOEVV/Downloads/Fahrplaene/546.pdf'],
     ['查規定', '住宿交通票涵蓋 150 與 546', 'https://salzburg-verkehr.at/en/mccom_faq/is-the-trip-to-st-wolfgang-im-salzkammergut-included-in-the-guest-mobility-ticket/'], local],
-  18: [lockers,rail, timetable, ['景點','Helmut-Zilk-Park','https://www.wien.gv.at/freizeit/helmut-zilk-park']],
+  18: [['寄物','Salzburg Hbf・Tamburi 預約','https://storage.tamburi.com/en'],['寄物','寄物櫃實景及位置','https://www.seat61.com/stations/salzburg.htm'],rail, ['時刻','5/13 Salzburg Hbf → Wien Hbf','https://fahrplan.oebb.at/bin/query.exe/en?S=Salzburg+Hbf&Z=Wien+Hbf&date=13.05.2027&time=13:00&start=1'], ['景點','Helmut-Zilk-Park','https://www.wien.gv.at/freizeit/helmut-zilk-park']],
   19: [
     ['查班次','5/14 電車 18・07:28 往西站','https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Wien%20Westbahnhof&date=14.05.2027&time=07:24'],
     ['查班次','5/14 電車 18・07:34／07:40 備班','https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Wien%20Westbahnhof&date=14.05.2027&time=07:33'],
