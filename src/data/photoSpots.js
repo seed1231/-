@@ -28,7 +28,7 @@ export const SLOT_PHOTO_GUIDES = {
     ],
     "tip": "沿 Graben 往午餐店走，順手拍街景，12:20 到店。"
   },
-  "2027-04-26|14:15": {
+  "2027-04-26|14:45": {
     "tags": [
       "旅拍首選"
     ],
@@ -56,7 +56,7 @@ export const SLOT_PHOTO_GUIDES = {
     "mapQuery": "Gloriette Schönbrunn, Vienna",
     "tip": "從坡頂沿花園中軸拍下宮殿與市景，雨天留在平地拍花壇。"
   },
-  "2027-04-27|15:05": {
+  "2027-04-28|08:15": {
     "tags": [
       "Vlog 必錄"
     ],

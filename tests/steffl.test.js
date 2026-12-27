@@ -14,18 +14,36 @@ test('Vienna optional shopping leaves core routes and meals unchanged',()=>{
  assert.deepEqual(shoppingRouteIds(18),DAY_PLACE_IDS[18]);
  assert.ok(d19.schedule.some(s=>s.time==='12:35' && s.detail.includes('SPAR')));
  assert.ok(d19.schedule.some(s=>s.time==='18:30' && s.mealMinutes));
- const i=2,time='17:45',end='16:50',legs=['naschmarkt',shop,'meal-v2'];
+ const i=3,time='17:00',end='16:00',legs=['library',shop,'staatsoper'];
  {
    const day=resolveDay(i), ids=shoppingRouteIds(i);
    assert.ok(ids.join('/').includes(legs.join('/')));
    assert.ok(day.schedule.some(s=>s.time===time && s.mealMinutes));
-   assert.ok(day.schedule.some(s=>s.detail.includes('STEFFL') && s.detail.includes(end)));
+   assert.ok(day.schedule.some(s=>s.title.includes('STEFFL') && s.detail.includes(end)));
    assert.ok(!ids.includes('maria'));
    for(const n of [0,1]){
     const u=new URL(buildGoogleDirectionsUrl(GEO_PLACES[legs[n+1]],GEO_PLACES[legs[n]]));
-    assert.equal(u.searchParams.get('travelmode'),n===1?'walking':'transit');
+    assert.equal(u.searchParams.get('travelmode'),'walking');
    }
  }
  assert.equal(SINGLE_TOTAL*2,229767);
- assert.doesNotMatch(JSON.stringify([SOUVENIRS.find(x=>x.id==='at-jellycat'),LUXURY_BAG_NOTES]),/4\/26|5\/13/);
+ assert.match(SOUVENIRS.find(x=>x.id==='at-jellycat').dayHint,/4\/28/);
+ assert.match(JSON.stringify(LUXURY_BAG_NOTES),/4\/26.*4\/27.*4\/28/);
+});
+
+test('Vienna directions distinguish walking and public transport',()=>{
+ for(const [from,to,mode] of [['stay-v1','wien-hbf','walking'],['oper-tram','belvedere-tram','transit'],['maria','neubau-u3','walking'],['schonbrunn-u4','wien-west','transit'],['wien-west','maria','walking'],['neubau-u3','meal-v2','transit']]){
+   assert.equal(new URL(buildGoogleDirectionsUrl(GEO_PLACES[to],GEO_PLACES[from])).searchParams.get('travelmode'),mode,from+' to '+to);
+ }
+});
+
+test('five ten-minute delays still allow one hour on Mariahilfer Straße',async()=>{
+ const {simulateDay}=await import('../src/data/delays.js');
+ for(const [delay,shopping,finish] of [[0,75,'17:00'],[10,60,'17:35']]){
+   const row=simulateDay(2,'all',delay).find(r=>r.to==='17:45');
+   assert.equal(row.parts.購物街,shopping);
+   assert.equal(row.parts.結帳至地鐵,10);
+   assert.equal(row.extra,5*delay);
+   assert.equal(row.finish,finish);
+ }
 });

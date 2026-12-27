@@ -11,10 +11,10 @@ test('D1–3 flexible food, earlier cathedral and distinct shopping options',()=
   assert.match(slot(1,'16:30').detail,/18:|19:/);
   assert.match(slot(2,'11:40').detail,/10:45.*11:30/);
   assert.match(slot(2,'13:15').detail,/早上.*霍夫堡/);
-  assert.match(slot(3,'15:05').detail,/東端.*西端|西端.*東端/);
+  assert.match(slot(3,'15:05').detail,/75 分.*60 分/);
 });
 test('D4 library first, opera viewpoint then snack and Karlskirche en route to the concert',()=>{
-  assert.deepEqual(DAY_PLACE_IDS[3].slice(3,-1),['meal-v3','library','staatsoper','albertina-view','bitz','karlskirche','musikverein']);
+  assert.deepEqual(DAY_PLACE_IDS[3].slice(8,-1),['meal-v3','library','staatsoper','albertina-view','bitz','karlskirche','musikverein']);
   assert.match(slot(4,'14:00').detail,/15:30/);
   assert.match(slot(4,'16:15').detail,/Albertina/);
   assert.equal(slot(4,'17:00').mealMinutes,50);
@@ -39,12 +39,12 @@ test('D8 no repeated long Parliament visit and opposite-bank photo is conditiona
   assert.match(slot(8,'16:45').detail,/17:05/);
 });
 
-test('arrival day preserves the nave, courtyard and dinner when two delays compound',()=>{
-  const [,,outside,visit,hotel,dinner] = simulateDay(1);
+test('arrival day preserves the nave, courtyard and dinner when delays compound',()=>{
+  const [,,outside,visit,dinner] = simulateDay(1);
   assert.equal(outside.parts.外拍,20);
   assert.equal(outside.finish,'11:50');
-  assert.deepEqual([visit.parts.教堂, visit.parts.霍夫堡庭院, visit.finish],[30,25,'15:00']);
-  assert.equal(hotel.finish,'16:13');
+  assert.deepEqual([visit.parts.教堂, visit.parts.霍夫堡庭院, visit.parts.精品街步行],[30,25,20]);
+  assert.equal(visit.finish,'16:15');
   assert.equal(dinner.finish,'18:45');
   assert.equal(simulateDay(1,'all',30)[3].parts.教堂,undefined);
   assert.equal(simulateDay(1,'all',0)[2].parts.外拍,20);

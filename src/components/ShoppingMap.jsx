@@ -7,7 +7,7 @@ const ShoppingMap = createContext({ routes: DAY_PLACE_IDS });
 export function ShoppingMapProvider({ children }) {
   const [enabled, setEnabled] = useState(false);
   const value = useMemo(() => {
-    const routes = enabled ? { ...DAY_PLACE_IDS, 2: shoppingRouteIds(2) } : DAY_PLACE_IDS;
+    const routes = enabled ? { ...DAY_PLACE_IDS, 3: shoppingRouteIds(3) } : DAY_PLACE_IDS;
     return { routes, enabled, setEnabled };
   }, [enabled]);
   return <ShoppingMap.Provider value={value}>{children}</ShoppingMap.Provider>;
@@ -21,12 +21,12 @@ export function useMapRoutes(earlyShopping = false) {
 
 export function ShoppingMapOption({ plan }) {
   const { enabled, setEnabled } = useContext(ShoppingMap);
-  if (!setEnabled || plan !== 2) return null;
+  if (!setEnabled || plan !== 3) return null;
   return (
     <label className="shopping-map-option">
       <input type="checkbox" checked={enabled} onChange={e => setEnabled(e.target.checked)} />
       <span>地圖顯示 STEFFL 選購路線
-        <small>取代購物街，16:50 前離店步行去晚餐</small>
+        <small>圖書館出館後順路選購 Jellycat，16:00 前離店往歌劇院</small>
       </span>
     </label>
   );

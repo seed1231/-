@@ -132,7 +132,6 @@ test('short normal windows remain explicit and have fallback instructions', () =
   assert.ok(main.length >= 52);
   const short = [...main, ...timeMargins(22), ...timeMargins(23), ...timeMargins(24)].filter(w => w.scheduledOnly ? w.spare < 10 : w.delayed < 0);
   assert.deepEqual(short.map(w => [w.label,w.spare]), [
-    ["午餐到霍夫堡",0],
     ["中央站地下電車站搭 18 路",8]
   ]);
   for(const w of short) assert.ok(w.fallback);
@@ -182,8 +181,8 @@ test('Vienna hilltop lunch, walking legs and U4 match the day plan', () => {
   assert.deepEqual(day.schedule.find(s=>s.time==='12:00')?.meals, ['mich-v-gloriette']);
   assert.equal(resolveMealByCode(day.meals[0],MEALS,MEAL_CITIES).name.includes('Café Gloriette'),true);
   assert.ok(TICKETS[2].some(t=>t[2].includes('gloriette-cafe.at')));
-  assert.deepEqual(DAY_PLACE_IDS[2].slice(2,10), ['palace-garden','neptune','gloriette','cafe-gloriette','palace-back','schonbrunn-u4','ketten-u4','naschmarkt']);
-  assert.match(LEG_TRANSIT_LABELS['schonbrunn-u4->ketten-u4'],/U4/);
+  assert.deepEqual(DAY_PLACE_IDS[2].slice(2,10), ['palace-garden','neptune','gloriette','cafe-gloriette','palace-back','schonbrunn-u4','wien-west','maria']);
+  assert.match(LEG_TRANSIT_LABELS['schonbrunn-u4->wien-west'],/U4/);
   assert.doesNotMatch(JSON.stringify(day), /Woracziczky|Pilgramgasse|11:10 離園/);
 });
 

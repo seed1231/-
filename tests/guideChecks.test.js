@@ -10,7 +10,7 @@ test('the luggage, meal and construction reminders appear before travel and foll
     const get = index => resolveDay(index, { swapped });
     const calendar = calendarItems(get);
     for (const [key, date, text] of [
-      ['cathedral', '04-24', /13:25.*€8.*14:15/],
+      ['cathedral', '04-24', /13:25.*€8.*14:45/],
       ['concert','04-26', /4\/29.*房/],
       ['faber','05-07', /12:40.*密碼/],
       ['linz','05-08', /17:56.*18:00/],

@@ -61,7 +61,7 @@ export const DAYS = [
     "summary": [
       BR65.arrive,
       "維也納 T3 → Wien Hbf → 老城",
-      "09:46 REX7，備 10:02 RJ752。寄物後看教堂外觀，12:20 午餐，13:15 購票，13:25 進中殿，14:15 霍夫堡，晚到 14:35 仍有 35 分，15:10 啟程取箱。",
+      "09:46 REX7，備 10:02 RJ752。寄物後看教堂外觀，12:20 午餐，13:15 購票，13:25 進中殿，13:55 精品街，14:45 霍夫堡，最晚 15:20 啟程取箱。",
       "BR65 表定抵達・REX7、RJ752 已列班，月台待確認"
     ],
     "source": null,
@@ -78,7 +78,7 @@ export const DAYS = [
     "stay": "V1",
     "blocks": [
       {
-        "text": "10:00 入宮時段待確認，選 State Apartments。前晚備三明治。雨天或路滑就留在平地，改吃備餐。坡頂輕食不接受訂位，候位 20 分仍未入座就改吃備餐。15:20 後到市場略過購物，直接搭 U1 去晚餐區。準時才選購物街或 STEFFL，兩者擇一。",
+        "text": "10:00 入宮時段待確認，選 State Apartments。前晚備三明治。雨天或路滑就留在平地，改吃備餐。坡頂輕食不接受訂位，候位 20 分仍未入座就改吃備餐。西站起沿 Mariahilfer Straße 逛 75 分，延誤以 60 分為目標，16:55 前到 Neubaugasse 入口。",
         "sources": [
           {
             "name": "美泉宮",
@@ -89,16 +89,16 @@ export const DAYS = [
             "url": "https://www.gloriette-cafe.at/kulinarik/"
           },
           {
-            "name": "STEFFL｜Jellycat 樓層",
-            "url": "https://www.steffl-vienna.at/en/brands/jellycat"
+            "name": "西站交通",
+            "url": "https://www.wienmobil.at/"
           }
         ]
       }
     ],
     "summary": [
       "08:15",
-      "美泉宮短版 → 凱旋門坡頂 → U4 → 納許市場 → 市政廳",
-      "08:15 出門，10:00 入宮，12:00 Café Gloriette 輕食，14:35 或後班 U4，納許市場後可選 STEFFL，17:45 晚餐。",
+      "美泉宮短版 → 凱旋門坡頂 → U4 轉 U6 → Mariahilfer Straße → 市政廳",
+      "08:15 出門，10:00 入宮，12:00 Café Gloriette 輕食，14:35 U4 轉 U6 去西站，15:05 購物街逛 75 分，17:45 晚餐。",
       "入場時段待確認・午餐現場候位"
     ],
     "source": null,
@@ -116,14 +116,14 @@ export const DAYS = [
     "stay": "V1",
     "blocks": [
       {
-        "text": "午餐後直走 Josefsplatz 的圖書館，15:30 仍未入場才改看外觀。歌劇院和 Albertina 入口露台一起看，吃完晚餐再經卡爾教堂去音樂廳。音樂廳禁止外食和飲品，隔日火車餐須留房內。",
+        "text": "早逛納許市場，搭 D 路去美景宮。午餐後直走 Josefsplatz 的圖書館，15:30 仍未入場才改看外觀。歌劇院和 Albertina 入口露台一起看，吃完晚餐再經卡爾教堂去音樂廳。音樂廳禁止外食和飲品，隔日火車餐須留房內。",
         "sources": []
       }
     ],
     "summary": [
-      "09:30",
-      "上美景宮 → 國家圖書館 → Musikverein",
-      "14:00 圖書館，15:40 歌劇院，16:15 Albertina 露台，17:00 外帶，18:10 卡爾教堂，19:00 報到，20:15 音樂會。",
+      "07:35",
+      "納許市場 → 上美景宮 → 國家圖書館 → Musikverein",
+      "07:35 離店，08:15 納許市場，09:18 D 路，14:00 圖書館，15:25 決定是否繞 STEFFL，主線 15:40 歌劇院，16:15 Albertina 露台，17:00 外帶，18:10 卡爾教堂，19:00 報到，20:15 音樂會。",
       "場次已公布・票況待確認"
     ],
     "source": null,
@@ -1325,7 +1325,7 @@ export const HOURLY = {
     {
       "time": "12:20",
       "title": "Trzesniewski",
-      "detail": "認 Dorotheergasse 分店。預計 13:00 吃完，沿 Graben 回教堂。若 13:20 吃完，保留教堂 30 分，約 14:35 到霍夫堡，仍有 35 分看庭院。若 13:40 才吃完，回教堂看中殿後約 14:55 才到霍夫堡，庭院看 25 分即可。13:50 才吃完就直接往霍夫堡。",
+      "detail": "認 Dorotheergasse 分店。預計 13:00 吃完，沿 Graben 回教堂。若 13:20 吃完，保留教堂 30 分，精品街含步行縮至 30 分；購票再晚 10 分就只走不進店，14:45 看庭院。若 13:40 才吃完，經精品街只走不逛，約 14:55 到霍夫堡，庭院看 25 分即可。13:50 才吃完就直接往霍夫堡。",
       "meals": [
         "V-R1"
       ]
@@ -1338,17 +1338,24 @@ export const HOURLY = {
       "meals": []
     },
     {
-      "time": "14:15",
-      "placeId": "hofburg",
-      "title": "霍夫堡外圍",
-      "detail": "13:55 從教堂經 Graben、Kohlmarkt 步行約 20 分。庭院與英雄廣場留 55 分，不入館。晚到可逛到 15:20 再搭後班取箱。若 13:00 從午餐店直走，約 13:20 就可看米歇爾廣場與瑞士門，再去英雄廣場。逛滿 55 分就能提早取箱，搭當下的 U3 轉 U1。",
+      "time": "13:55",
+      "title": "Graben、Kohlmarkt 精品街",
+      "placeId": "kohl",
+      "detail": "從教堂經 Graben 走到 Kohlmarkt，往米歇爾廣場。50 分含步行約 20 分，挑 1–2 間看。午餐或教堂晚就縮短停店，優先保留街景，不排長隊。",
       "meals": []
     },
     {
-      "time": "15:10",
-      "placeId": "wien-back",
+      "time": "14:45",
+      "title": "霍夫堡外圍",
+      "placeId": "hofburg",
+      "detail": "庭院、瑞士門與英雄廣場留 35 分，不入館。遇連續延誤只看庭院與廣場 25 分，15:10 先走取箱。",
+      "meals": []
+    },
+    {
+      "time": "15:20",
       "title": "離開霍夫堡取行李",
-      "detail": "步行至 Herrengasse，搭 U3 到 Stephansplatz 轉 U1，例 15:23–15:33、15:26–15:36。若 15:20 才離開，查 15:32 或後班。到 Wien Hbf 循 Gleis 1/2 回地下層 UG 原櫃，用 QR 或取件碼取箱，確認件數再走到 smartments。若行程較晚，同行兩人先分工。一人取箱、一人到地面層 EG134 買晚餐及常溫車餐，先約好在店門口會合，省去入住後再回站。",
+      "placeId": "wien-back",
+      "detail": "最晚 15:20 走往 Herrengasse，留 13 分，搭 U3 至 Stephansplatz 轉 U1，例 15:35–15:45、15:38–15:48。15:10 早走可查 15:23–15:33。到 Wien Hbf 循 Gleis 1/2 回地下層 UG 原櫃，用 QR 或取件碼取箱，清點後步行入住。晚到兩人分工，一人領箱，另一人去地面層 EG134 採買晚餐與 4/29 車餐，再約店門口會合。",
       "meals": []
     },
     {
@@ -1393,7 +1400,7 @@ export const HOURLY = {
     {
       "time": "10:00",
       "title": "美泉宮短版 State Apartments｜時段待確認",
-      "detail": "成人預估 €30，參觀約 40 分，另留 10 分出場。未取得合適時段就只逛一般花園。 典禮廳修復期間仍可通行，當日展陳待確認。晚場先取消購物。",
+      "detail": "成人預估 €30，參觀約 40 分，另留 10 分出場。未取得合適時段就只逛一般花園。 典禮廳修復期間仍可通行，當日展陳待確認。晚場依到街時間縮短購物。",
       "meals": []
     },
     {
@@ -1405,7 +1412,7 @@ export const HOURLY = {
     {
       "time": "11:05",
       "title": "海神噴泉與緩坡",
-      "detail": "沿曲折步道慢走上山約 30 分。下雨、路滑或體力不足就取消上坡與咖啡廳，改吃自備簡餐。 若沿途多拍照，順延午餐並刪購物。",
+      "detail": "沿曲折步道慢走上山約 30 分。下雨、路滑或體力不足就取消上坡與咖啡廳，改吃自備簡餐。 若沿途多拍照，先縮短拍照，保留 12:00 午餐。",
       "meals": []
     },
     {
@@ -1425,7 +1432,7 @@ export const HOURLY = {
     {
       "time": "13:45",
       "title": "原路下坡",
-      "detail": "步行約 30 分回宮殿，沿途不用趕路。 濕滑多留 10 分，略過購物。",
+      "detail": "步行約 30 分回宮殿，沿途不用趕路。 濕滑多留 10 分，依到街時間調整購物。",
       "meals": []
     },
     {
@@ -1436,26 +1443,30 @@ export const HOURLY = {
     },
     {
       "time": "14:35",
-      "title": "U4 往 Heiligenstadt｜依到站時間選車",
-      "detail": "U4 至 Kettenbrückengasse 約 8 分，例 14:31、14:35、14:39。14:35 才到月台就搭後班。含候車及出站步行留 30 分，當天查 WienMobil 改道。",
+      "title": "美泉宮 U4 轉 U6 至西站",
+      "placeId": "schonbrunn-u4",
+      "detail": "搭 U4 往 Heiligenstadt，在 Längenfeldgasse 轉 U6 往 Floridsdorf，Westbahnhof 下車。例 14:35–14:43、14:39–14:46、14:43–14:53。只搭來得及的車，含候車、轉乘和出站留 30 分。",
       "meals": []
     },
     {
       "time": "15:05",
-      "title": "納許市場 Naschmarkt",
-      "detail": "逛約 35 分。15:20 後才到就取消購物，若延誤再加重就穿過市場直接去 Karlsplatz。 若想坐下品嘗，就略過兩個購物選項。入口在市場西端。想去購物街就留在西半段，從 Kettenbrückengasse 往北走。想去 STEFFL 或回市中心則一路往東端 Karlsplatz，不折返。",
+      "title": "Mariahilfer Straße 購物街｜目標 75 分",
+      "placeId": "wien-west",
+      "detail": "西站循 Mariahilfer Straße 指標，往市中心沿內側購物街經 Zieglergasse 逛到 Neubaugasse。15:05–16:20 含街上步行，不含結帳。15:30 前到可逛 75 分，15:45 前到至少 60 分。再晚就縮短，不趕晚餐。",
       "meals": []
     },
     {
-      "time": "15:45",
-      "title": "購物街或 STEFFL｜選去一處",
-      "detail": "原路線步行 18 分至 Mariahilfer Straße 70，16:40 回地鐵入口。想買 Jellycat 才改走備案：15:45 從市場東端步行到 Karlsplatz，搭 U1 往 Leopoldau 至 Stephansplatz，走至 Kärntner Straße 19。估 16:15–16:50 逛 STEFFL，含結帳。先看 1F Marketplace，有空再上 4F Kids，排隊太長就放棄。 Karlsplatz U1 可查 15:57 或 16:00；若還在市場西端，改從 Kettenbrückengasse 搭 U4 轉 U1，例 15:47–15:56。",
+      "time": "16:20",
+      "title": "結帳並走往 Neubaugasse",
+      "placeId": "maria",
+      "detail": "在 Mariahilfer Straße 70 附近收尾，預留 10 分結帳及走到地鐵入口。最晚 16:45 停止挑選，16:55 到入口。若結帳需 20 分就於 16:35 停手，隊太長放棄排隊。",
       "meals": []
     },
     {
-      "time": "16:50",
-      "title": "出發去 Reinthaler’s Beisl",
-      "detail": "購物街搭 U3 至 Stephansplatz。STEFFL 備案最晚 16:50 離店，沿 Kärntner Straße 經 Graben 到 Dorotheergasse 2–4，步行抓 15 分。不購物就從 Karlsplatz 搭 U1 直赴晚餐區。提早抵達可在附近休息，17:45 用餐。 Neubaugasse 的 U3 例 16:50–16:55、16:53–16:58，出發前核對春季施工。",
+      "time": "16:30",
+      "title": "搭 U3 赴 Reinthaler’s Beisl",
+      "placeId": "neubau-u3",
+      "detail": "從 Neubaugasse 搭 U3 往 Simmering，Stephansplatz 下車，沿 Graben 往 Dorotheergasse 2–4。例 16:37–16:42、16:40–16:44，晚班 16:58–17:03、17:01–17:06。含候車及找店抓 30 分，早到附近休息，17:45 用餐。",
       "meals": []
     },
     {
@@ -1475,9 +1486,38 @@ export const HOURLY = {
   ],
   "2027-04-28": [
     {
-      "time": "09:30",
-      "title": "走往上美景宮",
-      "detail": "從飯店步行 15 分。 早到可直接欣賞倒影池。",
+      "time": "07:35",
+      "title": "離店往 Wien Hbf",
+      "placeId": "wien-hbf",
+      "detail": "步行及找 U1 月台留 20 分。音樂會票隨身，隔日車餐留房內。",
+      "meals": []
+    },
+    {
+      "time": "07:55",
+      "title": "U1 轉 U4 往納許市場",
+      "placeId": "ketten-u4",
+      "detail": "U1 往 Leopoldau，在 Karlsplatz 轉 U4 往 Hütteldorf，Kettenbrückengasse 下車。例 07:55–08:04、07:57–08:07、08:00–08:10，出站往市場西端。",
+      "meals": []
+    },
+    {
+      "time": "08:15",
+      "title": "納許市場 Naschmarkt",
+      "placeId": "naschmarkt",
+      "detail": "西端往東端 Karlsplatz 方向逛 35 分。早上部分攤位可能尚未開，不等開攤、不排隊。08:35 才到就逛 25 分，最晚 09:00 離開。",
+      "meals": []
+    },
+    {
+      "time": "08:50",
+      "title": "走往 Oper 電車站",
+      "placeId": "oper-tram",
+      "detail": "從市場東端經 Karlsplatz 步行約 15 分，找 Oper（Opernring Hauptfahrbahn）往 Absberggasse 的 D 路。",
+      "meals": []
+    },
+    {
+      "time": "09:18",
+      "title": "D 路電車到 Schloss Belvedere",
+      "placeId": "belvedere-tram",
+      "detail": "09:18–09:25，備 09:25–09:33、09:33–09:40。下車步行至上美景宮倒影池留 10 分。早到就先拍照，10:00 開始逛花園。",
       "meals": []
     },
     {
@@ -1510,16 +1550,22 @@ export const HOURLY = {
       "meals": []
     },
     {
+      "time": "15:25",
+      "title": "圖書館出館｜STEFFL 買 Jellycat 備案",
+      "detail": "主線直接走往歌劇院。準時出館才選去 Kärntner Straße 19，步行 15 分，15:40–16:00 選購含結帳，先問庫存。16:00 離店，16:10–16:30 歌劇院、16:35–16:50 Albertina 露台，17:00 餐車。晚 10 分只逛 10 分，15:35 後才出館或排隊長就走主線。地圖可勾選支線。",
+      "meals": []
+    },
+    {
       "time": "15:40",
       "placeId": "staatsoper",
       "title": "國家歌劇院外觀",
-      "detail": "從 Josefsplatz 沿 Augustinerstraße 走往歌劇院，約 10–15 分。先看環城大道一側主立面及拱廊，留 20–25 分。晚到只看一側，16:40 前往餐車。",
+      "detail": "主線從 Josefsplatz 沿 Augustinerstraße 走往歌劇院，約 10–15 分。先看環城大道一側主立面及拱廊，留 20–25 分。晚到只看一側，16:40 前往餐車。",
       "meals": []
     },
     {
       "time": "16:15",
       "title": "Albertina 入口露台｜選去",
-      "detail": "從歌劇院走約 5–10 分，站在 Albertina 入口旁的戶外露台看歌劇院屋頂，預留 15–20 分，不入館。若管制或下雨，就在 Albertinaplatz 休息，16:40 下樓找餐車。",
+      "detail": "從歌劇院走約 5–10 分，站在 Albertina 入口旁的戶外露台看歌劇院屋頂，預留 15–20 分，不入館。若管制或下雨，就在 Albertinaplatz 休息，主線 16:40 下樓找餐車。走 STEFFL 支線則 16:35–16:50 看露台。",
       "meals": [],
       "placeId": "albertina-view"
     },

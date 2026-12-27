@@ -1337,7 +1337,7 @@ export const GEO_PLACES = {
     "lat": 48.2067,
     "lng": 16.3716,
     "zoom": 17,
-    "note": "Kärntner Straße 19，1F Marketplace、4F Kids。4/27 選去。",
+    "note": "Kärntner Straße 19，4/28 15:40–16:00 備案，向服務台確認 Jellycat 庫存。",
     "query": "STEFFL Kärntner Straße 19, 1010 Wien"
   },
   "pichler-bp": {
@@ -2143,6 +2143,9 @@ for (const [id, name, query, lat, lng, city, category = 'transport'] of [
   ['cafe-gloriette', 'Café Gloriette 坡頂輕食', 'Café Gloriette, Schönbrunn, Vienna', 48.17827, 16.30858, '維也納', 'meal'],
   ['palace-back', '美泉宮下坡回程', 'Schönbrunn Palace, Vienna', 48.1849, 16.3122, '維也納', 'attraction'],
   ['schonbrunn-u4', 'Schönbrunn 地鐵站', 'Schönbrunn U4, Vienna', 48.186, 16.319, '維也納'],
+  ['neubau-u3', 'Neubaugasse 地鐵站', 'Neubaugasse U3, Vienna', 48.1988, 16.3501, '維也納'],
+  ['oper-tram', 'Oper 電車站（D 路）', 'Oper Opernring Hauptfahrbahn Wien', 48.2022, 16.3691, '維也納'],
+  ['belvedere-tram', 'Schloss Belvedere 電車站', 'Schloss Belvedere Straßenbahn D Wien', 48.1914, 16.3833, '維也納'],
   ['ketten-u4', 'Kettenbrückengasse 地鐵站', 'Kettenbrückengasse U4, Vienna', 48.1968, 16.3588, '維也納'],
   ['gilgen', '聖吉爾根公車站', 'St. Gilgen Busbahnhof, Austria', 47.7655, 13.3603, '聖吉爾根'],
   ['horn-base', '十二角峰纜車下站', 'Zwölferhorn Seilbahn Talstation, St. Gilgen', 47.7654, 13.3606, '聖吉爾根'],
@@ -2170,9 +2173,9 @@ for (const [id, source, name] of [
 export const ALL_GEO_PLACES = Object.values(GEO_PLACES).filter((p,i,all) => all.findIndex(x => x.name === p.name) === i);
 export const DAY_PLACE_IDS = {
   0: ["a13", "tpe-t2"],
-  1: ["vie-airport", "wien-hbf", "stephansdom", "meal-v1", "dom-inside", "hofburg", "wien-back", "stay-v1", "pronto", "stay-v1-end"],
-  2: ["stay-v1", "schoenbrunn", "palace-garden", "neptune", "gloriette", "cafe-gloriette", "palace-back", "schonbrunn-u4", "ketten-u4", "naschmarkt", "maria", "meal-v2", "vienna-rathaus", "stay-v1-end"],
-  3: ["stay-v1", "upper-belvedere", "lower", "meal-v3", "library", "staatsoper", "albertina-view", "bitz", "karlskirche", "musikverein", "stay-v1-end"],
+  1: ["vie-airport", "wien-hbf", "stephansdom", "meal-v1", "dom-inside", "kohl", "hofburg", "wien-back", "stay-v1", "pronto", "stay-v1-end"],
+  2: ["stay-v1", "schoenbrunn", "palace-garden", "neptune", "gloriette", "cafe-gloriette", "palace-back", "schonbrunn-u4", "wien-west", "maria", "neubau-u3", "meal-v2", "vienna-rathaus", "stay-v1-end"],
+  3: ["stay-v1", "wien-hbf", "ketten-u4", "naschmarkt", "oper-tram", "belvedere-tram", "upper-belvedere", "lower", "meal-v3", "library", "staatsoper", "albertina-view", "bitz", "karlskirche", "musikverein", "stay-v1-end"],
   4: ["stay-v1", "wien-hbf", "budapest-keleti", "keleti-bus", "blaha-bus", "stay-b1", "central-market-bp", "chain-bridge", "pichler-bp", "blaha", "b-back", "vigado", "b-end"],
   5: ["stay-b1", "szechenyi-bath", "paprika", "music-house", "vajda", "heroes-square", "budapest-opera", "meal-b2", "b-end"],
   6: ["stay-b1", "fishermans-bastion", "matthias-ext", "buda-castle", "disz-stop", "deak-ferenc-ter", "mich-cabrio", "b-back", "deak", "legenda-dock7", "b-end"],
@@ -2200,7 +2203,7 @@ export const DAY_PLACE_IDS = {
 export function shoppingRouteIds(plan) {
   const ids = DAY_PLACE_IDS[plan];
   if (plan === 11) return ids.flatMap(id => id === 'old-town-sq' ? [id, 'albert'] : [id]);
-  if (plan === 2) return ids.map(id => id === 'maria' ? 'steffl-jellycat' : id);
+  if (plan === 3) return ids.flatMap(id => id === 'library' ? [id, 'steffl-jellycat'] : [id]);
   return ids;
 }
 
@@ -2281,11 +2284,12 @@ export const LEG_TRANSIT_LABELS = {
   "vie-airport->wien-hbf": "T3 入境領箱後往火車站，優先 REX7 09:46–10:06，備 RJ752 10:02–10:17，循 Gleis 1/2 到地下層 Schließfächer 寄物",
   "wien-hbf->stephansdom": "寄物後 U1 到 Stephansplatz，例 11:12–11:17、11:16–11:21 或 11:23–11:29，另留找路時間",
   "stephansdom->meal-v1": "12:05 沿 Graben 步行往 Dorotheergasse，留 15 分找店",
-  "naschmarkt->steffl-jellycat": "15:45 市場東端步行到 Karlsplatz，U1 到 Stephansplatz，估 16:15 抵達",
-  "steffl-jellycat->meal-v2": "16:50 前離店，步行至 Dorotheergasse 2–4 留 15 分，17:45 晚餐",
+  "library->steffl-jellycat": "15:25 出館才繞去 Kärntner Straße 19，步行 15 分，選購含結帳 20 分",
+  "steffl-jellycat->staatsoper": "16:00 離店，步行 10 分到歌劇院，16:30 往露台",
   "meal-v1->dom-inside": "13:00 步行回教堂，13:15 購票，13:25–13:55 看中殿。早上已看完就從午餐店直接步行去霍夫堡",
-  "dom-inside->hofburg": "13:55 經 Graben 步行約 20 分，14:15 逛霍夫堡",
-  "hofburg->wien-back": "15:10 走到 Herrengasse，U3 轉 U1，例 15:23–15:33 或 15:26–15:36，再取箱",
+  "dom-inside->kohl": "13:55 從教堂沿 Graben 到 Kohlmarkt，含步行與停店共 50 分",
+  "kohl->hofburg": "步行往米歇爾廣場，14:45 看霍夫堡庭院與英雄廣場",
+  "hofburg->wien-back": "最晚 15:20 走到 Herrengasse 搭 U3 轉 U1，例 15:35–15:45、15:38–15:48，再取箱",
   "wien-back->stay-v1": "地下層原櫃取箱，再步行拖箱留 10 分",
   "stay-v1->schoenbrunn": "U1 轉 U4 約 39 分，另留 15 分找月台等車",
   "schoenbrunn->palace-garden": "步行約 10 分含出場",
@@ -2294,10 +2298,15 @@ export const LEG_TRANSIT_LABELS = {
   "gloriette->cafe-gloriette": "步行至中央咖啡廳，含觀景拍照留 25 分",
   "cafe-gloriette->palace-back": "步行下坡約 30 分",
   "palace-back->schonbrunn-u4": "步行約 20 分含找月台",
-  "schonbrunn-u4->ketten-u4": "U4 往 Heiligenstadt，14:35 或 14:39，車程 8 分，另留候車時間",
-  "ketten-u4->naschmarkt": "步行約 10 分含出站",
-  "naschmarkt->maria": "步行約 18 分，15:20 後才到市場就略過購物",
-  "maria->meal-v2": "Neubaugasse 搭 U3，例 16:50–16:55、16:53–16:58 到 Stephansplatz，再步行找店",
+  "schonbrunn-u4->wien-west": "14:35 U4 至 Längenfeldgasse 轉 U6 往 Floridsdorf，西站下車，含候車及出站留 30 分",
+  "wien-west->maria": "15:05 從西站步行沿 Mariahilfer Straße 經 Zieglergasse 走逛至 70 號，目標 75 分，延誤留 60 分",
+  "maria->neubau-u3": "16:20 結帳，含步行到 Neubaugasse 入口留 10 分，最晚 16:55 到入口",
+  "neubau-u3->meal-v2": "Neubaugasse 搭 U3 到 Stephansplatz 再走往 Dorotheergasse，含找店 30 分，17:45 晚餐",
+  "wien-hbf->ketten-u4": "07:55 U1 在 Karlsplatz 轉 U4，08:04 到 Kettenbrückengasse",
+  "ketten-u4->naschmarkt": "出站往西端，08:15 起向東逛 35 分",
+  "naschmarkt->oper-tram": "08:50 由市場東端步行 15 分到 Oper，最晚 09:00 動身",
+  "oper-tram->belvedere-tram": "D 路電車往 Absberggasse，09:18–09:25，備 09:25、09:33",
+  "belvedere-tram->upper-belvedere": "步行至花園約 10 分，10:00 看倒影池",
   "meal-v2->vienna-rathaus": "步行約 19 分",
   "vienna-rathaus->stay-v1-end": "Rathaus 搭 U2 轉 U1，例 20:41–20:52，再步行至住宿",
   "stay-v1->upper-belvedere": "步行約 15 分",
@@ -2305,13 +2314,13 @@ export const LEG_TRANSIT_LABELS = {
   "lower->meal-v3": "步行含出園留 10–15 分",
   "library->staatsoper": "15:25 出館，經 Augustinerstraße 步行約 10–15 分",
   "staatsoper->albertina-view": "從歌劇院正面繞回 Albertinaplatz，步行約 5–10 分上入口旁露台",
-  "albertina-view->bitz": "16:40 離開露台，步行下樓到 Albertinaplatz 找 Bitzinger，17:00 晚餐",
+  "albertina-view->bitz": "主線 16:40、STEFFL 支線 16:50 離開露台，步行下樓到 Albertinaplatz 找 Bitzinger，17:00 晚餐",
   "staatsoper->bitz": "下雨略過露台，步行至 Albertinaplatz 的 Bitzinger",
   "bitz->karlskirche": "17:50 吃完，經 Karlsplatz 步行約 20 分到卡爾教堂",
   "karlskirche->musikverein": "18:35 前離開，步行含找入口留 15 分",
   "bitz->musikverein": "18:00 尚未吃完略過卡爾教堂，最晚 18:25 直接步行，含找入口留 15–20 分",
   "musikverein->stay-v1-end": "散場取衣後至 Karlsplatz 搭 U1，優先 22:32 或 22:40，再走回住宿",
-  "stay-v1->wien-hbf": "步行含拖箱進站留 15 分",
+  "stay-v1->wien-hbf": "步行至中央站，4/28 含找月台留 20 分，4/29 拖箱進站留 15 分",
   "wien-hbf->budapest-keleti": "RJX1269列車09:40–12:29",
   "budapest-keleti->keleti-bus": "出站前先購票，拖箱步行至 Keleti pályaudvar M 街面站 F01314",
   "keleti-bus->blaha-bus": "公車 8E 往 Kelenföld 一站，或 7 往 Albertfalva 兩站，Blaha Lujza tér M（F01166）下車。4/29 班次與站位待查 BudapestGO",

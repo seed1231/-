@@ -2,9 +2,9 @@ import { BR65, BR66 } from './flights.js';
 // 每日交通與行程提醒，跟隨實際採用的方案。
 export const routeNotes = [
   `依出發地搭機捷到 A13。交通穩定且已線上報到，19:45 到 T2，否則 19:15。BR65 表定 ${BR65.depart} 起飛`,
-  "維也納 T3 入境後搭 09:46 REX7 至 Wien Hbf，備 10:02 RJ752 或搭 VAB1，寄物後 U1 到 Stephansplatz，12:20 午餐，早上未入內才在 13:15 回教堂購票，14:15 霍夫堡，15:10 走往 Herrengasse 搭 U3 轉 U1 回站取箱，入住後至車站採買 4/29 車餐",
-  "U1 Karlsplatz 轉 U4 Schönbrunn，坡頂來回步行，U4 至 Kettenbrückengasse，購物街搭 U3，選 STEFFL 則從 Karlsplatz 搭 U1 到 Stephansplatz 再步行赴晚餐，市政廳 U2 轉 U1，若缺 4/29 車餐回中央站補買",
-  "美景宮步行到午餐，14:00 國家圖書館，15:40 歌劇院，16:15 Albertina 露台，17:00 樓下吃晚餐，準時才經卡爾教堂，19:00 到金色大廳，禁止攜帶外食飲料，散場後 Karlsplatz 優先搭 22:32 或 22:40 U1 回總站",
+  "維也納 T3 入境後搭 09:46 REX7 至 Wien Hbf，備 10:02 RJ752 或搭 VAB1，寄物後 U1 到 Stephansplatz，12:20 午餐，早上未入內才在 13:15 回教堂購票，13:55 Graben 與 Kohlmarkt，14:45 霍夫堡，最晚 15:20 走往 Herrengasse 搭 U3 轉 U1 回站取箱，入住後至車站採買 4/29 車餐",
+  "U1 Karlsplatz 轉 U4 Schönbrunn，坡頂來回步行，U4 在 Längenfeldgasse 轉 U6 到西站，沿 Mariahilfer Straße 走逛 75 分，延誤留 60 分。Neubaugasse 搭 U3 到 Stephansplatz 步行赴晚餐，市政廳 U2 轉 U1，若缺 4/29 車餐回中央站補買",
+  "07:35 出發，U1 轉 U4 至 Kettenbrückengasse，08:15 納許市場，09:18 Oper 搭 D 路至美景宮。午餐後 14:00 國家圖書館，主線 15:40 歌劇院、16:15 Albertina 露台。若繞 STEFFL，16:00 離店，16:10 歌劇院、16:35 露台，17:00 樓下吃晚餐，準時才經卡爾教堂，19:00 到金色大廳，禁止攜帶外食飲料，散場後 Karlsplatz 優先搭 22:32 或 22:40 U1 回總站",
   "Wien Hbf 至 Budapest Keleti，大箱優先從 F01314 搭 8E 或 7 到 Blaha Lujza tér M（F01166），M2 一站備案，先到飯店寄物，往市場從 Blaha 搭 4 或 6 至 Rákóczi tér 轉 M4 到 Fővám tér，15:40 離開市場，再搭 2 號電車去鏈橋，16:35 離開鏈橋，累了從 Deák 搭 M2 回 Blaha，17:25 SPAR 採買，17:55 領箱入住，選去河岸散步可搭 M2 往返 Deák",
   "Blaha Lujza tér 搭 M2 到 Deák 轉 M1 至 Széchenyi fürdő，浴場後直走午餐，下午公園步行，15:50 離開英雄廣場，到 Hősök tere 搭 M1 至 Opera，晚餐後步行回房",
   "M2 到 Széll Kálmán tér，查 16/16A 上城堡區，Dísz tér 搭 16 過河至 Deák，步行到 Cabrio，餐後回房休息，16:15 出門搭 M2 回 Deák，晚離席就留在市中心，17:05 走往 Jane Haining rakpart 7 號碼頭，18:05–18:25 在岸邊吃自備晚餐，依票面核對，下船後走到 Deák 搭 M2",

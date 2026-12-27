@@ -19,7 +19,7 @@ const OPTIONAL_BUDGETS = [
     title: '17 項四國伴手禮＋9 處風景磁鐵＋STEFFL Jellycat',
     range: '單人約 NT$5,000–12,000',
     fx: '磁鐵約 NT$2,000｜Jellycat €18–60／隻',
-    detail: '4/27 順路選購 Jellycat，不另加車資。商品依實購數量另計。',
+    detail: '4/26 精品街、4/27 Mariahilfer Straße、4/28 STEFFL 選購 Jellycat。商品依實購數量另計。',
   },
   {
     tag: '維也納買包',

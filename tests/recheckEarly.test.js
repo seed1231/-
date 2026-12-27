@@ -8,10 +8,10 @@ import {TICKETS} from '../src/data/tickets.js';
 
 const slots = day => resolveDay(day - 1).schedule;
 const at = (day, time) => slots(day).find(slot => slot.time === time);
-test('D1–D2 airport, flexible bag drop, earlier Vienna lunch and longer Hofburg', () => {
+test('D1–D2 airport, flexible bag drop, earlier Vienna lunch and shopping before Hofburg', () => {
   assert.match(at(1,'19:45').detail,/19:15/);
   assert.equal(at(2,'12:20').mealMinutes,40);
-  assert.ok(at(2,'13:15').title.includes('入內') && at(2,'14:15').title.includes('霍夫堡'));
+  assert.ok(at(2,'13:15').title.includes('入內') && at(2,'14:45').title.includes('霍夫堡'));
   assert.match(LEG_TRANSIT_LABELS['hofburg->wien-back'], /Herrengasse.*U3.*U1/);
   assert.match(JSON.stringify(TICKETS[1]), /26.04.2027/);
 });

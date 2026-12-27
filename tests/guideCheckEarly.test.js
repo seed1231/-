@@ -13,19 +13,19 @@ function at(day, time) {
 }
 const leg = (from, to) => LEG_TRANSIT_LABELS[from + '->' + to];
 
-test('D2 the ticket queue is separate from a full 30-minute nave visit and 55 minutes at Hofburg', () => {
+test('D2 the ticket queue is separate from a full 30-minute nave visit and 35 minutes at Hofburg', () => {
   assert.match(at(2, '13:15').detail, /10 分.*€8.*13:25–13:55/);
-  assert.match(at(2, '14:15').detail, /55 分/);
-  assert.match(at(2, '15:10').detail, /15:23–15:33.*15:26–15:36/);
-  assert.match(leg('hofburg','wien-back'), /15:10.*15:23/);
-  assert.equal(simulateDay(1, 'all', 0).find(r => r.from === '12:20').duration, 115);
+  assert.match(at(2, '14:45').detail, /35 分/);
+  assert.match(at(2, '15:20').detail, /15:35–15:45.*15:38–15:48/);
+  assert.match(leg('hofburg','wien-back'), /15:20.*15:35/);
+  assert.equal(simulateDay(1, 'all', 0).find(r => r.from === '12:20').duration, 235);
 });
 
 test('D3–5 food is ready before the concert day and stays out of Musikverein', () => {
   assert.match(at(2,'17:00').detail, /4\/29.*常溫/);
   assert.match(at(3,'12:00').detail, /Sisi Buffet.*20 分/);
   assert.match(at(3,'20:00').detail, /4\/29.*補買/);
-  assert.equal(simulateDay(3, 'all', 0)[0].parts.參觀, 60);
+  assert.equal(simulateDay(3, 'all', 0)[1].parts.參觀, 60);
   assert.match(at(4,'19:00').detail, /禁止.*食物.*飲/);
   assert.ok(TICKETS[3].some(t => t[2].includes('musikverein.at/en/allgemeines/')));
   assert.doesNotMatch(JSON.stringify([resolveDay(4), resolveDay(3)]), /前一天先買隔日車上餐|先備好隔天火車午餐/);
