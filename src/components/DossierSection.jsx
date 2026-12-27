@@ -93,6 +93,7 @@ function CityPicker({ entries, value, onChange, label }) {
 }
 
 export function DossierSection({
+  getCurrentDay,
   tripState,
   lakeCruise = tripState?.lakeCruise,
   targetId,
@@ -622,7 +623,7 @@ export function DossierSection({
             <BudgetVisualizer lakeCruise={lakeCruise} reducedMotion={reducedMotion} />
           </div>
         ) : activeTab === 'packing' && packingState ? (
-          <PackingPanel packingState={packingState} />
+          <PackingPanel getCurrentDay={getCurrentDay} packingState={packingState} />
         ) : (
           <div className="souvenirs-panel">
             {/* Practical Customs, Tax-Free & Holiday Closure Cheat Sheet */}

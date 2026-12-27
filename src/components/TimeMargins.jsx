@@ -1,3 +1,4 @@
+import { Climate } from './Climate';
 import { wachauMorning } from "../data/wachau.js";
 import { ConnectionPicker } from './ConnectionPicker';
 import { connections } from '../data/connections.js';
@@ -26,6 +27,7 @@ export function TimeMargins({ day }) {
       <p>{route}{day.earlyShopping && '。明天改去溫泉鎮，16:05 看完報時先走往 Palladium 地下二樓 Albert，16:50 前結帳。'}</p>
       <small>{day.summary[3]} · 市區交通為估計，出發前查改道</small>
     </section>
+    <Climate day={day} />
     <DayReviews day={day} key={day.id} />
     <CityTimetables key={day.plan} day={day} />
     <CutoffGuide day={day} />

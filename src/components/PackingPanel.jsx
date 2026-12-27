@@ -1,3 +1,4 @@
+import { Climate } from './Climate';
 import { useMemo, useState } from 'react';
 import {
   Check,
@@ -17,7 +18,7 @@ import {
 
 const CARRY_FILTERS = ['全部', '未打包', '隨身', '託運', '行程專屬'];
 
-export function PackingPanel({ packingState }) {
+export function PackingPanel({ packingState, getCurrentDay }) {
   const {
     packedMap,
     customItems,
@@ -87,6 +88,7 @@ export function PackingPanel({ packingState }) {
           </div>
         </div>
 
+        <Climate getCurrentDay={getCurrentDay} />
         <div className="packing-important-grid">
           {PACKING_IMPORTANT_NOTES.map((n) => (
             <article id={`note-${n.id}`} key={n.id} className="packing-note-box dossier-item">

@@ -1,3 +1,4 @@
+import { Climate } from './Climate';
 import { returnPlan } from '../data/flights.js';
 import { ServiceCalendar } from './ServiceReviews';
 import { useModalDialog } from '../hooks/useModalDialog';
@@ -68,6 +69,7 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 4 · 出發前 1 週必備 App、交通確認與隨身清單',
     items: [
+      { id: 'prep-weather', label: '出發前一週核對氣溫、降雨與保暖衣物', hint: '查看上方 22 天歷年同期推估，按最新預報調整。出發前一晚再查隔日天氣，十二角峰另查山頂風速與纜車營運。' },
       { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（以大眾運輸為主）；選國王湖方案跨境德國務必帶護照正本！' },
       { id: 'prep-noodles', label: '主線 D2、5、9、16、19 泡麵，哈修塔特日備用｜兩人 12 包＋耐熱碗筷', hint: 'D16 雨備晚餐改 Bärenwirt，不煮泡麵。D15 在林茲轉車時間充足時先買，未買齊到 Salzburg Hbf 的 SPAR 再補。準備當晚外帶備餐與 D16–18 常溫簡餐，含哈修塔特日外帶晚餐。D19 先在 Salzburg Hbf 買 D20 兩餐，缺餐在 Wien Hbf 補。泡麵選無肉無奶、沖泡即食款。先問住宿能否取沸水，獲准才用自備雙電壓壺。無熱水改外帶，另備常溫麵包和堅果。' },
       { id: 'holiday-food', label: '5/1 與 5/8 假日餐食、取鑰匙及寄物', hint: '最晚 4/30 備好兩份餐，確認 Cabrio 限桌及假日營業。5/7 先看火藥塔，15:20 在 Palladium 地下二樓 Albert 買兩日常溫餐，若去溫泉鎮就提前至 5/6，分別確認 Faber 寄箱、取匙、退房及 Depo 假日餐位。' },
@@ -184,6 +186,7 @@ export function ChecklistDrawer({
             </div>
 
             <div className="drawer-body">
+              <Climate getCurrentDay={getCurrentDay} />
               <ServiceCalendar rows={transportChecks} checkedMap={checkedMap} onToggleItem={onToggleItem} />
               <details className="drawer-group">
                 <summary>依日期查看官方訂票與班次</summary>
@@ -263,6 +266,7 @@ export function ChecklistDrawer({
             </div>
 
             <div className="drawer-body">
+              <Climate getCurrentDay={getCurrentDay} />
               {/* Quick Personal Memo right inside the drawer */}
               {packingState && (
                 <section className="drawer-group">

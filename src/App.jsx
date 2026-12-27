@@ -381,7 +381,7 @@ export default function App() {
         )}
 
         {currentPage === 'dossier' && (
-          <DossierSection tripState={tripState} key={destination.serial} targetId={destination.targetId}
+          <DossierSection getCurrentDay={getCurrentDay} tripState={tripState} key={destination.serial} targetId={destination.targetId}
             activeTab={dossierTab}
             onTabChange={tab => {
               setDossierTab(tab);

@@ -1,0 +1,26 @@
+.trip-climate {
+  margin: 12px 0;
+  background: #f4f8f6;
+  color: #23453c;
+  border: 1px solid #ceded8;
+  border-radius: 12px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.trip-climate > summary { cursor: pointer; padding: 12px 14px; font-weight: 650; }
+.trip-climate > summary b { display: inline-block; margin-left: 8px; color: #14614e; }
+.trip-climate > summary small { display: block; font-size: 13px; font-weight: 400; color: #476357; }
+.climate-body { padding: 0 12px 12px; }
+.trip-climate .climate-body p { margin: 6px 0; font-size: 14px; line-height: 1.6; color: #37554c; }
+.climate-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 10px; }
+.climate-day { background: white; padding: 10px; border-radius: 8px; min-width: 0; }
+.climate-date { font-weight: 700; margin-bottom: 6px; }
+.climate-hour { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 6px; align-items: baseline; }
+.climate-hour span:last-child { min-width: 5em; text-align: right; color: #526a61; font-size: 13px; }
+.climate-body a { text-decoration: underline; color: #14614e; }
+@media print {
+  .trip-climate > summary { list-style: none; }
+  .climate-day { break-inside: avoid; }
+}
