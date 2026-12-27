@@ -258,7 +258,7 @@ export const LANDMARKS = {
     country: '德國',
     en: 'Königssee',
     coords: '47.5892° N, 12.9890° E',
-    note: "5/10 06:30 離店，07:10 搭 840 直達國王湖，09:00 首船，10:35 排回船，實際回船待確認。13:26 往鹽礦，16:30 已開賣未訂。",
+    note: "5/10 06:30 離店，07:10 搭 840 直達國王湖，09:00 首船，10:35 排回船，回船依現場調度。13:26 往鹽礦，16:30 已開賣未訂。",
   },
   哈修塔特: {
     photoIndex: 0,
@@ -310,7 +310,7 @@ export const LANDMARKS = {
   },
   維也納初抵達: {
     photoIndex: 2, at: 1, country: '奧地利', en: 'Vienna', coords: '48.21° N, 16.37° E',
-    note: `BR65 表定 4/26 ${BR65.arrive} 抵達維也納 T3。寄物後搭 U1 到 Stephansplatz，11:40 先用餐，再去聖史蒂芬大教堂。`,
+    note: `BR65 指定日待確認，表定 4/26 ${BR65.arrive} 抵達維也納 T3。寄物後搭 U1 到 Stephansplatz，11:40 先用餐，再去聖史蒂芬大教堂。`,
   },
   國家圖書館大廳: {
     photoIndex: 12,
@@ -386,7 +386,7 @@ export const LANDMARKS = {
     country: '台灣',
     en: 'Return to Taipei',
     coords: '25.0777° N, 121.2328° E',
-    note: `BR66 表定 5/16 ${BR66.arrive} 抵達桃園 T2，通關後循機捷指標前往 A13。`,
+    note: `BR66 指定日待確認，表定 5/16 ${BR66.arrive} 抵達桃園 T2，通關後循機捷指標前往 A13。`,
   },
 };
 

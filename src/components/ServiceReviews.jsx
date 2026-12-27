@@ -25,7 +25,7 @@ export function DayReviews({ day }) {
   if (!reviews.length) return null;
   return <details className="time-margins day-reviews">
     <summary>班表、寄物與施工複查及備案</summary>
-    <small>2026/12/27 查核。下列日期為建議複查日，實際公布時間依營運方公告。</small>
+    <small>2026/12/27–28 查核。下列日期為建議複查日，實際公布時間依營運方公告。</small>
     {reviews.map(review => <div key={review.key}>
       <b>{review.title}</b>
       {review.dates.map(([date, action]) =>
@@ -45,7 +45,7 @@ const periods = [
 export function ServiceCalendar({ rows, checkedMap, onToggleItem }) {
   return <section className="drawer-group service-calendar" aria-label="交通班表複查">
     <h4>交通班表複查・寄物與施工</h4>
-    <p className="reservation-note">2026/12/27 查核。以下按建議複查日排序，官方公布進度請展開查看。未註明年份均為 2027 年，車船與航班時間採當地時間。選去項目確定不去即可勾選略過。</p>
+    <p className="reservation-note">2026/12/27–28 查核。以下按建議複查日排序，官方公布進度請展開查看。未註明年份均為 2027 年，車船與航班時間採當地時間。選去項目確定不去即可勾選略過。</p>
     {periods.map(([label, end], i) => {
       const items = rows.filter(r => (!i || r.date >= periods[i - 1][1]) && r.date < end);
       const done = items.filter(r => checkedMap[r.id]).length;
@@ -65,7 +65,7 @@ export function ServiceCalendar({ rows, checkedMap, onToggleItem }) {
                 </span>
               </button>
               <details className="review-more">
-                <summary>公布進度、官方查詢與備案</summary>
+                <summary>備註 · 公布進度、官方查詢與備案</summary>
                 <ReviewInfo review={row} />
               </details>
             </li>;

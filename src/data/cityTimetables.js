@@ -51,7 +51,7 @@ const samples = {
   ],
   7: [
     {"day": 8, "route": "地鐵 M2｜Astoria → Kossuth Lajos tér", "date": "2027-01-17", "times": "10:58→11:02、11:03→11:07、11:08→11:12", "note": "往 Déli pályaudvar。10:45 離開 Tesco，10:50 到站。下車後步行至午餐地點。", "city": "BKK"},
-    {"day": 8, "route": "地鐵 M2｜Kossuth Lajos tér → Batthyány tér", "date": "2027-01-17", "times": "16:12→16:13、16:17→16:18、16:22→16:23", "note": "往 Déli pályaudvar。16:20 離開國會，左列為較早的冬季樣本，當天查下一班，不追車。先確認 72 小時票效期，過期先補票。改道就留在佩斯。", "city": "BKK"},
+    {"day": 8, "route": "地鐵 M2｜Kossuth Lajos tér → Batthyány tér", "date": "2027-01-17", "times": "16:27→16:28、16:32→16:33、16:37→16:38", "note": "往 Déli pályaudvar。16:20 離開國會，走到月台抓 7 分。先確認 72 小時票效期。", "city": "BKK"},
     {"day": 8, "route": "地鐵 M2｜Batthyány tér → Deák Ferenc tér", "date": "2027-01-17", "times": "17:06→17:10、17:11→17:15、17:16→17:20", "note": "往 Örs vezér tere。17:05 往月台走，目標 17:15 前上車，來不及就搭下一班，另備回程車票，出站步行去 Király 39。", "city": "BKK"},
   ],
   8: [
@@ -76,8 +76,8 @@ const samples = {
     {"day": 12, "route": "電車 17｜Výtoň → Národní divadlo", "date": "2027-01-07", "times": "11:30→11:35、11:35→11:40、11:40→11:45", "note": "往 Vozovna Kobylisy／Kobylisy。樣本 A 站牌上、C 站牌下。先從河側下坡，再搭電車赴午餐。10:50 提前下坡需另查早班。", "city": "PID"},
     {"day": 12, "route": "地鐵 B｜Náměstí Republiky → Křižíkova", "date": "2027-01-07", "times": "16:42→16:45、16:45→16:48、16:47→16:50", "note": "往 Černý Most。天文鐘報時後步行到站，手機票至少提早 1 分啟用，顯示有效再進站。溫泉鎮前日採買後另查 16:50 之後班次。", "city": "PID"},
     {"day": 12, "route": "地鐵 B｜Křižíkova → Můstek", "date": "2027-01-07", "times": "19:35→19:40、19:40→19:44、19:45→19:50", "note": "往 Zličín。選去十字軍廣場，從 Můstek 走至老城橋塔。", "city": "PID"},
-    {"day": 12, "route": "地鐵 A｜Staroměstská → Muzeum", "date": "2027-01-07", "times": "21:41→21:44、21:48→21:51、21:56→21:59", "note": "往 Depo Hostivař。夜拍結束回程，在 Muzeum 轉 C。", "city": "PID"},
-    {"day": 12, "route": "地鐵 C｜Muzeum → I. P. Pavlova", "date": "2027-01-07", "times": "21:56→21:57、22:03→22:04、22:12→22:13", "note": "往 Háje。夜拍後轉乘。21:51 抵達可等到 22:03 再搭。", "city": "PID"},
+    {"day": 12, "route": "地鐵 A｜Staroměstská → Muzeum", "date": "2027-01-07", "times": "21:11→21:14、21:18→21:21、21:26→21:29", "note": "往 Depo Hostivař。20:50 收拍，從十字軍廣場走至 Staroměstská，21:14 抵 Muzeum。", "city": "PID"},
+    {"day": 12, "route": "地鐵 C｜Muzeum → I. P. Pavlova", "date": "2027-01-07", "times": "21:27→21:28、21:33→21:34、21:41→21:42", "note": "往 Háje。由 A 線轉 C 線留 13 分，21:28 到站後步行回房。", "city": "PID"},
     {"day": 12, "route": "地鐵 B｜Křižíkova → Florenc", "date": "2027-01-07", "times": "19:56→19:58、20:02→20:03、20:07→20:09", "note": "往 Zličín。取消夜拍時，去 Florenc 轉 C。", "city": "PID"},
     {"day": 12, "route": "地鐵 C｜Florenc → I. P. Pavlova", "date": "2027-01-07", "times": "20:12→20:16、20:18→20:22、20:24→20:28", "note": "往 Háje。取消夜拍時，從 Florenc 直返。", "city": "PID"},
   ],
@@ -87,8 +87,8 @@ const samples = {
     {"day": 13, "route": "電車 12｜Malostranská → Anděl", "date": "2027-01-08", "times": "10:16→10:26、10:26→10:36、10:36→10:46", "note": "往 Sídliště Barrandov。樣本 A 站牌上、D 站牌下。赴 PHO 100。10:13 到站可選 10:26，留 13 分轉車。", "city": "PID"},
     {"day": 13, "route": "電車 20｜Malostranská → Anděl", "date": "2027-01-08", "times": "10:09→10:19、10:19→10:29、10:29→10:39", "note": "往 Sídliště Modřany。樣本 A 站牌上、D 站牌下。赴 PHO 100。10:13 到站接 10:19 只有 6 分，認清站牌再搭。", "city": "PID"},
     {"day": 13, "route": "地鐵 B｜Anděl → Náměstí Republiky", "date": "2027-01-08", "times": "12:51→12:57、12:55→13:01、12:59→13:05", "note": "往 Černý Most。午餐後往 Palladium。", "city": "PID"},
-    {"day": 13, "route": "地鐵 B｜Náměstí Republiky → Florenc", "date": "2027-01-08", "times": "19:49→19:50、19:55→19:56、20:00→20:01", "note": "往 Černý Most。帝國咖啡館晚餐後到 Florenc 轉 C。", "city": "PID"},
-    {"day": 13, "route": "地鐵 C｜Florenc → I. P. Pavlova", "date": "2027-01-08", "times": "20:02→20:06、20:07→20:11、20:12→20:16", "note": "往 Háje。19:56 抵達先轉 C，已過期須在第一段進站前補票。", "city": "PID"},
+    {"day": 13, "route": "地鐵 B｜Náměstí Republiky → Florenc", "date": "2027-01-08", "times": "19:44→19:45、19:49→19:50、19:55→19:56", "note": "往 Černý Most。19:30 離席，進站前確認票效。19:45 到 Florenc。", "city": "PID"},
+    {"day": 13, "route": "地鐵 C｜Florenc → I. P. Pavlova", "date": "2027-01-08", "times": "19:57→20:01、20:02→20:06、20:07→20:11", "note": "往 Háje。由 B 線轉 C 線留 12 分，20:01 抵站，約 20:10 回房。", "city": "PID"},
   ],
   13: [
     {"day": 14, "route": "地鐵 C｜I. P. Pavlova → Hlavní nádraží", "date": "2027-01-09", "times": "08:04→08:06、08:11→08:14、08:19→08:21", "note": "往 Letňany。1/9 週六樣本。5/8 為國定假日，先核改道與電梯。進站前確認 30 分票已生效，超限行李另補票。", "city": "PID"},

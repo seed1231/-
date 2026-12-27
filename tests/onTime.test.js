@@ -5,6 +5,8 @@ import { SLOT_PHOTO_GUIDES } from '../src/data/photoSpots.js';
 import { DAY_PLACE_IDS, getLegTransitHint, classifyTransitLeg } from '../src/data/geoPlaces.js';
 import { ticketGroups } from '../src/data/tickets.js';
 import { BUDGET_CATEGORIES } from '../src/data/budget.js';
+import { cityReferences } from '../src/data/cityTimetables.js';
+import { reviewsForDay } from '../src/data/serviceReviews.js';
 import { clock, simulateDay } from '../src/data/delays.js';
 
 test('the primary route and notes cover each stop exactly once, including alternate days', () => {
@@ -86,4 +88,49 @@ test('map and budget reflect scheduled sightseeing and the boat leg', () => {
   const leg = getLegTransitHint('koenigssee-pier', 'st-bartholomae');
   assert.equal(classifyTransitLeg(leg).mode, 'boat');
   assert.match(JSON.stringify(BUDGET_CATEGORIES), /14:25 購票，14:35 入內/);
+});
+
+test('the Vienna transfer links open the two selected travel-date departures', () => {
+  const day = resolveDay(2);
+  const searches = ticketGroups(day).primary.filter(([, label]) => /^4\/27 U[46]・/.test(label));
+  assert.deepEqual(searches.map(([, , url]) => {
+    const params = new URL(url).searchParams;
+    return [params.get('date'), params.get('time')];
+  }), [['27.04.2027','14:35'], ['27.04.2027','14:49']]);
+  const leg = getLegTransitHint('schonbrunn-u4','wien-west');
+  assert.match(leg, /14:35.*14:38.*11 分.*14:49.*14:53/);
+  const slot = day.timeline.find(s => s.time === '14:35');
+  assert.ok(slot.detail.includes(leg));
+  assert.ok(slot.notes.some(n => n.includes('14:39')));
+});
+
+test('Budapest and Prague routes show matching January examples pending May confirmation', () => {
+  for (const [n, start, from, to, pairs] of [
+    [8,'15:55','parliament-bp','bat',['16:27→16:28']],
+    [12,'20:20','cross','p-back',['21:11→21:14','21:27→21:28']],
+    [13,'20:10','cafe-imperial','p-back',['19:44→19:45','19:57→20:01']],
+  ]) {
+    const day = resolveDay(n - 1);
+    const leg = getLegTransitHint(from, to).replace(/16:45–17:05 拍照。$/, '');
+    assert.match(leg, /1 月.*待確認/);
+    assert.ok(day.timeline.find(s => s.time === start).detail.includes(leg));
+    assert.ok(reviewsForDay(day).some(r => r.dates.some(([, text]) => text.includes(leg))));
+    for (const pair of pairs) {
+      assert.ok(cityReferences(day).some(r => r.date.startsWith('2027-01') && r.times.startsWith(pair)));
+      for (const time of pair.split('→')) assert.ok(leg.includes(time));
+    }
+  }
+});
+
+test('Königssee lunch follows the boat instead of requiring a fixed return departure', () => {
+  const day = resolveDay(15);
+  const boat = getLegTransitHint('st-bartholomae','lake-pier-back');
+  const walk = getLegTransitHint('lake-pier-back','park-back');
+  assert.match(boat, /現場調度.*11:45.*希望/);
+  assert.ok(day.timeline.find(s => s.time === '10:35').detail.includes(boat));
+  const lunch = day.timeline.find(s => s.time === '12:25');
+  assert.ok(lunch.estimated && lunch.detail.includes(walk));
+  assert.equal(classifyTransitLeg(walk).mode, 'walk');
+  assert.ok(!day.timeline.some(s => ['11:45', '12:15', '13:56'].includes(s.time)));
+  assert.ok(day.timeline.some(s => s.time === '13:26'));
 });

@@ -1,3 +1,4 @@
+import { parliament, bridgeReturn, imperialReturn, lakeReturn } from './transitPlans.js';
 import { BR65, BR66, tpeDesk, vieDesk } from './flights.js';
 import { cityFeeds, cityReferences } from './cityTimetables.js';
 import { sources as s, boatFareEUR } from './serviceSources.js';
@@ -38,7 +39,10 @@ function cityReview(day, city, samples) {
   if (!bkk) dates.push([before(day.id, 13), day.plan === 13
     ? '核對 5/8 假日地鐵 C、電梯及接駁，並補查 5/3–7 缺少的班次。'
     : '依 14 天資料範圍試查當日地鐵、電車及改道，未列出就隔日再查。']);
-  dates.push([before(day.id), '前晚逐段核對上下車站、方向與改道，出門前再看即時資訊。']);
+  const reference = { 7: parliament, 11: bridgeReturn, 12: imperialReturn }[day.plan];
+  dates.push([before(day.id), reference
+    ? '請用官方查詢核對這段 1 月樣本。' + reference
+    : '前晚逐段核對上下車站、方向與改道，出門前再看即時資訊。']);
   const links = bkk ? [['BudapestGO 查路線', feed.planner], ['BKK 更新規則', feed.source]]
     : [['PID 查路線', feed.planner], ['改道公告', s.pidChanges], ['電梯動態', s.lifts], ['PID 更新規則', feed.source]];
   if (day.plan === 4) links.push(['無障礙交通', s.bkkAccess]);
@@ -58,7 +62,7 @@ function flight(out) {
   return {
     key: f.number.toLowerCase(),
     title: '長榮 ' + f.number + (out ? ' 去程' : ' 回程'),
-    status: f.line + '（當地時間）。已核對長榮指定日班表。' + (out ? tpeDesk : vieDesk),
+    status: f.line + '（當地時間）。請按電子機票核對，以下服務時段按原表定時間推算。' + (out ? tpeDesk : vieDesk),
     dates: [
       ['2026-12-27', '核對已購機票與表定時刻。' + (out ? '確認報到與託運方式。' : '行前向長榮確認人工交運需求。')],
       [out ? '2027-04-24' : '2027-05-14', '查改班通知，出門前再看長榮動態。維也納看板顯示未來 26 小時。' + (out
@@ -103,10 +107,10 @@ const excursion = {
 
 const koenigssee = {
   key: 'king', title: '國王湖往返船',
-  status: '4/24–5/14 季前表已列 09:00 首船、10:15 首回。後續約每半小時視客量發船，09:30 備船與 11:45、12:15 回程均為估時。回船排隊，未見固定逐班公布日或 5/10 開賣日。網路配額約 15–20%，售罄仍可能有現場票，轉乘時間短勿排長隊。',
+  status: '4/24–5/14 季前表已列 09:00 首船、10:15 首回。後續約每半小時視客量發船，' + lakeReturn + '未見固定逐班公布日或 5/10 開賣日。網路配額約 15–20%，售罄仍可能有現場票，轉乘時間短勿排長隊。',
   dates: [['2027-01-05', '試查 5/10 往返票，選 09:00 出發。未開放就每月再查，出發前一個月改每週查。'], ['2027-04-24', '季前表生效，複查去程票與改班限制，未買到先準備留岸。'],
     ['2027-05-09', '找好 J 站，明早 06:30 帶護照出門。確認船票、天氣及鹽礦，隔天 08:40 前到棧橋，19:22 搭 840 直返。']],
-  backup: '08:40 後先問船員能否搭原班，09:10 後才到碼頭或 09:30 未上船就留岸，天晴路通才走到 Malerwinkl，10:40 原路折返。搭首船 10:35 排回船，備船最遲 10:50 排。回岸搭 13:26 或 13:56 的 840，保留 16:30 鹽礦。16:15 前到坑口，個人網購票不可退換。18:07 未就位就等 19:22，錯過直達需反向經 Berchtesgaden Hbf、Freilassing 轉車。',
+  backup: '08:40 後先問船員能否搭原班，09:30 備船與 12:15 回船均為估時。09:10 後才到碼頭或 09:30 未上船就留岸，天晴路通才走到 Malerwinkl，10:40 原路折返。搭首船 10:35 排回船，備船最遲 10:50 排。回岸搭 13:26 或 13:56 的 840，保留 16:30 鹽礦。16:15 前到坑口，個人網購票不可退換。18:07 未就位就等 19:22，錯過直達需反向經 Berchtesgaden Hbf、Freilassing 轉車。',
   links: [['訂往返票', s.kingShop], ['季前船表 PDF', s.king], ['票價', s.kingFares], ['網售配額', s.kingOnline], ['回程規則', s.kingFaq], ['840 公車 PDF', s.bus840], ['鹽礦報到', s.saltArrival], ['鹽礦退換規定', s.saltRules], ['湖岸步道', s.malerwinkl], ['探索步道', s.saltTrail]],
 };
 

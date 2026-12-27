@@ -1,4 +1,5 @@
 import { Climate } from './Climate';
+import { lakeLunch, westbahnhof } from '../data/transitPlans.js';
 import { returnPlan } from '../data/flights.js';
 import { ServiceCalendar } from './ServiceReviews';
 import { useModalDialog } from '../hooks/useModalDialog';
@@ -50,8 +51,8 @@ export const CHECKLIST_GROUPS = [
     items: [
       { id: 'bath-paprika', label: '4/30 塞切尼溫泉及 Paprika 午餐', hint: '確認開放池區，建議一般票。08:45 到 Bath 入口，兩人共加一間更衣間。10:05 檢查更衣區和步行路線。10:35 離池，順暢最晚 10:40。12:00 Paprika。' },
       { id: 'legenda-ship', label: '5/1 Legenda 多瑙河夜航', hint: '4/30 確認 5/1 勞動節營業、船票及報到時間。午餐後若回房，16:25 離開 The Honest，搭 M2 回 Deák。17:20 往 Jane Haining rakpart 7 號碼頭，18:05–18:25 岸邊吃預買備餐。20:00 Danube Legend 曾列班，改班須詢位。' },
-      { id: 'lake-return', label: '5/10 國王湖方案 06:30 離店，07:10 搭 840，帶護照、簡餐，10:35 排回船', hint: '前晚先認 J 站。08:40 是建議到棧橋時間，09:00 首船。12:25 回岸吃午餐，13:26 搭 840。14:30 前已用餐且步道開放、天氣好才走鹽礦步道，15:30 回遊客中心。19:07 前到 B305 搭 19:22 最晚直達。', transitNote: '09:30 備船為推估，09:10 未就位就留岸邊。13:03 才回站就先搭 13:26 到礦區吃，或吃完搭 13:56。18:07 未到站不追 18:22。' },
-      { id: 'palace-short', label: '美泉宮短版 State Apartments', hint: '4/27 10:00 待確認。先訂時段，只帶小型隨身包。08:30 出發，08:49 U1 轉 U4。午後從西站沿 Mariahilfer Straße 逛 75 分。', transitNote: '備 08:55、08:58。延誤時購物街留 60 分。' },
+      { id: 'lake-return', label: '5/10 國王湖方案 06:30 離店，07:10 搭 840，帶護照、簡餐，10:35 排回船', hint: '前晚先認 J 站。08:40 是建議到棧橋時間，09:00 首船。回船依現場排隊，目標 11:45 前登船。' + lakeLunch + '13:26 搭 840。14:30 前已用餐且步道開放、天氣好才走鹽礦步道，15:30 回遊客中心。19:07 前到 B305 搭 19:22 最晚直達。', transitNote: '09:30 備船為推估，09:10 未就位就留岸邊。13:03 才回站就先搭 13:26 到礦區吃，或吃完搭 13:56。18:07 未到站不追 18:22。' },
+      { id: 'palace-short', label: '美泉宮短版 State Apartments', hint: '4/27 10:00 待確認。先訂時段，只帶小型隨身包。08:30 出發，08:49 U1 轉 U4。' + westbahnhof + '15:05 起沿 Mariahilfer Straße 逛 75 分。', transitNote: '備 08:55、08:58。延誤時購物街留 60 分。' },
       { id: 'lake-cash', label: '哈修塔特備歐元現金，聖沃夫岡確認住宿交通票', hint: '哈修塔特日認好 F 站可 06:30 出門。11:00 渡船。施工期間 16:10 最晚起走，16:45 前到 Lahn，17:03 搭 544 續駛 541。17:50 在 Bad Ischl 吃預買晚餐。18:24 搭 150。聖吉爾根日 08:35 出門，150 公車按 09:15–10:08。五月纜車待確認。', transitNote: '不熟 F 站可 06:20 出門。渡船備 12:00，回程 150 備 18:54／19:24。聖吉爾根日備 09:45–10:38。' },
       { id: 'strobl-150', label: '聖沃夫岡湖日核對船班與 Strobl 回程', hint: '13:30 搭船。17:15 搭 546。Strobl 從 D 到 B，約 17:34–17:54 吃飯。18:01 前吃完就位搭主班 18:11。', transitNote: '船備 15:00，546 備 17:32。18:31 前就位搭 18:41，19:01 前搭 19:11，再備 19:40。' },
       { id: 'gilgen-direct', label: '聖吉爾根不搭船，查 150 直返', hint: '從 St. Gilgen Busbahnhof 搭 15:04，無須前往 Strobl。', transitNote: '備 15:34／16:04。' },

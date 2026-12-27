@@ -668,6 +668,7 @@
 }
 
 .brochure-schedule-list time {
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;

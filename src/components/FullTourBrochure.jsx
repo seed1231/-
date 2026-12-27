@@ -248,7 +248,7 @@ export function FullTourBrochure({
             <h2>航班與核心交通票券資訊</h2>
           </div>
 
-          <p>長榮指定日期班表，均為機場當地時間。去回程皆隔日抵達。實際起降、櫃號與登機門請看當日航班動態及機場螢幕。</p>
+          <p>長榮指定日班次待確認，以下沿用原表定時間，請以電子機票為準。時間均為機場當地時間。去回程皆隔日抵達。實際起降、櫃號與登機門請看當日航班動態及機場螢幕。</p>
           <div className="flight-table-card">
             <div className="flight-row is-header" aria-hidden="true">
               <span>航段</span>
@@ -552,7 +552,7 @@ export function FullTourBrochure({
 
                             return (
                               <li key={`${d.id}-${sIdx}`}>
-                                <time>{slot.time}</time>
+                                <time>{slot.estimated && '約'}{slot.time}</time>
                                 <div className="bslot-content">
                                   <div className="bslot-head-row">
                                     <strong>

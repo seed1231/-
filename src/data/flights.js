@@ -9,7 +9,7 @@ function flight(number, date, from, depart, nextDate, to, arrive, duration) {
   };
   return {
     number, date, from, depart, nextDate, to, arrive, duration,
-    line: `${number} 表定 ${date} ${from} ${depart} → ${nextDate} ${to} ${arrive}`,
+    line: `${number} 指定日待確認，原表定 ${date} ${from} ${depart} → ${nextDate} ${to} ${arrive}`,
     counter: (open, close = 60) => `${before(open)}–${before(close)}`,
     closeMinutes: departureMinutes - 60,
   };
@@ -23,7 +23,7 @@ export const vieService = BR66.counter(180);
 export const vieSelf = BR66.counter(210, 65);
 export const tpeDesk = `桃園 T2 長程人工服務 ${tpeService}。已報到要人工行李託運，至 18–20 號櫃檯區，受理時間 ${tpeBag}。`;
 export const vieDesk = `維也納 T3 人工服務 ${vieService}，長榮列出商務艙、優先報到與託運、特殊需求服務。未另列一般旅客人工託運時段及櫃號，本趟請向地勤說明需人工交運。344–348 是自助託運區（${vieSelf}）。`;
-export const returnPlan = `5/15 07:10 退房，07:30 離店，08:23 REX7 直達，預計 09:00 到 T3。已取得登機證且免排隊才辦退稅，09:20 停辦。託運品先驗證再交運，略過手提品退稅。BR66 表定 ${BR66.depart} 起飛，人工服務 ${vieService}，09:30 請地勤指引人工託運，11:30 前到登機門。`;
+export const returnPlan = `5/15 07:10 退房，07:30 離店，08:23 REX7 直達，預計 09:00 到 T3。已取得登機證且免排隊才辦退稅，09:20 停辦。託運品先驗證再交運，略過手提品退稅。BR66 指定日待確認，表定 ${BR66.depart} 起飛，人工服務 ${vieService}，09:30 請地勤指引人工託運，11:30 前到登機門。`;
 
 export function flightLookup(plan) {
   if (![0, 1, 20, 21].includes(plan)) return null;

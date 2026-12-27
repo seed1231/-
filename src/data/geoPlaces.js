@@ -1,3 +1,4 @@
+import { westbahnhof, parliament, bridgeReturn, imperialReturn, lakeReturn, lakeLunch } from './transitPlans.js';
 import { BR65, BR66, tpeBag, vieService } from './flights.js';
 import { shops } from './roomMeals.js';
 // Real-world GPS coordinates for all attractions, hotels, transit hubs, and restaurants
@@ -151,7 +152,7 @@ export const GEO_PLACES = {
     "lat": 25.0777,
     "lng": 121.2328,
     "zoom": 15,
-    "note": `BR65 表定 4/25 ${BR65.depart} 起飛，人工行李託運 18–20 櫃 ${tpeBag}。BR66 表定 5/16 ${BR66.arrive} 抵達。`,
+    "note": `長榮指定日待確認。BR65 表定 4/25 ${BR65.depart} 起飛，人工行李託運 18–20 櫃 ${tpeBag}。BR66 表定 5/16 ${BR66.arrive} 抵達。`,
     "query": "Taoyuan International Airport Terminal 2"
   },
   "vie-airport": {
@@ -163,7 +164,7 @@ export const GEO_PLACES = {
     "lat": 48.1103,
     "lng": 16.5697,
     "zoom": 14,
-    "note": `BR65 表定 4/26 ${BR65.arrive} 抵達。BR66 表定 5/15 ${BR66.depart} 起飛，Level 1 人工服務 ${vieService}，請向地勤確認櫃號。344–348 是自助區。`,
+    "note": `長榮指定日待確認。BR65 表定 4/26 ${BR65.arrive} 抵達。BR66 表定 5/15 ${BR66.depart} 起飛，Level 1 人工服務 ${vieService}，請向地勤確認櫃號。344–348 是自助區。`,
     "query": "Vienna International Airport Terminal 3"
   },
   "wien-hbf": {
@@ -2298,7 +2299,7 @@ export const LEG_TRANSIT_LABELS = {
   "gloriette->cafe-gloriette": "步行至中央咖啡廳，含觀景拍照留 25 分",
   "cafe-gloriette->palace-back": "步行下坡約 30 分",
   "palace-back->schonbrunn-u4": "步行約 20 分含找月台",
-  "schonbrunn-u4->wien-west": "14:35 U4 至 Längenfeldgasse 轉 U6 往 Floridsdorf，西站下車，含候車及出站留 30 分",
+  "schonbrunn-u4->wien-west": westbahnhof,
   "wien-west->maria": "15:05 從西站步行沿 Mariahilfer Straße 經 Zieglergasse 走逛至 70 號，目標 75 分",
   "maria->neubau-u3": "16:20 結帳，含步行到 Neubaugasse 入口留 10 分，最晚 16:55 到入口",
   "neubau-u3->meal-v2": "Neubaugasse 搭 U3 到 Stephansplatz 再走往 Dorotheergasse，含找店 30 分，17:45 晚餐",
@@ -2372,14 +2373,14 @@ export const LEG_TRANSIT_LABELS = {
   "albert->mich-sugo": "16:50 前離店，確認車票後搭地鐵 B 往 Černý Most 到 Křižíkova，17:45 晚餐",
   "old-town-sq->mich-sugo": "16:25 往 Náměstí Republiky 搭 B 線往 Černý Most 至 Křižíkova，含步行候車找店抓 41 分，進站前補票",
   "mich-sugo->cross": "搭 B 線往 Zličín 至 Můstek，再走往老城橋塔，20:20 拍晚霞",
-  "cross->p-back": "走到 Staroměstská 搭地鐵 A 往 Depo Hostivař 到 Muzeum 轉 C 往 Háje，含步行候車抓 35 分",
+  "cross->p-back": bridgeReturn,
   "stay-p1->novy": "22 電車至 Pohořelec，乘車留 29 分，候車和步行另留 15 分",
   "mich-pho100->powder": "地鐵 B 至 Náměstí Republiky 車程約 6 分，含兩端步行留 19 分，候車另計",
   "municipal->black-madonna": "14:35 沿 Celetná 步行約 5 分至 Ovocný trh 19，只看外觀",
   "black-madonna->albert": "步行折返市民會館休息，再走至 Palladium 地下二樓，15:50 採買",
   "municipal->albert": "步行約 5–10 分，15:50 採買 5/8、5/9 常溫早餐與午餐",
   "albert->cafe-imperial": "17:00 從商場地面出口步行至 Café Imperial，含找店留 10 分",
-  "cafe-imperial->p-back": "19:30 離席，Náměstí Republiky 搭 B 線至 Florenc 轉 C，留 35–40 分，20:10 回房",
+  "cafe-imperial->p-back": imperialReturn,
   "stay-p1->praha-hl-n": "07:55 離店，I. P. Pavlova 搭 C 線往 Letňany 至 Hlavní nádraží，含拖箱候車 35 分，08:30 到站",
   "praha-hl-n->ck-rail": "直達火車 IC 533 09:20–11:49",
   "ck-rail->stay-c1": "取箱 10 分，拖箱步行 40–50 分。Latrán 38 須先約寄箱，未確認直接去 Port 1560（Pivovarská 27），見票券頁備案地圖",
@@ -2402,8 +2403,8 @@ export const LEG_TRANSIT_LABELS = {
   "salzburg-hbf->park": "06:30 離店，06:55 到 J 站就位，840 直達 07:10–08:17",
   "park->koenigssee-pier": "步行約 8 分",
   "koenigssee-pier->st-bartholomae": "09:00 搭首船，航程約 35 分，09:35 抵紅蔥頭教堂",
-  "st-bartholomae->lake-pier-back": "10:35 排回船，目標 11:45 前上船，航程約 35 分，實際搭乘時間依現場排隊",
-  "lake-pier-back->park-back": "約 12:25 回岸吃自備午餐，12:45 步行約 8 分，12:53 到站",
+  "st-bartholomae->lake-pier-back": lakeReturn,
+  "lake-pier-back->park-back": lakeLunch,
   "park-back->salt": "840 主班 13:26–13:52，13:11 前就位，16:15 報到",
   "salt->berchtesgaden-saltmine": "步行約 2 分，含找入口留 7 分。14:30 可由戶外售票處循藍牌走 SalzErlebnisPfad，15:30 回入口",
   "berchtesgaden-saltmine->salt-back": "步行約 2 分",
@@ -2494,7 +2495,7 @@ export const LEG_TRANSIT_LABELS = {
   "szimpla-kert->dohany-synagogue": "09:45 離開市集，步行約 10 分",
   "st-stephen-bp->shoes-danube": "15:10 步行往河岸約 20 分",
   "shoes-danube->parliament-bp": "步行約 10 分",
-  "parliament-bp->bat": "M2 往 Déli 一站到 Batthyány tér，16:20 前離開，含步行留 25 分，16:45–17:05 拍照",
+  "parliament-bp->bat": parliament + "16:45–17:05 拍照。",
   "mich-94konyha->b-end": "約 20:10 離席，步行回住宿",
   "meal-p2->p-back": "18:35 離席，步行或在 Muzeum 搭 C 往 Háje 一站至 I. P. Pavlova",
   "meal-p3->south-garden": "步行至第三庭院 Bull Staircase，西門只出不進",

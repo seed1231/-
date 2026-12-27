@@ -409,6 +409,10 @@
   align-items: baseline;
 }
 
+.timeline-block .hourly-list .hourly-item.estimated {
+  grid-template-columns: 4.2rem minmax(0, 1fr);
+}
+
 .hourly-time {
   font-weight: 700;
   font-size: 0.96rem;

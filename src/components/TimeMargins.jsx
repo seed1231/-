@@ -32,7 +32,7 @@ export function TimeMargins({ day }) {
     <section className="day-pace" aria-label="交通與行程提醒">
       <b>準時行程</b>
       <p>{day.summary[2]}</p>
-      <small>{day.summary[3]} · 市區交通為估計，出發前查改道</small>
+      <small>{day.summary[3]} · 出發前查改道</small>
     </section>
     <details className="time-margins" key={day.id + day.plan}>
       <summary>交通備註與替代班次</summary>
@@ -44,8 +44,8 @@ export function TimeMargins({ day }) {
     <CutoffGuide day={day} />
     {meals.length > 0 && <details className="time-margins">
       <summary>用餐時間 · 含排隊、點餐與結帳</summary>
-      {meals.map(({ time, title, mealMinutes }) => <div key={time}>
-        <b>{time}–{clock(time, mealMinutes)}　{title}</b> · {mealMinutes} 分
+      {meals.map(({ time, title, mealMinutes, estimated }) => <div key={time}>
+        <b>{estimated ? '回岸後' : time + '–' + clock(time, mealMinutes)}　{title}</b> · {mealMinutes} 分
       </div>)}
     </details>}
   </>;
@@ -55,8 +55,8 @@ function CityTimetables({ day }) {
   const rows = cityReferences(day);
   if (!rows.length) return null;
   return <details className="time-margins city-samples">
-    <summary>{day.day} 市區逐班待確認 · 查看 1 月同星期樣本</summary>
-    <p>2026/12/27 查核。以下只用來估算車程與班距，請按旅行日期重查。箭頭前為上車、後為到站，未計步行和轉乘。</p>
+    <summary>備註 · {day.day} 市區逐班待確認 · 查看 1 月同星期樣本</summary>
+    <p>2026/12/27–28 查核。以下只用來估算車程與班距，請按旅行日期重查。箭頭前為上車、後為到站，未計步行和轉乘。</p>
     {[...new Set(rows.map(row => row.city))].map(city => {
       const feed = cityFeeds[city];
       return <section key={city}>
