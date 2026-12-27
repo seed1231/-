@@ -164,7 +164,7 @@ export const TICKETS = {
     ['查規定', '住宿交通票涵蓋 150 與 546', 'https://salzburg-verkehr.at/en/mccom_faq/is-the-trip-to-st-wolfgang-im-salzkammergut-included-in-the-guest-mobility-ticket/'], local],
   18: [['查施工','莫札特廣場工區・市府網站連線不穩',sources.mozartWorks], ['查營業','缺餐才補買・Wien Hbf 地面層 EG134',shops.pronto.url], ['查開放','米拉貝爾花園及橘園','https://www.salzburg.info/en/sights/top10/mirabell-palace-gardens'],['寄物','Salzburg Hbf・Tamburi 預約',sources.lockers],['寄物','寄物櫃實景及位置','https://www.seat61.com/stations/salzburg.htm'],rail, ['時刻','5/13 Salzburg Hbf → Wien Hbf','https://fahrplan.oebb.at/bin/query.exe/en?S=Salzburg+Hbf&Z=Wien+Hbf&date=13.05.2027&time=14:00&start=1'], ['景點','Helmut-Zilk-Park','https://www.wien.gv.at/freizeit/helmut-zilk-park']],
   19: [
-    ['查班次','5/14 電車 18・07:28 往西站','https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Wien%20Westbahnhof&date=14.05.2027&time=07:24'],
+    ['查班次','5/14 電車 18・先到先搭，07:28 優先往西站','https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Wien%20Westbahnhof&date=14.05.2027&time=07:24'],
     ['查班次','5/14 電車 18・07:34／07:40 備班','https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Wien%20Westbahnhof&date=14.05.2027&time=07:33'],
     ['訂票', 'DDSG・Melk 至 Krems/Stein・13:50', sources.ddsg],
     ['票務', '梅爾克修道院散客', sources.abbey],

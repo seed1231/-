@@ -208,9 +208,9 @@ export function reviewsForDay(day) {
     case 19:
       reviews.push({
         key: 'wachau', title: '梅爾克修道院與瓦豪河谷',
-        dates: [[before(day.id), '核對 08:18 西站直達、修道院開放區、DDSG 船席、報到期限、回程票種及 Spittelau 轉 D 電車往 Absberggasse。備兩餐。']],
+        dates: [[before(day.id), '18 路先到先搭，07:28 優先，備 07:34、07:40。核對 08:18 西站直達、修道院開放區、DDSG 船席、報到期限、回程票種及 Spittelau 轉 D 電車往 Absberggasse。備兩餐。']],
         status: '10:00 入內，11:30 離院，12:10 岸上午餐。12:45 為自訂報到目標，票面優先。13:50 搭至 Krems/Stein。15:40 已離船且搭 17:52 才考慮繞城門。',
-        backup: '錯過早車就改查 09:18，11:00–12:00 看院內重點。備船 14:35 須先核票，16:25 靠岸直走車站。停航就查 Melk 回維也納西站。',
+        backup: '錯過早車先核票，改搭 09:18–10:21，11:00–12:00 看院內重點，延誤仍於 12:00 前離院，抵碼頭先報到。12:45 未核票完或用餐也延誤且已過 12:35 就改買船餐。備船 14:35 須先核票，16:25 靠岸直走車站。停航就查 Melk 回維也納西站。',
         links: [['修道院', s.abbey], ['DDSG 船班', s.ddsg], ['城門位置', s.kremsGate], ['鐵路轉乘', s.rail]],
       });
       break;

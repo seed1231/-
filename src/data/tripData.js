@@ -595,7 +595,7 @@ export const DAYS = [
     "summary": [
       "08:18",
       "Wien Westbahnhof → Melk → Krems/Stein → Spittelau",
-      "07:00 離店，07:28 搭 18 路（備 07:34、07:40），西站 08:18–09:21 直達 Melk。10:00–11:30 修道院入內，12:45 到碼頭報到，13:50–15:30 搭船，票種允許可搭 16:52 或 17:22，從容搭 17:52。",
+      "07:00 離店，18 路先到先搭，07:28 優先（備 07:34、07:40），西站 08:18–09:21 直達 Melk，錯過改 09:18–10:21。主班 10:00–11:30 修道院入內，12:45 到碼頭報到，13:50–15:30 搭船，票種允許可搭 16:52 或 17:22，從容搭 17:52。",
       "5/14 電車與列車已列班，DDSG 依 2027 旺季表，餘位、月台及船席待確認"
     ],
     "source": null,
@@ -3056,31 +3056,31 @@ export const HOURLY = {
     {
       "time": "07:00",
       "title": "早餐後離開 B&B",
-      "detail": "大行李留房內，不退房。① 從 Bloch-Bauer-Promenade 5 沿步道走約 200 公尺到 Maria-Lassnig-Straße，朝 Karl-Popper-Straße 走，過 D 線軌道後由 Karl-Popper-Straße 入口進 Wien Hbf，預估 07:10。② 沿站內通道往大廳和 Südtiroler Platz，循 U1／Straßenbahn 18 標誌下到地下通道。③ 不用搭 U1，改循 18 路電車標誌到 Tiefgeschoß Straßenbahn，確認車頭往 Burggasse, Stadthalle，途經 Westbahnhof。站內估 10 分，約 07:20 就位，預留 8 分候車。",
+      "detail": "大行李留房內，不退房。① 從 Bloch-Bauer-Promenade 5 沿步道走約 200 公尺到 Maria-Lassnig-Straße，朝 Karl-Popper-Straße 走，過 D 線軌道後由 Karl-Popper-Straße 入口進 Wien Hbf，預估 07:10。② 沿站內通道往大廳和 Südtiroler Platz，循 U1／Straßenbahn 18 標誌下到地下通道。③ 不用搭 U1，改循 18 路電車標誌到 Tiefgeschoß Straßenbahn，確認車頭往 Burggasse, Stadthalle，途經 Westbahnhof。站內估 10 分，約 07:20 就位，預留 8 分候車。往西站的 18 路先到先搭，別等指定班。",
       "meals": []
     },
     {
       "time": "07:28",
-      "title": "18 路電車往 Wien Westbahnhof",
-      "detail": "07:44 在 Wien Westbahnhof（Neubaugürtel Mitte/Westeingang）下車。循 ÖBB／Bahnsteige 指標找月台約 12 分，07:56 就位，距火車開車 22 分。備班 07:34–07:50、07:40–07:56，扣除找月台時間各剩 16、10 分。 暫列中央站地下 H 站上、西站 B 站下，請核對看板。",
+      "title": "18 路先到先搭｜往 Wien Westbahnhof",
+      "detail": "07:44 在 Wien Westbahnhof（Neubaugürtel Mitte/Westeingang）下車。循 ÖBB／Bahnsteige 指標找月台約 12 分，07:56 就位，距火車開車 22 分。備班 07:34–07:50、07:40–07:56，扣除找月台時間各剩 16、10 分。 電車及找月台各晚 10 分，三班依序 08:16、08:22、08:28 就位。沒把握上車就不追，改查 09:18。暫列中央站地下 H 站上、西站 B 站下，請核對看板。",
       "meals": []
     },
     {
       "time": "08:18",
       "title": "西站 CJX5 直達 Melk",
-      "detail": "在 Wien Westbahnhof 上車，暫列 3 月台，車程 63 分。錯過先核票，改搭 09:18–10:21，留 39 分上坡買票。備班才改 11:00–12:00 看修道院重點，12:30 到碼頭，先核船席和報到期限，12:40–13:00 岸上午餐。票面要求較早就提早離院。",
+      "detail": "在 Wien Westbahnhof 上車，暫列 3 月台，車程 63 分。錯過先核對票種，必要時改票或另購，改搭 09:18–10:21，留 39 分上坡買票。備班才改 11:00–12:00 看修道院重點，12:30 到碼頭，先核船席和報到期限，12:40–13:00 岸上午餐。備班若 11:30 才入內，只走重點，12:00 前出院。船票要求較早就提早離院。",
       "meals": []
     },
     {
       "time": "09:21",
       "title": "Melk Bahnhof 下車",
-      "detail": "穿過老城，循 Stift Melk 指標上坡。步行約 10–15 分，含出站找路留 19 分。",
+      "detail": "備班 10:21 下車。穿過老城，循 Stift Melk 指標上坡。步行約 10–15 分，含出站找路留 19 分。",
       "meals": []
     },
     {
       "time": "09:40",
       "title": "修道院入口與購票",
-      "detail": "第一進庭院找 Kassa，預留 20 分買票、洗手間及確認入口。散客自行參觀，10:00 是規劃時間。 圖書館修復期間部分開放，依現場動線。",
+      "detail": "備班約 10:40 抵達。第一進庭院找 Kassa，預留 20 分買票、洗手間及確認入口。散客自行參觀，10:00 是規劃時間。 圖書館修復期間部分開放，依現場動線。",
       "meals": []
     },
     {
@@ -3092,25 +3092,25 @@ export const HOURLY = {
     {
       "time": "11:30",
       "title": "主班離院，步行至 Hafenspitz",
-      "detail": "沿老城步行區下坡，過綠色升降橋，循 Fährstraße 往多瑙河碼頭。步行留 30 分，不繞路購物。",
+      "detail": "備班最晚 12:00 離院。沿老城步行區下坡，過綠色升降橋，循 Fährstraße 往多瑙河碼頭。步行留 30 分，不繞路購物。",
       "meals": []
     },
     {
       "time": "12:00",
       "title": "確認 DDSG 碼頭與船席",
-      "detail": "導航 Kolomaniau 1，Melk/Hafenspitz。找 Donaustation 9A／9B，留 10 分核對當日船席與登船時間。",
+      "detail": "備班約 12:30 到，先辦報到。導航 Kolomaniau 1，Melk/Hafenspitz。找 Donaustation 9A／9B，留 10 分核對當日船席與登船時間。",
       "meals": []
     },
     {
       "time": "12:10",
       "title": "岸上自備午餐｜20 分",
-      "detail": "吃 5/13 在 Salzburg Hbf 的 SPAR 預買或 Wien Hbf 補買的簡餐。12:30 吃完，至報到留 15 分。備班最晚 13:00 吃完。DDSG 船上不吃自帶餐飲。",
+      "detail": "吃 5/13 在 Salzburg Hbf 的 SPAR 預買或 Wien Hbf 補買的簡餐。12:30 吃完，至報到留 15 分。備班正常 12:40–13:00 吃。預留 10 分回隊伍，最晚 12:45 開吃（用餐也會多花 10 分則 12:35）。若來不及，改買船餐，另計費。DDSG 船上不吃自帶餐飲。",
       "meals": []
     },
     {
       "time": "12:45",
       "title": "碼頭報到目標",
-      "detail": "12:45 是主班自訂目標，依船票規定提前。辦妥且尚未開放登船才在碼頭旁看河景，13:15 回候船區，不再走回老城。若已知停航，步行回 Melk Bahnhof，核票後可查 CJX5 13:40–14:42 或 14:40–15:42 直達維也納西站。",
+      "detail": "12:45 是主班自訂目標。備班抵達就報到，兩案都依船票規定提前。辦妥且尚未開放登船才在碼頭旁看河景，13:15 前回候船區，不再走回老城。若已知停航，步行回 Melk Bahnhof，核票後可查 CJX5 13:40–14:42 或 14:40–15:42 直達維也納西站。",
       "meals": []
     },
     {

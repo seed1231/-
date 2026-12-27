@@ -1,3 +1,4 @@
+import { wachauMorning } from "../data/wachau.js";
 import { ConnectionPicker } from './ConnectionPicker';
 import { connections } from '../data/connections.js';
 import { DayReviews } from './ServiceReviews';
@@ -28,6 +29,7 @@ export function TimeMargins({ day }) {
     <DayReviews day={day} key={day.id} />
     <CityTimetables key={day.plan} day={day} />
     <CutoffGuide day={day} />
+    {day.plan === 19 && <WachauChecks />}
     {day.plan !== 19 && day.plan !== 20 && <OptionalChecks key={day.plan} day={day} meals={meals} />}
   </>;
 }
@@ -183,5 +185,19 @@ function Actions({day}) {
           target="_blank" rel="noopener noreferrer">查看相關路段 ↗</a>
       </div>;
     })}
+  </details>;
+}
+
+function WachauChecks() {
+  const { ready, trams, trains } = wachauMorning();
+  return <details className="time-margins wachau-checks">
+    <summary>西站轉車與登船試算 · 每次最多 {DELAY_MINUTES} 分鐘</summary>
+    <p>07:00 離店。步行與找站正常 {ready[0]} 就位，慢一次 {ready[1]} 改搭 07:34，兩次都慢則 {ready[2]} 才到，不保證趕上 07:40。看即時班次，別跑。</p>
+    <p><b>西站月台就位時間</b>　依序為正常、電車或找月台慢一次、兩次都慢。假設已搭上該班。</p>
+    {trams.map(t => <div key={t.depart}><b>{t.depart} 電車</b>　{t.platforms.join(' ／ ')}
+      <br/><small>兩次都慢時，{t.train === '08:18' ? '只剩 2 分，已在正確月台且仍可上車才搭，否則改 09:18。' : '錯過 08:18，核票後改搭 09:18。'}</small></div>)}
+    <p><b>從西站到 13:50 遊船</b>　火車、上坡、購票、下坡、核票、用餐各多 {DELAY_MINUTES} 分。吃完另留 10 分回隊伍。</p>
+    {trains.map(t => <div key={t.depart}><b>{t.depart} 直達車</b>　{t.arrival} 抵達 Melk，{t.entry}–{t.leave} 入內含離場，{t.checked} 完成碼頭核票，{t.buyAboard ? <>改買船餐，{t.readyToBoard} 就位。若仍在岸上吃會拖到 {t.queued}。</> : <>{t.eaten} 吃完，{t.readyToBoard} 就位。</>}</div>)}
+    <p>備班連續延誤時只剩 30 分參觀，先問能否走完開放動線。正常最晚 12:45 開吃，用餐也延誤 10 分則最晚 12:35。來不及就改買船餐（另計），13:15 前回隊伍。若票面要求更早，提前離院與報到。</p>
   </details>;
 }

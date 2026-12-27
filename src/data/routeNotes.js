@@ -20,7 +20,7 @@ export const routeNotes = [
   "認得 F 站就 06:30 離店，不熟則 06:20，07:15 搭 150 到 Bad Ischl，準點可看柱廊，09:25 回站，10:04 搭 REX70 3410 至 Hallstatt Bahnhof，11:00 優先渡船進 Markt，12:00 備班，14:40 沿湖往南，最晚 16:10 起走經工區，16:45 到 Lahn，17:03 搭 544 續駛 541（18:03 備班要換車，僅 8 分），C 站走到 E 站，17:50 Bad Ischl 外帶晚餐，150 主班 18:24，備 18:54／19:24",
   "08:35 離店，09:15 搭 150 到 St. Gilgen，纜車營運待確認。13:30 搭船到 Markt 看白馬飯店與朝聖教堂，備 15:00 直走站牌，17:15 或 17:32 搭 546 到 Strobl 從 D 站走到 B 站。17:34–17:54 晚餐，17:32 備車則 17:51–18:11 吃。18:41 轉 150，早回選 18:11，備 19:11／19:40，各班提前 10 分吃完就位。",
   "Salzburg Hbf 寄物，08:40–09:15 花園，經馬卡特橋及老城，11:15 經 Mozartsteg 過河回站，12:00–12:15 開始站內午餐，12:50 前取好箱，站內 SPAR 採買，14:07 搭 RJX 13161 回 Wien Hbf，缺餐在 Wien Hbf 補買就略過公園，步行入住，回房吃泡麵",
-  "Wien Hbf 搭 07:28 的 18 路電車到 Wien Westbahnhof，08:18 搭 CJX5 直達 Melk，步行至修道院及 Hafenspitz，13:50 搭船到 Krems/Stein，步行至 Krems Bahnhof（15:40 已離船且搭 17:52 可順看城門），原班 17:52（票種允許可搭 16:52 或 17:22），Spittelau 出站轉 D 電車往 Absberggasse，19:11–19:45 至 Hauptbahnhof Ost，步行回房",
+  "Wien Hbf 搭 18 路先到先搭（07:28 優先，備 07:34、07:40）到 Wien Westbahnhof，08:18 搭 CJX5 直達 Melk（備 09:18–10:21，12:00 前離院），步行至修道院及 Hafenspitz，13:50 搭船到 Krems/Stein，步行至 Krems Bahnhof（15:40 已離船且搭 17:52 可順看城門），原班 17:52（票種允許可搭 16:52 或 17:22），Spittelau 出站轉 D 電車往 Absberggasse，19:11–19:45 至 Hauptbahnhof Ost，步行回房",
   `步行至 Wien Hbf，08:23 REX7 直達機場，備 08:42／08:53。T3 出境大廳 09:30 找地勤，BR66 表定 ${BR66.depart} 起飛`,
   `BR66 表定 ${BR66.arrive} 抵達桃園 T2，通關後約 08:00–08:30 到 A13，依回家方向選車`,
   "地鐵 C 往 Letňany 至 Florenc，看站內看板找月台。RegioJet 3/5 樣本 08:30→10:45 到 Terminál。14:25 從 Pupp 步行回站，16:00→18:15，備 17:00→19:15。5/7 雙向待確認。回 Florenc 搭 C 往 Háje 至 I. P. Pavlova。",

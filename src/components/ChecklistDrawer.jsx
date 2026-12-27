@@ -71,7 +71,7 @@ export const CHECKLIST_GROUPS = [
       { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（以大眾運輸為主）；選國王湖方案跨境德國務必帶護照正本！' },
       { id: 'prep-noodles', label: '主線 D2、5、9、16、19 泡麵，哈修塔特日備用｜兩人 12 包＋耐熱碗筷', hint: 'D16 雨備晚餐改 Bärenwirt，不煮泡麵。D15 在林茲轉車時間充足時先買，未買齊到 Salzburg Hbf 的 SPAR 再補。準備當晚外帶備餐與 D16–18 常溫簡餐，含哈修塔特日外帶晚餐。D19 先在 Salzburg Hbf 買 D20 兩餐，缺餐在 Wien Hbf 補。泡麵選無肉無奶、沖泡即食款。先問住宿能否取沸水，獲准才用自備雙電壓壺。無熱水改外帶，另備常溫麵包和堅果。' },
       { id: 'holiday-food', label: '5/1 與 5/8 假日餐食、取鑰匙及寄物', hint: '最晚 4/30 備好兩份餐，確認 Cabrio 限桌及假日營業。5/7 先看火藥塔，15:20 在 Palladium 地下二樓 Albert 買兩日常溫餐，若去溫泉鎮就提前至 5/6，分別確認 Faber 寄箱、取匙、退房及 Depo 假日餐位。' },
-      { id: 'rail-may', label: '用旅行日核對 ÖBB，存下轉乘和機場備班', hint: '5/14 07:00 離店，18 路 07:28（備 07:34／07:40）接西站 08:18 CJX5，備 09:18。5/15 07:30 離店，08:23 REX7，備 08:42／08:53 直達機場。' },
+      { id: 'rail-may', label: '用旅行日核對 ÖBB，存下轉乘和機場備班', hint: '5/14 07:00 離店，18 路先到先搭，07:28 優先（備 07:34／07:40）接西站 08:18 CJX5，備 09:18。5/15 07:30 離店，08:23 REX7，備 08:42／08:53 直達機場。' },
       { id: 'prep-water', label: '確認五間住宿熱水與各站超市當日營業時間', hint: 'smartments 核對廚具、Honest 問茶水區、Legie 預借壺、Modus 確認房內壺、B&B 問取水。各日附查詢連結。D8 上午到 Tesco Astoria 買 D9 車上餐。D15 抵林茲準時才在 Linz Hbf 的 SPAR（Bahnhofplatz 3–6）先買，13:50 入店，14:15 離開。買齊就略過 Salzburg Hbf 的 SPAR（Südtiroler Platz 1），17:15 仍未離站或 18:00 未安頓就取消啤酒館。D19 買隔天兩餐。冷藏熟食當餐買。' },
       { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 梅爾克修道院 10:00 自遊與 DDSG 13:50 至 Krems/Stein 船票＆5/9 領薩爾茲堡免費交通卡', hint: returnPlan },
     ],
