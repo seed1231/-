@@ -35,7 +35,7 @@ test('Hallstatt keeps 06:20 as a fallback, flags the eight-minute bus change and
   assert.doesNotMatch(JSON.stringify(other.blocks),/date=11\.05\.2027/);
   assert.match(JSON.stringify(other.blocks),/date=12\.05\.2027/);
 });
-test('Strobl has an optional earlier bus and the second 546 still allows dinner', () => {
+test('Strobl uses the earlier bus and the second 546 still allows dinner', () => {
   const d = resolveDay(17);
   assert.match(at(d,'17:34').detail,/17:51.*18:11/);
   assert.match(at(d,'18:11').detail,/18:01.*19:14/);
@@ -77,9 +77,9 @@ test('both lake dates protect the walk through the Hallstatt works and the Strob
 });
 test('the latest normal Salzburg walk still leaves a full station lunch and forty minutes at the platform',()=>{
   const d=resolveDay(18);
-  assert.match(at(d,'12:00').detail,/12:15.*12:35/);
-  assert.match(at(d,'12:20').detail,/12:50/);
-  assert.match(at(d,'13:00').detail,/13:27.*40 分/);
+  assert.match(at(d,'12:15').detail,/12:15.*12:35/);
+  assert.match(at(d,'12:35').detail,/12:50/);
+  assert.match(at(d,'13:15').detail,/13:27.*40 分/);
   assert.match(at(d,'16:32').detail,/Wien Hbf 買.*公園/);
   const row=simulateDay(18,'all',0)[1];
   assert.deepEqual([row.parts.站內午餐,row.finish,row.spare],[20,'13:27',40]);
@@ -98,7 +98,7 @@ test('Hallstatt delays move the actual bus and train together before the noon fe
 });
 test('Strobl protects a full meal and ten minutes boarding, including both later buses', () => {
   for (const [mode,delay,finish,departure,arrival] of [
-    ['all',0,'17:54','18:41','20:30'],
+    ['all',0,'17:54','18:11','20:30'],
     ['transit',20,'18:04','18:41','20:30'],
     ['all',20,'18:04','18:41','20:30'],
     ['all',30,'18:04','18:41','20:30'],

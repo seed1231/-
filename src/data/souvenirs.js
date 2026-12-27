@@ -272,7 +272,7 @@ export const SOUVENIRS = [
 export const LUXURY_BAG_NOTES = [
   {
     title: 'STEFFL 以 Jellycat 為主，其他品牌只作參考',
-    text: '4/26 13:55 Graben、Kohlmarkt。4/27 15:05 從西站沿 Mariahilfer Straße 逛 75 分。4/28 圖書館準時出館才去 STEFFL，16:00 前離店。',
+    text: '4/26 14:25–15:45 Graben、Kohlmarkt，含步行拍照 20 分、進店及結帳 60 分。4/27 15:05 從西站沿 Mariahilfer Straße 逛 75 分。4/28 圖書館準時出館才去 STEFFL，16:00 前離店。',
   },
   {
     title: '維也納機場退稅與行李交運',

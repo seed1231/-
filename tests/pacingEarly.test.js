@@ -9,12 +9,12 @@ const slot = (day,time) => resolveDay(day-1).schedule.find(s=>s.time===time);
 
 test('D1–3 flexible food, lunch before cathedral and distinct shopping options',()=>{
   assert.match(slot(1,'16:30').detail,/18:|19:/);
-  assert.match(slot(2,'10:56').detail,/11:12–11:17.*11:16–11:21.*11:19–11:25/);
+  assert.match(slot(2,'10:36').detail,/11:12–11:17.*11:16–11:21.*11:19–11:25/);
   assert.equal(slot(2,'11:40').mealMinutes,40);
   assert.equal(slot(2,'11:40').title,'Trzesniewski');
   assert.match(slot(2,'12:20').detail,/Graben.*15 分/);
   assert.equal(slot(2,'12:35').placeId,'stephansdom');
-  assert.match(slot(2,'13:15').detail,/13:25–13:55/);
+  assert.match(slot(2,'13:15').detail,/13:25–14:25/);
   assert.match(slot(3,'15:05').detail,/75 分.*60 分/);
 });
 test('D4 library first, opera viewpoint then snack and Karlskirche en route to the concert',()=>{
@@ -47,9 +47,11 @@ test('arrival day preserves the nave, courtyard and dinner under a single allowa
   const [,,outside,visit,dinner] = simulateDay(1);
   assert.equal(outside.parts.外拍,25);
   assert.equal(outside.finish,'13:10');
-  assert.deepEqual([visit.parts.教堂, visit.parts.霍夫堡庭院, visit.parts.精品街步行],[30,35,20]);
-  assert.equal(visit.finish,'16:25');
-  assert.equal(dinner.finish,'18:25');
+  assert.deepEqual([visit.parts.教堂, visit.parts.霍夫堡庭院, visit.parts.精品街步行,visit.parts.進店],[60,35,20,60]);
+  assert.equal(visit.finish,'17:50');
+  assert.equal(visit.parts.分工取箱及採買,20);
+  assert.equal(visit.to,'18:00');
+  assert.equal(dinner.finish,'18:40');
   assert.equal(simulateDay(1,'all',20)[2].parts.外拍,25);
   assert.equal(simulateDay(1,'all',0)[2].parts.外拍,25);
 });

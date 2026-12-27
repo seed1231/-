@@ -13,16 +13,20 @@ function at(day, time) {
 }
 const leg = (from, to) => LEG_TRANSIT_LABELS[from + '->' + to];
 
-test('D2 the ticket queue is separate from a full 30-minute nave visit and 35 minutes at Hofburg', () => {
-  assert.match(at(2, '13:15').detail, /10 分.*€8.*13:25–13:55/);
-  assert.match(at(2, '14:45').detail, /35 分/);
-  assert.match(at(2, '15:20').detail, /15:35–15:45.*15:38–15:48/);
-  assert.match(leg('hofburg','wien-back'), /15:20.*15:35/);
-  assert.equal(simulateDay(1, 'all', 0).find(r => r.from === '13:15').duration, 180);
+test('D2 the ticket queue is separate from a full 60-minute nave visit, 80 minutes shopping and 35 minutes at Hofburg', () => {
+  assert.match(at(2, '13:15').detail, /10 分.*€8.*13:25–14:25/);
+  assert.match(at(2, '14:25').detail, /80 分.*20 分.*60 分/);
+  assert.match(at(2, '15:45').detail, /35 分/);
+  assert.match(at(2, '16:20').detail, /16:35–16:45.*16:38–16:48/);
+  assert.match(leg('hofburg','wien-back'), /16:20.*16:35/);
+  assert.equal(simulateDay(1, 'all', 0).find(r => r.from === '13:15').duration, 265);
+  assert.deepEqual(DAY_PLACE_IDS[1].slice(-5),['kohl','hofburg','wien-back','pronto','stay-v1']);
+  for(const [a,b] of [['wien-back','pronto'],['pronto','stay-v1']]) assert.equal(new URL(buildGoogleDirectionsUrl(GEO_PLACES[b],GEO_PLACES[a])).searchParams.get('travelmode'),'walking');
+  assert.ok(TICKETS[1].some(t=>t[2].includes('26.04.2027&time=16:33')));
 });
 
 test('D3–5 food is ready before the concert day and stays out of Musikverein', () => {
-  assert.match(at(2,'17:00').detail, /4\/29.*常溫/);
+  assert.match(at(2,'16:55').detail, /4\/29.*常溫/);
   assert.match(at(3,'12:00').detail, /Sisi Buffet.*20 分/);
   assert.match(at(3,'20:00').detail, /4\/29.*補買/);
   assert.equal(simulateDay(3, 'all', 0)[1].parts.參觀, 60);

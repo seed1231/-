@@ -230,7 +230,7 @@ export const EXTRA_MEALS = {
     "dishPhoto": "./images/food/wien_nordsee.jpg",
     "url": "https://salzburg-altstadt.at/de/branchenverzeichnis/nordsee_c_9257",
     "when": "5/13 11:15 決定是否繞店 · 約 €10–14（NT$350–490）",
-    "info": "一般每日 10:00–20:00。自備餐從 Mozartsteg 回站，想外帶才折返購物街。11:25 前能點餐才買現成品，排隊、點餐、取餐、結帳共抓 15 分，11:40 離店，步行約 30 分回站。12:00–12:15 之間開始午餐，吃滿 20 分，12:50 前取好箱。",
+    "info": "一般每日 10:00–20:00。自備餐從 Mozartsteg 回站，想外帶才折返購物街。11:25 前能點餐才買現成品，排隊、點餐、取餐、結帳共抓 15 分，11:40 離店，步行約 30 分回站。12:15 開始午餐，吃滿 20 分，12:50 前取好箱。",
     "dishes": [
       {
         "name": "Bremer / Backfisch Baguette（酥炸鮮魚排塔塔醬堡）",
@@ -255,7 +255,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/melk_rathauskeller.jpg",
     "url": "https://rs-gastro.at/rathauskeller-kontakt/",
     "when": "另日備選 · 約 €16–22（NT$560–770）",
-    "info": "Melk 店每日 09–23，廚房 11–21。5/14 直接走到 Hafenspitz，12:10 吃自備餐，備班約 12:40，不排此店。",
+    "info": "Melk 店每日 09–23，廚房 11–21。5/14 直接走到 Hafenspitz，12:10 吃自備餐，不排此店。",
     "dishes": [
       {
         "name": "Wachauer Marillenknödel（瓦豪手作杏桃餃）",

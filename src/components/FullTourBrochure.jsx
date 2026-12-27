@@ -3,7 +3,7 @@ import { useMapRoutes, ShoppingMapOption } from './ShoppingMap';
 import { DiningPlan } from './DiningPlan';
 import { GuideLabels } from './GuideLabels';
 import { budgetForRoute } from '../data/budget';
-import { TimeMargins } from './TimeMargins';
+import { SlotDetail, TimeMargins } from './TimeMargins';
 import { TicketLinks } from './TicketLinks';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -278,7 +278,7 @@ export function FullTourBrochure({
                 <div className="flight-port">
                   <strong>{f.to} · {i ? 'TPE' : 'VIE'}</strong>
                   <small>{i ? '領箱後步行至 A13，預估 08:00–08:30 到站，依目的地選班'
-                    : '09:46 REX7 至 Wien Hbf，備 10:02 RJ752'}</small>
+                    : '09:46 REX7 至 Wien Hbf'}</small>
                 </div>
                 <div className="flight-clock">
                   <strong>{i ? '2027/05/16（日）' : '2027/04/26（一）'}</strong>
@@ -358,7 +358,7 @@ export function FullTourBrochure({
             const isAltSalzburg = tripState.alternate && bodyIndex === 15;
             const isKarlovyVary = Boolean(tripState.karlovyVary) && bodyIndex === 12;
 
-            const schedule = d.schedule;
+            const schedule = d.timeline;
             const placeIds = isAltSalzburg
               ? ALTERNATE_SALZBURG_PLACE_IDS
               : isKarlovyVary
@@ -432,9 +432,12 @@ export function FullTourBrochure({
                 <TimeMargins day={d} />
                 <ShoppingMapOption plan={d.plan} />
                 <TicketLinks day={d} />
-                {d.blocks.map((block, i) => (
-                  <p key={i} className="brochure-backup">{block.text}</p>
-                ))}
+                <details className="time-margins">
+                  <summary>行程備註</summary>
+                  {d.blocks.map((block, i) => (
+                    <p key={i} className="brochure-backup">{block.text}</p>
+                  ))}
+                </details>
                 {/* Two-Column Visual + Hourly Highlights */}
                 <div className="brochure-day-body">
                   <figure className="brochure-day-photo">
@@ -576,7 +579,7 @@ export function FullTourBrochure({
                                       )}
                                     </div>
                                   </div>
-                                  <p>{slot.detail}</p>
+                                  <SlotDetail slot={slot} />
                                   <DiningPlan code={slot.meals[0]} />
 
                                   {photoGuide && (

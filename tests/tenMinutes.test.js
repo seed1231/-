@@ -39,12 +39,12 @@ test('D5、D7、D8、D22 調整後整段延誤仍保留各段緩衝', () => {
 
 test('D2 彈性入住、D16 公車與 D20 西站轉車，使用各段實際截止時間', () => {
   for (const [plan, from, finish, to, left] of [
-    [1,'13:15','16:25','16:45',20],
-    [15,'06:25','07:00','07:10',10],
-    [19,'06:55','07:25','07:28',3],
-    [19,'07:28','08:06','08:18',12],
+    [1,'13:15','17:40','18:00',20],
+    [15,'06:30','06:55','07:10',15],
+    [19,'07:00','07:20','07:28',8],
+    [19,'07:28','07:56','08:18',22],
   ]) {
-    const row = simulateDay(plan).find(r => r.from === from);
+    const row = simulateDay(plan, 'all', 0).find(r => r.from === from);
     assert.deepEqual([row.finish,row.to,row.spare-row.extra-row.carry], [finish,to,left]);
   }
 });

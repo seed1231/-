@@ -32,10 +32,10 @@ export function TransportPlanner({
         : '08:40 前驗票就位，優先搭 09:00 首船。備船與回船時間待確認。';
     const bus = end === null ? '走回公車站時再填到站時間。'
       : end > parseClock('13:41')
-        ? '距 13:56 不足 15 分或已發車，先聯絡鹽礦。若搭 14:56，公車及找路合計晚 10 分仍有 36 分報到，還沒算午餐。趕不上就取消入內，個人網購票不可退換。'
+        ? '距 13:56 不足 15 分或已發車，先聯絡鹽礦。若搭 14:56，表定 15:22 下車，到入口約 15:29，距報到 46 分，還沒算午餐。趕不上就取消入內，個人網購票不可退換。'
         : end > parseClock('13:11')
           ? '放棄 13:26，改搭 13:56。還沒吃就帶到鹽礦旁，16:15 前報到。'
-          : '12:41 前吃完且就位可搭 12:56。13:11 前吃完就位搭 13:26。若 12:53 才到站就先吃，搭 13:56。也可搭 13:26 到鹽礦再吃。';
+          : '12:25 回岸用餐，12:45 吃完，12:53 到站，搭 13:26。若 12:53 到站還沒吃，吃完搭 13:56，或搭 13:26 到礦區再吃。';
     const resultText = invalid ? '請檢查時間順序。' : boat + bus;
 
     return (
@@ -45,7 +45,7 @@ export function TransportPlanner({
           <span>確認國王湖公車與電動船時程（含雨天備案）</span>
         </summary>
         <div className="planner-content">
-          <p>06:25 離店，06:50 到 Salzburg Hbf J 站就位，07:10 搭 840 直達，08:17 抵達。走到棧橋及驗票估 18 分，約 08:35 就位，距船公司建議時間剩 5 分。</p>
+          <p>06:30 離店，06:55 到 Salzburg Hbf J 站就位，07:10 搭 840 直達，08:17 抵達。走到棧橋及驗票估 18 分，約 08:35 就位，距船公司建議時間剩 5 分。</p>
           <div className="planner-time-grid">
             <label className="planner-field">
               <span>抵達國王湖碼頭</span>
@@ -93,7 +93,7 @@ export function TransportPlanner({
       <details className="planner-box">
         <summary className="planner-summary">
           <SlidersHorizontal size={16} weight="regular" aria-hidden="true" />
-          <span>檢查 Bad Ischl 公車轉乘</span>
+          <span>轉乘備註 · Bad Ischl 公車</span>
         </summary>
         <div className="planner-content">
           <p>施工期間 16:10 前動身，16:45 前到 Lahn 搭 17:03。晚餐須先買好，從 C 站走到 E 站再吃。</p>

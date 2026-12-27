@@ -80,7 +80,7 @@ export function MasterOverview({
               const primary = ticketsForDay(d).find(([kind]) => [0, 20].includes(d.plan)
                 ? kind === '查動態' : kind === '訂票' || kind === '選購');
               const leg = { time: service?.time ?? time, route, status, placeId: hubs[d.plan], source: primary?.[2],
-                detail: d.plan === 1 ? `BR65 表定 ${time} 抵達維也納 T3，優先 09:46 REX7，備 10:02 RJ752。${detail}` : detail,
+                detail: d.plan === 1 ? `BR65 表定 ${time} 抵達維也納 T3。${detail}` : detail,
                 mode: d.plan === 6 ? 'boat' : [0,20].includes(d.plan) ? 'flight' : [14,15,16,17,22,24].includes(d.plan) ? 'bus' : 'train' };
               const isPending = status.includes('待確認');
               return (

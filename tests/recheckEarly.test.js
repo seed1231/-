@@ -11,7 +11,7 @@ const at = (day, time) => slots(day).find(slot => slot.time === time);
 test('D1–D2 airport, flexible bag drop, earlier Vienna lunch and shopping before Hofburg', () => {
   assert.match(at(1,'19:45').detail,/19:15/);
   assert.equal(at(2,'11:40').mealMinutes,40);
-  assert.ok(at(2,'13:15').title.includes('入內') && at(2,'14:45').title.includes('霍夫堡'));
+  assert.ok(at(2,'13:15').title.includes('入內') && at(2,'15:45').title.includes('霍夫堡'));
   assert.match(LEG_TRANSIT_LABELS['hofburg->wien-back'], /Herrengasse.*U3.*U1/);
   assert.match(JSON.stringify(TICKETS[1]), /26.04.2027/);
 });
@@ -39,6 +39,7 @@ test('D1–D8 all photo cues and simulated windows align with the revised timeta
   for(let day=1;day<=8;day++){
     const id=resolveDay(day-1).id;
     for(const key of Object.keys(SLOT_PHOTO_GUIDES).filter(k=>k.startsWith(id+'|'))) assert.ok(at(day,key.split('|')[1]),key);
-    for(const row of simulateDay(day-1))assert.ok(at(day,row.from) && (at(day,row.to) || slots(day).some(slot => slot.endTime === row.to)),row.label);
+    const times = slots(day).flatMap(slot => [slot.time, slot.deadline, slot.endTime]);
+    for(const row of simulateDay(day-1)) assert.ok(times.includes(row.from) && times.includes(row.to),row.label);
   }
 });

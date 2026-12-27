@@ -10,7 +10,7 @@ test('the luggage, meal and construction reminders appear before travel and foll
     const get = index => resolveDay(index, { swapped });
     const calendar = calendarItems(get);
     for (const [key, date, text] of [
-      ['cathedral', '04-24', /13:25.*€8.*14:45/],
+      ['cathedral', '04-24', /13:25.*€8.*14:25–15:45/],
       ['concert','04-26', /4\/29.*房/],
       ['faber','05-07', /12:40.*密碼/],
       ['linz','05-08', /17:56.*18:00/],
@@ -86,5 +86,5 @@ test('the first leg controls navigation when backup routes change vehicles', () 
   const arrival=d19.schedule.find(s=>s.time==='16:32');
   assert.match(arrival.detail,/Wien Hbf.*INTERSPAR-pronto.*EG134/);
   assert.doesNotMatch(arrival.detail,/Südtiroler Platz/);
-  assert.match(d19.schedule.find(s=>s.time==='12:35').detail,/Südtiroler Platz 1/);
+  assert.match(d19.schedule.find(s=>s.time==='12:50').detail,/Südtiroler Platz 1/);
 });

@@ -8,7 +8,7 @@ const at=(d,t)=>resolveDay(d-1).schedule.find(s=>s.time===t);
 test('Salzburg garden gets 35 minutes before the walk to the bridge, then packed lunch',()=>{
  assert.match(at(19,'08:40')?.detail??'',/09:15.*35/);
  assert.match(at(19,'09:25').title,/馬卡特/);
- assert.equal(at(19,'12:00').mealMinutes,20);
+ assert.equal(at(19,'12:15').mealMinutes,20);
  assert.match(at(19,'11:15').detail,/11:25/);
  assert.equal(simulateDay(18)[1].parts.步行,40);
  assert.deepEqual(simulateDay(18).slice(0,2).map(r=>r.finish),['11:35','13:37']);

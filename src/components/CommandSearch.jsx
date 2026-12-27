@@ -10,7 +10,7 @@ import {
   MapPin,
   X,
 } from '@phosphor-icons/react';
-import { ticketsForDay } from '../data/tickets';
+import { ticketGroups } from '../data/tickets';
 import { DAYS, MEALS, MEAL_CITIES, STAYS } from '../data/tripData';
 import { MICHELIN_RESTAURANTS } from '../data/michelin';
 import { EXTRA_MEALS, OTHER_VENUES } from '../data/extraMeals';
@@ -53,7 +53,8 @@ export function CommandSearch({
     DAYS.forEach((_, idx) => {
       const d = getCurrentDay(idx);
       const slots = d.schedule;
-      const links = ticketsForDay(d);
+      const { primary, notes } = ticketGroups(d);
+      const links = [...primary, ...notes];
       const slotText = slots.map((s) => `${s.time} ${s.title} ${s.meals.map(code=>guideLevels[code]).filter(Boolean).join(' ')} ${s.detail} ${s.cost || ''}`).join(' ');
       items.push({
         id: `day-${idx}`,
@@ -68,7 +69,7 @@ export function CommandSearch({
         id: `ticket-${idx}`, type: 'ticket',
         badge: `Day ${idx+1} · ${d.day} · 票券`,
         title: `${d.city}｜交通與訂票`,
-        sub: links.map(([, name]) => name).join(' · '),
+        sub: primary.map(([, name]) => name).join(' · '),
         haystack: `票務 門票 車票 班次 ${d.title} ${links.map(([kind, name]) => kind + name).join(' ')}`,
         action: () => onJumpToDay(idx, 'notes'),
       });

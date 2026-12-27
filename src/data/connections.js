@@ -21,7 +21,7 @@ export const connections = {
     title: 'Strobl 轉 150', label: '546 抵達 D 站', start: '17:24',
     minutes: 10, margin: 10, service: 'B 站 150',
     meal: true,
-    rule: 'D 站到 B 站找路留 10 分，坐下吃自備餐 20 分，另留 10 分候車。18:41 為主班，提早吃完可早回。',
+    rule: 'D 站到 B 站找路留 10 分，坐下吃自備餐 20 分，另留 10 分候車。18:11 為主班，18:01 還沒就位改搭 18:41。',
     departures: ['18:11','18:41','19:11','19:40'],
     later: '不要追 19:40。先查 Strobl Busbahnhof 往 Salzburg Hbf 的平日 150，另有 20:10、20:40 可查。',
   },

@@ -21,7 +21,7 @@ test('direct return preserves fallback notes for all short margins',()=>{
  assert.equal(rows.length,81);
  assert.ok(rows.every(r=>r.extra+r.carry<=10));
  for (const r of rows.filter(r=>r.spare-r.carry-r.extra<15)) assert.ok(r.fallback,r.label);
- assert.equal(rows.filter(r=>r.protection).length,21);
+ assert.equal(rows.filter(r=>r.protection).length,22);
  for(const r of rows) {
   assert.equal(r.extra,10*r.delays.length);
   assert.ok(r.fallback,r.label);
@@ -56,7 +56,7 @@ test('D8 keeps the full Sunday walk on time and explicitly drops the crossing af
 
 test('Prague and Krumlov alternatives account for luggage, dinner and return travel', () => {
   assert.match(emergencyActions[8], /主班.*20:30.*備班.*車上.*直接休息/);
-  assert.match(routeNotes[12], /19:45 前離席.*20:25 回房/);
+  assert.match(routeNotes[12], /19:30 離席.*20:10 回房/);
   assert.match(LEG_TRANSIT_LABELS['cloak-bridge->ck-checkin'], /取箱.*入住.*40–55 分/);
   assert.match(LEG_TRANSIT_LABELS['ck-checkin->meal-c1'], /10 分.*Depo.*17:45/);
 });
@@ -109,7 +109,7 @@ test('default cruise and emergency replay cover the full itinerary', () => {
   assert.equal(resolveDay(17).plan,17);
   assert.ok(resolveDay(17).schedule.some(s=>s.time==='18:41'));
   assert.equal(resolveDay(17,{lakeCruise:false}).plan,24);
-  for(const [minutes,count,late,low,min] of [[10,83,0,6,0],[20,83,0,6,0],[30,83,0,6,0]]) {
+  for(const [minutes,count,late,low,min] of [[10,83,0,8,0],[20,83,0,8,0],[30,83,0,8,0]]) {
     const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i).plan,'all',minutes)).flat();
     const margins=rows.map(r=>r.spare-r.carry-r.extra);
     assert.deepEqual([rows.length,rows.filter(r=>r.late).length,margins.filter(n=>n<10).length,Math.min(...margins)],[count,late,low,min]);

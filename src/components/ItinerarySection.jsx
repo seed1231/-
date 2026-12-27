@@ -5,7 +5,7 @@ import { GuideLabels } from './GuideLabels';
 import { useCompactLayout } from '../hooks/useCompactLayout';
 import { MobileDayControls } from './MobileDayControls';
 import { boatFareTWD } from '../data/serviceSources';
-import { CutoffGuide, TimeMargins } from './TimeMargins';
+import { CutoffGuide, SlotDetail, TimeMargins } from './TimeMargins';
 import { TicketLinks } from './TicketLinks';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
@@ -95,7 +95,7 @@ export function ItinerarySection({
   useLayoutEffect(() => {
     if (!initialTime) return;
     const slot = [...stageRef.current.querySelectorAll('.hourly-time')].find(el => el.dateTime === initialTime);
-    const guide = slot?.parentElement.querySelector('details');
+    const guide = slot?.parentElement.querySelector('details.photo-fold');
     if (guide) guide.open = true;
     slot?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }, [initialTime]);
@@ -176,7 +176,7 @@ export function ItinerarySection({
   };
   const home = activeDay.stay ? STAYS[activeDay.stay] : null;
   const [time, routeTitle, routeNote, status] = activeDay.summary;
-  const schedule = activeDay.schedule;
+  const schedule = activeDay.timeline;
   const bodyDayId = DAYS[activeBodyIndex].id;
 
   const refBlocks = activeDay.blocks;
@@ -278,11 +278,11 @@ export function ItinerarySection({
               <div className="weather-notice-copy">
                 <strong>{tripState.lakeCruise ? '主線搭船・預算已含兩人船票' : '直返備案・雙人預算已減'} NT${boatFareTWD * 2}</strong>
                 <p>{tripState.lakeCruise
-                  ? '2027 平日表已公布，13:30 主班、15:00 備班。若停航、疲累或 13:50 未下山，從聖吉爾根搭 150 直返，15:04、15:34、16:04。'
-                  : '14:00 回聖吉爾根車站，15:04 搭 150 直返，備 15:34、16:04。'}</p>
+                  ? '13:30 從聖吉爾根搭船，14:15 抵聖沃夫岡 Markt。17:15 搭 546，晚餐後 18:11 轉 150。'
+                  : '14:00 回聖吉爾根車站，15:04 搭 150 直返，15:56 到薩爾茲堡。'}</p>
               </div>
               <button type="button" className="btn-secondary" aria-pressed={!!tripState.lakeCruise} onClick={onToggleLakeCruise}>
-                {tripState.lakeCruise ? '改搭 150 直返' : '恢復搭船主線'}
+                {tripState.lakeCruise ? '切換為不搭船' : '恢復搭船主線'}
               </button>
             </div>
           )}
@@ -320,7 +320,7 @@ export function ItinerarySection({
                 </strong>
                 <p>
                   {isKarlovyVary
-                    ? 'RegioJet 3/5 樣本 08:30 去、16:00 回，備 17:00。5/7 雙程待確認。取得雙程票前保留布拉格訂位。'
+                    ? 'RegioJet 3/5 樣本 08:30 去、16:00 回。5/7 雙程待確認。取得雙程票前保留布拉格訂位。'
                     : '體力充裕想多訪溫泉鄉，可一鍵切換完整時程與地圖座標。'}
                 </p>
               </div>
@@ -399,7 +399,7 @@ export function ItinerarySection({
                       {item.cost && (
                         <span className="hourly-cost-pill">{item.cost}</span>
                       )}
-                      <p>{item.detail}</p>
+                      <SlotDetail slot={item} />
                       <DiningPlan code={item.meals[0]} />
 
                       {photoGuide && (
@@ -565,6 +565,7 @@ export function ItinerarySection({
                 onToggleAlternate={onToggleAlternate}
               />
 
+              <details className="time-margins"><summary>行程備註與官方來源</summary>
               <ul className="ref-list is-open-panel">
                 {refBlocks.map((block, i) => (
                   <li key={i}>
@@ -588,6 +589,7 @@ export function ItinerarySection({
                   </li>
                 ))}
               </ul>
+              </details>
             </div>
           )}
         </article>

@@ -92,3 +92,23 @@
 .connection-picker output p { margin: 0; }
 .connection-picker output strong { color: #14523b; font-size: 1.1rem; }
 @media print { .connection-picker { display: none; } }
+
+.slot-notes {
+  margin-top: .25rem;
+  color: #425f57;
+  font-size: .93rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.slot-notes summary {
+  min-height: 44px;
+  padding: .65rem 0;
+  cursor: pointer;
+  font-weight: 600;
+  color: #226454;
+}
+.slot-notes[open] {
+  border-inline-start: 2px solid #a3c7bc;
+  padding-inline-start: .8rem;
+}
+.slot-notes p + p { margin-top: .65rem; }

@@ -85,7 +85,7 @@
   }
   .photo-fold > summary::-webkit-details-marker { display: none; }
   .photo-fold[open] summary svg:last-child { transform: rotate(180deg); }
-  .trip-tickets > div { display: grid; }
+  .trip-tickets .ticket-links { display: grid; }
   .trip-tickets a { display: flex; align-items: center; min-height: 48px; font-size: 15px; }
   .trip-tickets b { flex-shrink: 0; margin-right: 10px; }
   .trip-tickets small { font-size: 14px; line-height: 1.6; }

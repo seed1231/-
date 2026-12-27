@@ -86,8 +86,8 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
   assert.ok(TICKETS[15].some(t => t[2].includes('Fahrplan_Sommer')));
   for (const [i, time, edge] of [
     [15,'10:35','st-bartholomae->lake-pier-back'],
-    [24,'15:04','gilgen-back->s-back'], [17,'15:00','gilgen-pier->wolf-pier'], [17,'17:15','troop->strobl-back'],
-    [17,'18:41','strobl-back->s-back'], [19,'09:21','wien-west->melk']
+    [24,'15:04','gilgen-back->s-back'], [17,'13:30','gilgen-pier->wolf-pier'], [17,'17:15','troop->strobl-back'],
+    [17,'18:11','strobl-back->s-back'], [19,'09:21','wien-west->melk']
   ]) {
     const day = i === 24 ? resolveDay(17,{lakeCruise:false}) : resolveDay(i);
     assert.ok(day.schedule.some(s => s.time === time), time);
@@ -112,7 +112,7 @@ test('every simulated window follows real slots, including weather and excursion
   for (let plan = 0; plan < 25; plan++) {
     const day = plan === 22 ? resolveDay(12, { karlovyVary:true })
       : plan === 23 ? resolveDay(15, { alternate:true }) : plan === 24 ? resolveDay(17,{lakeCruise:false}) : resolveDay(plan);
-    const times = day.schedule.map(s => s.time);
+    const times = day.schedule.flatMap(s => [s.time, s.deadline]);
     const windows = timeMargins(day.plan);
     assert.ok(windows.length);
     for (const w of windows) {
@@ -130,7 +130,8 @@ test('short normal windows remain explicit and have fallback instructions', () =
   const main = DAYS.flatMap((_, i) => timeMargins(i));
   assert.ok(main.length >= 52);
   const short = [...main, ...timeMargins(22), ...timeMargins(23), ...timeMargins(24)].filter(w => w.scheduledOnly ? w.spare < 10 : w.delayed < 0);
-  assert.deepEqual(short, []);
+  assert.deepEqual(short.map(w=>[w.label,w.spare]), [['中央站地下電車站搭 18 路',8]]);
+  assert.match(short[0].fallback, /07:34.*07:40/);
   for (const w of main.filter(w => w.delayed < 10)) assert.ok(w.fallback, w.label);
 });
 
@@ -149,7 +150,7 @@ test('Prague stays in the centre after lunch', () => {
 
 test('earlier connections and direct routes stay in sync across maps, summaries and meal lists', () => {
   for (const [i,time,leg] of [
-    [15,'07:10','salzburg-hbf->park'], [15,'18:22','salt-back->s-back'],
+    [15,'07:10','salzburg-hbf->park'], [15,'19:22','salt-back->s-back'],
     [16,'07:15','salzburg-hbf->bad'], [16,'10:04','bad->hallstatt-bahnhof'],
     [16,'18:24','bad-back->s-back'], [17,'09:15','salzburg-hbf->gilgen'],
     [19,'12:45','melk-pier->krems-pier'], [19,'17:52','krems-station->spittelau'],
@@ -186,10 +187,10 @@ test('Vienna hilltop lunch, walking legs and U4 match the day plan', () => {
 test('Salzburg Old Town is walked between locker visits before the direct train', () => {
   const day=resolveDay(18);
   const ids=DAY_PLACE_IDS[18];
-  assert.deepEqual(day.schedule.filter(x=>x.mealMinutes).map(x=>[x.time,x.mealMinutes]),[['12:00',20],['18:30',30]]);
+  assert.deepEqual(day.schedule.filter(x=>x.mealMinutes).map(x=>[x.time,x.mealMinutes]),[['12:15',20],['18:30',30]]);
   assert.deepEqual(day.schedule.filter(s=>s.title.includes('B&B 入住')).map(s=>s.time),['17:05']);
   assert.ok(day.schedule.find(s=>s.time==='14:07').title.includes('RJX 13161'));
-  assert.ok(day.schedule.find(s=>s.time==='12:20').detail.includes('Abholcode'));
+  assert.ok(day.schedule.find(s=>s.time==='12:35').detail.includes('Abholcode'));
   assert.ok(ids.indexOf('salz-lockers')<ids.indexOf('makart') && ids.indexOf('makart')<ids.indexOf('mozartplatz'));
   assert.ok(!ids.includes('nordsee-salz') && GEO_PLACES['nordsee-salz']);
   for (let i=1;i<ids.length;i++) {

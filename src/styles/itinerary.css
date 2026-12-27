@@ -2284,7 +2284,7 @@ select:focus-visible {
   line-height: 1.6;
   break-inside: avoid;
 }
-.trip-tickets > div { display:flex; flex-wrap:wrap; gap:8px; margin-block:8px; }
+.trip-tickets .ticket-links { display:flex; flex-wrap:wrap; gap:8px; margin-block:8px; }
 .trip-tickets a { color:inherit; padding:8px 10px; background:white; border:1px solid #b1cabe; border-radius:9px; }
 .trip-tickets a:hover, .trip-tickets a:focus-visible { background:#dfede5; }
 .trip-tickets b { color:#85502e; margin-right:4px; }

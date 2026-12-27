@@ -12,13 +12,13 @@ test('D12 keeps the museum optional under construction and protects the clock on
   for (const karlovyVary of [false,true]) {
     const d = resolveDay(11,{karlovyVary});
     assert.match(at(d,'12:30').detail,/14:15.*工程.*老城/);
-    assert.match(at(d,'14:35').detail,/15:09.*6 分.*14:45/);
+    assert.match(at(d,'14:29').detail,/15:09.*6 分.*14:45/);
     assert.match(at(d,'15:15').detail,/15:50.*16:00/);
     assert.match(at(d,'17:45').detail,/乾拌/);
     assert.ok(urls(d).some(url => url.hostname==='www.dpp.cz' && url.pathname.endsWith('/harmonogram')));
   }
-  assert.match(legs['meal-p4->museum'],/工程/);
-  assert.match(legs['museum->old-town-sq'],/14:45/);
+  assert.match(legs['meal-p4->museum'],/14:10.*14:29/);
+  assert.match(legs['museum->old-town-sq'],/14:39/);
   const regular = simulateDay(11,'all',0).find(r => r.from==='12:30');
   assert.equal(regular.finish,'15:09');
   const late = simulateDay(11).find(r => r.from==='12:30');
@@ -37,7 +37,7 @@ test('D13 and D14 separate early luggage permission from the key safe, with a sl
   assert.match(at(d,'09:20').detail,/10:45.*R ?713.*12:49.*13:22.*GW ?8125.*14:06/);
   assert.match(at(d,'11:49').detail,/Port 1560.*Pivovarská 27.*24 小時/);
   assert.match(at(d,'14:15').detail,/55 分/);
-  assert.match(legs['praha-hl-n->ck-rail'],/10:45.*13:22/);
+  assert.match(legs['praha-hl-n->ck-rail'],/09:20.*11:49/);
   assert.ok(urls(d).some(url => url.hostname==='www.pensionfaber.cz' && url.pathname==='/en/'));
 });
 

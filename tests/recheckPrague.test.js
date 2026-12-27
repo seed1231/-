@@ -19,7 +19,7 @@ test('Czech city days retain self-guided photos, lunch, clock and route directio
   assert.match(at(12,'17:45').detail,/乾拌/);
   assert.match(at(13,'11:10').detail,/清湯河粉/);
   assert.match(at(13,'17:00').detail,/帝國|Imperial/);
-  assert.match(at(13,'20:25').detail,/19:45/);
+  assert.match(at(13,'20:10').detail,/19:30/);
   assert.ok(simulateDay(12).some(row=>row.parts.外觀>=25));
   const kv=resolveDay(12,{karlovyVary:true});
   assert.match(kv.schedule[0].detail,/Letňany/);

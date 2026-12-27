@@ -12,7 +12,7 @@ test('Vienna optional shopping leaves core routes and meals unchanged',()=>{
  const d19=resolveDay(18);
  assert.doesNotMatch(JSON.stringify(d19),/STEFFL|Jellycat|補買/i);
  assert.deepEqual(shoppingRouteIds(18),DAY_PLACE_IDS[18]);
- assert.ok(d19.schedule.some(s=>s.time==='12:35' && s.detail.includes('SPAR')));
+ assert.ok(d19.schedule.some(s=>s.time==='12:50' && s.detail.includes('SPAR')));
  assert.ok(d19.schedule.some(s=>s.time==='18:30' && s.mealMinutes));
  const i=3,time='17:00',end='16:00',legs=['library',shop,'staatsoper'];
  {
