@@ -45,7 +45,7 @@ export function TransportPlanner({
           <span>確認國王湖公車與電動船時程（含雨天備案）</span>
         </summary>
         <div className="planner-content">
-          <p>06:30 離店，06:55 到 Salzburg Hbf J 站就位，07:10 搭 840 直達，08:17 抵達。走到棧橋及驗票估 18 分，約 08:35 就位，距船公司建議時間剩 5 分。</p>
+          <p>06:25 離店，06:50 到 Salzburg Hbf J 站就位，07:10 搭 840 直達，08:17 抵達。走到棧橋及驗票估 18 分，約 08:35 就位，距船公司建議時間剩 5 分。</p>
           <div className="planner-time-grid">
             <label className="planner-field">
               <span>抵達國王湖碼頭</span>

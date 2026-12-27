@@ -199,7 +199,7 @@ function WachauChecks() {
   const { ready, trams, trains } = wachauMorning();
   return <details className="time-margins wachau-checks">
     <summary>西站轉車與登船試算 · 每段合計最多 {DELAY_MINUTES} 分鐘</summary>
-    <p>07:00 離店，正常 {ready[0]} 就位。整段晚 10 分則 {ready[1]} 到站，改搭 07:34，備 07:40。</p>
+    <p>{timeMargins(19)[0].from} 離店，正常 {ready[0]} 就位。整段晚 10 分則 {ready[1]} 就位，距 07:28 還有 3 分。先到先搭，錯過改搭 07:34，備 07:40。</p>
     <p><b>西站月台就位時間</b>　各班獨立估算，依序為準時與該班上車後整段晚 10 分。</p>
     {trams.map(t => <div key={t.depart}><b>{t.depart} 電車</b>　{t.platforms.join(' ／ ')}
       <br/><small>{t.depart==='07:28'?'晚到仍有 12 分。':t.depart==='07:34'?'只剩 6 分，確認月台、有把握才搭。':'無緩衝，不追車。'}趕不上就核票改 09:18。</small></div>)}

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { simulateDay } from '../src/data/delays.js';
+import { resolveDay } from '../src/data/tripData.js';
+import { decisionChecks, simulateDay } from '../src/data/delays.js';
 import { DELAY_MINUTES } from '../src/data/timeMargins.js';
 
 test('22 天與三條備案每段合計最多 10 分，排隊用餐和交通不疊加', () => {
@@ -34,4 +35,28 @@ test('D5、D7、D8、D22 調整後整段延誤仍保留各段緩衝', () => {
     assert.equal(row.finish, finish, label);
     assert.equal(row.spare - row.extra - row.carry, margin, label);
   }
+});
+
+test('D2 彈性入住、D16 公車與 D20 西站轉車，使用各段實際截止時間', () => {
+  for (const [plan, from, finish, to, left] of [
+    [1,'13:15','16:25','16:45',20],
+    [15,'06:25','07:00','07:10',10],
+    [19,'06:55','07:25','07:28',3],
+    [19,'07:28','08:06','08:18',12],
+  ]) {
+    const row = simulateDay(plan).find(r => r.from === from);
+    assert.deepEqual([row.finish,row.to,row.spare-row.extra-row.carry], [finish,to,left]);
+  }
+});
+
+test('D18 搭船與直返均採平日表 53 分，保留午餐時間', () => {
+  for (const swapped of [true,false]) for (const lakeCruise of [true,false]) {
+    const day = resolveDay(swapped ? 16 : 17,{swapped,lakeCruise});
+    assert.equal(day.schedule[2].time,'10:08');
+    assert.match(day.schedule[1].detail,/09:45→10:38/);
+    assert.equal(day.schedule.find(s => s.mealMinutes).time,'11:24');
+    assert.equal(simulateDay(day.plan)[1].parts.公車,53);
+  }
+  const boat = decisionChecks(17).find(r => r.id === 'first');
+  assert.deepEqual([boat.finish,boat.to,boat.spare-boat.extra],['12:40','13:30',50]);
 });

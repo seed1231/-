@@ -39,6 +39,6 @@ test('D1–D8 all photo cues and simulated windows align with the revised timeta
   for(let day=1;day<=8;day++){
     const id=resolveDay(day-1).id;
     for(const key of Object.keys(SLOT_PHOTO_GUIDES).filter(k=>k.startsWith(id+'|'))) assert.ok(at(day,key.split('|')[1]),key);
-    for(const row of simulateDay(day-1))assert.ok(at(day,row.from)&&at(day,row.to),row.label);
+    for(const row of simulateDay(day-1))assert.ok(at(day,row.from) && (at(day,row.to) || slots(day).some(slot => slot.endTime === row.to)),row.label);
   }
 });

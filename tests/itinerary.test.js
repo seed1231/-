@@ -130,10 +130,8 @@ test('short normal windows remain explicit and have fallback instructions', () =
   const main = DAYS.flatMap((_, i) => timeMargins(i));
   assert.ok(main.length >= 52);
   const short = [...main, ...timeMargins(22), ...timeMargins(23), ...timeMargins(24)].filter(w => w.scheduledOnly ? w.spare < 10 : w.delayed < 0);
-  assert.deepEqual(short.map(w => [w.label,w.spare]), [
-    ["中央站地下電車站搭 18 路",8]
-  ]);
-  for(const w of short) assert.ok(w.fallback);
+  assert.deepEqual(short, []);
+  for (const w of main.filter(w => w.delayed < 10)) assert.ok(w.fallback, w.label);
 });
 
 test('Prague stays in the centre after lunch', () => {
