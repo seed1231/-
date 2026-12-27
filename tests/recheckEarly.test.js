@@ -32,7 +32,7 @@ test('D7–D8 Castle access, Legenda dock, Sunday M2 and Basilica', () => {
   assert.match(at(7,'07:35').title,/漁人堡/);
   assert.ok(DAY_PLACE_IDS[6].some(id=>GEO_PLACES[id].query.includes('Jane Haining')));
   assert.match(at(8,'10:50').title,/Astoria/);
-  assert.match(at(8,'14:10').detail,/13:00/);
+  assert.match(at(8,'14:25').detail,/13:00/);
   assert.match(at(8,'09:00').detail,/09:15–09:45.*30 分/);
 });
 test('D1–D8 all photo cues and simulated windows align with the revised timetable', () => {

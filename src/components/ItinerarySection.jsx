@@ -632,7 +632,7 @@ export function ItinerarySection({
                   ? `${BR65.line}（當地時間）。${tpeDesk}`
                   : dayIndex === 20
                     ? `${BR66.line}（當地時間）。07:30 離店，08:23 REX7，預計 09:00 到 T3。人工服務 ${vieService}，請向地勤確認櫃號。`
-                    : `BR66 表定 5/16 ${BR66.arrive} 抵達桃園 T2，入境領箱後步行至 A13，預估 08:00 到站，依目的地選班。`}
+                    : `BR66 表定 5/16 ${BR66.arrive} 抵達桃園 T2，入境領箱後步行至 A13，預估 08:00–08:30 到站，依目的地選班。`}
               </p>
             </div>
           )}

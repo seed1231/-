@@ -28,15 +28,15 @@ test('D5 easy return, D6 exit choice protects lunch, D7 real break and pier acce
   assert.equal(simulateDay(5,'all',0)[0].from,'10:40');
   assert.equal(simulateDay(5)[0].finish,'11:30');
   assert.ok(cityReferences(resolveDay(6)).some(r=>r.route.startsWith('地鐵 M2｜Blaha Lujza tér → Deák')&&r.times.includes('16:')));
-  assert.match(slot(7,'17:20').detail,/Vigadó.*樓梯.*左轉.*50/);
-  assert.match(slot(7,'16:25').detail,/M2.*Deák/);
+  assert.match(slot(7,'17:05').detail,/Vigadó.*樓梯.*左轉.*50/);
+  assert.match(slot(7,'16:15').detail,/M2.*Deák/);
   assert.ok(DAY_PLACE_IDS[6].includes('b-back'));
   assert.equal(simulateDay(6).at(-1).finish,'19:25');
 });
 test('D8 no repeated long Parliament visit and opposite-bank photo is conditional',()=>{
   assert.match(slot(8,'10:50').detail,/11:35/);
-  assert.match(slot(8,'15:40').detail,/早上.*16:10/);
-  assert.match(slot(8,'16:30').detail,/17:05/);
+  assert.match(slot(8,'15:55').detail,/早上.*16:20/);
+  assert.match(slot(8,'16:45').detail,/17:05/);
 });
 
 test('arrival day preserves the nave, courtyard and dinner when two delays compound',()=>{

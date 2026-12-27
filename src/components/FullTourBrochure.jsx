@@ -277,7 +277,7 @@ export function FullTourBrochure({
                 </div>
                 <div className="flight-port">
                   <strong>{f.to} · {i ? 'TPE' : 'VIE'}</strong>
-                  <small>{i ? '領箱後步行至 A13，預估 08:00 到站，依目的地選班'
+                  <small>{i ? '領箱後步行至 A13，預估 08:00–08:30 到站，依目的地選班'
                     : '09:46 REX7 至 Wien Hbf，備 10:02 RJ752'}</small>
                 </div>
                 <div className="flight-clock">

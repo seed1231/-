@@ -43,7 +43,7 @@ const samples = {
     {"day": 7, "route": "公車 16｜Dísz tér → Széll Kálmán tér M", "date": "2027-01-16", "times": "11:03→11:07、11:10→11:15、11:18→11:23", "note": "往 Széll Kálmán tér M。鏈橋方向改道時折返，先查西段 M2 有無行駛。", "city": "BKK"},
     {"day": 7, "route": "公車 16A｜Dísz tér → Széll Kálmán tér M", "date": "2027-01-16", "times": "10:59→11:03、11:15→11:20、11:23→11:28", "note": "往 Széll Kálmán tér M。折返備案，16A 不過河，要轉 M2。", "city": "BKK"},
     {"day": 7, "route": "地鐵 M2｜Széll Kálmán tér → Deák Ferenc tér", "date": "2027-01-16", "times": "11:24→11:30、11:29→11:35、11:34→11:40", "note": "往 Örs vezér tere。折返轉乘，僅限 M2 正常。出站另留約 12 分找 Cabrio。", "city": "BKK"},
-    {"day": 7, "route": "地鐵 M2｜Blaha Lujza tér → Deák Ferenc tér", "date": "2027-01-16", "times": "16:32→16:35、16:37→16:40、16:42→16:45", "note": "往 Déli pályaudvar。若午餐後有回房，16:25 離開飯店，出站步行至 7 號碼頭。5/1 假日另查。", "city": "BKK"},
+    {"day": 7, "route": "地鐵 M2｜Blaha Lujza tér → Deák Ferenc tér", "date": "2027-01-16", "times": "16:32→16:35、16:37→16:40、16:42→16:45", "note": "往 Déli pályaudvar。若午餐後有回房，16:15 離開飯店，出站步行至 7 號碼頭。5/1 假日另查。", "city": "BKK"},
     {"day": 7, "route": "地鐵 M2｜Deák Ferenc tér → Blaha Lujza tér", "date": "2027-01-16", "times": "21:20→21:23、21:30→21:33、21:40→21:43", "note": "往 Örs vezér tere。20:00 夜航散場走回 Deák。5/1 晚間分班待查。", "city": "BKK"},
     {"day": 7, "route": "地鐵 M2｜Deák Ferenc tér → Blaha Lujza tér", "date": "2027-01-16", "times": "21:40→21:43、21:50→21:53、22:00→22:03", "note": "往 Örs vezér tere。改搭 20:20 夜航的回程參考，須先確認船位。", "city": "BKK"},
     {"day": 7, "route": "地鐵 M2｜Deák Ferenc tér → Blaha Lujza tér", "date": "2027-01-16", "times": "22:00→22:03、22:10→22:13、22:20→22:23", "note": "往 Örs vezér tere。改搭 20:40 夜航的回程參考，須先確認船位。", "city": "BKK"},
@@ -51,7 +51,7 @@ const samples = {
   ],
   7: [
     {"day": 8, "route": "地鐵 M2｜Astoria → Kossuth Lajos tér", "date": "2027-01-17", "times": "10:58→11:02、11:03→11:07、11:08→11:12", "note": "往 Déli pályaudvar。10:45 離開 Tesco，10:50 到站。下車後步行至午餐地點。", "city": "BKK"},
-    {"day": 8, "route": "地鐵 M2｜Kossuth Lajos tér → Batthyány tér", "date": "2027-01-17", "times": "16:12→16:13、16:17→16:18、16:22→16:23", "note": "往 Déli pályaudvar。先確認 72 小時票效期，過期先補票。改道就留在佩斯。", "city": "BKK"},
+    {"day": 8, "route": "地鐵 M2｜Kossuth Lajos tér → Batthyány tér", "date": "2027-01-17", "times": "16:12→16:13、16:17→16:18、16:22→16:23", "note": "往 Déli pályaudvar。16:20 離開國會，左列為較早的冬季樣本，當天查下一班，不追車。先確認 72 小時票效期，過期先補票。改道就留在佩斯。", "city": "BKK"},
     {"day": 8, "route": "地鐵 M2｜Batthyány tér → Deák Ferenc tér", "date": "2027-01-17", "times": "17:06→17:10、17:11→17:15、17:16→17:20", "note": "往 Örs vezér tere。17:05 往月台走，目標 17:15 前上車，來不及就搭下一班，另備回程車票，出站步行去 Király 39。", "city": "BKK"},
   ],
   8: [

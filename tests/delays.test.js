@@ -65,17 +65,11 @@ test('fixed links retain penalties and expose missed services before fallback', 
   }
 });
 
-test('unmitigated late windows are identified across all 25 routes', () => {
+test('no late windows remain after switching routes across all 25 routes', () => {
   for (const mode of ['all','meal','transit','queue']) {
     const rows = Array.from({length:25}, (_,i)=>simulateDay(i,mode)).flat();
     assert.ok(rows.length >= 75);
-    const expected={
-      all:['夜船碼頭','午餐到聖殿','預估到 A13，無固定班次'],
-      meal:[],
-      transit:['夜船碼頭','預估到 A13，無固定班次'],
-      queue:['預估到 A13，無固定班次'],
-    };
-    assert.deepEqual(rows.filter(r=>r.late).map(r=>r.label),expected[mode]);
+    assert.deepEqual(rows.filter(r=>r.late).map(r=>r.label),[]);
   }
 });
 

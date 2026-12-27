@@ -21,7 +21,7 @@ test('22 days, chronological timelines and valid linked stops and meals', () => 
   }
 });
 test('changes to bookings and transport are visible in both timeline and summary', () => {
-  for (const [i,time] of [[3,'20:15'],[4,'12:29'],[7,'14:10'],[15,'07:10'],[16,'17:03'],[17,'09:15'],[19,'15:30'],[20,'07:30']]) {
+  for (const [i,time] of [[3,'20:15'],[4,'12:29'],[7,'14:25'],[15,'07:10'],[16,'17:03'],[17,'09:15'],[19,'15:30'],[20,'07:30']]) {
     assert.ok(HOURLY[DAYS[i].id].some(s => s.time === time), time);
     assert.ok(DAYS[i].summary.join(' ').includes(time), time);
   }
@@ -117,7 +117,7 @@ test('every simulated window follows real slots, including weather and excursion
     if (day.plan === 20) assert.equal(windows.length,0);
     else assert.ok(windows.length);
     for (const w of windows) {
-      assert.ok(times.includes(w.from) && times.includes(w.to), day.day + ' ' + w.label);
+      assert.ok(times.includes(w.from) && (times.includes(w.to) || day.schedule.some(s => s.endTime === w.to)), day.day + ' ' + w.label);
       assert.ok(w.spare >= 0 && w.duration > 0, w.label);
       assert.equal(w.delayed, w.spare - 10);
       assert.ok(w.fallback.length);
@@ -132,8 +132,8 @@ test('short normal windows remain explicit and have fallback instructions', () =
   assert.ok(main.length >= 52);
   const short = [...main, ...timeMargins(22), ...timeMargins(23), ...timeMargins(24)].filter(w => w.scheduledOnly ? w.spare < 10 : w.delayed < 0);
   assert.deepEqual(short.map(w => [w.label,w.spare]), [
-    ["午餐到霍夫堡",0], ["夜船碼頭",5],
-    ["中央站地下電車站搭 18 路",8], ["預估到 A13，無固定班次",0]
+    ["午餐到霍夫堡",0],
+    ["中央站地下電車站搭 18 路",8]
   ]);
   for(const w of short) assert.ok(w.fallback);
 });

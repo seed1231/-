@@ -12,7 +12,7 @@ export const restaurantPlans = {
     origin: 'Cabrio Vitkovics Mihály utca 3-5 Budapest', booking: 'https://book.dinnerbooking.com/hu/en-US/book/index/3944/2',
     advice: '提前兩個月開放，推算 3/1 起查位，確切時間與勞動節營業待確認。12:20 到店，12:30 起限桌兩小時。12:45 沒位先問 Marumba，13:00 未入座吃備餐。先問可否至 15:10，未同意就按 14:30 離席。13:20 主餐未上先問出餐時間，來不及吃完就請打包、結帳。',
     backup: 'Marumba', address: 'Holló utca 1 Budapest', replacement: 7600, site: 'https://marumba.hu/en/contact/',
-    onward: '必比登蔬食，步行估 12–15 分。先確認假日有位再走，不重複訂位。最晚 13:00 仍沒入座就吃自備午餐，保留晚餐。從 Cabrio 餐後回房，16:25 搭 M2 回市中心。換店或 15:15 未離席就留在市中心，17:20 從 Deák 前往 7 號碼頭，18:05 在岸邊吃自備晚餐。',
+    onward: '必比登蔬食，步行估 12–15 分。先確認假日有位再走，不重複訂位。最晚 13:00 仍沒入座就吃自備午餐，保留晚餐。從 Cabrio 餐後回房，16:15 搭 M2 回市中心。換店或 15:15 未離席就留在市中心，17:05 從 Deák 前往 7 號碼頭，18:05 在岸邊吃自備晚餐。',
   },
   'mich-b-94konyha': {
     plan: 7, name: '94’ Konyha & Bar', time: '18:30', kind: 'table', cost: 7935, wait: 20,

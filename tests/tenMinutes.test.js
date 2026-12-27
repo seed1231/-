@@ -9,7 +9,7 @@ test('22 天預設每次延誤 10 分，逐次累計', () => {
   assert.equal(rows.length, 71);
   for (const r of rows) assert.equal(r.extra, r.delays.length * 10, r.label);
   assert.deepEqual(rows.filter(r => r.spare - r.extra - r.carry < 10).map(r => r.label),
-    ['Keleti 寄物及逛市場', '夜船碼頭', '午餐到聖殿', '預估到 A13，無固定班次']);
+    []);
 });
 
 test('D16、D17 吃完再搭備班，不壓縮用餐', () => {
@@ -17,5 +17,20 @@ test('D16、D17 吃完再搭備班，不壓縮用餐', () => {
     const row = simulateDay(day - 1).find(r => r.finish === finish);
     assert.equal(row.to, bus);
     assert.equal(row.spare - row.extra - row.carry, margin);
+  }
+});
+
+test('D5、D7、D8、D22 調整後連續延誤仍保留各段緩衝', () => {
+  for (const [day, label, finish, margin] of [
+    [5, 'Keleti 寄物及逛市場', '15:24', 16],
+    [7, '飯店搭 M2 回 Deák', '16:55', 10],
+    [7, '夜船碼頭', '17:55', 10],
+    [8, '午餐到聖殿', '14:14', 11],
+    [8, '聖殿、鞋履、國會後直赴晚餐（不過河）', '17:30', 60],
+    [22, '預估到 A13，無固定班次', '08:20', 10],
+  ]) {
+    const row = simulateDay(day - 1).find(r => r.label === label);
+    assert.equal(row.finish, finish, label);
+    assert.equal(row.spare - row.extra - row.carry, margin, label);
   }
 });
