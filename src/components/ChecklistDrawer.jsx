@@ -48,7 +48,7 @@ export const CHECKLIST_GROUPS = [
   {
     stage: '階段 3 · 出發前 2–4 週預訂場次、餐廳與巴士',
     items: [
-      { id: 'bath-paprika', label: '4/30 塞切尼溫泉及 Paprika 午餐', hint: '確認開放池區，建議一般票。08:45 到 Bath 入口，兩人共加一間更衣間。10:05 檢查更衣區和步行路線。正常 10:40 離池，一處不順改 10:20，兩處都慢就 10:05 離池。12:00 Paprika。' },
+      { id: 'bath-paprika', label: '4/30 塞切尼溫泉及 Paprika 午餐', hint: '確認開放池區，建議一般票。08:45 到 Bath 入口，兩人共加一間更衣間。10:05 檢查更衣區和步行路線。10:35 離池，順暢最晚 10:40。12:00 Paprika。' },
       { id: 'legenda-ship', label: '5/1 Legenda 多瑙河夜航', hint: '4/30 確認 5/1 勞動節營業、船票及報到時間。午餐後若回房，16:25 離開 The Honest，搭 M2 回 Deák。17:20 往 Jane Haining rakpart 7 號碼頭，18:05–18:25 岸邊吃預買備餐。20:00 Danube Legend 曾列班，改班須詢位。' },
       { id: 'lake-return', label: '5/10 國王湖方案 06:30 離店，07:10 搭 840，帶護照、簡餐，10:35 排回船', hint: '前晚先認 J 站。08:40 是建議到棧橋時間，09:00 首船，09:30 備船為推估，09:10 未就位就留岸邊。13:03 才回站就先搭 13:26 到礦區吃，或吃完搭 13:56。14:30 前已用餐且步道開放、天氣好才走鹽礦步道，15:30 回遊客中心。18:07 未到站不追 18:22，19:07 前到 B305 搭 19:22 最晚直達。' },
       { id: 'palace-short', label: '美泉宮短版 State Apartments', hint: '4/27 10:00 待確認。先訂時段，只帶小型隨身包。08:30 出發，08:49 U1 轉 U4，備 08:55、08:58。午後從西站沿 Mariahilfer Straße 逛 75 分，延誤留 60 分。' },
@@ -57,8 +57,8 @@ export const CHECKLIST_GROUPS = [
       { id: 'gilgen-direct', label: '聖吉爾根不搭船，查 150 直返', hint: '從 St. Gilgen Busbahnhof 搭 15:04，備 15:34／16:04，無須前往 Strobl。' },
       { id: 'library-hall', label: '4/28 國家圖書館 Prunksaal', hint: '07:35 出門，08:15 納許市場。14:00 左右到館，14:15 起看大廳。15:25 出館可選去 STEFFL 買 Jellycat，16:00 離店。延誤保留 30 分，15:30 還未入場就改看外觀。' },
       { id: 'ticket-saltmine', label: '5/10 國王湖方案鹽礦 16:30 門票', hint: '已開賣，尚未訂位。先確認兩位成人、日期與場次，每人 €27.50，16:15 前到坑口。個人網購票不可退換，切換雨備不會取消原票。' },
-      { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK 火車 IC 533（09:20–11:49）', hint: '先確認 15:50 能取回大箱和入住。07:20 退房，07:35 離店，核對 C 線假日時刻、行李票及電梯，08:10 到 Praha hl.n. 查月台。誤車先核票，優先查 10:45 班，在 České Budějovice 留 33 分轉車。' },
-      { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → Linz FlixBus（11:45–13:00）＆ 轉火車赴薩爾茲堡', hint: '09:40 搬箱退房，10:05 走到 AN（Nemocniční 586）。確認上車站及每人 20 kg 大箱、7 kg 隨身額度。Wissensturm 步行到 Linz Hbf，另訂 15:26 WB732。若準時抵達，午餐後 13:50–14:15 可先在 Linz Hbf 的 SPAR 採買，晚到優先轉車。若停駛改鐵路 16:24 才到林茲，優先查 17:56。' },
+      { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK 火車 IC 533（09:20–11:49）', hint: '先確認 15:50 能取回大箱和入住。07:40 退房，07:55 離店，核對 C 線假日時刻、行李票及電梯，08:30 到 Praha hl.n. 查月台。誤車先核票，優先查 10:45 班，在 České Budějovice 留 33 分轉車。' },
+      { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → Linz FlixBus（11:45–13:00）＆ 轉火車赴薩爾茲堡', hint: '09:40 搬箱退房，10:00 前交匙，10:25 走往 AN（Nemocniční 586）。確認上車站及每人 20 kg 大箱、7 kg 隨身額度。Wissensturm 步行到 Linz Hbf，另訂 15:26 WB732。若準時抵達，午餐後 13:50–14:15 可先在 Linz Hbf 的 SPAR 採買，晚到優先轉車。若停駛改鐵路 16:24 才到林茲，優先查 17:56。' },
       {
         id: 'book-restaurants',
         label: '確認主線餐廳訂位與假日營業',
@@ -72,7 +72,7 @@ export const CHECKLIST_GROUPS = [
       { id: 'prep-weather', label: '出發前一週核對氣溫、降雨與保暖衣物', hint: '查看上方 22 天歷年同期推估，按最新預報調整。出發前一晚再查隔日天氣，十二角峰另查山頂風速與纜車營運。' },
       { id: 'prep-apps', label: '下載 5 大大眾運輸 App＋歐洲 eSIM＋泳衣拖鞋＋歐規轉接頭', hint: 'ÖBB / WienMobil / BudapestGO / Salzburg Verkehr / PID（以大眾運輸為主）；選國王湖方案跨境德國務必帶護照正本！' },
       { id: 'prep-noodles', label: '主線 D2、5、9、16、19 泡麵，哈修塔特日備用｜兩人 12 包＋耐熱碗筷', hint: 'D16 雨備晚餐改 Bärenwirt，不煮泡麵。D15 在林茲轉車時間充足時先買，未買齊到 Salzburg Hbf 的 SPAR 再補。準備當晚外帶備餐與 D16–18 常溫簡餐，含哈修塔特日外帶晚餐。D19 先在 Salzburg Hbf 買 D20 兩餐，缺餐在 Wien Hbf 補。泡麵選無肉無奶、沖泡即食款。先問住宿能否取沸水，獲准才用自備雙電壓壺。無熱水改外帶，另備常溫麵包和堅果。' },
-      { id: 'holiday-food', label: '5/1 與 5/8 假日餐食、取鑰匙及寄物', hint: '最晚 4/30 備好兩份餐，確認 Cabrio 限桌及假日營業。5/7 先看火藥塔，15:20 在 Palladium 地下二樓 Albert 買兩日常溫餐，若去溫泉鎮就提前至 5/6，分別確認 Faber 寄箱、取匙、退房及 Depo 假日餐位。' },
+      { id: 'holiday-food', label: '5/1 與 5/8 假日餐食、取鑰匙及寄物', hint: '最晚 4/30 備好兩份餐，確認 Cabrio 限桌及假日營業。5/7 先看火藥塔，15:50 在 Palladium 地下二樓 Albert 買兩日常溫餐，若去溫泉鎮就提前至 5/6，分別確認 Faber 寄箱、取匙、退房及 Depo 假日餐位。' },
       { id: 'rail-may', label: '用旅行日核對 ÖBB，存下轉乘和機場備班', hint: '5/14 07:00 離店，18 路先到先搭，07:28 優先（備 07:34／07:40）接西站 08:18 CJX5，備 09:18。5/15 07:30 離店，08:23 REX7，備 08:42／08:53 直達機場。' },
       { id: 'prep-water', label: '確認五間住宿熱水與各站超市當日營業時間', hint: 'smartments 核對廚具、Honest 問茶水區、Legie 預借壺、Modus 確認房內壺、B&B 問取水。各日附查詢連結。D8 上午到 Tesco Astoria 買 D9 車上餐。D15 抵林茲準時才在 Linz Hbf 的 SPAR（Bahnhofplatz 3–6）先買，13:50 入店，14:15 離開。買齊就略過 Salzburg Hbf 的 SPAR（Südtiroler Platz 1），17:15 仍未離站或 18:00 未安頓就取消啤酒館。D19 買隔天兩餐。冷藏熟食當餐買。' },
       { id: 'prep-2027-check', label: '出發前 2–3 週鎖定：5/14 梅爾克修道院 10:00 自遊與 DDSG 13:50 至 Krems/Stein 船票＆5/9 領薩爾茲堡免費交通卡', hint: returnPlan },

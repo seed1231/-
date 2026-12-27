@@ -3,12 +3,12 @@ export const cityFeeds = {
   BKK: {
     name: '布達佩斯 BKK', through: '2027-02-01',
     source: 'https://opendata.bkk.hu/data-sources', planner: 'https://go.bkk.hu/',
-    note: 'BKK 每隔數日更新。12/26 版涵蓋 12/25–2/1。若維持約五週的範圍，3 月下旬可能陸續查到，春季尚無固定公布日。建議 3/25、4/22 和搭車前晚查 BudapestGO，留意 5/1 勞動節與週日改道。',
+    note: 'BKK 每隔數日更新。12/27 版涵蓋 12/25–2/1。若維持約五週的範圍，3 月下旬可能陸續查到，春季尚無固定公布日。建議 3/25、4/22 和搭車前晚查 BudapestGO，留意 5/1 勞動節與週日改道。',
   },
   PID: {
-    name: '布拉格 PID', through: '2027-01-08',
+    name: '布拉格 PID', through: '2027-01-09',
     source: 'https://pid.cz/en/opendata/', planner: 'https://pid.cz/en/',
-    note: '市區資料每日更新，至少涵蓋 14 天。本次到 1/8，五月資料只有鐵路。含產檔當日推算，4/20–25 逐日查 5/3–8，搭車前晚複查。5/8 另查假日改道及電梯。',
+    note: '市區資料每日更新，至少涵蓋 14 天。本次到 1/9，五月資料只有鐵路。含產檔當日推算，4/20–25 逐日查 5/3–8，搭車前晚複查。5/8 另查假日改道及電梯。',
   },
 };
 
@@ -39,7 +39,7 @@ const samples = {
     {"day": 7, "route": "電車 6｜Blaha Lujza tér M → Széll Kálmán tér M", "date": "2027-01-16", "times": "06:44→07:01、06:54→07:11、07:04→07:21", "note": "往 Széll Kálmán tér M。M2 西段停駛才搭，與 4 號擇一。", "city": "BKK"},
     {"day": 7, "route": "公車 16｜Széll Kálmán tér M → Szentháromság tér", "date": "2027-01-16", "times": "07:20→07:24、07:28→07:32、07:35→07:39", "note": "往 Budai Vár ► Deák Ferenc tér M。電車備案或 07:00 出門的上山接駁。錯過就等下一班，縮短拍照。", "city": "BKK"},
     {"day": 7, "route": "公車 16A｜Széll Kálmán tér M → Szentháromság tér", "date": "2027-01-16", "times": "07:08→07:12、07:24→07:28、07:31→07:35", "note": "往 Budai Vár (Dísz tér)。電車備案或 07:00 出門的上山接駁，與 16 擇一。", "city": "BKK"},
-    {"day": 7, "route": "公車 16｜Dísz tér → Deák Ferenc tér M", "date": "2027-01-16", "times": "10:56→11:10、11:04→11:18、11:11→11:25", "note": "往 Deák Ferenc tér M。10:55 到站，不追車。只有 16 過河，表列第一個同名站，建議多坐約 2 分至終點。11:00 查改道。", "city": "BKK"},
+    {"day": 7, "route": "公車 16｜Dísz tér → Deák Ferenc tér M", "date": "2027-01-16", "times": "11:19→11:33、11:26→11:40、11:34→11:48", "note": "往 Deák Ferenc tér M。11:15 到站，不追車。只有 16 過河，表列第一個同名站，建議多坐約 2 分至終點。10:40 先查改道，異常提早離堡。", "city": "BKK"},
     {"day": 7, "route": "公車 16｜Dísz tér → Széll Kálmán tér M", "date": "2027-01-16", "times": "11:03→11:07、11:10→11:15、11:18→11:23", "note": "往 Széll Kálmán tér M。鏈橋方向改道時折返，先查西段 M2 有無行駛。", "city": "BKK"},
     {"day": 7, "route": "公車 16A｜Dísz tér → Széll Kálmán tér M", "date": "2027-01-16", "times": "10:59→11:03、11:15→11:20、11:23→11:28", "note": "往 Széll Kálmán tér M。折返備案，16A 不過河，要轉 M2。", "city": "BKK"},
     {"day": 7, "route": "地鐵 M2｜Széll Kálmán tér → Deák Ferenc tér", "date": "2027-01-16", "times": "11:24→11:30、11:29→11:35、11:34→11:40", "note": "往 Örs vezér tere。折返轉乘，僅限 M2 正常。出站另留約 12 分找 Cabrio。", "city": "BKK"},
@@ -91,7 +91,7 @@ const samples = {
     {"day": 13, "route": "地鐵 C｜Florenc → I. P. Pavlova", "date": "2027-01-08", "times": "20:02→20:06、20:07→20:11、20:12→20:16", "note": "往 Háje。19:56 抵達先轉 C，已過期須在第一段進站前補票。", "city": "PID"},
   ],
   13: [
-    {"day": 14, "route": "地鐵 C｜I. P. Pavlova → Hlavní nádraží", "date": "2027-01-02", "times": "07:41→07:44、07:49→07:51、07:56→07:59", "note": "往 Letňany。1/2 週六樣本。5/8 為國定假日，先核改道與電梯。進站前確認 30 分票已生效，超限行李另補票。", "city": "PID"},
+    {"day": 14, "route": "地鐵 C｜I. P. Pavlova → Hlavní nádraží", "date": "2027-01-09", "times": "08:04→08:06、08:11→08:14、08:19→08:21", "note": "往 Letňany。1/9 週六樣本。5/8 為國定假日，先核改道與電梯。進站前確認 30 分票已生效，超限行李另補票。", "city": "PID"},
   ],
   22: [
     {"day": 13, "route": "地鐵 C｜I. P. Pavlova → Florenc", "date": "2027-01-08", "times": "07:10→07:14、07:12→07:16、07:14→07:18", "note": "往 Letňany。溫泉鎮備案，出站後留時間找客運月台。", "city": "PID"},

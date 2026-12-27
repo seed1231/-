@@ -1559,7 +1559,7 @@ export const GEO_PLACES = {
   "slavonic-island": {
     id:'slavonic-island', name:'斯拉夫島與 Žofín 宮外觀｜選去', en:'Slovanský ostrov',
     query:'Palác Žofín, Slovanský ostrov, Praha', city:'布拉格', lat:50.0792, lng:14.4132,
-    category:'attraction', zoom:17, note:'沿河岸與小橋走到島上，不進館，15:40 前回劇院。'
+    category:'attraction', zoom:17, note:'沿河岸與小橋走到島上，不進館，15:40 回劇院旁拍河景。'
   },
   "black-madonna": {
     id:'black-madonna', name:'黑聖母之屋外觀｜選去', en:'Dům U Černé Matky Boží',
@@ -2277,7 +2277,7 @@ export function buildFirstLegUrl(places) {
 }
 
 export const LEG_TRANSIT_LABELS = {
-  "mozartplatz->salz-pickup": "11:15 動身，最晚 11:35。自備餐不繞去 NORDSEE，經 Mozartsteg 回車站留 35–40 分，遇圍欄依指示走 Staatsbrücke，先吃備餐再取箱",
+  "mozartplatz->salz-pickup": "車站寄箱 11:35 動身，預期繞路 11:25 先走，飯店寄箱或買餐 11:15 先走。自備餐不繞去 NORDSEE，經 Mozartsteg 回車站留 35–40 分，遇圍欄依指示走 Staatsbrücke，先吃備餐再取箱",
   "meal-p4->old-town-sq": "14:15 仍在用餐或遇工程繞路，步行直往老城廣場，保留 16:00 報時",
   "stay-b1->chain-bridge": "大箱寄妥後查 BudapestGO 當日大眾運輸，略過市場直往鏈橋",
   "meal-v3->library": "13:25 從 Salm Bräu 步行經 Schwarzenbergplatz 至 Josefsplatz，含找入口留 30–35 分",
@@ -2338,8 +2338,8 @@ export const LEG_TRANSIT_LABELS = {
   "stay-b1->fishermans-bastion": "06:40 出發，M2 到 Széll Kálmán tér 轉 16 或 16A 到 Szentháromság tér，假日查改道",
   "fishermans-bastion->matthias-ext": "步行到教堂外，09:10 拍照",
   "matthias-ext->buda-castle": "09:25 步行約 15 分",
-  "buda-castle->disz-stop": "10:40 出發，步行約 15 分",
-  "disz-stop->deak-ferenc-ter": "10:55 找 Dísz tér F00074，16A 不過河，搭 16 號公車含候車留 25 分，假日待確認",
+  "buda-castle->disz-stop": "16 號直達正常 11:00 出發，改道 10:40 先走，步行約 15 分",
+  "disz-stop->deak-ferenc-ter": "11:15 找 Dísz tér F00074，16A 不過河，搭 16 號公車含候車留 25 分，假日待確認",
   "deak-ferenc-ter->mich-cabrio": "步行找店留 12 分，12:30 用餐",
   "dohany-synagogue->tesco-astoria": "10:15 離開會堂，步行約 10 分至 Tesco Rákóczi út 1–3，採買 5/3 車餐，10:45 前離店",
   "tesco-astoria->hungarikum-bp": "10:45 離店，步行約 5 分，10:50 到 Astoria，約 11:00 搭 M2 至 Kossuth Lajos tér，從 Astoria 起含步行留 40 分",
@@ -2354,7 +2354,7 @@ export const LEG_TRANSIT_LABELS = {
   "wallenstein-garden->ug": "11:40 動身，步行約 8 分，12:00 用餐",
   "ug->narodni-divadlo": "22 號電車 Malostranské náměstí → Národní divadlo，含步行候車約 35 分，當日查 PID",
   "narodni-divadlo->slavonic-island": "15:00 步行沿河往南，過小橋看 Žofín 宮外觀，下雨或晚到略過",
-  "slavonic-island->narodni-return": "15:40 前步行回國家劇院，16:05 看外觀",
+  "slavonic-island->narodni-return": "15:40 步行回劇院旁拍河景 15 分，15:55 休息，16:05 看外觀",
   "narodni-return->meal-p2": "16:25 前動身，步行約 25 分到 Kantýna",
   "narodni-divadlo->meal-p2": "16:25 前動身，步行約 25 分，或查 9 號到 Václavské náměstí",
   "stay-p1->hrad": "I. P. Pavlova 搭 22 號電車約 22 分至 Pražský hrad，最晚 08:15 上車",
@@ -2375,12 +2375,12 @@ export const LEG_TRANSIT_LABELS = {
   "cross->p-back": "走到 Staroměstská 搭地鐵 A 往 Depo Hostivař 到 Muzeum 轉 C 往 Háje，含步行候車抓 35 分",
   "stay-p1->novy": "22 電車至 Pohořelec，乘車留 29 分，候車和步行另留 15 分",
   "mich-pho100->powder": "地鐵 B 至 Náměstí Republiky 車程約 6 分，含兩端步行留 19 分，候車另計",
-  "municipal->black-madonna": "沿 Celetná 步行約 5 分至 Ovocný trh 19，只看外觀",
-  "black-madonna->albert": "步行折返市民會館休息，再走至 Palladium 地下二樓，15:20 採買",
-  "municipal->albert": "步行約 5–10 分，15:20 採買 5/8、5/9 常溫早餐與午餐",
+  "municipal->black-madonna": "14:35 沿 Celetná 步行約 5 分至 Ovocný trh 19，只看外觀",
+  "black-madonna->albert": "步行折返市民會館休息，再走至 Palladium 地下二樓，15:50 採買",
+  "municipal->albert": "步行約 5–10 分，15:50 採買 5/8、5/9 常溫早餐與午餐",
   "albert->cafe-imperial": "17:00 從商場地面出口步行至 Café Imperial，含找店留 10 分",
   "cafe-imperial->p-back": "19:45 前離席，Náměstí Republiky 搭 B 線至 Florenc 轉 C，留 35–40 分，20:25 回房",
-  "stay-p1->praha-hl-n": "07:35 離店，I. P. Pavlova 搭 C 線往 Letňany 至 Hlavní nádraží，含拖箱候車 35 分，08:10 到站",
+  "stay-p1->praha-hl-n": "07:55 離店，I. P. Pavlova 搭 C 線往 Letňany 至 Hlavní nádraží，含拖箱候車 35 分，08:30 到站",
   "praha-hl-n->ck-rail": "直達火車 IC 533 09:20–11:49。誤車先查 10:45 R 713，12:49 在 České Budějovice 轉 13:22 GW 8125，14:06 到",
   "ck-rail->stay-c1": "取箱 10 分，拖箱步行 40–50 分。Latrán 38 須先約寄箱，未確認直接去 Port 1560（Pivovarská 27），見票券頁備案地圖",
   "stay-c1->ck-castle": "13:50 從民宿動身，步行約 3 分，含上坡及博物館入口購票留 25 分。14:15 逛館塔，14:30 未入場只看庭院",
@@ -2391,7 +2391,7 @@ export const LEG_TRANSIT_LABELS = {
   "ck-square->ck-back": "步行留 10 分，20:30 前回房",
   "stay-c1->ck-wooden-bridge": "08:40 輕裝沿 Latrán 走到木橋與河畔拍照",
   "ck-wooden-bridge->ck-back": "09:10 折返，09:25 回 Latrán 38，09:40 搬箱退房",
-  "ck-back->ck-bus-station": "10:05 帶箱走 25 分，10:30 到 AN，10:40 找好月台。上車站依票面",
+  "ck-back->ck-bus-station": "10:25 帶箱走 25 分，10:50 到 AN，11:00 找好月台。上車站依票面",
   "ck-bus-station->linz": "FlixBus 巴士 11:45–13:00 至 Wissensturm，留意行李規格。停駛就查 CK 鐵路站替代路線",
   "linz->linz-hbf": "步行約 3 分，取箱進站共留 20 分。13:50 吃完午餐才到站內 SPAR，14:15 前離店",
   "linz-hbf->salzburg-hbf": "WESTbahn WB732 列車 15:26–16:38。客運晚到查 15:56、16:26。改鐵路 16:24 才到就查 17:56 WB922，分票先核對",
@@ -2481,7 +2481,7 @@ export const LEG_TRANSIT_LABELS = {
   "a13->tpe-t2": "循 T2 出境指標至報到大廳。交通可靠且已線上報到 19:45，否則 19:15",
   "chain-bridge->blaha": "省腳力可步行約 15–20 分至 Deák，搭 M2 往 Örs vezér tere 到 Blaha Lujza tér 再到 SPAR",
   "vigado->b-end": "步行到 Deák 搭 M2 回 Blaha Lujza tér",
-  "szechenyi-bath->paprika": "步行含找店留 25 分",
+  "szechenyi-bath->paprika": "10:35 離池，11:15 出場，步行含找店留 25 分",
   "paprika->music-house": "步行約 15 分",
   "music-house->vajda": "步行約 15 分",
   "vajda->heroes-square": "步行約 15 分",

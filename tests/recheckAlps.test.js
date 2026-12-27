@@ -89,19 +89,19 @@ test('Hallstatt delays move the actual bus and train together before the noon fe
   assert.deepEqual(normal.slice(0,2).map(r=>r.to), ['07:15','10:04']);
   const late = simulateDay(16,'all',20);
   assert.deepEqual(late.slice(0,4).map(r=>[r.from,r.finish,r.to]),[
-    ['06:30','07:15','07:45'], ['07:45','10:05','10:28'],
-    ['10:28','11:49','12:00'], ['12:00','16:45','17:03'],
+    ['06:30','07:05','07:15'], ['07:15','09:05','10:04'],
+    ['10:04','10:49','12:00'], ['12:00','16:45','17:03'],
   ]);
-  assert.equal(late[2].parts.火車,26);
+  assert.equal(late[2].parts.火車,20);
   assert.equal(late[3].parts.工區步行與找站,35);
   assert.deepEqual(simulateDay(16,'meal').slice(0,2).map(r=>r.to), ['07:15','10:04']);
 });
 test('Strobl protects a full meal and ten minutes boarding, including both later buses', () => {
   for (const [mode,delay,finish,departure,arrival] of [
     ['all',0,'17:54','18:41','20:30'],
-    ['transit',20,'18:34','19:11','21:00'],
-    ['all',20,'18:54','19:11','21:00'],
-    ['all',30,'19:24','19:40','21:30'],
+    ['transit',20,'18:04','18:41','20:30'],
+    ['all',20,'18:04','18:41','20:30'],
+    ['all',30,'18:04','18:41','20:30'],
   ]) {
     const [transfer,home]=simulateDay(17,mode,delay).slice(-2);
     assert.deepEqual([transfer.finish,transfer.to,home.from,home.to],[finish,departure,departure,arrival]);

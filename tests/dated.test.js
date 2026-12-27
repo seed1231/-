@@ -23,7 +23,7 @@ test('booking links and latest fallback cutoffs',()=>{
  assert.ok(urls(14).some(u=>u.searchParams.get('rideDate')==='09.05.2027'));
  assert.ok(urls(14).some(u=>u.hostname==='westbahn.at'));
  assert.ok(urls(19).some(u=>u.hostname==='www.oebb.at' && u.pathname.endsWith('/weg-zum-ticket')));
- for(const [plan,id,min] of [[14,'linz',26]]){
+ for(const [plan,id,min] of [[14,'linz',56]]){
    const r=decisionChecks(plan,'all',20).find(x=>x.id===id);
    assert.equal(r.spare-r.extra,min);
  }

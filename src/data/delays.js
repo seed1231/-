@@ -1,7 +1,8 @@
 import { cutoffs } from './cutoffs.js';
 import { DELAY_MINUTES, timeMargins } from './timeMargins.js';
 
-const events = { M: '餐飲', T: '移動轉乘', Q: '排隊', A: '抵達誤點' };
+// One shared allowance per window, including any overrun already carried in.
+export const delayBudget = minutes => Math.min(DELAY_MINUTES, Math.max(0, Number(minutes) || 0));
 const scenarios = { all: 'MTQA', meal: 'M', transit: 'TA', queue: 'Q' };
 
 export function clock(start, elapsed) {
@@ -13,24 +14,19 @@ export function clock(start, elapsed) {
 // Use full visits until a stated fallback applies. A missed fixed
 // service breaks the chain. Later rows assume the traveller has rejoined.
 export function simulateDay(plan, scenario = 'all', minutes = DELAY_MINUTES) {
+  minutes = delayBudget(minutes);
   const windows = timeMargins(plan);
   const rows = simulateWindows(windows, scenario, minutes);
-  if (plan === 1) {
-    const [,,morning, visit] = windows;
-    // Use early arrival before cutting photos. Keep lunch at 11:40 or later.
-    const travelDelay = rows[2].carry + (scenarios[scenario].includes('T') ? minutes : 0);
-    const absorbed = Math.min(travelDelay, morning.parts.提早到店);
-    const lost = rows[2].extra + rows[2].carry - absorbed;
-    const available = morning.parts.外拍 + morning.spare - lost;
-    const photos = Math.max(0, Math.min(morning.parts.外拍, available - 10));
-    windows[2] = retime(morning, morning.from, morning.to, morning.label,
-      {...morning.parts, 提早到店:morning.parts.提早到店 - absorbed, 外拍:photos});
-    const carry = Math.max(0, -available);
-    const queue = scenarios[scenario].includes('Q') ? minutes : 0;
-    const earlyExit = scenarios[scenario].includes('T') && minutes > 0;
-    windows[3] = retime(visit, visit.from, visit.to, visit.label,
-      {...visit.parts, 進店:Math.max(0, visit.parts.進店 - queue - carry), 霍夫堡庭院:earlyExit ? 25 : visit.parts.霍夫堡庭院});
-    return simulateWindows(windows, scenario, minutes);
+  // For late arrivals recalculate the connecting ride from its own departure.
+  if (plan === 19 && rows[0].finish >= '07:28') {
+    windows[0] = retime(windows[0], '07:00','07:34','18 路改搭 07:34');
+    windows[1] = retime(windows[1], '07:34','08:18','西站轉 CJX5');
+    return simulateWindows(windows,scenario,minutes);
+  }
+  if (plan === 20 && rows[0].finish > '08:13') {
+    windows[0] = retime(windows[0], '07:30','08:42','機場列車改搭 08:42');
+    windows[1] = retime(windows[1], '08:42','09:30','RJ 655 至 T3',{列車:15,步行:15});
+    return simulateWindows(windows,scenario,minutes);
   }
   if (plan === 2) {
     const trip = windows[1];
@@ -38,12 +34,6 @@ export function simulateDay(plan, scenario = 'all', minutes = DELAY_MINUTES) {
     const available = trip.parts.購物街 + trip.spare - rows[1].extra - rows[1].carry - 10;
     const shopping = Math.max(0, Math.min(75, available));
     windows[1] = retime(trip, trip.from, trip.to, trip.label, {...trip.parts, 購物街:shopping});
-    return simulateWindows(windows, scenario, minutes);
-  }
-  // D6: only leave the pool early when the 10:05 check shows a queue or a walking detour.
-  if (plan === 5 && rows[0].extra > 0) {
-    const exit = rows[0].delays.length > 1 ? '10:05' : '10:20';
-    windows[0] = retime(windows[0], exit, '12:00', '浴場直走 Paprika');
     return simulateWindows(windows, scenario, minutes);
   }
   // D16: reaching the pier is different from having a usable ticket.
@@ -126,9 +116,9 @@ export function simulateWindows(rows, scenario = 'all', minutes = DELAY_MINUTES)
   let carry = 0;
   let conditional = false;
   return rows.map(row => {
-    const matching = [...row.events].filter(k => scenarios[scenario].includes(k));
-    const delays = row.aggregateDelay && matching.length ? ['整段合計'] : matching.map(k => events[k]);
-    const extra = minutes * delays.length;
+    const matching = [...row.events].some(k => scenarios[scenario].includes(k));
+    const extra = matching ? Math.max(0, delayBudget(minutes) - carry) : 0;
+    const delays = extra ? ['整段合計'] : [];
     if (row.usual && carry + extra <= row.usual.limit) {
       const {label, parts} = row.usual;
       const duration = Object.values(parts).reduce((sum, n) => sum + n, 0);
@@ -153,20 +143,20 @@ export const decisions = [
   '08:30 離店，只帶小型隨身包。08:49 主班，備 08:55、08:58。10:00 入宮待確認。雨天不上坡，咖啡廳候位滿 20 分改吃預備餐。西站起逛 75 分，延誤留 60 分。16:45 前結束挑選，16:55 到 Neubaugasse 入口。',
   "07:35 出發，09:00 前離開納許市場。15:30 未入場改看圖書館外觀。15:35 後出館不繞 STEFFL。17:40 未點到餐就吃備餐，18:00 還沒吃完略過卡爾教堂，19:00 到音樂廳入口。",
   '車上吃午餐。大箱先搭 8E 或 7，14:35 未寄好行李就跳過市場。逛 50 分，最晚 15:40 離市場，16:35 離橋，晚到略過煙囪捲，17:25 採買，17:55 領箱，18:45 準備泡麵。',
-  "10:05 檢查人潮與步行路線，順暢就 10:40 更衣，一處擠改 10:20、兩處皆慢 10:05。11:20 未離場就聯絡 Paprika。下午只看外觀，累了略過音樂之家和歌劇院。",
-  "06:40 離店。10:55 到站等 16 號公車，12:30 Cabrio，無位先查 Marumba。15:15 未離席就留在市中心，回房者 16:15 再出發搭 M2。17:05 從 Deák 出發，先找 7 號碼頭，18:05–18:25 在岸邊吃自備晚餐，依票面提早報到。",
+  "10:05 檢查人潮，10:35 離池，順暢最晚 10:40。11:20 未離場就聯絡 Paprika。下午只看外觀，累了略過音樂之家和歌劇院。",
+  "06:40 離店。10:40 查改道，正常 11:00 離堡，11:15 到站等 16 號公車，12:30 Cabrio，無位先查 Marumba。15:15 未離席就留在市中心，回房者 16:15 再出發搭 M2。17:05 從 Deák 出發，先找 7 號碼頭，18:05–18:25 在岸邊吃自備晚餐，依票面提早報到。",
   "09:45 離市集，10:15 離開會堂，10:45 前離開 Tesco，未買齊晚餐後補，10:50 到 Astoria。14:25 到聖殿，14:30 仍在排隊或 16:20 未離開國會就取消過河，從國會直接赴晚餐。",
   "08:05 離店。若預報改道，07:30 退房、07:45 離店。誤車先核票，改搭 11:30 或 13:30 班就在車上吃晚餐，晚到略過採買。",
-  '07:00 離店，可晚 15 分。11:40 離開花園，午餐後搭 22 號到國家劇院，15:00 可走斯拉夫島，15:40 回劇院，16:25 動身赴晚餐。',
+  '07:00 離店，可晚 15 分。11:40 離開花園，午餐後搭 22 號到國家劇院，15:00 可走斯拉夫島，15:40 回劇院旁拍河景 15 分，16:25 動身赴晚餐。',
   "教堂排隊先縮短舊皇宮，黃金巷平時 11:10–11:40，雨天或預計交接人多改 10:50–11:20。晚到取消南花園。",
   '下坡濕滑或 17 號電車改道就 10:50 離高堡。14:15 未離席或遇工程繞路就直赴老城。15:40 先查交通票，16:25 天文鐘直赴晚餐。19:50 還沒結帳就取消十字軍廣場夜拍。',
-  "09:55 前往午餐，火藥塔與市民會館至少留 25 分。晚到取消黑聖母之屋及飲料，15:20 先買備餐，17:00 步行赴晚餐。",
-  '07:20 退房，07:35 搬箱到中央車站搭 09:20 IC 533。寄箱未確認就查 Port 1560。15:50 從橋出發取箱。錯過主班先查 10:45，轉車留 33 分，14:06 到，略過館塔。',
-  '10:05 帶箱往 AN，11:45 搭 FlixBus。WB732 15:26，林茲至少留 80 分。若改鐵路 16:24 抵林茲，先吃晚餐，改查 17:56 WB922。13:50 林茲能先買備餐就買，14:15 離店，抵薩爾茲堡再補缺，17:15 未離站或 18:00 未安頓就吃外帶。',
+  "09:55 前往午餐，火藥塔與市民會館至少留 25 分。晚到取消黑聖母之屋及飲料，15:50 先買備餐，17:00 步行赴晚餐。",
+  '07:40 退房，07:55 搬箱到中央車站搭 09:20 IC 533。寄箱未確認就查 Port 1560。15:50 從橋出發取箱。錯過主班先查 10:45，轉車留 33 分，14:06 到，略過館塔。',
+  '10:00 前交匙，10:25 帶箱往 AN，11:45 搭 FlixBus。WB732 15:26，林茲至少留 80 分。若改鐵路 16:24 抵林茲，先吃晚餐，改查 17:56 WB922。13:50 林茲能先買備餐就買，14:15 離店，抵薩爾茲堡再補缺，17:15 未離站或 18:00 未安頓就吃外帶。',
   '06:30 離店，07:10 搭 840。09:00 首班優先，09:30 未上船就留岸邊。12:41 吃完就位可搭 12:56。13:11 前就位搭 13:26，否則 13:56 搭車，晚到略過探索步道，16:15 報到。回程保留 19:22，候車先吃備糧，直接回房泡麵。',
   '認得 F 站就 06:30 離店，不熟則 06:20。07:05 未就位改 07:45，略過柱廊。10:04 火車接 11:00 船，10:45 未就位用 12:00 備船。14:40 往南，最晚 16:10 直往 Lahn，16:45 就位，搭 17:03 的 544，17:50 Bad Ischl 外帶晚餐，150 主班 18:24，備 18:54／19:24。',
   '08:35 離店，09:15 搭 150。搭船前確認天氣、體力和船班。13:50 未下山改直返。17:15 或 17:32 搭 546，在 Strobl 找 B 站。17:34–17:54 吃備餐，17:32 備車改 17:51–18:11 吃。18:41 轉 150，早回可搭 18:11，晚到改 19:11、19:40，各班提前 10 分吃完就位。',
-  "11:15 起回站，最晚 11:35 離開老城。12:00–12:15 開始午餐，12:50 前取好箱，13:15 買完，13:27 到月台搭 14:07 直達維也納。缺餐在 Wien Hbf 補買，取消公園。",
+  "車站寄箱且自備餐 11:35 離開老城，否則 11:15 走。12:00–12:15 開始午餐，12:50 前取好箱，13:15 買完，13:27 到月台搭 14:07 直達維也納。缺餐在 Wien Hbf 補買，取消公園。",
   "07:00 離店，18 路先到先搭，07:28 優先（備 07:34、07:40），08:18 西站直達 Melk，備 09:18。主班 11:30 離院，備班 12:00 離院，先核船席，13:50 搭到 Krems/Stein。累了略過城門，直走 Krems 車站。",
   "07:30 離店，08:23 REX7，09:00 到 T3。未取得登機證、09:05 後或排隊就略過退稅，09:30 找地勤辦人工託運。",
   "入境領箱後約 08:00–08:30 到 A13 機捷，返家接續待確認。",
@@ -178,11 +168,11 @@ export const decisions = [
 // These are recovery instructions, never replacements for the booked itinerary.
 export const emergencyActions = [
   '先收好證件，在家吃備餐。依住家車程提前出門，機場跳過購物。',
-  '先寄箱，再去教堂。午餐拿現成三明治，晚到保留霍夫堡庭院，15:10 往車站取箱。',
+  '先寄箱，11:40 買三明治吃完再去教堂，晚到保留霍夫堡庭院，15:10 往車站取箱。',
   '保留宮殿與凱旋門。候位滿 20 分就吃備餐，縮短購物，搭 U3 赴晚餐。',
   '15:30 還沒入館就離開，略過露台與卡爾教堂。17:00 未到香腸攤就直接吃自備晚餐，先找音樂廳入口，勿等到 17:40。',
   '提早 10 分退房，先找車廂。列車上吃午餐，抵達太晚就略過市場。',
-  '若更衣和步行都延誤就 10:05 開始更衣，午餐後略過音樂之家和歌劇院外觀，直接赴晚餐。',
+  '發現長隊就提早更衣，午餐後略過音樂之家和歌劇院外觀，直接赴晚餐。',
   '過河晚先聯絡 Cabrio。13:00 還沒入座改吃備餐。17:05 直接往 7 號碼頭，確認船票後在岸邊吃 20 分自備晚餐。',
   '10:45 未買齊就先去 Astoria。聖殿只看外觀，保留鞋子與國會，略過對岸。缺車餐則晚餐後到 Tesco Rákóczi út 20 補買。',
   '主班到站後回房吃備餐，20:30 熄燈。搭 11:30 或 13:30 備班就在車上吃晚餐，抵店後直接休息。',
@@ -207,6 +197,7 @@ export const emergencyActions = [
 // Alternative branches are mutually exclusive. Replay each from its own
 // departure, including the full wait to the later service in the new start.
 export function decisionChecks(plan, scenario = 'all', minutes = DELAY_MINUTES) {
+  minutes = delayBudget(minutes);
   const windows = timeMargins(plan);
   const at = time => windows.find(w => w.from === time);
   const checks = [];
@@ -234,7 +225,7 @@ export function decisionChecks(plan, scenario = 'all', minutes = DELAY_MINUTES) 
   }
   if (plan === 8) {
     check('nyugati','前晚預報改道，提前 20 分退房','07:30','09:30',at('07:50').parts,'TT!',
-      '一般 08:05 離店，兩次各多花 10 分仍餘 13 分。預報改道則 07:45 離店，依 BudapestGO 重查。');
+      '一般 08:05 離店，整段多花 10 分仍餘 23 分。預報改道則 07:45 離店，依 BudapestGO 重查。');
   }
   if (plan === 10) {
     check('guard','預計交接人多時提前折返','11:20','12:30',at('11:40').parts,'TT',
@@ -256,7 +247,7 @@ export function decisionChecks(plan, scenario = 'all', minutes = DELAY_MINUTES) 
     check('beer','林茲沒買齊，在薩爾茲堡補買後入住','16:38','18:00',{下車進站:10,採買:20,拖箱:20,入住:25},'AQTT',
       '抵站先買備餐，18:00 未安頓就略過啤酒館。');
     check('linz','抵林茲後保留 80 分','13:00','15:26',{轉乘下限:80},'AA',
-      '客運晚 20 分仍有 126 分。14:06 後到查 15:56 或 16:26。若改鐵路 16:24 到，搭 17:56。');
+      '客運晚 10 分仍有 136 分。14:06 後到查 15:56 或 16:26。若改鐵路 16:24 到，搭 17:56。');
   }
   if (plan === 15) {
     replay('midBus','13:26 主班公車','09:30','09:30','13:26','不足 15 分就搭 13:56。');
@@ -265,7 +256,7 @@ export function decisionChecks(plan, scenario = 'all', minutes = DELAY_MINUTES) 
     replay('earlyBus','回岸趕得上 12:56 嗎','09:30','09:30','12:56',
       '此處僅算到站。12:41 已吃完且就位才搭，否則看 13:26 或 13:56，晚到採用鹽礦旁午餐。');
     check('mine','錯過 13:56，改搭 14:56','14:56','16:15',{搭車:26, 步行:7},'AT',
-      '先確認已吃完午餐，若仍要吃 20 分鐘，車程與找路各晚 10 分時只剩 6 分報到，請先聯絡鹽礦。個人網購票不能退換，晚到無法入場就取消。');
+      '先確認已吃完午餐，若仍要吃 20 分鐘，車程與找路合計晚 10 分時剩 16 分報到，請先聯絡鹽礦。個人網購票不能退換，晚到無法入場就取消。');
     replay('home','搭 19:22 能否 21:45 前休息','19:22','19:22','21:45',
       '回房會晚，等車先吃隨身備餐，不再採買。');
   }

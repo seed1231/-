@@ -114,7 +114,7 @@ export const TICKETS = {
   ],
   14: [['訂票', 'FlixBus・CK AN 11:45 → Linz Wissensturm・選兩人', 'https://shop.flixbus.com/search?departureCity=40e1af21-8646-11e6-9066-549f350fcb0c&arrivalCity=40dbff67-8646-11e6-9066-549f350fcb0c&route=%C4%8Cesk%C3%BD+Krumlov-Linz&rideDate=09.05.2027&adult=2&_locale=en_US'], ['訂票','WESTbahn・Linz Hbf 15:26 → Salzburg Hbf・WB732','https://westbahn.at/en/'], rail, timetable,
     ['查營業', 'Linz Hbf・SPAR 週日採買', sources.linzShop],
-    ['查班次', '5/9 WB732・備 WB918、WB11976', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Linz+Hbf&Z=Salzburg+Hbf&date=09.05.2027&time=15:32&start=1'],
+    ['查班次', '5/9 WB732・備 WB918、WB11976', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Linz+Hbf&Z=Salzburg+Hbf&date=09.05.2027&time=15:20&start=1'],
     ['查班次', '5/9 停駛備案・CK 火車站至 Linz', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Cesky+Krumlov&Z=Linz+Hbf&date=09.05.2027&time=11:30&start=1'],
     ['查規定','FlixBus 車底箱 20 kg、隨身包 7 kg',sources.flixBags],
     ['備案地圖','客運停駛・AN 步行到 CK 火車站','https://www.google.com/maps/dir/?api=1&origin=Autobusove+nadrazi+Nemocnicni+586+Cesky+Krumlov&destination=Cesky+Krumlov+railway+station&travelmode=walking'],

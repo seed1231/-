@@ -78,7 +78,7 @@ const TRANSIT_PASS_CARDS = [
   { city: '維也納市區', pass: 'WienMobil 比較 7 日票與短期票，機場段另計' },
   { city: '布達佩斯市區', pass: 'Keleti 大箱優先查 7／8E。BudapestGO 72 小時票，5/2 原票到期後再搭車前補 24 小時票。旅行日班次待確認' },
   { city: '薩爾茲堡', pass: '住宿票含 150 至 Bad Ischl 及 546 至聖沃夫岡，840 德國段與船票另付' },
-  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 IC533 09:20，5/9 10:05 帶箱往 AN，11:45 搭 FlixBus，13:00 抵 Linz Wissensturm，步行入站轉 15:26 WB732' },
+  { city: '布拉格→CK→薩爾茲堡', pass: '5/8 IC533 09:20，5/9 10:25 帶箱往 AN，11:45 搭 FlixBus，13:00 抵 Linz Wissensturm，步行入站轉 15:26 WB732' },
   { city: '布拉格市區', pass: 'PID 72h，5/6 接續 24h，5/7 晚補 90 分，5/8 補 30 分及大件行李票。五月市區逐班待確認' },
 ];
 

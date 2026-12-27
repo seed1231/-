@@ -39,14 +39,14 @@ import { wachauMorning } from '../src/data/wachau.js';
 
 test('D20 replays all three trams and both trains through the pier', () => {
  const {ready,trams,trains}=wachauMorning();
- assert.deepEqual(ready,['07:20','07:30','07:40']);
+ assert.deepEqual(ready,['07:20','07:30']);
  assert.deepEqual(trams.map(t=>t.platforms),[
-   ['07:56','08:06','08:16'],['08:02','08:12','08:22'],['08:08','08:18','08:28']
+   ['07:56','08:06'],['08:02','08:12'],['08:08','08:18']
  ]);
- assert.deepEqual(trams.map(t=>t.train),['08:18','09:18','09:18']);
+ assert.deepEqual(trams.map(t=>t.train),['08:18','08:18','09:18']);
  assert.deepEqual(trains.map(t=>[t.entry,t.leave,t.checked,t.eaten,t.queued]),[
-   ['10:30','11:30','12:30','13:00','13:10'],['11:30','12:00','13:00','13:30','13:40']
+   ['10:10','11:30','12:10','12:30','12:40'],['11:10','12:00','12:40','13:00','13:10']
  ]);
- assert.deepEqual(trains.map(t=>[t.buyAboard,t.readyToBoard]),[[false,'13:10'],[true,'13:10']]);
+ assert.deepEqual(trains.map(t=>[t.buyAboard,t.readyToBoard]),[[false,'12:40'],[false,'13:10']]);
  assert.deepEqual(wachauMorning(0).trains.map(t=>[t.entry,t.eaten]),[['10:00','12:30'],['11:00','13:00']]);
 });

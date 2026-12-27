@@ -28,9 +28,9 @@ test('D4 library first, opera viewpoint then snack and Karlskirche en route to t
 });
 test('D5 easy return, D6 exit choice protects lunch, D7 real break and pier access',()=>{
   assert.match(slot(5,'16:10').detail,/Deák.*M2/);
-  assert.match(slot(6,'10:05').detail,/10:20.*10:40/);
-  assert.equal(simulateDay(5,'all',0)[0].from,'10:40');
-  assert.equal(simulateDay(5)[0].finish,'11:30');
+  assert.match(slot(6,'10:05').detail,/10:35.*10:40/);
+  assert.equal(simulateDay(5,'all',0)[0].from,'10:35');
+  assert.equal(simulateDay(5)[0].finish,'11:50');
   assert.ok(cityReferences(resolveDay(6)).some(r=>r.route.startsWith('地鐵 M2｜Blaha Lujza tér → Deák')&&r.times.includes('16:')));
   assert.match(slot(7,'17:05').detail,/Vigadó.*樓梯.*左轉.*50/);
   assert.match(slot(7,'16:15').detail,/M2.*Deák/);
@@ -43,14 +43,14 @@ test('D8 no repeated long Parliament visit and opposite-bank photo is conditiona
   assert.match(slot(8,'16:45').detail,/17:05/);
 });
 
-test('arrival day preserves the nave, courtyard and dinner when delays compound',()=>{
+test('arrival day preserves the nave, courtyard and dinner under a single allowance',()=>{
   const [,,outside,visit,dinner] = simulateDay(1);
-  assert.equal(outside.parts.外拍,8);
-  assert.equal(outside.finish,'13:05');
-  assert.deepEqual([visit.parts.教堂, visit.parts.霍夫堡庭院, visit.parts.精品街步行],[30,25,20]);
-  assert.equal(visit.finish,'16:15');
-  assert.equal(dinner.finish,'18:45');
-  assert.equal(simulateDay(1,'all',20)[2].parts.外拍,0);
+  assert.equal(outside.parts.外拍,25);
+  assert.equal(outside.finish,'13:10');
+  assert.deepEqual([visit.parts.教堂, visit.parts.霍夫堡庭院, visit.parts.精品街步行],[30,35,20]);
+  assert.equal(visit.finish,'16:25');
+  assert.equal(dinner.finish,'18:25');
+  assert.equal(simulateDay(1,'all',20)[2].parts.外拍,25);
   assert.equal(simulateDay(1,'all',0)[2].parts.外拍,25);
 });
 test('Musikverein accounts for building and hall opening, with ticket in hand',()=>{

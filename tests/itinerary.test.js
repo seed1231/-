@@ -99,7 +99,7 @@ test('lake connections, meal cutoffs and Melk arrival agree across views', () =>
 });
 
 test('allow for checkout, luggage and boarding before onward travel', () => {
-  for (const [i, time] of [[4,'08:15'],[8,'07:50'],[13,'07:20'],[14,'09:40'],[18,'07:30'],[20,'07:30']]) {
+  for (const [i, time] of [[4,'08:15'],[8,'07:50'],[13,'07:40'],[14,'09:40'],[18,'07:30'],[20,'07:30']]) {
     assert.ok(resolveDay(i).schedule.some(s => s.time === time), DAYS[i].day);
   }
   assert.deepEqual(DAY_PLACE_IDS[18].slice(-8,-2), ['mozartplatz','salz-pickup','sbShop','salzburg-hbf','wien-hbf','stay-v2']);
@@ -114,8 +114,7 @@ test('every simulated window follows real slots, including weather and excursion
       : plan === 23 ? resolveDay(15, { alternate:true }) : plan === 24 ? resolveDay(17,{lakeCruise:false}) : resolveDay(plan);
     const times = day.schedule.map(s => s.time);
     const windows = timeMargins(day.plan);
-    if (day.plan === 20) assert.equal(windows.length,0);
-    else assert.ok(windows.length);
+    assert.ok(windows.length);
     for (const w of windows) {
       assert.ok(times.includes(w.from) && (times.includes(w.to) || day.schedule.some(s => s.endTime === w.to)), day.day + ' ' + w.label);
       assert.ok(w.spare >= 0 && w.duration > 0, w.label);

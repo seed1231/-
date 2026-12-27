@@ -5,16 +5,16 @@ import {resolveDay} from '../src/data/tripData.js';
 import {DAY_PLACE_IDS,GEO_PLACES,buildGoogleDirectionsUrl} from '../src/data/geoPlaces.js';
 import {ticketsForDay} from '../src/data/tickets.js';
 
-test('09:10 is a real cutoff, a late pier arrival leads to a shore walk and only one lunch',()=>{
+test('09:10 is a real cutoff, capped delay keeps the boat and only one lunch',()=>{
   const normal=simulateDay(15,'all',0);
   assert.ok(normal[2].parts.去船);
   const late=simulateDay(15,'all',20);
-  assert.deepEqual([late[1].finish,late[1].fixed,late[2].parts.自備午餐,late[2].finish,late[2].to],['09:15',false,20,'12:55','13:26']);
+  assert.deepEqual([late[1].finish,late[1].fixed,late[2].parts.自備午餐,late[2].finish,late[2].to],['08:45',true,20,'12:53','13:26']);
   assert.equal(late[3].parts.自備午餐,undefined);
   assert.equal(late[3].from,'13:26');
-  assert.equal(late[3].finish,'14:39');
-  assert.equal(responseChecks(15,'all',20).find(r=>r.id==='first').after,31);
-  assert.equal(simulateDay(15,'all',30)[2].to,'13:56');
+  assert.equal(late[3].finish,'14:09');
+  assert.equal(responseChecks(15,'all',20).find(r=>r.id==='first').after,45);
+  assert.equal(simulateDay(15,'all',30)[2].to,'13:26');
   assert.match(resolveDay(15).schedule.find(s=>s.time==='09:30').detail,/Malerwinkl.*原路.*窄徑/);
   assert.ok(ticketsForDay(resolveDay(15)).some(t=>t[2].includes('malerwinkl')));
 });

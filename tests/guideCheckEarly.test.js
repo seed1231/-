@@ -42,7 +42,7 @@ test('D5 street-level transport leads the luggage route, with matching reference
   assert.ok(DAY_PLACE_IDS[4].includes('keleti-bus') && DAY_PLACE_IDS[4].includes('blaha-bus'));
   assert.match(leg('keleti-bus','blaha-bus'), /8E.*7 /);
   assert.equal(simulateDay(4, 'all', 0)[1].parts.市場, 50);
-  assert.deepEqual([simulateDay(4,'all',20)[1].parts.市場,simulateDay(4,'all',20)[1].finish], [45,'15:39']);
+  assert.deepEqual([simulateDay(4,'all',20)[1].parts.市場,simulateDay(4,'all',20)[1].finish], [50,'15:14']);
   assert.match(at(5,'14:15').detail, /15:40/);
   assert.match(at(5,'16:10').detail, /16:35/);
   assert.match(at(5,'17:25').title, /SPAR/);
@@ -62,8 +62,8 @@ test('D7 walk to Dock 7 before a full 20-minute dinner on the shore', () => {
   assert.match(leg('deak','legenda-dock7'), /17:05.*18:05/);
   assert.doesNotMatch(JSON.stringify(resolveDay(6)),/16:45/);
   const [dock,dinner,check] = simulateDay(6,'all',20).slice(-3);
-  assert.deepEqual([dock.finish,dinner.finish,check.finish,check.missed], ['18:05','18:45','19:35',false]);
-  assert.equal(check.spare - check.carry - check.extra, 25);
+  assert.deepEqual([dock.finish,dinner.finish,check.finish,check.missed], ['17:55','18:35','19:25',false]);
+  assert.equal(check.spare - check.carry - check.extra, 35);
 });
 
 test('D8 get D9 meals on the way to Astoria with a separate Sunday evening fallback', () => {

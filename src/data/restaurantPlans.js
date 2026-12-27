@@ -83,7 +83,7 @@ export const restaurantPlans = {
     origin: 'Nádražní 300/100 Praha', booking: null, info: 'https://www.pho100.cz/contact-us',
     advice: '不接受訂位，開店後直接到現場。',
     backup: 'Café Creperie Anděl', address: 'Nový Smíchov Plzeňská 8 Praha', replacement: 350, site: 'https://www.kavarnacreperie.cz/en/location-andel',
-    onward: '優先找 Anděl 附近其他清湯河粉，無位才改商場鹹可麗餅。搭 B 至 Náměstí Republiky，先看火藥塔與市民會館，15:20 再去 Albert 買備餐。',
+    onward: '優先找 Anděl 附近其他清湯河粉，無位才改商場鹹可麗餅。搭 B 至 Náměstí Republiky，先看火藥塔與市民會館，15:50 再去 Albert 買備餐。',
   },
   'mich-p-imperial': {
     plan: 12, name: 'Café Imperial', time: '17:30', kind: 'longTable', cost: 650, wait: 15,

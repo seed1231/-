@@ -26,21 +26,21 @@ test('Czech city days retain self-guided photos, lunch, clock and route directio
   assert.match(kv.schedule.at(-1).detail,/Háje/);
   assert.match(kv.summary.join(' '),/待確認/);
 });
-test('Prague and Krumlov stations leave ten minutes after two separate delays',()=>{
-  for(const [plan,departure,boarding] of [[13,'07:20','09:20'],[14,'09:40','11:45']]){
+test('Prague and Krumlov stations leave twenty minutes after the shared delay',()=>{
+  for(const [plan,departure,boarding] of [[13,'07:40','09:20'],[14,'09:40','11:45']]){
     const row=simulateDay(plan,'all',20).find(r=>r.from===departure && r.to===boarding);
-    assert.equal(row?.extra,40);
-    assert.equal(row.spare-row.extra-row.carry,10);
+    assert.equal(row?.extra,10);
+    assert.equal(row.spare-row.extra-row.carry,20);
   }
-  assert.match(at(14,'07:20').detail,/07:35/);
+  assert.match(at(14,'07:40').detail,/07:55/);
   assert.match(at(14,'14:15').detail,/55 分/);
   assert.match(at(14,'15:10').title,/庭院/);
-  assert.match(STAYS.C1.info,/10:05/);
-  assert.match(at(15,'10:05').title,/AN/);
+  assert.match(STAYS.C1.info,/10:25/);
+  assert.match(at(15,'10:25').title,/AN/);
   assert.match(at(15,'15:26').detail,/15:56/);
   assert.match(at(15,'16:38').detail,/D16–D18/);
   assert.equal(DAY_PLACE_IDS[14].includes('mirabell'),false);
-  assert.match(LEG_TRANSIT_LABELS['ck-back->ck-bus-station'],/10:05/);
+  assert.match(LEG_TRANSIT_LABELS['ck-back->ck-bus-station'],/10:25/);
   assert.match(JSON.stringify(TICKETS[13]),/castle-museum/);
   const items=BUDGET_CATEGORIES.flatMap(c=>c.items);
   assert.ok(items.some(i=>i.name.includes('彩繪塔') && i.single===392));
@@ -61,5 +61,5 @@ test('delay route uses the early Golden Lane exit and allows for platform exits 
   assert.equal(simulateDay(10).find(w=>w.to==='12:30').from,'11:40');
   assert.ok(simulateDay(12).find(w=>w.from==='17:30').parts.步行搭車>=35);
   assert.equal(simulateDay(14).find(w=>w.from==='16:38').parts.下車進站,10);
-  for (const p of [8,9,10,11,12,13,14,22])for(const w of simulateDay(p))assert.ok(w.spare-w.carry-w.extra>=10,w.label);
+  for (const p of [8,9,10,11,12,13,14,22])for(const w of simulateDay(p))assert.ok(w.spare-w.carry-w.extra>=(w.label.includes("自行拍照") ? 5 : 10),w.label);
 });

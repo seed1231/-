@@ -31,8 +31,8 @@ export function TimeMargins({ day }) {
     <DayReviews day={day} key={day.id} />
     <CityTimetables key={day.plan} day={day} />
     <CutoffGuide day={day} />
-    {day.plan === 19 && <WachauChecks />}
-    {day.plan !== 19 && day.plan !== 20 && <OptionalChecks key={day.plan} day={day} meals={meals} />}
+    {day.plan === 19 && <><WachauChecks /><MealChecks day={day} meals={meals} /></>}
+    {day.plan !== 19 && <OptionalChecks key={day.plan} day={day} meals={meals} />}
   </>;
 }
 
@@ -61,43 +61,47 @@ function CityTimetables({ day }) {
 }
 
 function OptionalChecks({day,meals}) {
-  const mealDelay = day.plan === 2 ? DELAY_MINUTES : 2 * DELAY_MINUTES;
   const [show,setShow] = useState(false);
   return <details className="time-margins" onToggle={event => setShow(event.currentTarget.open)}>
     <summary>選用 · 其他時段的延誤試算</summary>
     {show && <>
-    <p>{timeMargins(day.plan).some(row => row.scheduledOnly) ? "不含上方另列的早晨出發路段。" : "依下方列出的各段試算。"}</p>
+    <p>{timeMargins(day.plan).some(row => row.scheduledOnly) ? "含早晨出發，表定時間另見上方。" : "依下方列出的各段試算。"}</p>
     {day.earlyShopping && <p>16:25 的試算按延誤後略過採買、直接去吃晚餐計算。改在晚餐後補買並取消夜拍。</p>}
     <DayMargins plan={day.plan} />
     <EmergencyPlan plan={day.plan} />
-    {day.plan !== 20 && meals.length > 0 && <details className="time-margins">
-      <summary>午晚餐試算 · {day.plan === 2 ? "整餐合計" : "連續兩次各晚"} {DELAY_MINUTES} 分</summary>
+    <MealChecks day={day} meals={meals} />
+    </>}
+  </details>;
+}
+
+function MealChecks({day,meals}) {
+  const mealDelay = DELAY_MINUTES;
+  return meals.length > 0 && <details className="time-margins">
+      <summary>午晚餐試算 · 整餐合計最多 {DELAY_MINUTES} 分</summary>
       <p>單餐獨立估算，含排隊、點餐、等餐及結帳等適用時間。備餐按晚開始 {mealDelay} 分算。請依行程截止時間改吃備餐或回房補足，勿把延誤重複加到交通試算。</p>
       {meals.map(({time, title, mealMinutes}) => <div key={time}>
         <b>{time}　{title}</b>
         <p>預留 {mealMinutes} 分，約 {clock(time, mealMinutes)} 結束。延誤後約 {clock(time, mealMinutes + mealDelay)}。{day.plan === 6 && time === '12:30' && '超過 14:30 限桌，請預先確認延桌或打包。'}</p>
       </div>)}
-    </details>}
-    </>}
-  </details>;
+    </details>;
 }
 
 function DayMargins({ plan }) {
   const [scenario, select] = useState('all');
-  const rows = simulateDay(plan, scenario).filter(r=>!r.scheduledOnly);
+  const rows = simulateDay(plan, scenario);
   const checks = decisionChecks(plan, scenario);
   const tight = checks.filter(r => r.spare - r.extra < 10);
   const risk = rows.find(r => r.missed) || rows.find(r => r.late);
   return (
     <details className="time-margins">
       <summary>
-        <span>延誤試算 · {plan === 2 ? "每段合計最多" : "每次最多"} {DELAY_MINUTES} 分鐘</span>
+        <span>延誤試算 · 每段合計最多 {DELAY_MINUTES} 分鐘</span>
         <strong>{risk ? risk.label + (risk.missed ? ' 可能錯過' : ' 可能延後') : tight.length ? '切換前有 ' + tight.length + ' 項不足 10 分' : '保底路線最少剩 ' + Math.min(...rows.map(r => r.spare - r.extra - r.carry)) + ' 分'}</strong>
       </summary>
       <p><b>先做這件事</b>　{decisions[plan]}</p>
       <label>模擬情境
         <select value={scenario} onChange={e => select(e.target.value)}>
-          <option value="all">{plan === 2 ? "整段總延誤" : "連續誤點、候餐與轉乘"}</option>
+          <option value="all">整段總延誤</option>
           <option value="meal">只有餐飲排隊</option>
           <option value="transit">只有誤點與轉乘</option>
           <option value="queue">只有其他排隊</option>
@@ -112,8 +116,8 @@ function DayMargins({ plan }) {
           <small>{Object.entries(r.parts).map(([k, n]) => k + ' ' + n + ' 分').join('、')}。{r.delays.join('＋') || '無額外事件'}，另加 {r.extra} 分。</small>
         </div>)}
       </>}
-      {plan === 3 && <p><b>STEFFL 備案</b>　15:25 出館，走 15 分，選購含結帳共 20 分。出館或找路慢 10 分就只留 10 分，兩次都慢就直接去歌劇院。16:00 必須離店，16:10 到歌劇院，16:35 到露台，16:50 下樓。這條支線到 17:00 晚餐沒有額外緩衝，回程走得慢就縮短拍照時間。</p>}
-      <p><b>保底路線</b>　{plan === 2 ? "入宮前、入宮後分開估算，每段延誤合計 10 分，不逐次累加。備班按實際到站時間推算，已晚的時間計入總延誤。" : `兩人同行，每個列出的事件各加 ${DELAY_MINUTES} 分，超時累加。`}這裡只計下列時段，行程表內的選去景點不扣用餐和交通時間，遇到延誤先取消。{plan === 2 ? '即使候位超過 20 分也保留完整用餐時間試算。購物街含步行，結帳與到站另留 10 分。排隊太久就放棄購買，晚餐只算到店候位。' : plan === 15 ? '09:10 後才就位改走湖岸。上方回船轉公車的測試只適用於順利上船時。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算，沿湖走到 Lahn 搭公車。晚餐按找到站牌就開吃估，回程按吃完後至少留 10 分鐘選班。正常 17:50–18:10 吃外帶晚餐，距 18:24 主班留 14 分。' : plan === 18 ? '花園及老城共 175 分。離店和寄物都延誤時保留花園 35 分，街區少走 30 分，合計 145 分。正常 12:00–12:15 開始站內午餐，12:50 前取箱。來不及就上車吃備餐，仍缺餐改在 Wien Hbf 補買，取消公園。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
+      {plan === 3 && <p><b>STEFFL 備案</b>　15:25 出館，走 15 分，選購含結帳共 20 分。出館或找路慢 10 分就只留 10 分，超過 10 分就直接去歌劇院。16:00 必須離店，16:10 到歌劇院，16:35 到露台，16:50 下樓。這條支線到 17:00 晚餐沒有額外緩衝，回程走得慢就縮短拍照時間。</p>}
+      <p><b>保底路線</b>　每段所有事件合計最多 10 分，已晚的時間抵扣本段額度。改搭備班按新的發車時間重算。這裡只計下列時段，行程表內的選去景點不扣用餐和交通時間，遇到延誤先取消。{plan === 2 ? '即使候位超過 20 分也保留完整用餐時間試算。購物街含步行，結帳與到站另留 10 分。排隊太久就放棄購買，晚餐只算到店候位。' : plan === 15 ? '09:10 後才就位改走湖岸。上方回船轉公車的測試只適用於順利上船時。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算，沿湖走到 Lahn 搭公車。晚餐按找到站牌就開吃估，回程按吃完後至少留 10 分鐘選班。正常 17:50–18:10 吃外帶晚餐，距 18:24 主班留 14 分。' : plan === 18 ? '車站寄物且自備餐，08:20–11:35 含步行 195 分，晚 10 分就少逛 10 分。外帶或飯店取箱 11:15 先走。正常 12:00–12:15 開始站內午餐，12:50 前取箱。來不及就上車吃備餐，仍缺餐改在 Wien Hbf 補買，取消公園。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
       {rows.map(row => (
         <div key={row.from}>
           <b>{row.from}–{row.to}　{row.label}</b>
@@ -194,13 +198,13 @@ function Actions({day}) {
 function WachauChecks() {
   const { ready, trams, trains } = wachauMorning();
   return <details className="time-margins wachau-checks">
-    <summary>西站轉車與登船試算 · 每次最多 {DELAY_MINUTES} 分鐘</summary>
-    <p>07:00 離店。步行與找站正常 {ready[0]} 就位，慢一次 {ready[1]} 改搭 07:34，兩次都慢則 {ready[2]} 才到，不保證趕上 07:40。看即時班次，別跑。</p>
-    <p><b>西站月台就位時間</b>　依序為正常、電車或找月台慢一次、兩次都慢。假設已搭上該班。</p>
+    <summary>西站轉車與登船試算 · 每段合計最多 {DELAY_MINUTES} 分鐘</summary>
+    <p>07:00 離店，正常 {ready[0]} 就位。整段晚 10 分則 {ready[1]} 到站，改搭 07:34，備 07:40。</p>
+    <p><b>西站月台就位時間</b>　各班獨立估算，依序為準時與該班上車後整段晚 10 分。</p>
     {trams.map(t => <div key={t.depart}><b>{t.depart} 電車</b>　{t.platforms.join(' ／ ')}
-      <br/><small>兩次都慢時，{t.train === '08:18' ? '只剩 2 分，已在正確月台且仍可上車才搭，否則改 09:18。' : '錯過 08:18，核票後改搭 09:18。'}</small></div>)}
-    <p><b>從西站到 13:50 遊船</b>　火車、上坡、購票、下坡、核票、用餐各多 {DELAY_MINUTES} 分。吃完另留 10 分回隊伍。</p>
+      <br/><small>{t.depart==='07:28'?'晚到仍有 12 分。':t.depart==='07:34'?'只剩 6 分，確認月台、有把握才搭。':'無緩衝，不追車。'}趕不上就核票改 09:18。</small></div>)}
+    <p><b>西站至遊船</b>　示範總延誤 10 分全發生在火車上，後續不再加時。提前 10 分回隊伍。</p>
     {trains.map(t => <div key={t.depart}><b>{t.depart} 直達車</b>　{t.arrival} 抵達 Melk，{t.entry}–{t.leave} 入內含離場，{t.checked} 完成碼頭核票，{t.buyAboard ? <>改買船餐，{t.readyToBoard} 就位。若仍在岸上吃會拖到 {t.queued}。</> : <>{t.eaten} 吃完，{t.readyToBoard} 就位。</>}</div>)}
-    <p>備班連續延誤時只剩 30 分參觀，先問能否走完開放動線。正常最晚 12:45 開吃，用餐也延誤 10 分則最晚 12:35。來不及就改買船餐（另計），13:15 前回隊伍。若票面要求更早，提前離院與報到。</p>
+    <p>若延誤發生在離院後，備班最晚 12:35 開吃才能留足 10 分延誤及 10 分回隊伍，否則改買船餐。13:15 前回候船區，票面要求更早則從早。</p>
   </details>;
 }

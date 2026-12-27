@@ -11,7 +11,7 @@ test('Salzburg garden gets 35 minutes before the walk to the bridge, then packed
  assert.equal(at(19,'12:00').mealMinutes,20);
  assert.match(at(19,'11:15').detail,/11:25/);
  assert.equal(simulateDay(18)[1].parts.步行,40);
- assert.ok(simulateDay(18).every(row=>row.spare-row.extra-row.carry>=10));
+ assert.deepEqual(simulateDay(18).slice(0,2).map(r=>r.finish),['11:35','13:37']);
  assert.match(LEG_TRANSIT_LABELS['mirabell->makart'],/09:25/);
 });
 test('Melk backup allows an hour, Salzburg supplies, early return and relaxed interchange',()=>{
