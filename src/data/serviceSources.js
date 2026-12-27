@@ -63,6 +63,7 @@ export const sources = {
   horn: 'https://www.zwoelferhorn.at/betriebszeiten-tarife/',
   ship: 'https://www.5schaetze.at/content/dam/tourism/downloads/ganzjahresfolder/2027/GJF_interaktiv_DE_2027_WEB.pdf#page=20',
   shipShop: 'https://www.5schaetze.at/de/wolfgangseeschifffahrt/preise-und-fahrplan.html',
+  gilgen150: 'https://fahrplan.oebb.at/bin/query.exe/en?S=Salzburg+Hbf&Z=St.+Gilgen+Busbahnhof&date=12.05.2027&time=09:05&start=1',
   bus150: 'https://salzburg-verkehr.at/wp-content/uploads/2026/11/Buchseite-93-150-M-j27-10-1.pdf',
 };
 

@@ -21,7 +21,9 @@ test('transport reminders are sorted by local calendar date and follow active pl
     }
     assert.equal(rows.some(r=>r.key==='king'),!options.alternate);
     assert.equal(rows.some(r=>r.key==='ship'),options.lakeCruise);
-    assert.equal(rows.filter(r=>r.key==='horn').at(-1).date,options.swapped?'2027-05-10':'2027-05-11');
+    const hornDates = rows.filter(r=>r.key==='horn').map(r=>r.date);
+    assert.deepEqual(hornDates.slice(-2), options.swapped
+      ? ['2027-05-10','2027-05-11'] : ['2027-05-11','2027-05-12']);
     for(const row of rows.filter(r=>['horn','ship'].includes(r.key))) {
       assert.equal(row.travel,options.swapped?'2027-05-11':'2027-05-12');
     }
@@ -75,6 +77,50 @@ test('extra checks for published boats, official access alternatives and the nex
       const options={swapped,lakeCruise};
       assert.match(resolveDay(16,options).schedule.at(-1).detail,/哈修塔特/);
       assert.match(resolveDay(17,options).schedule.at(-1).detail,/退房逛老城/);
+    }
+  }
+});
+
+test('official release windows, review dates and contingency text are separate', () => {
+  const rows = calendar();
+  for (const [i, row] of rows.entries()) {
+    assert.ok([1,2,3].includes(row.priority));
+    if (i && rows[i-1].date === row.date) assert.ok(rows[i-1].priority <= row.priority);
+    if (!['cathedral','concert','faber','salzburg'].includes(row.key)) assert.ok(row.publication);
+    assert.doesNotMatch([row.title,row.action,row.publication].join(' '),
+      /備班|備船|錯過|延誤|備 \d|改搭|07:34|18:41|19:11|19:40/, row.id);
+  }
+  for (const [key,date] of [['br65','04-25'],['br66','05-15'],['mrt-out','04-25'],['mrt-home','05-16'],['king','05-10'],['gilgen','05-12']]) {
+    assert.ok(rows.some(r=>r.key===key && r.date==='2027-'+date));
+  }
+  assert.ok(rows.filter(r=>r.key==='kv').every(r=>r.priority===3));
+  assert.ok(calendar({karlovyVary:true}).filter(r=>r.key==='kv').every(r=>r.priority===1));
+  assert.match(rows.find(r=>r.key==='br66').publication,/360.*26/);
+  assert.match(rows.find(r=>r.key==='ship').backup,/18:41/);
+  assert.match(rows.find(r=>r.key==='wachau').backup,/07:34/);
+  assert.ok(rows.some(r=>r.id==='service-br65-2027-04-25-2026-12-27'));
+});
+
+test('all city sample times are available from the checklist, including the optional excursion', () => {
+  const unique = rows => [...new Set(rows.map(s=>[s.day,s.route,s.times].join('|')))].sort();
+  const expected = [...Array.from({length:22},(_,i)=>resolveDay(i)),resolveDay(12,{karlovyVary:true})]
+    .flatMap(cityReferences);
+  assert.equal(expected.length,62);
+  assert.deepEqual(unique(calendar().flatMap(r=>r.samples ?? [])),unique(expected));
+  for(const r of calendar().filter(r=>r.samples)) {
+    assert.ok(r.samples.every(s=>s.date.startsWith('2027-01') && s.times.split('、').length===3));
+  }
+});
+
+test('the St. Gilgen timetable uses the active lake date even without a cruise', () => {
+  for(const swapped of [false,true]) for(const lakeCruise of [false,true]){
+    const day=resolveDay(swapped ? 16:17,{swapped,lakeCruise});
+    const bus=calendar({swapped,lakeCruise}).filter(r=>r.key==='gilgen');
+    assert.equal(bus.at(-1).date,day.id);
+    for(const r of bus){
+      assert.equal(new URL(r.links[0][1]).searchParams.get('date'),day.id.split('-').reverse().join('.'));
+      assert.ok(ticketsForDay(day).some(t=>t[2]===r.links[0][1]));
+      assert.match(r.status,/10:04.*10:08/);
     }
   }
 });

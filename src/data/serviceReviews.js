@@ -28,6 +28,24 @@ const cityBackups = {
   },
 };
 
+const cityFocus = {
+  BKK: {
+    4: 'Keleti 站拖箱搭 8E 或 7，查市集、鏈橋與晚間河岸交通。',
+    5: '核對 M2 轉 M1 去溫泉，以及英雄廣場到 Opera 的 M1。',
+    6: '勞動節先查 M2、16／16A 上山，回程 16 過河與夜船後的 M2。',
+    8: '查 4／6 號電車往 Nyugati 西站，接 09:30 EC 278。',
+  },
+  PID: {
+    8: '確認 16:23 抵達後地鐵 C 往 I. P. Pavlova 及電梯。',
+    9: '查 22 號過河、9 號及晚餐後 C 線。',
+    10: '核對 22 號往城堡及小城廣場回程。',
+    11: '查高堡 C 線、17 號電車及晚餐 B 線。',
+    12: '查 22 號轉 12／20 號到 Anděl，午餐後搭 B 線。',
+    13: '假日核對 C 線與電梯，08:30 到中央車站，接 09:20 IC 533。',
+    22: '查往返 Florenc 的 C 線、電梯和客運月台。',
+  },
+};
+
 function cityReview(day, city, samples) {
   const feed = cityFeeds[city];
   const bkk = city === 'BKK';
@@ -39,10 +57,10 @@ function cityReview(day, city, samples) {
   if (!bkk) dates.push([before(day.id, 13), day.plan === 13
     ? '核對 5/8 假日地鐵 C、電梯及接駁，並補查 5/3–7 缺少的班次。'
     : '依 14 天資料範圍試查當日地鐵、電車及改道，未列出就隔日再查。']);
+  const localSamples = samples.filter(row => row.city === city);
   const reference = { 7: parliament, 11: bridgeReturn, 12: imperialReturn }[day.plan];
-  dates.push([before(day.id), reference
-    ? '請用官方查詢核對這段 1 月樣本。' + reference
-    : '前晚逐段核對上下車站、方向與改道，出門前再看即時資訊。']);
+  const focus = cityFocus[city][day.plan] ?? '';
+  dates.push([before(day.id), [focus, reference, '查改道，當天再看即時資訊。'].filter(Boolean).join('')]);
   const links = bkk ? [['BudapestGO 查路線', feed.planner], ['BKK 更新規則', feed.source]]
     : [['PID 查路線', feed.planner], ['改道公告', s.pidChanges], ['電梯動態', s.lifts], ['PID 更新規則', feed.source]];
   if (day.plan === 4) links.push(['無障礙交通', s.bkkAccess]);
@@ -50,7 +68,10 @@ function cityReview(day, city, samples) {
   if (day.plan === 11) links.push(['廣場工程進度', s.pragueWorks]);
   return {
     key: city.toLowerCase(), title: feed.name, dates,
-    routes: [...new Set(samples.filter(row => row.city === city).map(row => row.route))],
+    publication: bkk ? '估 3 月下旬起陸續可查，每隔幾天更新，未定公布日。'
+      : '每日更新約 14 天，估 ' + before(day.id, 13).slice(5).replace('-', '/') + ' 起可查。',
+    samples: localSamples,
+    routes: [...new Set(localSamples.map(row => row.route))],
     status: '逐班待確認。' + feed.note + ' 一月同星期樣本只供估時。',
     backup: cityBackups[city][day.plan],
     links,
@@ -62,12 +83,16 @@ function flight(out) {
   return {
     key: f.number.toLowerCase(),
     title: '長榮 ' + f.number + (out ? ' 去程' : ' 回程'),
-    status: f.line + '（當地時間）。請按電子機票核對，以下服務時段按原表定時間推算。' + (out ? tpeDesk : vieDesk),
+    publication: '已進入 360 天查詢期，指定日待核票。維也納看板提前 26 小時顯示。',
+    status: f.line + '（當地時間）。請按電子機票核對，官網要求驗證時可改用長榮 App。以下服務時段按原表定時間推算。' + (out ? tpeDesk : vieDesk),
     dates: [
-      ['2026-12-27', '核對已購機票與表定時刻。' + (out ? '確認報到與託運方式。' : '行前向長榮確認人工交運需求。')],
+      ['2026-12-27', f.line + '。核對電子機票。' + (out ? '確認報到與託運方式。' : '行前向長榮確認人工交運需求。')],
       [out ? '2027-04-24' : '2027-05-14', '查改班通知，出門前再看長榮動態。維也納看板顯示未來 26 小時。' + (out
-        ? '4/25 在桃園起飛看板選 23:35 所在時段，維也納抵達查 4/26。'
+        ? '4/25 維也納時間 05:05 起查 4/26 抵達看板。'
         : '5/14 維也納時間 10:30 起查隔日起飛，5/16 看桃園抵達與行李轉盤。')],
+      [out ? '2027-04-25' : '2027-05-15', out
+        ? '出門前核對桃園 T2、23:35 原表定起飛及人工交運櫃檯，入境後再查 09:46 REX7。'
+        : '核對原表定 12:30 起飛與 T3 人工託運櫃檯，07:30 出門搭 08:23 REX7。'],
     ],
     backup: out ? '若改班，按新時間倒推到機場時間。維也納領箱後搭 09:46 REX7，備 10:02 RJ752，趕不上 10:02 就搭 10:16 REX7 或下一班直達 Wien Hbf。'
       : '若提前起飛，重新倒推人工服務時段。原班 07:30 離店，08:23 直達機場，備 08:42／08:53。未取得登機證、09:05 後才到 T3 或須排隊就略過退稅。10:10 未交運立即找地勤。',
@@ -85,9 +110,12 @@ function airportMrt(out) {
   return {
     key: out ? 'mrt-out' : 'mrt-home',
     title: out ? '機捷往桃園 T2' : '機捷從桃園 T2 返家',
+    publication: '班表只到 1/31，後續未定，桃捷建議行前 3 天查。',
     status: '目前時刻表至 2027/1/31，後續公布日未定。桃捷建議出發前 3 天查。住家接駁依實際起訖站另查。',
     dates: [out ? ['2027-04-22', '選出發站到 A13，倒推到航廈時間。若從 A1 搭直達車，車程留 40 分。']
-      : ['2027-05-13', '查 A13 往住家方向。08:00–08:30 是通關後的抵站估時，領箱後再選車。']],
+      : ['2027-05-13', '查 A13 往住家方向。08:00–08:30 是通關後的抵站估時，領箱後再選車。'],
+      out ? ['2027-04-25', '出門前查住家至 A13 的接駁與即時狀況，按報到方式確認抵達時間。']
+        : ['2027-05-16', '領箱後確認 A13 月台、行車方向及返家接駁。']],
     backup: out ? '按原航班，已線上報到且交通穩定時 19:45 到 T2，否則 19:15 到。機捷中斷，台北出發可提前至台北轉運站搭 1819，另留塞車時間。'
       : '北上往台北搭直達或普通車，往高鐵桃園先確認停 A18。機捷中斷到 T2 客運區查 1819 往台北或 5089 往高鐵桃園。',
     links: [['桃捷時刻查詢', s.tymetro], out ? ['A1 台北車站', s.a1] : ['A13 第二航廈', s.a13],
@@ -97,19 +125,23 @@ function airportMrt(out) {
 
 const excursion = {
   key: 'kv', title: '卡羅維瓦利客運｜選去',
+  publication: '5/7 來回開賣日未定，3/7 起可再查調表結果。另於 4/24 起查接駁地鐵。',
   status: 'RegioJet 目前查到 3/6，5/7 雙程與開賣日待確認。3/7 是捷克公路客運調表日，未必當天開賣。3/5 週五樣本為 08:30 去、16:00 回，備 17:00。',
   dates: [['2027-02-05', '考慮去再查，保留布拉格可直接勾選略過。先試查 Florenc ↔ Karlovy Vary Terminál。'],
     ['2027-03-07', '調表後重查 5/7 來回站點及餘位。'], ['2027-04-07', '決定是否換行程，雙程都有票才改餐廳。'],
+    ['2027-04-24', '若考慮溫泉鎮，試查 5/7 往返 Florenc 的 C 線及電梯。'],
     ['2027-05-06', '選去才核對票面、車站和地鐵 C，備妥隔天兩餐及 5/8–9 常溫餐。']],
   backup: '無合適雙程票就留布拉格，保留 PHO 100、火藥塔和 Café Imperial。已到溫泉鎮就先查回程餘位，辦妥改票再換班。',
-  links: [['RegioJet 查雙程', s.regio], ['Florenc 時刻表', s.regioSchedule], ['捷克調表日 PDF', s.busChange]],
+  links: [['RegioJet 查雙程', s.regio], ['Florenc 時刻表', s.regioSchedule], ['捷克調表日 PDF（可能需驗證）', s.busChange], ['查地鐵 C', cityFeeds.PID.planner], ['查電梯', s.lifts]],
 };
 
 const koenigssee = {
   key: 'king', title: '國王湖往返船',
+  publication: '09:00 首船已公布，開賣日未定。後續回船約每半小時，依現場調度。',
   status: '4/24–5/14 季前表已列 09:00 首船、10:15 首回。後續約每半小時視客量發船，' + lakeReturn + '未見固定逐班公布日或 5/10 開賣日。網路配額約 15–20%，售罄仍可能有現場票，轉乘時間短勿排長隊。',
-  dates: [['2027-01-05', '試查 5/10 往返票，選 09:00 出發。未開放就每月再查，出發前一個月改每週查。'], ['2027-04-24', '季前表生效，複查去程票與改班限制，未買到先準備留岸。'],
-    ['2027-05-09', '找好 J 站，明早 06:30 帶護照出門。確認船票、天氣及鹽礦，隔天 08:40 前到棧橋，19:22 搭 840 直返。']],
+  dates: [['2027-01-05', '試查 5/10 往返票，選 09:00 出發。未開放就每月再查，出發前一個月改每週查。'], ['2027-04-10', '距出發一個月，尚未購票就每週查 09:00 去程與回程規則。'], ['2027-04-24', '季前表生效，複查去程票與改班限制，未買到先準備留岸。'],
+    ['2027-05-09', '找好 J 站，明早 06:30 帶護照出門。確認船票、天氣及鹽礦，隔天 08:40 前到棧橋，19:22 搭 840 直返。'],
+    ['2027-05-10', '看天氣及碼頭公告，08:40 就位。10:35 排回船，11:45 是登船目標。回岸吃午餐後搭 13:26 的 840。']],
   backup: '08:40 後先問船員能否搭原班，09:30 備船與 12:15 回船均為估時。09:10 後才到碼頭或 09:30 未上船就留岸，天晴路通才走到 Malerwinkl，10:40 原路折返。搭首船 10:35 排回船，備船最遲 10:50 排。回岸搭 13:26 或 13:56 的 840，保留 16:30 鹽礦。16:15 前到坑口，個人網購票不可退換。18:07 未就位就等 19:22，錯過直達需反向經 Berchtesgaden Hbf、Freilassing 轉車。',
   links: [['訂往返票', s.kingShop], ['季前船表 PDF', s.king], ['票價', s.kingFares], ['網售配額', s.kingOnline], ['回程規則', s.kingFaq], ['840 公車 PDF', s.bus840], ['鹽礦報到', s.saltArrival], ['鹽礦退換規定', s.saltRules], ['湖岸步道', s.malerwinkl], ['探索步道', s.saltTrail]],
 };
@@ -119,19 +151,32 @@ function lake(day) {
   const dates = [['2027-05-10', '晚上比較兩天預報及營運公告，決定是否與哈修塔特換日。出門當早再查風況。']];
   if (day.id === '2027-05-12') dates.push([before(day.id), '前晚再核對，出門當早查風況及臨時停駛。']);
   const bus = '在 St. Gilgen 搭 150 直返薩爾茲堡，15:04、15:34 或 16:04。';
+  const gilgen = {
+    key: 'gilgen', title: '150 公車到聖吉爾根',
+    publication: '09:15 已列班，兩份官方時刻的到站時間差 4 分，未公告修訂日。',
+    status: 'Salzburg Hbf F → St. Gilgen Busbahnhof。' + day.day + ' ÖBB 顯示 10:04，地方平日表 10:08。按 10:08 規劃，換日查新日期。',
+    dates: [...dates.map(([date]) => [date, '核對搭車日期、F 站與 09:15 發車。按 10:08 到站，留 20 分步行及排隊。']),
+      [day.id, '出門前核對 09:15 發車、F 站與當日到站預報。']],
+    backup: '09:45 備班以 10:38 到站規劃，' + day.day + ' ÖBB 顯示 10:34。先縮短自由觀景，保留午餐。' + bus,
+    links: [['ÖBB ' + day.day + ' 查 150', s.gilgen150.replace('12.05.2027', day.id.split('-').reverse().join('.'))], ['地方平日班表', s.bus150]],
+  };
   const horn = {
     key: 'horn', title: '十二角峰纜車',
+    publication: '營運表至 3/31，估 3 月底至 4 月更新。五月開放與檢修日待確認。',
     status: '五月營運及公布日待確認。官網營運時間只到 3/31，4/1 起的季票效期不能證明當日開放。150 平日表按 09:15–10:08，備 09:45–10:38。10:28 為上山目標，現場依序搭乘。當早再查，必要時洽 +43 6227 2350。',
-    dates: [['2027-04-01', '冬季表結束後試查五月首末班及維修日。'], ['2027-04-25', '再查營運日期、來回票價及檢修公告。'], ...dates],
+    dates: [['2027-04-01', '冬季表結束後試查五月首末班及維修日。'], ['2027-04-25', '再查營運日期、來回票價及檢修公告。'], ...dates,
+      [day.id, '出門前查山頂風況、檢修及 150 到站時間。10:28 上山與 11:44 排隊下山都是目標時間。']],
     backup: '停駛、風大或濃霧就不上山，改逛湖岸。' + (cruise ? '船仍開可保留遊船，否則' : '') + bus,
     links: [['纜車營運與票價', s.horn], ['150 公車 PDF', s.bus150]],
   };
-  if (!cruise) return [horn];
-  return [horn, {
+  if (!cruise) return [horn, gilgen];
+  return [horn, gilgen, {
     key: 'ship', title: '聖沃夫岡湖遊船',
+    publication: '2027 季表已公布，13:30 開船。當晨確認風況及船位。',
     status: '2027 年刊已公布，5/11、5/12 適用。第 20–21 頁 St. Gilgen → St. Wolfgang Markt 13:30–14:15，備 15:00–15:45。第 26 頁成人單程 €' + boatFareEUR.toFixed(2) + '。當早仍須查停航。',
-    dates: dates.map(([date]) => [date, '確認風況與船位，備兩餐。回程在 Strobl 的 B 站用餐，吃完就位以 18:01、18:31、19:01 為界，依序搭 18:11、18:41、19:11，另備 19:40。']),
-    backup: '13:15 未就位先查 15:00。停航、疲累或 13:50 尚未下山就不搭船。' + bus,
+    dates: [...dates.map(([date]) => [date, '確認風況與船位，備兩餐。回程在 Strobl 的 B 站用餐，18:01 前就位搭 18:11。']),
+      [day.id, '出門前查停航公告，13:15 到碼頭，13:30 從 St. Gilgen 開船，14:15 在 St. Wolfgang Markt 下船。']],
+    backup: 'Strobl 在 18:01、18:31、19:01 前就位，分別搭 18:11、18:41、19:11，另備 19:40。13:15 未就位先查 15:00。停航、疲累或 13:50 尚未下山就不搭船。' + bus,
     links: [['2027 年刊 PDF', s.ship], ['船公司公告與購票', s.shipShop], ['150 公車 PDF', s.bus150], ['查 546 及 150', s.rail]],
   }];
 }
@@ -163,13 +208,17 @@ export function reviewsForDay(day) {
     case 6:
       reviews.push({
         key: 'legenda', title: 'Legenda 多瑙河夜航',
+        publication: '5/1 售票頁已列 20:00，核對餘位和報到時間。',
         status: '5/1 選日售票頁曾列 20:00 Danube Legend。購票時確認日期與餘位，勿以往年公開年表推算。',
         dates: [[before(day.id), '確認勞動節餐位與夜船報到時間，備兩份餐。午餐後若回房，16:15 出發搭 M2。17:05 從 Deák 出發，18:05–18:25 在 Jane Haining rakpart 7 號碼頭附近岸邊用餐。']],
         backup: '錯過主船到碼頭確認 20:20、20:40 或 21:00 能否改搭。無位就留在佩斯看河岸夜景，查 M2 回住宿。',
         links: [['選日查船', s.legenda], ['碼頭位置', s.legendaPier], ['BudapestGO', cityFeeds.BKK.planner]],
       });
       break;
-    case 12: case 22: reviews.push(excursion); break;
+    case 12: case 22:
+      // Keep the optional transfers available without mixing them into the city route.
+      reviews.push(day.plan === 22 ? excursion : { ...excursion, samples: cityReferences({ plan: 22 }) });
+      break;
     case 13:
       reviews.push({
         key: 'faber', title: '庫倫洛夫寄物與取鑰匙',
@@ -184,19 +233,21 @@ export function reviewsForDay(day) {
       reviews.push({
         key: 'linz', title: '林茲分票轉乘與週日採買',
         dates: [[before(day.id), '確認 AN 站、行李額度、Wissensturm 下車及 WB732 票種。存好 Hotel Modus 入住碼，查站內 SPAR。']],
+        publication: '客運、火車均已列班，分開核票與月台。',
         status: '11:45 客運接 15:26 火車，餘位與月台待確認。若客運停駛，改鐵路 16:24 到林茲就查 17:56 WB922，別追 16:26。',
         backup: '林茲準點可於 13:50–14:15 在 Bahnhofplatz 3–6 的 SPAR 先買今晚備餐與接下來三天的常溫餐，未買齊在薩爾茲堡 Südtiroler Platz 1 的 SPAR 補買。17:15 還在採買或 18:00 未安頓就用備餐，取消啤酒館。',
-        links: [['客運行李', s.flixBags], ['查轉乘', s.rail], ['林茲 SPAR', s.linzShop], ['薩爾茲堡 SPAR', s.salzburgShop]],
+        links: [['FlixBus', 'https://www.flixbus.com/'], ['WESTbahn', 'https://westbahn.at/en/'], ['客運行李', s.flixBags], ['查轉乘', s.rail], ['林茲 SPAR', s.linzShop], ['薩爾茲堡 SPAR', s.salzburgShop]],
       });
       break;
     case 15: reviews.push(koenigssee); break;
     case 16:
       reviews.push({
         key: 'hallstatt', title: '哈修塔特火車與渡船',
+        publication: '2027 渡船已列 11:00，前晚複查營運及施工。',
         status: '2027 船表已列 Bahnhof → Markt，優先 11:00、備 12:00。Seestraße 近 Polreich 至 Kriegerdenkmal 路段預計施工到 2027/6/25，14:40 起沿湖南行，16:10 最晚起走，16:45 前到 Lahn 等 17:03。',
         dates: [[before(day.id), '查 10:04 REX70 3410、渡船及施工通道。確認 F 站、歐元現金與兩份備餐，換日後按新日期查 ÖBB。']],
         backup: '停航就在 Bad Ischl 改搭 541 直達 Lahn，09:50 或 10:14。僅錯過火車可核票改搭 10:28 IC 1118 接 12:00 船。',
-        links: [['湖岸施工公告', s.hallstattWorks], ['車站渡船 PDF', s.hallstatt], ['ÖBB 查火車及 541', s.rail], ['150 公車 PDF', s.bus150]],
+        links: [['車站渡船 PDF', s.hallstatt], ['湖岸施工公告', s.hallstattWorks], ['ÖBB 查火車及 541', s.rail], ['150 公車 PDF', s.bus150]],
       });
       break;
     case 17: case 24: reviews.push(...lake(day)); break;
@@ -206,22 +257,32 @@ export function reviewsForDay(day) {
         dates: [[before(day.id), '確認 08:00 寄物、老城工程與 14:07 列車。備好午餐。']],
         status: 'Makartplatz 周邊施工，花園到橋留 15 分。車站寄箱且自備餐 11:35 回程，否則 11:15 走，12:15 開始吃，12:50 前取回行李，搭 14:07 直達車。',
         backup: '若需回飯店取箱就 11:15 出發。13:00 才取到大箱就取消站內採買，在 Wien Hbf 補買並略過公園。',
-        links: [['預約寄物', s.lockers], ['廣場工程', s.makartWorks], ['莫札特廣場施工（連線不穩，現場看改道牌）', s.mozartWorks], ['站內 SPAR', s.salzburgShop], ['查 RJX', s.rail]],
+        links: [['預約寄物', s.lockers], ['廣場工程（連線不穩，現場看改道牌）', s.makartWorks], ['莫札特廣場施工（連線不穩，現場看改道牌）', s.mozartWorks], ['站內 SPAR', s.salzburgShop], ['查 RJX', s.rail]],
       });
       break;
     case 19:
       reviews.push({
         key: 'wachau', title: '梅爾克修道院與瓦豪河谷',
-        dates: [[before(day.id), '07:00 離店，18 路先到先搭，07:28 優先，備 07:34、07:40。核對 08:18 西站直達、修道院開放區、DDSG 船席、報到期限、回程票種及 Spittelau 轉 D 電車往 Absberggasse。備兩餐。']],
+        dates: [[before(day.id), '07:00 離店，18 路先到先搭，07:28 優先。核對 08:18 西站直達、修道院開放區、DDSG 船席、報到期限、回程票種及 Spittelau 轉 D 電車往 Absberggasse。備兩餐。']],
+        publication: 'DDSG 2027 旺季表已列 13:50，報到依票面。',
         status: '10:00 入內，11:30 離院，12:10 岸上午餐。12:45 為自訂報到目標，票面優先。13:50 搭至 Krems/Stein。15:40 已離船且搭 17:52 才考慮繞城門。',
-        backup: '錯過早車先核票，改搭 09:18–10:21，11:00–12:00 看院內重點，延誤仍於 12:00 前離院，抵碼頭先報到。12:45 未核票完或用餐也延誤且已過 12:35 就改買船餐。備船 14:35 須先核票，16:25 靠岸直走車站。停航就查 Melk 回維也納西站。',
-        links: [['修道院', s.abbey], ['DDSG 船班', s.ddsg], ['城門位置', s.kremsGate], ['鐵路轉乘', s.rail]],
+        backup: '18 路備班 07:34、07:40。錯過早車先核票，改搭 09:18–10:21，11:00–12:00 看院內重點，延誤仍於 12:00 前離院，抵碼頭先報到。12:45 未核票完或用餐也延誤且已過 12:35 就改買船餐。備船 14:35 須先核票，16:25 靠岸直走車站。停航就查 Melk 回維也納西站。',
+        links: [['DDSG 船班', s.ddsg], ['修道院', s.abbey], ['城門位置', s.kremsGate], ['鐵路轉乘', s.rail]],
       });
       break;
     case 20: reviews.push(flight(false)); break;
     case 21: reviews.push(flight(false), airportMrt(false)); break;
   }
   return reviews;
+}
+
+// Rank only within the same review date. Keep the original IDs for saved checks.
+function priorityFor(review, day, date) {
+  if (review.key === 'kv') return day.plan === 22 ? 1 : 3;
+  if (review.key === 'king') return date >= '2027-05-09' ? 1 : 2;
+  if (review.key === 'bkk') return date === '2027-04-22' || [6, 8].includes(day.plan) ? 1 : 2;
+  if (review.key === 'pid') return date === before(day.id, 13) || [13, 22].includes(day.plan) ? 1 : 2;
+  return ['br65','br66','mrt-out','legenda','gilgen','horn','ship','hallstatt'].includes(review.key) ? 1 : 2;
 }
 
 export function calendarItems(getCurrentDay) {
@@ -234,16 +295,19 @@ export function calendarItems(getCurrentDay) {
       for (const [date, action] of review.dates) {
         const variant = review.key === 'pid' || review.key === 'kv' ? '-' + day.plan : '';
         const id = ['service', review.key, day.id, date].join('-') + variant;
-        const row = { ...review, date, action, id, travel: day.id, dayLabel: 'D' + (i + 1) + ' · ' + day.day };
+        const row = {
+          ...review, priority: priorityFor(review, day, date), date, action, id,
+          travel: day.id, dayLabel: 'D' + (i + 1) + ' · ' + day.day,
+        };
         if (review.key === 'bkk' && date < before(day.id)) {
           row.dayLabel = 'D5–9 · 4/29–5/3';
-          row.routes = days.slice(4, 9).flatMap(d => cityReferences(d)
-            .filter(r => r.city === 'BKK').map(r => d.day + '　' + r.route));
+          row.samples = days.slice(4, 9).flatMap(d => cityReferences(d).filter(r => r.city === 'BKK'));
+          row.routes = [...new Set(row.samples.map(r => r.route))];
           row.backup = '若只查得到部分日期，隔幾天再查。遇改道就按下方各搭車前晚的備案，先保留 5/1 夜航和 5/3 跨國列車。';
         }
         rows.push(row);
       }
     }
   });
-  return rows.sort((a,b) => a.date.localeCompare(b.date));
+  return rows.sort((a,b) => a.date.localeCompare(b.date) || a.priority - b.priority || a.travel.localeCompare(b.travel));
 }
