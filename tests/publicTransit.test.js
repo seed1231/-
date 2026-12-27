@@ -20,7 +20,7 @@ test('direct return preserves fallback notes for all short margins',()=>{
  const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i,{lakeCruise:false}).plan,'all',20)).flat();
  assert.equal(rows.length,79);
  assert.deepEqual(rows.filter(r=>r.spare-r.carry-r.extra<15).map(r=>r.label),[
-  '自助託運後到登機門','機場列車到寄物處','寄物到大教堂','午餐、教堂、精品街、霍夫堡與取箱入住','車站採買與泡麵晚餐','美泉宮入場（待確認）','美泉宮、坡頂午餐、購物街至晚餐','納許市場、D 路電車與美景宮至午餐','午餐、圖書館重點、歌劇院與露台','簡餐後直接赴音樂廳','音樂會入座','Keleti 寄物及市場短逛','SPAR 採買、回房及泡麵','浴場直走 Paprika','略過音樂之家，經城堡、英雄廣場與歌劇院至晚餐','飯店搭 M2 回 Deák',
+  '自助託運後到登機門','機場列車到寄物處','寄物後搭 U1、午餐與教堂外拍','教堂、精品街、霍夫堡與取箱入住','美泉宮入場（待確認）','納許市場、D 路電車與美景宮至午餐','午餐、圖書館重點、歌劇院與露台','簡餐後直接赴音樂廳','音樂會入座','Keleti 寄物及市場短逛','SPAR 採買、回房及泡麵','浴場直走 Paprika','略過音樂之家，經城堡、英雄廣場與歌劇院至晚餐','飯店搭 M2 回 Deák',
   '夜船碼頭','縮短市集，經會堂外觀到 Astoria','Astoria 搭 M2 至 Kossuth Lajos tér 赴午餐','午餐到聖殿',
   '黃金巷至 Kuchyň','高堡至 Alma','延誤時午餐後直赴老城查票','晚餐後返房（準時才夜拍）','新世界巷至 PHO 100','Albert 採買與步行至帝國咖啡廳',
   '帝國咖啡廳晚餐與轉車延誤回房','Praha hl.n. 搭 IC 533','斗篷橋折返、取箱入住後赴 Depo','09:40 開始退房，10:05 帶箱出發搭 FlixBus','抵站採買、入住與晚餐備案',
@@ -114,7 +114,7 @@ test('default cruise and emergency replay cover the full itinerary', () => {
   assert.equal(resolveDay(17).plan,17);
   assert.ok(resolveDay(17).schedule.some(s=>s.time==='18:41'));
   assert.equal(resolveDay(17,{lakeCruise:false}).plan,24);
-  for(const [minutes,count,late,low,min] of [[10,81,0,1,8],[20,81,7,17,-40],[30,81,48,60,-120]]) {
+  for(const [minutes,count,late,low,min] of [[10,81,0,1,8],[20,81,6,15,-40],[30,81,46,59,-120]]) {
     const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i).plan,'all',minutes)).flat();
     const margins=rows.map(r=>r.spare-r.carry-r.extra);
     assert.deepEqual([rows.length,rows.filter(r=>r.late).length,margins.filter(n=>n<10).length,Math.min(...margins)],[count,late,low,min]);

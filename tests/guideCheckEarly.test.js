@@ -18,7 +18,7 @@ test('D2 the ticket queue is separate from a full 30-minute nave visit and 35 mi
   assert.match(at(2, '14:45').detail, /35 分/);
   assert.match(at(2, '15:20').detail, /15:35–15:45.*15:38–15:48/);
   assert.match(leg('hofburg','wien-back'), /15:20.*15:35/);
-  assert.equal(simulateDay(1, 'all', 0).find(r => r.from === '12:20').duration, 235);
+  assert.equal(simulateDay(1, 'all', 0).find(r => r.from === '13:15').duration, 180);
 });
 
 test('D3–5 food is ready before the concert day and stays out of Musikverein', () => {

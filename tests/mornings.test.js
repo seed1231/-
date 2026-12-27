@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {resolveDay} from '../src/data/tripData.js';
 import {timeMargins} from '../src/data/timeMargins.js';
 import {LEG_TRANSIT_LABELS} from '../src/data/geoPlaces.js';
-const starts={3:'08:15',5:'08:15',9:'07:50',10:'07:00',11:'07:50',13:'08:25',14:'07:20',16:'06:30',17:'06:30',18:'08:35',19:'07:30',20:'07:00'};
+const starts={3:'08:30',5:'08:15',9:'07:50',10:'07:00',11:'07:50',13:'08:25',14:'07:20',16:'06:30',17:'06:30',18:'08:35',19:'07:30',20:'07:00'};
 test('12 revised starts align across normal routes and both lake options',()=>{
  for(const [day,time] of Object.entries(starts)){
   const d=resolveDay(day-1);
@@ -56,4 +56,14 @@ test('D15 returns to Faber before checkout and walks to AN with luggage',()=>{
  assert.match(LEG_TRANSIT_LABELS['ck-back->ck-bus-station'],/10:05.*10:30/);
  assert.equal(timeMargins(14)[0].spare,50);
  assert.doesNotMatch(JSON.stringify(day),/09:30 退房|09:50 離店|10:15 到|65 分空檔/);
+});
+
+test('D3 only a small bag, timed metro and two backups',()=>{
+ const day=resolveDay(2);
+ assert.deepEqual(day.schedule.slice(0,3).map(s=>s.time),['08:30','09:24','10:00']);
+ for(const text of [day.schedule[0].detail,LEG_TRANSIT_LABELS['stay-v1->schoenbrunn']]){
+   assert.match(text,/08:49.*08:53.*08:58.*09:08.*08:55–09:11.*08:58–09:14/);
+ }
+ assert.match(day.schedule[1].detail,/小型隨身包.*免寄物/);
+ assert.equal(timeMargins(2)[0].duration,59);
 });

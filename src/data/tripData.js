@@ -41,7 +41,7 @@ export const DAYS = [
     "stay": "V1",
     "blocks": [
       {
-        "text": "11:05 後才寄好只外拍 10 分，11:25 未寄好就直赴午餐。第一段 7 日票無法涵蓋回訪，另查市區票。",
+        "text": "寄物後先吃 11:40 午餐，12:35 拍教堂外觀。晚到就縮短外拍，13:05 前到入口，13:15 購票。第一段 7 日票無法涵蓋回訪，另查市區票。",
         "sources": [
           {
             "name": "維也納交通公告",
@@ -61,7 +61,7 @@ export const DAYS = [
     "summary": [
       BR65.arrive,
       "維也納 T3 → Wien Hbf → 老城",
-      "09:46 REX7，備 10:02 RJ752。寄物後看教堂外觀，12:20 午餐，13:15 購票，13:25 進中殿，13:55 精品街，14:45 霍夫堡，最晚 15:20 啟程取箱。",
+      "09:46 REX7，備 10:02 RJ752。寄物後搭 U1，11:40 Trzesniewski 午餐，12:35 教堂外拍，13:15 購票，13:25 進中殿，13:55 精品街，14:45 霍夫堡，最晚 15:20 啟程取箱。",
       "BR65 表定抵達・REX7、RJ752 已列班，月台待確認"
     ],
     "source": null,
@@ -78,7 +78,7 @@ export const DAYS = [
     "stay": "V1",
     "blocks": [
       {
-        "text": "10:00 入宮時段待確認，選 State Apartments。前晚備三明治。雨天或路滑就留在平地，改吃備餐。坡頂輕食不接受訂位，候位 20 分仍未入座就改吃備餐。西站起沿 Mariahilfer Straße 逛 75 分，延誤以 60 分為目標，16:55 前到 Neubaugasse 入口。",
+        "text": "背包留飯店，僅帶小型隨身包。10:00 入宮時段待確認，選 State Apartments。前晚備三明治。雨天或路滑就留在平地，改吃備餐。坡頂輕食不接受訂位，候位 20 分仍未入座就改吃備餐。西站起沿 Mariahilfer Straße 逛 75 分，延誤以 60 分為目標，16:55 前到 Neubaugasse 入口。",
         "sources": [
           {
             "name": "美泉宮",
@@ -96,9 +96,9 @@ export const DAYS = [
       }
     ],
     "summary": [
-      "08:15",
+      "08:30",
       "美泉宮短版 → 凱旋門坡頂 → U4 轉 U6 → Mariahilfer Straße → 市政廳",
-      "08:15 出門，10:00 入宮，12:00 Café Gloriette 輕食，14:35 U4 轉 U6 去西站，15:05 購物街逛 75 分，17:45 晚餐。",
+      "08:30 離店，08:49 U1 轉 U4，09:24 正門，10:00 入宮（待確認），12:00 Café Gloriette 輕食，14:35 U4 轉 U6 去西站，15:05 購物街逛 75 分，17:45 晚餐。",
       "入場時段待確認・午餐現場候位"
     ],
     "source": null,
@@ -857,8 +857,8 @@ export const MEALS = {
     "dishPhoto": "./images/food/trzesniewski.jpg",
     "venuePhoto": "./images/venues/trzesniewski.jpg",
     "url": "https://www.trzesniewski.at/filialen/dorotheergasse",
-    "when": "4/26 12:20 · 約 NT$250–400",
-    "info": "Dorotheergasse 店週一 08:30–19:30，12:20 可。點餐時看現場品項。",
+    "when": "4/26 11:40 · 約 NT$250–400",
+    "info": "Dorotheergasse 1 店週一 08:30–19:30。11:40 到店，排隊、點餐與結帳共留 20 分，外帶用餐 20 分。12:20 沿 Graben 步行至教堂。",
     "dishes": [
       {
         "name": "Speck mit Ei（培根蛋沙拉）",
@@ -1306,35 +1306,34 @@ export const HOURLY = {
       "time": "10:56",
       "placeId": "wien-hbf",
       "title": "Wien Hbf 地下層寄物｜完成目標",
-      "detail": "Wien Hbf（Am Hauptbahnhof 1）地面大廳循 Gleis 1/2 方向往下一層 UG，找行李箱圖示 Schließfächer，不要下到月台。大箱走電梯，找不到就問 ÖBB Info。到站就辦，不必等到 10:56。Tamburi 螢幕選 Gepäck，按時長和尺寸選櫃，感應付款。XL 71×41×62、XXL 89×41×62 公分，含輪量尺寸。拍下櫃區與編號、存好取件碼。住宿無現場寄物。滿櫃先查 Radical Storage 附近據點，確認容量、地址及取件時間再走。 11:05 後才寄好就縮短教堂外拍至 10 分，11:25 未寄好就直赴午餐。",
+      "detail": "Wien Hbf（Am Hauptbahnhof 1）地面大廳循 Gleis 1/2 方向往下一層 UG，找行李箱圖示 Schließfächer，不要下到月台。大箱走電梯，找不到就問 ÖBB Info。到站就辦，不必等到 10:56。Tamburi 螢幕選 Gepäck，按時長和尺寸選櫃，感應付款。XL 71×41×62、XXL 89×41×62 公分，含輪量尺寸。拍下櫃區與編號、存好取件碼。住宿無現場寄物。滿櫃先查 Radical Storage 附近據點，確認容量、地址及取件時間再走。 寄物後循 U1 標誌往 Leopoldau 方向，Wien Hbf → Stephansplatz，首選 11:12–11:17，備班 11:16–11:21、11:19–11:25。往 Graben 出站，沿街走到 Dorotheergasse 1，留 15 分出站找店。",
       "meals": []
     },
     {
       "time": "11:40",
-      "placeId": "stephansdom",
-      "title": "聖史蒂芬大教堂外觀",
-      "detail": "Wien Hbf 搭 U1 至 Stephansplatz，例 11:12–11:17、11:16–11:21、11:23–11:29。11:40 為外拍目標，早到可先拍。提早到可拍正面及側巷約 20–25 分，午間暫停一般觀光入內。若早班抵達並在 10:45 前到教堂，入口無長隊才先買票，留 10 分購票、30 分參觀，11:30 前離開中殿。否則留到午後。",
-      "meals": []
-    },
-    {
-      "time": "12:05",
-      "title": "從教堂步行往午餐店",
-      "detail": "沿 Graben 往 Dorotheergasse，留 15 分步行及找店。",
-      "meals": []
+      "title": "Trzesniewski",
+      "placeId": "meal-v1",
+      "detail": "先到 Dorotheergasse 1 分店買一口三明治，12:20 吃完。排隊久就縮短教堂外拍，保留用餐時間。",
+      "meals": ["V-R1"]
     },
     {
       "time": "12:20",
-      "title": "Trzesniewski",
-      "detail": "認 Dorotheergasse 分店。預計 13:00 吃完，沿 Graben 回教堂。若 13:20 吃完，保留教堂 30 分，精品街含步行縮至 30 分；購票再晚 10 分就只走不進店，14:45 看庭院。若 13:40 才吃完，經精品街只走不逛，約 14:55 到霍夫堡，庭院看 25 分即可。13:50 才吃完就直接往霍夫堡。",
-      "meals": [
-        "V-R1"
-      ]
+      "title": "步行往聖史蒂芬大教堂",
+      "detail": "從 Dorotheergasse 走回 Graben，沿街往 Stephansplatz，留 15 分步行與找拍攝位置。",
+      "meals": []
+    },
+    {
+      "time": "12:35",
+      "placeId": "stephansdom",
+      "title": "聖史蒂芬大教堂外觀",
+      "detail": "12:35–13:00 拍正面、彩瓦尖塔和側巷，接著休息、找入口。晚到就縮短外拍，13:05 前到入口，13:15 購票。",
+      "meals": []
     },
     {
       "time": "13:15",
       "placeId": "dom-inside",
       "title": "聖史蒂芬大教堂購票與入內",
-      "detail": "週一午後一般 13:00 開放。購票留 10 分，成人 €8，兩人 €16。13:25–13:55 逛中殿，不登塔。遇禮拜或長隊改看外觀。早上已看完就由午餐店經 Kohlmarkt 直接往霍夫堡，不必走回教堂。",
+      "detail": "週一午後一般 13:00 開放。購票留 10 分，成人 €8，兩人 €16。13:25–13:55 逛中殿，不登塔。遇禮拜或長隊改看外觀。購票若多等 10 分，保留中殿 30 分，精品街縮短進店 10 分。",
       "meals": []
     },
     {
@@ -1386,15 +1385,15 @@ export const HOURLY = {
   ],
   "2027-04-27": [
     {
-      "time": "08:15",
+      "time": "08:30",
       "title": "前往美泉宮",
-      "detail": "從 Wien Hbf 搭 U1 至 Karlsplatz 轉 U4，例 08:35–08:51、08:37–08:54、08:49–09:08。含找月台、候車與步行共留 54 分，下車至宮門約 12–16 分已計入。若已持 10:00 票、熟路且免寄物才考慮 08:25 離店。",
+      "detail": "08:30 離店，Wien Hbf 搭 08:49 U1 往 Leopoldau，08:53 在 Karlsplatz 下車，轉 08:58 U4 往 Hütteldorf，09:08 到 Schönbrunn。備班 08:55–09:11、08:58–09:14。離店至上車留 19 分。轉乘含步行約 3 分，不趕車，錯過就搭下一班 U4。下車走到正門估 16 分。",
       "meals": []
     },
     {
-      "time": "09:09",
-      "title": "正門與寄物",
-      "detail": "核對票面入口，先留 15 分找入口、寄物。提早抵達可在外拍照。大行李留飯店。進宮前循 Garderobe／Locker 標示寄背包及超過 A4 的包，離開宮殿前領回再走花園。 若 09:25 才到，先確認入口，取消外拍。",
+      "time": "09:24",
+      "title": "美泉宮正門與入口確認",
+      "detail": "只帶小型隨身包，按免寄物規劃，現場規定優先。留 5 分核對票面與入口，約 09:29 就位。順利可拍正面與廣場，晚到或臨時需寄物就先取消外拍。",
       "meals": []
     },
     {

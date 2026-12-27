@@ -7,10 +7,14 @@ import {DAY_PLACE_IDS, LEG_TRANSIT_LABELS} from '../src/data/geoPlaces.js';
 
 const slot = (day,time) => resolveDay(day-1).schedule.find(s=>s.time===time);
 
-test('D1–3 flexible food, earlier cathedral and distinct shopping options',()=>{
+test('D1–3 flexible food, lunch before cathedral and distinct shopping options',()=>{
   assert.match(slot(1,'16:30').detail,/18:|19:/);
-  assert.match(slot(2,'11:40').detail,/10:45.*11:30/);
-  assert.match(slot(2,'13:15').detail,/早上.*霍夫堡/);
+  assert.match(slot(2,'10:56').detail,/11:12–11:17.*11:16–11:21.*11:19–11:25/);
+  assert.equal(slot(2,'11:40').mealMinutes,40);
+  assert.equal(slot(2,'11:40').title,'Trzesniewski');
+  assert.match(slot(2,'12:20').detail,/Graben.*15 分/);
+  assert.equal(slot(2,'12:35').placeId,'stephansdom');
+  assert.match(slot(2,'13:15').detail,/13:25–13:55/);
   assert.match(slot(3,'15:05').detail,/75 分.*60 分/);
 });
 test('D4 library first, opera viewpoint then snack and Karlskirche en route to the concert',()=>{
@@ -41,13 +45,13 @@ test('D8 no repeated long Parliament visit and opposite-bank photo is conditiona
 
 test('arrival day preserves the nave, courtyard and dinner when delays compound',()=>{
   const [,,outside,visit,dinner] = simulateDay(1);
-  assert.equal(outside.parts.外拍,20);
-  assert.equal(outside.finish,'11:50');
+  assert.equal(outside.parts.外拍,8);
+  assert.equal(outside.finish,'13:05');
   assert.deepEqual([visit.parts.教堂, visit.parts.霍夫堡庭院, visit.parts.精品街步行],[30,25,20]);
   assert.equal(visit.finish,'16:15');
   assert.equal(dinner.finish,'18:45');
-  assert.equal(simulateDay(1,'all',30)[3].parts.教堂,undefined);
-  assert.equal(simulateDay(1,'all',0)[2].parts.外拍,20);
+  assert.equal(simulateDay(1,'all',20)[2].parts.外拍,0);
+  assert.equal(simulateDay(1,'all',0)[2].parts.外拍,25);
 });
 test('Musikverein accounts for building and hall opening, with ticket in hand',()=>{
   assert.equal(simulateDay(3,'all',0).at(-1).finish,'19:55');

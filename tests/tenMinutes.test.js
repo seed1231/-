@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { simulateDay } from '../src/data/delays.js';
 import { DELAY_MINUTES } from '../src/data/timeMargins.js';
 
-test('22 天預設每次延誤 10 分，逐次累計', () => {
+test('D3 每段合計 10 分，其他日沿用事件試算', () => {
   assert.equal(DELAY_MINUTES, 10);
   const rows = Array.from({ length: 22 }, (_, i) => simulateDay(i)).flat().filter(r => !r.scheduledOnly);
   assert.equal(rows.length, 71);

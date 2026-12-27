@@ -83,7 +83,7 @@ test('D21 keeps airport reminders without delay projections', () => {
 
 test('Vienna includes four consecutive daytime delays and another transfer before dinner', () => {
   assert.deepEqual(simulateDay(2,'all',10).map(r=>[r.extra,r.finish,r.spare-r.extra-r.carry]),[
-    [20,'09:44',16],[50,'17:35',10],
+    [10,'09:39',21],[10,'17:10',35],
   ]);
 });
 

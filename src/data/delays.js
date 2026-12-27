@@ -15,26 +15,21 @@ export function clock(start, elapsed) {
 export function simulateDay(plan, scenario = 'all', minutes = DELAY_MINUTES) {
   const windows = timeMargins(plan);
   const rows = simulateWindows(windows, scenario, minutes);
-  // D2: spend the lost time in fewer shops and leave earlier for the lockers.
   if (plan === 1) {
-    const [,,outside, visit] = windows;
-    if (rows[1].finish > '11:05') {
-      const photoMinutes = rows[1].finish >= '11:25' ? 0 : 10;
-      windows[2] = retime(outside, outside.from, outside.to, outside.label,
-        {...outside.parts, 外拍:photoMinutes});
-    }
-    const arrival = simulateWindows(windows, scenario, minutes)[3];
-    const lost = arrival.carry + arrival.extra;
-    if (lost > 0) {
-      const parts = {...visit.parts, 進店:Math.max(0, 30 - lost), 霍夫堡庭院:25};
-      const lunchDelay = [...'QM'].filter(k => scenarios[scenario].includes(k)).length * minutes;
-      if (40 + lunchDelay + arrival.carry >= 90) {
-        delete parts.回教堂;
-        delete parts.購票;
-        delete parts.教堂;
-      }
-      windows[3] = retime(visit, visit.from, visit.to, visit.label, parts);
-    }
+    const [,,morning, visit] = windows;
+    // Use early arrival before cutting photos. Keep lunch at 11:40 or later.
+    const travelDelay = rows[2].carry + (scenarios[scenario].includes('T') ? minutes : 0);
+    const absorbed = Math.min(travelDelay, morning.parts.提早到店);
+    const lost = rows[2].extra + rows[2].carry - absorbed;
+    const available = morning.parts.外拍 + morning.spare - lost;
+    const photos = Math.max(0, Math.min(morning.parts.外拍, available - 10));
+    windows[2] = retime(morning, morning.from, morning.to, morning.label,
+      {...morning.parts, 提早到店:morning.parts.提早到店 - absorbed, 外拍:photos});
+    const carry = Math.max(0, -available);
+    const queue = scenarios[scenario].includes('Q') ? minutes : 0;
+    const earlyExit = scenarios[scenario].includes('T') && minutes > 0;
+    windows[3] = retime(visit, visit.from, visit.to, visit.label,
+      {...visit.parts, 進店:Math.max(0, visit.parts.進店 - queue - carry), 霍夫堡庭院:earlyExit ? 25 : visit.parts.霍夫堡庭院});
     return simulateWindows(windows, scenario, minutes);
   }
   if (plan === 2) {
@@ -131,7 +126,8 @@ export function simulateWindows(rows, scenario = 'all', minutes = DELAY_MINUTES)
   let carry = 0;
   let conditional = false;
   return rows.map(row => {
-    const delays = [...row.events].filter(k => scenarios[scenario].includes(k)).map(k => events[k]);
+    const matching = [...row.events].filter(k => scenarios[scenario].includes(k));
+    const delays = row.aggregateDelay && matching.length ? ['整段合計'] : matching.map(k => events[k]);
     const extra = minutes * delays.length;
     if (row.usual && carry + extra <= row.usual.limit) {
       const {label, parts} = row.usual;
@@ -153,8 +149,8 @@ export function simulateWindows(rows, scenario = 'all', minutes = DELAY_MINUTES)
 // One practical decision per plan, displayed before the detailed simulation.
 export const decisions = [
   '交通可靠且已線上報到，19:45 到 T2，否則 19:15。報到與安檢都塞車就取消購物，直接找登機門，依登機證時間為準。',
-  '11:05 後寄好只外拍 10 分，11:25 未寄好就直赴午餐。12:20 外帶午餐。13:15 購票。正常 13:55 經精品街，若 13:50 才吃完則直赴霍夫堡。最晚 15:20 動身取箱，遇延誤縮短進店，爭取 15:10 動身。',
-  '10:00 入宮待確認。雨天不上坡，咖啡廳候位滿 20 分改吃預備餐。西站起逛 75 分，延誤留 60 分。16:45 前結束挑選，16:55 到 Neubaugasse 入口。',
+  '11:40 Trzesniewski 午餐，12:20 步行，12:35 教堂外拍。晚到就縮短外拍，13:05 前到入口，13:15 購票。13:55 精品街，14:45 霍夫堡。最晚 15:20 動身取箱，遇延誤爭取 15:10 動身。',
+  '08:30 離店，只帶小型隨身包。08:49 主班，備 08:55、08:58。10:00 入宮待確認。雨天不上坡，咖啡廳候位滿 20 分改吃預備餐。西站起逛 75 分，延誤留 60 分。16:45 前結束挑選，16:55 到 Neubaugasse 入口。',
   "07:35 出發，09:00 前離開納許市場。15:30 未入場改看圖書館外觀。15:35 後出館不繞 STEFFL。17:40 未點到餐就吃備餐，18:00 還沒吃完略過卡爾教堂，19:00 到音樂廳入口。",
   '車上吃午餐。大箱先搭 8E 或 7，14:35 未寄好行李就跳過市場。逛 50 分，最晚 15:40 離市場，16:35 離橋，晚到略過煙囪捲，17:25 採買，17:55 領箱，18:45 準備泡麵。',
   "10:05 檢查人潮與步行路線，順暢就 10:40 更衣，一處擠改 10:20、兩處皆慢 10:05。11:20 未離場就聯絡 Paprika。下午只看外觀，累了略過音樂之家和歌劇院。",

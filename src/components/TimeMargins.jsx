@@ -61,6 +61,7 @@ function CityTimetables({ day }) {
 }
 
 function OptionalChecks({day,meals}) {
+  const mealDelay = day.plan === 2 ? DELAY_MINUTES : 2 * DELAY_MINUTES;
   const [show,setShow] = useState(false);
   return <details className="time-margins" onToggle={event => setShow(event.currentTarget.open)}>
     <summary>選用 · 其他時段的延誤試算</summary>
@@ -70,11 +71,11 @@ function OptionalChecks({day,meals}) {
     <DayMargins plan={day.plan} />
     <EmergencyPlan plan={day.plan} />
     {day.plan !== 20 && meals.length > 0 && <details className="time-margins">
-      <summary>午晚餐試算 · 連續兩次各晚 {DELAY_MINUTES} 分</summary>
-      <p>單餐獨立估算，含排隊、點餐、等餐及結帳等適用時間。備餐按晚開始 {2 * DELAY_MINUTES} 分算。請依行程截止時間改吃備餐或回房補足，勿把延誤重複加到交通試算。</p>
+      <summary>午晚餐試算 · {day.plan === 2 ? "整餐合計" : "連續兩次各晚"} {DELAY_MINUTES} 分</summary>
+      <p>單餐獨立估算，含排隊、點餐、等餐及結帳等適用時間。備餐按晚開始 {mealDelay} 分算。請依行程截止時間改吃備餐或回房補足，勿把延誤重複加到交通試算。</p>
       {meals.map(({time, title, mealMinutes}) => <div key={time}>
         <b>{time}　{title}</b>
-        <p>預留 {mealMinutes} 分，約 {clock(time, mealMinutes)} 結束。延誤後約 {clock(time, mealMinutes + 2 * DELAY_MINUTES)}。{day.plan === 6 && time === '12:30' && '超過 14:30 限桌，請預先確認延桌或打包。'}</p>
+        <p>預留 {mealMinutes} 分，約 {clock(time, mealMinutes)} 結束。延誤後約 {clock(time, mealMinutes + mealDelay)}。{day.plan === 6 && time === '12:30' && '超過 14:30 限桌，請預先確認延桌或打包。'}</p>
       </div>)}
     </details>}
     </>}
@@ -90,13 +91,13 @@ function DayMargins({ plan }) {
   return (
     <details className="time-margins">
       <summary>
-        <span>延誤試算 · 每次最多 {DELAY_MINUTES} 分鐘</span>
+        <span>延誤試算 · {plan === 2 ? "每段合計最多" : "每次最多"} {DELAY_MINUTES} 分鐘</span>
         <strong>{risk ? risk.label + (risk.missed ? ' 可能錯過' : ' 可能延後') : tight.length ? '切換前有 ' + tight.length + ' 項不足 10 分' : '保底路線最少剩 ' + Math.min(...rows.map(r => r.spare - r.extra - r.carry)) + ' 分'}</strong>
       </summary>
       <p><b>先做這件事</b>　{decisions[plan]}</p>
       <label>模擬情境
         <select value={scenario} onChange={e => select(e.target.value)}>
-          <option value="all">連續誤點、候餐與轉乘</option>
+          <option value="all">{plan === 2 ? "整段總延誤" : "連續誤點、候餐與轉乘"}</option>
           <option value="meal">只有餐飲排隊</option>
           <option value="transit">只有誤點與轉乘</option>
           <option value="queue">只有其他排隊</option>
@@ -112,7 +113,7 @@ function DayMargins({ plan }) {
         </div>)}
       </>}
       {plan === 3 && <p><b>STEFFL 備案</b>　15:25 出館，走 15 分，選購含結帳共 20 分。出館或找路慢 10 分就只留 10 分，兩次都慢就直接去歌劇院。16:00 必須離店，16:10 到歌劇院，16:35 到露台，16:50 下樓。這條支線到 17:00 晚餐沒有額外緩衝，回程走得慢就縮短拍照時間。</p>}
-      <p><b>保底路線</b>　兩人同行，每個列出的事件各加 {DELAY_MINUTES} 分，超時累加。這裡只計下列時段，行程表內的選去景點不扣用餐和交通時間，遇到延誤先取消。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。購物街含步行，結帳與到站另留 10 分。排隊太久就放棄購買，晚餐只算到店候位。' : plan === 15 ? '09:10 後才就位改走湖岸。上方回船轉公車的測試只適用於順利上船時。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算，沿湖走到 Lahn 搭公車。晚餐按找到站牌就開吃估，回程按吃完後至少留 10 分鐘選班。正常 17:50–18:10 吃外帶晚餐，距 18:24 主班留 14 分。' : plan === 18 ? '花園及老城共 175 分。離店和寄物都延誤時保留花園 35 分，街區少走 30 分，合計 145 分。正常 12:00–12:15 開始站內午餐，12:50 前取箱。來不及就上車吃備餐，仍缺餐改在 Wien Hbf 補買，取消公園。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
+      <p><b>保底路線</b>　{plan === 2 ? "入宮前、入宮後分開估算，每段延誤合計 10 分，不逐次累加。備班按實際到站時間推算，已晚的時間計入總延誤。" : `兩人同行，每個列出的事件各加 ${DELAY_MINUTES} 分，超時累加。`}這裡只計下列時段，行程表內的選去景點不扣用餐和交通時間，遇到延誤先取消。{plan === 2 ? '即使候位超過 20 分也保留完整用餐時間試算。購物街含步行，結帳與到站另留 10 分。排隊太久就放棄購買，晚餐只算到店候位。' : plan === 15 ? '09:10 後才就位改走湖岸。上方回船轉公車的測試只適用於順利上船時。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算，沿湖走到 Lahn 搭公車。晚餐按找到站牌就開吃估，回程按吃完後至少留 10 分鐘選班。正常 17:50–18:10 吃外帶晚餐，距 18:24 主班留 14 分。' : plan === 18 ? '花園及老城共 175 分。離店和寄物都延誤時保留花園 35 分，街區少走 30 分，合計 145 分。正常 12:00–12:15 開始站內午餐，12:50 前取箱。來不及就上車吃備餐，仍缺餐改在 Wien Hbf 補買，取消公園。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
       {rows.map(row => (
         <div key={row.from}>
           <b>{row.from}–{row.to}　{row.label}</b>
@@ -140,7 +141,6 @@ function EmergencyPlan({ plan }) {
 // Use the stop's purpose so a retimed pickup stays visible on both itinerary views.
 const storageStops = {
   1: /地下層寄物|霍夫堡取行李/,
-  2: /正門與寄物/,
   4: /寄行李|領箱入住/,
   13: /Český Krumlov 火車站|自備午餐與休息|斗篷橋與第五庭院|Faber|寄箱/,
   18: /寄放行李|原櫃取箱/,
@@ -155,7 +155,7 @@ export function CutoffGuide({day}) {
         <br /><small>{Object.entries(r.parts).map(([k,n])=>k+' '+n+' 分').join('、')}</small></div>)}
     </section>}
     {storage.length > 0 && <details key={day.plan} className="time-margins">
-      <summary>{day.plan===2 ? '美泉宮隨身包寄放' : '行李寄放與取回'} · 位置及步驟</summary>
+      <summary>行李寄放與取回 · 位置及步驟</summary>
       {storage.map(s=><div key={s.time}><b>{s.time}　{s.title}</b><p>{s.detail}</p></div>)}
     </details>}
     <Actions day={day}/>

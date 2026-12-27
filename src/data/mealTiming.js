@@ -21,7 +21,7 @@ export const mealParts = {
 
 const meals = [
   ['16:30 packed'],
-  ['12:20 sandwich','18:00 noodles'],
+  ['11:40 sandwich','18:00 noodles'],
   ['12:00 cafe','17:45 walkIn'],
   ['11:45 table','17:00 sausage'],
   ['11:00 packed','18:45 noodles'],

@@ -343,8 +343,8 @@ export const GEO_PLACES = {
     "lat": 48.2082,
     "lng": 16.3705,
     "zoom": 17,
-    "note": "Trzesniewski Dorotheergasse, Vienna",
-    "query": "Trzesniewski Dorotheergasse, Vienna"
+    "note": "Trzesniewski, Dorotheergasse 1, Vienna",
+    "query": "Trzesniewski, Dorotheergasse 1, Vienna"
   },
   "meal-v2": {
     "id": "meal-v2",
@@ -2173,7 +2173,7 @@ for (const [id, source, name] of [
 export const ALL_GEO_PLACES = Object.values(GEO_PLACES).filter((p,i,all) => all.findIndex(x => x.name === p.name) === i);
 export const DAY_PLACE_IDS = {
   0: ["a13", "tpe-t2"],
-  1: ["vie-airport", "wien-hbf", "stephansdom", "meal-v1", "dom-inside", "kohl", "hofburg", "wien-back", "stay-v1", "pronto", "stay-v1-end"],
+  1: ["vie-airport", "wien-hbf", "meal-v1", "stephansdom", "dom-inside", "kohl", "hofburg", "wien-back", "stay-v1", "pronto", "stay-v1-end"],
   2: ["stay-v1", "schoenbrunn", "palace-garden", "neptune", "gloriette", "cafe-gloriette", "palace-back", "schonbrunn-u4", "wien-west", "maria", "neubau-u3", "meal-v2", "vienna-rathaus", "stay-v1-end"],
   3: ["stay-v1", "wien-hbf", "ketten-u4", "naschmarkt", "oper-tram", "belvedere-tram", "upper-belvedere", "lower", "meal-v3", "library", "staatsoper", "albertina-view", "bitz", "karlskirche", "musikverein", "stay-v1-end"],
   4: ["stay-v1", "wien-hbf", "budapest-keleti", "keleti-bus", "blaha-bus", "stay-b1", "central-market-bp", "chain-bridge", "pichler-bp", "blaha", "b-back", "vigado", "b-end"],
@@ -2282,16 +2282,16 @@ export const LEG_TRANSIT_LABELS = {
   "stay-b1->chain-bridge": "大箱寄妥後查 BudapestGO 當日大眾運輸，略過市場直往鏈橋",
   "meal-v3->library": "13:25 從 Salm Bräu 步行經 Schwarzenbergplatz 至 Josefsplatz，含找入口留 30–35 分",
   "vie-airport->wien-hbf": "T3 入境領箱後往火車站，優先 REX7 09:46–10:06，備 RJ752 10:02–10:17，循 Gleis 1/2 到地下層 Schließfächer 寄物",
-  "wien-hbf->stephansdom": "寄物後 U1 到 Stephansplatz，例 11:12–11:17、11:16–11:21 或 11:23–11:29，另留找路時間",
-  "stephansdom->meal-v1": "12:05 沿 Graben 步行往 Dorotheergasse，留 15 分找店",
+  "wien-hbf->meal-v1": "寄物後循 U1 標誌往 Leopoldau 方向，Wien Hbf → Stephansplatz，首選 11:12–11:17，備班 11:16–11:21、11:19–11:25。往 Graben 出站，沿街走到 Dorotheergasse 1，留 15 分出站找店。11:40 午餐。",
+  "meal-v1->stephansdom": "12:20 從 Dorotheergasse 沿 Graben 步行 15 分，12:35 教堂外拍",
   "library->steffl-jellycat": "15:25 出館才繞去 Kärntner Straße 19，步行 15 分，選購含結帳 20 分",
   "steffl-jellycat->staatsoper": "16:00 離店，步行 10 分到歌劇院，16:30 往露台",
-  "meal-v1->dom-inside": "13:00 步行回教堂，13:15 購票，13:25–13:55 看中殿。早上已看完就從午餐店直接步行去霍夫堡",
+  "stephansdom->dom-inside": "原地步行至入口，13:15 購票，13:25–13:55 看中殿",
   "dom-inside->kohl": "13:55 從教堂沿 Graben 到 Kohlmarkt，含步行與停店共 50 分",
   "kohl->hofburg": "步行往米歇爾廣場，14:45 看霍夫堡庭院與英雄廣場",
   "hofburg->wien-back": "最晚 15:20 走到 Herrengasse 搭 U3 轉 U1，例 15:35–15:45、15:38–15:48，再取箱",
   "wien-back->stay-v1": "地下層原櫃取箱，再步行拖箱留 10 分",
-  "stay-v1->schoenbrunn": "U1 轉 U4 約 39 分，另留 15 分找月台等車",
+  "stay-v1->schoenbrunn": "08:30 離店，Wien Hbf 搭 08:49 U1 往 Leopoldau，08:53 在 Karlsplatz 下車，轉 08:58 U4 往 Hütteldorf，09:08 到 Schönbrunn。備班 08:55–09:11、08:58–09:14。步行約 16 分到正門。",
   "schoenbrunn->palace-garden": "步行約 10 分含出場",
   "palace-garden->neptune": "步行約 15 分含花園拍照",
   "neptune->gloriette": "步行上坡約 30 分，雨天略過",

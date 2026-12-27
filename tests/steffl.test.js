@@ -8,7 +8,7 @@ test('Vienna optional shopping leaves core routes and meals unchanged',()=>{
  const shop='steffl-jellycat';
  for (const i of [1,2,18])assert.ok(!DAY_PLACE_IDS[i].includes(shop));
  assert.doesNotMatch(JSON.stringify(resolveDay(1)),/STEFFL|Jellycat/i);
- assert.ok(DAY_PLACE_IDS[1].join('/').includes('stephansdom/meal-v1'));
+ assert.ok(DAY_PLACE_IDS[1].join('/').includes('wien-hbf/meal-v1/stephansdom/dom-inside'));
  const d19=resolveDay(18);
  assert.doesNotMatch(JSON.stringify(d19),/STEFFL|Jellycat|補買/i);
  assert.deepEqual(shoppingRouteIds(18),DAY_PLACE_IDS[18]);
@@ -32,18 +32,18 @@ test('Vienna optional shopping leaves core routes and meals unchanged',()=>{
 });
 
 test('Vienna directions distinguish walking and public transport',()=>{
- for(const [from,to,mode] of [['stay-v1','wien-hbf','walking'],['oper-tram','belvedere-tram','transit'],['maria','neubau-u3','walking'],['schonbrunn-u4','wien-west','transit'],['wien-west','maria','walking'],['neubau-u3','meal-v2','transit']]){
+ for(const [from,to,mode] of [['wien-hbf','meal-v1','transit'],['meal-v1','stephansdom','walking'],['stephansdom','dom-inside','walking'],['stay-v1','wien-hbf','walking'],['oper-tram','belvedere-tram','transit'],['maria','neubau-u3','walking'],['schonbrunn-u4','wien-west','transit'],['wien-west','maria','walking'],['neubau-u3','meal-v2','transit']]){
    assert.equal(new URL(buildGoogleDirectionsUrl(GEO_PLACES[to],GEO_PLACES[from])).searchParams.get('travelmode'),mode,from+' to '+to);
  }
 });
 
-test('five ten-minute delays still allow one hour on Mariahilfer Straße',async()=>{
+test('one total delay preserves 75 minutes on Mariahilfer Straße',async()=>{
  const {simulateDay}=await import('../src/data/delays.js');
- for(const [delay,shopping,finish] of [[0,75,'17:00'],[10,60,'17:35']]){
+ for(const [delay,shopping,finish] of [[0,75,'17:00'],[10,75,'17:10']]){
    const row=simulateDay(2,'all',delay).find(r=>r.to==='17:45');
    assert.equal(row.parts.購物街,shopping);
    assert.equal(row.parts.結帳至地鐵,10);
-   assert.equal(row.extra,5*delay);
+   assert.equal(row.extra,delay);
    assert.equal(row.finish,finish);
  }
 });
