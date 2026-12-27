@@ -26,12 +26,12 @@ test('D5 easy return, D6 exit choice protects lunch, D7 real break and pier acce
   assert.match(slot(5,'16:10').detail,/Deák.*M2/);
   assert.match(slot(6,'10:05').detail,/10:20.*10:40/);
   assert.equal(simulateDay(5,'all',0)[0].from,'10:40');
-  assert.equal(simulateDay(5)[0].finish,'11:50');
+  assert.equal(simulateDay(5)[0].finish,'11:30');
   assert.ok(cityReferences(resolveDay(6)).some(r=>r.route.startsWith('地鐵 M2｜Blaha Lujza tér → Deák')&&r.times.includes('16:')));
   assert.match(slot(7,'17:20').detail,/Vigadó.*樓梯.*左轉.*50/);
   assert.match(slot(7,'16:25').detail,/M2.*Deák/);
   assert.ok(DAY_PLACE_IDS[6].includes('b-back'));
-  assert.equal(simulateDay(6).at(-1).finish,'19:35');
+  assert.equal(simulateDay(6).at(-1).finish,'19:25');
 });
 test('D8 no repeated long Parliament visit and opposite-bank photo is conditional',()=>{
   assert.match(slot(8,'10:50').detail,/11:35/);
@@ -41,15 +41,15 @@ test('D8 no repeated long Parliament visit and opposite-bank photo is conditiona
 
 test('arrival day preserves the nave, courtyard and dinner when two delays compound',()=>{
   const [,,outside,visit,hotel,dinner] = simulateDay(1);
-  assert.equal(outside.parts.外拍,10);
-  assert.equal(outside.finish,'12:01');
-  assert.deepEqual([visit.parts.教堂, visit.parts.霍夫堡庭院, visit.finish],[30,25,'15:20']);
-  assert.equal(hotel.finish,'16:33');
-  assert.equal(dinner.finish,'19:18');
+  assert.equal(outside.parts.外拍,20);
+  assert.equal(outside.finish,'11:50');
+  assert.deepEqual([visit.parts.教堂, visit.parts.霍夫堡庭院, visit.finish],[30,25,'15:00']);
+  assert.equal(hotel.finish,'16:13');
+  assert.equal(dinner.finish,'18:45');
   assert.equal(simulateDay(1,'all',30)[3].parts.教堂,undefined);
   assert.equal(simulateDay(1,'all',0)[2].parts.外拍,20);
 });
 test('Musikverein accounts for building and hall opening, with ticket in hand',()=>{
   assert.equal(simulateDay(3,'all',0).at(-1).finish,'19:55');
-  assert.equal(simulateDay(3).at(-1).finish,'20:05');
+  assert.equal(simulateDay(3).at(-1).finish,'19:55');
 });

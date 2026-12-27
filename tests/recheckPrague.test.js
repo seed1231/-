@@ -28,7 +28,7 @@ test('Czech city days retain self-guided photos, lunch, clock and route directio
 });
 test('Prague and Krumlov stations leave ten minutes after two separate delays',()=>{
   for(const [plan,departure,boarding] of [[13,'07:20','09:20'],[14,'09:40','11:45']]){
-    const row=simulateDay(plan).find(r=>r.from===departure && r.to===boarding);
+    const row=simulateDay(plan,'all',20).find(r=>r.from===departure && r.to===boarding);
     assert.equal(row?.extra,40);
     assert.equal(row.spare-row.extra-row.carry,10);
   }

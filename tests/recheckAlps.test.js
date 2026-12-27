@@ -26,7 +26,7 @@ test('Salzburg rain plan allows the museum, sit-down lunch and dinner on foot', 
 });
 test('Hallstatt keeps 06:20 as a fallback, flags the eight-minute bus change and updates dated references when swapped', () => {
   const d = resolveDay(16);
-  assert.match(at(d,'06:35').detail,/06:20/);
+  assert.match(at(d,'06:30').detail,/06:20/);
   assert.match(at(d,'10:04').detail,/10:28.*10:54/);
   assert.match(at(d,'17:03').detail,/18:12.*18:20.*8 分.*19:20.*20:24/);
   assert.equal(at(d,'17:50').mealMinutes,20);
@@ -61,7 +61,7 @@ test('salt mine ticket is binding and missing the last direct bus has a rail fal
 test('both lake dates protect the walk through the Hallstatt works and the Strobl meal', () => {
   for (const swapped of [false,true]) {
     const h=resolveDay(swapped ? 17:16,{swapped});
-    assert.equal(h.schedule[0].time,'06:35');
+    assert.equal(h.schedule[0].time,'06:30');
     assert.match(at(h,'14:40').detail,/南.*施工/);
     assert.match(at(h,'16:10').detail,/30–35.*16:45/);
     assert.match(at(h,'16:45').detail,/18 分/);
@@ -89,7 +89,7 @@ test('Hallstatt delays move the actual bus and train together before the noon fe
   assert.deepEqual(normal.slice(0,2).map(r=>r.to), ['07:15','10:04']);
   const late = simulateDay(16,'all',20);
   assert.deepEqual(late.slice(0,4).map(r=>[r.from,r.finish,r.to]),[
-    ['06:35','07:20','07:45'], ['07:45','10:05','10:28'],
+    ['06:30','07:15','07:45'], ['07:45','10:05','10:28'],
     ['10:28','11:49','12:00'], ['12:00','16:45','17:03'],
   ]);
   assert.equal(late[2].parts.火車,26);

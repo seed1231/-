@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {resolveDay} from '../src/data/tripData.js';
 import {timeMargins} from '../src/data/timeMargins.js';
 import {LEG_TRANSIT_LABELS} from '../src/data/geoPlaces.js';
-const starts={3:'08:15',5:'08:15',9:'07:50',10:'07:00',11:'07:50',13:'08:25',14:'07:20',16:'06:30',17:'06:35',18:'08:35',19:'07:30',20:'07:00'};
+const starts={3:'08:15',5:'08:15',9:'07:50',10:'07:00',11:'07:50',13:'08:25',14:'07:20',16:'06:30',17:'06:30',18:'08:35',19:'07:30',20:'07:00'};
 test('12 revised starts align across normal routes and both lake options',()=>{
  for(const [day,time] of Object.entries(starts)){
   const d=resolveDay(day-1);
@@ -33,7 +33,7 @@ test('self-guided Charles Bridge morning keeps the garden and lunch',()=>{
  assert.match(day.schedule[4].title,/U Glaubiců/);
  assert.match(getSlotPhotoGuide(day.id,'07:30').spot,/查理大橋/);
  assert.doesNotMatch(JSON.stringify([resolveDay(8),day]),/攝影師|集合點|05:00/);
- assert.equal(timeMargins(16)[0].spare,15);
+ assert.equal(timeMargins(16)[0].spare,20);
  for(const plan of [15,17,24])assert.equal(timeMargins(plan)[0].spare,15);
 });
 test('late starts align with the previous evening, maps and fixed departures',()=>{

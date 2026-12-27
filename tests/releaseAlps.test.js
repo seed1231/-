@@ -31,7 +31,7 @@ test('Königssee planner checks the pier deadline before a return time is known'
     assert.match(html('08:50'), /09:30.*待確認/);
     assert.match(html('09:15'), /is-warn.*09:10.*留.*岸/);
     assert.match(html('08:35','13:03'), /13:26.*13:56/);
-    assert.match(html('08:35','13:43'), /14:56.*各晚 20 分.*6 分/);
+    assert.match(html('08:35','13:43'), /14:56.*各晚 10 分.*26 分/);
   } finally {
     await server.close();
   }

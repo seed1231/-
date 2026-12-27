@@ -5,7 +5,7 @@ import {DAY_PLACE_IDS} from '../src/data/geoPlaces.js';
 import {simulateDay, decisionChecks} from '../src/data/delays.js';
 
 test('check intermediate cutoffs separately from the protected route',()=>{
- const check=(plan,id)=>decisionChecks(plan).find(r=>r.id===id);
+ const check=(plan,id)=>decisionChecks(plan,'all',20).find(r=>r.id===id);
  assert.equal(check(6,'table').late,40);
  assert.equal(check(6,'pack').late,0);
  assert.equal(check(16,'first').finish,'11:19');

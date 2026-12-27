@@ -1,5 +1,5 @@
 import { cutoffs } from './cutoffs.js';
-import { timeMargins } from './timeMargins.js';
+import { DELAY_MINUTES, timeMargins } from './timeMargins.js';
 
 const events = { M: '餐飲', T: '移動轉乘', Q: '排隊', A: '抵達誤點' };
 const scenarios = { all: 'MTQA', meal: 'M', transit: 'TA', queue: 'Q' };
@@ -12,7 +12,7 @@ export function clock(start, elapsed) {
 
 // Use full visits until a stated fallback applies. A missed fixed
 // service breaks the chain. Later rows assume the traveller has rejoined.
-export function simulateDay(plan, scenario = 'all', minutes = 20) {
+export function simulateDay(plan, scenario = 'all', minutes = DELAY_MINUTES) {
   const windows = timeMargins(plan);
   const rows = simulateWindows(windows, scenario, minutes);
   // D2: cut only the exterior photos. A late courtyard visit still gets 25 minutes.
@@ -24,7 +24,7 @@ export function simulateDay(plan, scenario = 'all', minutes = 20) {
         {...outside.parts, 外拍:photoMinutes});
     }
     const arrival = simulateWindows(windows, scenario, minutes)[3];
-    if (arrival.late > 30) {
+    if (arrival.late > 0) {
       const parts = {...visit.parts, 霍夫堡庭院:25};
       const afterLunch = parts.回教堂 + parts.購票 + parts.教堂 + parts.往霍夫堡;
       const lunchEnd = clock(visit.from, visit.duration - afterLunch + arrival.carry + arrival.extra);
@@ -34,13 +34,13 @@ export function simulateDay(plan, scenario = 'all', minutes = 20) {
         delete parts.教堂;
       }
       windows[3] = retime(visit, visit.from, '15:10', '午餐後至霍夫堡庭院結束', parts);
-      windows[3].fallback = '晚到仍留 25 分看庭院，最晚 15:20 回車站。午餐到 13:50 才吃完就直接往霍夫堡。';
+      windows[3].fallback = '先留 25 分看庭院，剩餘時間可繼續逛到 15:10，最晚 15:20 回車站。午餐到 13:50 才吃完就直接往霍夫堡。';
     }
     return simulateWindows(windows, scenario, minutes);
   }
   // D6: only leave the pool early when the 10:05 check shows a queue or a walking detour.
   if (plan === 5 && rows[0].extra > 0) {
-    const exit = rows[0].extra > 35 ? '10:05' : '10:20';
+    const exit = rows[0].delays.length > 1 ? '10:05' : '10:20';
     windows[0] = retime(windows[0], exit, '12:00', '浴場直走 Paprika');
     return simulateWindows(windows, scenario, minutes);
   }
@@ -60,7 +60,36 @@ export function simulateDay(plan, scenario = 'all', minutes = 20) {
       {搭車:26, 步行找入口:7});
     return simulateWindows(windows, scenario, minutes);
   }
-  if (plan === 16 && rows[0].finish > '07:05') {
+  if (plan === 15) {
+    // Count the packed lunch once, on shore if there is time before the bus.
+    const [,,lake,mine] = windows;
+    const lunch = retime({...lake, events:'AQAM!'}, lake.from, lake.to,
+      '遊船往返、回岸用餐及搭 840', {...lake.parts, 自備午餐:mine.parts.自備午餐});
+    const ready = simulateWindows([lunch], scenario, minutes)[0].finish;
+    if (ready > '13:41') return rows;
+    const departure = ready <= '13:11' ? '13:26' : '13:56';
+    windows[2] = retime(lunch, lake.from, departure, lunch.label);
+    windows[3] = retime({...mine, events:'AT!'}, departure, mine.to, mine.label,
+      {搭車:mine.parts.搭車, 步行找入口:mine.parts.步行找入口});
+    return simulateWindows(windows, scenario, minutes);
+  }
+  if (plan === 16) {
+    // Reclaim spare time in the village while keeping the walk to Lahn intact.
+    const village = windows[3];
+    const visitMinutes = village.usual.parts.村內遊覽含南岸步道 - rows[3].extra;
+    if (visitMinutes > village.parts.村內遊覽含南岸步道) {
+      windows[3] = retime(village, village.from, village.to, village.label,
+        {...village.parts, 村內遊覽含南岸步道:visitMinutes});
+    }
+    // Keep the meal intact and allow ten minutes at E before boarding.
+    const ready = rows[4].finish;
+    if (ready <= '18:44') {
+      const departure = ready <= '18:14' ? '18:24' : '18:54';
+      windows[4] = retime(windows[4], '17:03', departure, windows[4].label);
+      windows[5] = retime(windows[5], departure, '22:05', '150 回住宿', {公車:80, 步行:10});
+      windows[5].fallback = '主班 18:24，備 18:54、19:24。下車步行約 10 分回飯店。';
+    }
+    if (rows[0].finish <= '07:05') return simulateWindows(windows, scenario, minutes);
     // Recalculate both onward links from the actual replacement departures.
     const [bus, train, ferry] = windows;
     windows[0] = retime(bus, bus.from, '07:45', '總站搭 150（改搭 07:45）');
@@ -88,10 +117,10 @@ export function simulateDay(plan, scenario = 'all', minutes = 20) {
 function retime(row, from, to, label, parts = row.parts) {
   const duration = Object.values(parts).reduce((total, value) => total + value, 0);
   const spare = clockMinutes(to) - clockMinutes(from) - duration;
-  return {...row, from, to, label, parts, duration, spare, delayed: spare - 20};
+  return {...row, from, to, label, parts, duration, spare, delayed: spare - DELAY_MINUTES};
 }
 
-export function simulateWindows(rows, scenario = 'all', minutes = 20) {
+export function simulateWindows(rows, scenario = 'all', minutes = DELAY_MINUTES) {
   let carry = 0;
   let conditional = false;
   return rows.map(row => {
@@ -101,7 +130,7 @@ export function simulateWindows(rows, scenario = 'all', minutes = 20) {
       const {label, parts} = row.usual;
       const duration = Object.values(parts).reduce((sum, n) => sum + n, 0);
       const spare = row.spare + row.duration - duration;
-      row = {...row, label, parts, duration, spare, delayed: spare - 20};
+      row = {...row, label, parts, duration, spare, delayed: spare - DELAY_MINUTES};
     }
     const late = Math.max(0, carry + extra - row.spare);
     const fixed = row.events.endsWith('!');
@@ -132,7 +161,7 @@ export const decisions = [
   '07:20 退房，07:35 搬箱到中央車站搭 09:20 IC 533。寄箱未確認就查 Port 1560。15:50 從橋出發取箱。錯過主班先查 10:45，轉車留 33 分，14:06 到，略過館塔。',
   '10:05 帶箱往 AN，11:45 搭 FlixBus。WB732 15:26，林茲至少留 80 分。若改鐵路 16:24 抵林茲，先吃晚餐，改查 17:56 WB922。13:50 林茲能先買備餐就買，14:15 離店，抵薩爾茲堡再補缺，17:15 未離站或 18:00 未安頓就吃外帶。',
   '06:30 離店，07:10 搭 840。09:00 首班優先，09:30 未上船就留岸邊。12:41 吃完就位可搭 12:56。13:11 前就位搭 13:26，否則 13:56 搭車，晚到略過探索步道，16:15 報到。回程保留 19:22，候車先吃備糧，直接回房泡麵。',
-  '認得 F 站就 06:35 離店，不熟則 06:20。07:05 未就位改 07:45，略過柱廊。10:04 火車接 11:00 船，10:45 未就位用 12:00 備船。14:40 往南，最晚 16:10 直往 Lahn，16:45 就位，搭 17:03 的 544，17:50 Bad Ischl 外帶晚餐，150 主班 18:24，備 18:54／19:24。',
+  '認得 F 站就 06:30 離店，不熟則 06:20。07:05 未就位改 07:45，略過柱廊。10:04 火車接 11:00 船，10:45 未就位用 12:00 備船。14:40 往南，最晚 16:10 直往 Lahn，16:45 就位，搭 17:03 的 544，17:50 Bad Ischl 外帶晚餐，150 主班 18:24，備 18:54／19:24。',
   '08:35 離店，09:15 搭 150。搭船前確認天氣、體力和船班。13:50 未下山改直返。17:15 或 17:32 搭 546，在 Strobl 找 B 站。17:34–17:54 吃備餐，17:32 備車改 17:51–18:11 吃。18:41 轉 150，早回可搭 18:11，晚到改 19:11、19:40，各班提前 10 分吃完就位。',
   "11:15 起回站，最晚 11:35 離開老城。12:00–12:15 開始午餐，12:50 前取好箱，13:15 買完，13:27 到月台搭 14:07 直達維也納。缺餐在 Wien Hbf 補買，取消公園。",
   "07:00 離店，07:28 搭 18 路（備 07:34、07:40），08:18 西站直達 Melk。主班 11:30 離院，備班 12:00 離院，先核船席，13:50 搭到 Krems/Stein。累了略過城門，直走 Krems 車站。",
@@ -146,7 +175,7 @@ export const decisions = [
 // These are recovery instructions, never replacements for the booked itinerary.
 export const emergencyActions = [
   '先收好證件，在家吃備餐。依住家車程提前出門，機場跳過購物。',
-  '先寄箱，再去教堂。午餐拿現成三明治，必要時略過霍夫堡，15:10 往車站取箱。',
+  '先寄箱，再去教堂。午餐拿現成三明治，晚到保留霍夫堡庭院，15:10 往車站取箱。',
   '保留宮殿與凱旋門。候位滿 20 分就吃備餐，取消市場與購物，回市區直接赴晚餐。',
   '15:30 還沒入館就離開，略過露台與卡爾教堂。17:00 未到香腸攤就直接吃自備晚餐，先找音樂廳入口，勿等到 17:40。',
   '提早 10 分退房，先找車廂。列車上吃午餐，抵達太晚就略過市場。',
@@ -174,7 +203,7 @@ export const emergencyActions = [
 
 // Alternative branches are mutually exclusive. Replay each from its own
 // departure, including the full wait to the later service in the new start.
-export function decisionChecks(plan, scenario = 'all', minutes = 20) {
+export function decisionChecks(plan, scenario = 'all', minutes = DELAY_MINUTES) {
   const windows = timeMargins(plan);
   const at = time => windows.find(w => w.from === time);
   const checks = [];
@@ -202,7 +231,7 @@ export function decisionChecks(plan, scenario = 'all', minutes = 20) {
   }
   if (plan === 8) {
     check('nyugati','前晚預報改道，提前 20 分退房','07:30','09:30',at('07:50').parts,'TT!',
-      '一般 08:05 離店，臨時連續多花 40 分會晚 7 分。預報改道則 07:45 離店，依 BudapestGO 重查。');
+      '一般 08:05 離店，兩次各多花 10 分仍餘 13 分。預報改道則 07:45 離店，依 BudapestGO 重查。');
   }
   if (plan === 10) {
     check('guard','預計交接人多時提前折返','11:20','12:30',at('11:40').parts,'TT',
@@ -224,7 +253,7 @@ export function decisionChecks(plan, scenario = 'all', minutes = 20) {
     check('beer','林茲沒買齊，在薩爾茲堡補買後入住','16:38','18:00',{下車進站:10,採買:20,拖箱:20,入住:25},'AQTT',
       '抵站先買備餐，18:00 未安頓就略過啤酒館。');
     check('linz','抵林茲後保留 80 分','13:00','15:26',{轉乘下限:80},'AA',
-      '客運晚 40 分仍有 106 分。14:06 後到查 15:56 或 16:26。若改鐵路 16:24 到，搭 17:56。');
+      '客運晚 20 分仍有 126 分。14:06 後到查 15:56 或 16:26。若改鐵路 16:24 到，搭 17:56。');
   }
   if (plan === 15) {
     replay('midBus','13:26 主班公車','09:30','09:30','13:26','不足 15 分就搭 13:56。');
@@ -233,7 +262,7 @@ export function decisionChecks(plan, scenario = 'all', minutes = 20) {
     replay('earlyBus','回岸趕得上 12:56 嗎','09:30','09:30','12:56',
       '此處僅算到站。12:41 已吃完且就位才搭，否則看 13:26 或 13:56，晚到採用鹽礦旁午餐。');
     check('mine','錯過 13:56，改搭 14:56','14:56','16:15',{搭車:26, 步行:7},'AT',
-      '即使已吃過，也可能趕不上報到。個人網購票不能退換，晚到無法入場就取消。');
+      '先確認已吃完午餐，若仍要吃 20 分鐘，車程與找路各晚 10 分時只剩 6 分報到，請先聯絡鹽礦。個人網購票不能退換，晚到無法入場就取消。');
     replay('home','搭 19:22 能否 21:45 前休息','19:22','19:22','21:45',
       '回房會晚，等車先吃隨身備餐，不再採買。');
   }
@@ -262,7 +291,7 @@ function clockMinutes(text) {
   return hours * 60 + minutes;
 }
 
-export function responseChecks(plan, scenario = 'all', minutes = 20) {
+export function responseChecks(plan, scenario = 'all', minutes = DELAY_MINUTES) {
   if (plan === 19 || plan === 20 || !cutoffs[plan]) return [];
   const checks = decisionChecks(plan, scenario, minutes);
   const find = id => checks.find(row => row.id === id);
@@ -276,6 +305,10 @@ export function responseChecks(plan, scenario = 'all', minutes = 20) {
       const walk = simulateDay(plan, scenario, minutes)[2];
       return {...rule, label:original.label, before:original.spare-original.extra-original.carry,
         target:walk.to, finish:walk.finish, after:walk.spare-walk.extra-walk.carry};
+    }
+    if (plan === 16 && rule.id === 'early150' && original.finish <= '18:44') {
+      return {...rule, label:original.label, before:original.spare-original.extra-original.carry,
+        target:'18:54', finish:original.finish, after:clockMinutes('18:54') - clockMinutes(original.finish)};
     }
     const finish = replacement.finish;
     return {...rule, label: original.label, before: original.spare - original.extra - original.carry,

@@ -57,7 +57,7 @@ test('D15 separates coach delays and rail substitution, stocks dinner before the
   assert.equal(new URL(buildGoogleDirectionsUrl(GEO_PLACES.mullner,GEO_PLACES['stay-s1'])).searchParams.get('travelmode'),'walking');
   const beer=decisionChecks(14,'all',0).find(r=>r.id==='beer');
   assert.deepEqual([beer.to,beer.finish,beer.spare],['18:00','17:53',7]);
-  const fallback=responseChecks(14).find(r=>r.id==='beer');
+  const fallback=responseChecks(14,'all',20).find(r=>r.id==='beer');
   assert.equal(fallback.slot,'18:00');
   assert.equal(simulateDay(14).at(-1).parts.外帶用餐,20);
   assert.deepEqual([fallback.finish,fallback.after],['19:33',12]);

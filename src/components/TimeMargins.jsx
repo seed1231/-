@@ -6,7 +6,7 @@ import { airportRun } from '../data/airport.js';
 import { routeNotes } from '../data/routeNotes';
 import { useState } from 'react';
 import { routeCheckpoints } from '../data/cutoffs';
-import { timeMargins } from '../data/timeMargins';
+import { DELAY_MINUTES, timeMargins } from '../data/timeMargins';
 import { GEO_PLACES, buildGoogleDirectionsUrl } from '../data/geoPlaces';
 import { clock, decisionChecks, decisions, emergencyActions, simulateDay } from '../data/delays';
 import '../styles/timeMargins.css';
@@ -66,11 +66,11 @@ function OptionalChecks({day,meals}) {
     <DayMargins plan={day.plan} />
     <EmergencyPlan plan={day.plan} />
     {day.plan !== 20 && meals.length > 0 && <details className="time-margins">
-      <summary>午晚餐試算 · 連續兩次各晚 20 分</summary>
-      <p>單餐獨立估算，含排隊、點餐、等餐及結帳等適用時間。備餐按晚開始 40 分算。請依行程截止時間改吃備餐或回房補足，勿把延誤重複加到交通試算。</p>
+      <summary>午晚餐試算 · 連續兩次各晚 {DELAY_MINUTES} 分</summary>
+      <p>單餐獨立估算，含排隊、點餐、等餐及結帳等適用時間。備餐按晚開始 {2 * DELAY_MINUTES} 分算。請依行程截止時間改吃備餐或回房補足，勿把延誤重複加到交通試算。</p>
       {meals.map(({time, title, mealMinutes}) => <div key={time}>
         <b>{time}　{title}</b>
-        <p>預留 {mealMinutes} 分，約 {clock(time, mealMinutes)} 結束。延誤後約 {clock(time, mealMinutes + 40)}。{day.plan === 6 && time === '12:30' && '超過 14:30 限桌，請預先確認延桌或打包。'}</p>
+        <p>預留 {mealMinutes} 分，約 {clock(time, mealMinutes)} 結束。延誤後約 {clock(time, mealMinutes + 2 * DELAY_MINUTES)}。{day.plan === 6 && time === '12:30' && '超過 14:30 限桌，請預先確認延桌或打包。'}</p>
       </div>)}
     </details>}
     </>}
@@ -86,7 +86,7 @@ function DayMargins({ plan }) {
   return (
     <details className="time-margins">
       <summary>
-        <span>延誤試算 · 每次 20 分鐘</span>
+        <span>延誤試算 · 每次最多 {DELAY_MINUTES} 分鐘</span>
         <strong>{risk ? risk.label + (risk.missed ? ' 可能錯過' : ' 可能延後') : tight.length ? '切換前有 ' + tight.length + ' 項不足 10 分' : '保底路線最少剩 ' + Math.min(...rows.map(r => r.spare - r.extra - r.carry)) + ' 分'}</strong>
       </summary>
       <p><b>先做這件事</b>　{decisions[plan]}</p>
@@ -107,7 +107,7 @@ function DayMargins({ plan }) {
           <small>{Object.entries(r.parts).map(([k, n]) => k + ' ' + n + ' 分').join('、')}。{r.delays.join('＋') || '無額外事件'}，另加 {r.extra} 分。</small>
         </div>)}
       </>}
-      <p><b>保底路線</b>　兩人同行，每個列出的事件各加 20 分，超時累加。這裡只計下列時段，行程表內的選去景點不扣用餐和交通時間，遇到延誤先取消。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。延誤時略過市場購物，直接往車站。晚餐只算到店候位。' : plan === 15 ? '09:10 後才就位改走湖岸。上方回船轉公車的測試只適用於順利上船時。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算，沿湖走到 Lahn 搭公車。晚餐按找到站牌就開吃估，回程按 19:24 備班算。正常 17:50–18:10 吃外帶晚餐，距 18:24 主班留 14 分。' : plan === 18 ? '花園及老城共 175 分。離店和寄物都延誤時保留花園 35 分，街區少走 30 分，合計 145 分。正常 12:00–12:15 開始站內午餐，12:50 前取箱。來不及就上車吃備餐，仍缺餐改在 Wien Hbf 補買，取消公園。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
+      <p><b>保底路線</b>　兩人同行，每個列出的事件各加 {DELAY_MINUTES} 分，超時累加。這裡只計下列時段，行程表內的選去景點不扣用餐和交通時間，遇到延誤先取消。{plan === 2 ? '入宮後按上坡、候位、出餐與搭車計算所選延誤。即使候位超過 20 分也保留完整用餐時間試算。延誤時略過市場購物，直接往車站。晚餐只算到店候位。' : plan === 15 ? '09:10 後才就位改走湖岸。上方回船轉公車的測試只適用於順利上船時。' : plan === 17 ? '以 15:00 船班試算，晚到略過小鎮散步。' : plan === 16 ? '先看 11:00 船，以下按 12:00 備船估算，沿湖走到 Lahn 搭公車。晚餐按找到站牌就開吃估，回程按吃完後至少留 10 分鐘選班。正常 17:50–18:10 吃外帶晚餐，距 18:24 主班留 14 分。' : plan === 18 ? '花園及老城共 175 分。離店和寄物都延誤時保留花園 35 分，街區少走 30 分，合計 145 分。正常 12:00–12:15 開始站內午餐，12:50 前取箱。來不及就上車吃備餐，仍缺餐改在 Wien Hbf 補買，取消公園。' : '僅試算列出的路段，未列出的取消或客滿須另查。'}若錯過班次，後段假設已重新接上原行程。實際截止依票面。</p>
       {rows.map(row => (
         <div key={row.from}>
           <b>{row.from}–{row.to}　{row.label}</b>
@@ -116,7 +116,7 @@ function DayMargins({ plan }) {
           <p><strong>{row.finish} {row.missed ? '可能錯過，晚' : row.late ? '晚於目標' : '可達標'}{row.late > 0 ? ' ' + row.late + ' 分' : '，' + marginText(row.spare - row.carry - row.extra)}</strong></p>
           {row.protection && <p><b>預留時間</b>　{row.protection}</p>}
           <p>{row.fallback}</p>
-          <small>{Object.entries(row.parts).map(([key, n]) => key + ' ' + n + ' 分').join('、')}，共 {row.duration} 分。單段緩衝 {row.spare} 分，多等 20 分後{marginText(row.delayed)}。</small>
+          <small>{Object.entries(row.parts).map(([key, n]) => key + ' ' + n + ' 分').join('、')}，共 {row.duration} 分。單段緩衝 {row.spare} 分，多等 {DELAY_MINUTES} 分後{marginText(row.delayed)}。</small>
         </div>
       ))}
     </details>
@@ -124,24 +124,10 @@ function DayMargins({ plan }) {
 }
 
 function EmergencyPlan({ plan }) {
-  const rows = simulateDay(plan, 'all', 30).filter(r=>!r.scheduledOnly);
-  const tight = rows.filter(r => r.spare - r.extra - r.carry < 10);
   return (
     <details className="time-margins">
-      <summary>突發備案 · 連續延誤 30 分鐘
-        <strong>{tight.length ? tight.length + ' 段不足 10 分' : '各段至少剩 10 分'}</strong>
-      </summary>
-      <p><b>應變方式</b>　{emergencyActions[plan]}</p>
-      <p>以下按原行程每個事件各晚 30 分，超時往後累計，供決定何時改走備案。錯過固定班次後須重查，替代班次及票種以當日公告為準。</p>
-      {decisionChecks(plan, 'all', 30).filter(r => r.spare - r.extra < 10).map(r => <div key={r.id}>
-        <b>另測 · {r.label}</b><p>{r.finish} 完成，{marginText(r.spare - r.extra)}。{r.fallback}</p>
-      </div>)}
-      {rows.map(r => <div key={r.from}>
-        <b>{r.from}–{r.to}　{r.label}</b>
-        <p>{r.conditional && '若已接回原行程，'}{r.delays.join('＋')} 多 {r.extra} 分
-          {r.carry > 0 && '，前段再帶入 ' + r.carry + ' 分'}。</p>
-        <strong>{r.finish} 完成，{marginText(r.spare - r.extra - r.carry)}</strong>
-      </div>)}
+      <summary>臨時改道與錯過班次的備案</summary>
+      <p>{emergencyActions[plan]}</p>
     </details>
   );
 }

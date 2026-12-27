@@ -10,7 +10,7 @@ const available=r=>r.spare-r.carry-r.extra;
 
 test('city departures use an early start only when flagged, accounting for two delays',()=>{
   for (const [plan,id,time,margin] of [[8,'nyugati','07:30',13],[10,'guard','11:20',10],[11,'hill','10:50',10]]) {
-    const row=decisionChecks(plan).find(r=>r.id===id);
+    const row=decisionChecks(plan,'all',20).find(r=>r.id===id);
     assert.deepEqual([row.from,row.extra,available(row)],[time,40,margin]);
   }
   assert.match(slot(9,'07:50').detail,/07:30.*07:45/);
@@ -29,10 +29,10 @@ test('do not carry the weekend groceries on the Old Town walk',()=>{
   assert.match(slot(12,'17:45').detail,/乾拌/);
   const origin=GEO_PLACES['mich-pho100'];
   assert.equal(new URL(buildGoogleDirectionsUrl(GEO_PLACES.powder,origin)).searchParams.get('travelmode'),'transit');
-  assert.ok(simulateDay(12).some(r=>r.parts.外觀===25 && r.finish<='15:20'));
+  assert.ok(simulateDay(12,'all',20).some(r=>r.parts.外觀===25 && r.finish<='15:20'));
 });
 test('Krumlov pickup includes walking back to the locker and getting to Depo',()=>{
-  const row=simulateDay(13).find(r=>r.from==='15:50');
+  const row=simulateDay(13,'all',20).find(r=>r.from==='15:50');
   assert.deepEqual([row.finish,row.extra,available(row)],['17:35',40,10]);
   assert.ok(routeCheckpoints(13).some(r=>r.cutoff===row.from));
   assert.match(LEG_TRANSIT_LABELS['cloak-bridge->ck-checkin'],/15:50/);
