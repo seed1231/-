@@ -1,3 +1,4 @@
+import { gardenBypass, stationBypass } from '../data/salzburgWalk.js';
 import { Climate } from './Climate';
 import { lakeLunch, westbahnhof } from '../data/transitPlans.js';
 import { returnPlan } from '../data/flights.js';
@@ -41,7 +42,7 @@ export const CHECKLIST_GROUPS = [
       { id: 'prep-etias-2027', label: '2 月底與出發前複查 ETIAS', hint: '確認適用日與資格，4/25 票券頁附歐盟官方查詢。' },
       { id: 'train-vie-bud', label: 'ÖBB 早鳥：4/29 維也納 → 布達佩斯（RJX 1269 09:40）', hint: '約 €15–29／人' },
       { id: 'train-bud-szg', label: 'ČD / MÁV 早鳥：5/3 布達佩斯西站 → 布拉格（09:30–16:23）', hint: 'EC 278 免轉車，約 €20–32／人' },
-      { id: 'salzburg-locker', label: '5/12 晚上確認 Salzburg Hbf 寄物櫃', hint: '5/13 08:00 走正門進站，沿月台下通道到 Gleis 6/7 與 WC 附近找 Tamburi。兩個 XXL 估 €16。滿櫃先問 Modus。回站 12:15 開始午餐，12:50 前取回箱子，13:35 前離開超市。' },
+      { id: 'salzburg-locker', label: '5/12 晚上確認 Salzburg Hbf 寄物櫃', hint: '5/13 08:00 走正門進站，沿月台下通道到 Gleis 6/7 與 WC 附近找 Tamburi。兩個 XXL 估 €16。滿櫃先問 Modus。前晚查兩處工區，存好官方市圖。12:15 站內午餐，12:50 前取箱，13:35 前離開超市。', transitNote: gardenBypass + stationBypass + '飯店寄箱或外帶仍 11:15 走。' },
       { id: 'train-salz-vie-1407', label: 'ÖBB RJX 13161 早鳥：5/13 薩爾茲堡 → 維也納（14:07–16:32）', hint: '劃位、核票，票價暫估 €19–29／人。', transitNote: '備 15:07 RJX 11867，先確認票種。' },
       { id: 'ticket-musikverein', label: '4/28 金色大廳 20:15 場次與入場規定', hint: '先查票況與是否必須換票。19:00 到門口先認入口及樓層。外食與飲品不得帶入會場，4/29 車上餐在 4/26 或 4/27 先買好留房。4/28 晚餐在進場前吃完。' },
     ],

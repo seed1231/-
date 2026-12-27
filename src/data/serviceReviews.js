@@ -1,3 +1,5 @@
+import { squareWorks, mozartWorks, gardenBypass, stationBypass, walkHelp, salzburgSources } from './salzburgWalk.js';
+import { shops } from './roomMeals.js';
 import { parliament, bridgeReturn, imperialReturn, lakeReturn } from './transitPlans.js';
 import { BR65, BR66, tpeDesk, vieDesk } from './flights.js';
 import { cityFeeds, cityReferences } from './cityTimetables.js';
@@ -72,7 +74,9 @@ function cityReview(day, city, samples) {
       : '每日更新約 14 天，估 ' + before(day.id, 13).slice(5).replace('-', '/') + ' 起可查。',
     samples: localSamples,
     routes: [...new Set(localSamples.map(row => row.route))],
-    status: '逐班待確認。' + feed.note + ' 一月同星期樣本只供估時。',
+    status: '逐班待確認。' + feed.note + ' 一月同星期樣本只供估時。'
+      + (day.plan === 4 ? '拖箱搭 8E 或 7，先在 BudapestGO 看低地板標示，到站核對車門標誌。' : '')
+      + (day.plan === 7 ? '用 BudapestGO 或售票機核價。Tesco Astoria 在 Rákóczi út 1–3，週日通常 08:00–22:00，5/2 營業待核。' : ''),
     backup: cityBackups[city][day.plan],
     links,
   };
@@ -84,7 +88,7 @@ function flight(out) {
     key: f.number.toLowerCase(),
     title: '長榮 ' + f.number + (out ? ' 去程' : ' 回程'),
     publication: '已進入 360 天查詢期，指定日待核票。維也納看板提前 26 小時顯示。',
-    status: f.line + '（當地時間）。請按電子機票核對，官網要求驗證時可改用長榮 App。以下服務時段按原表定時間推算。' + (out ? tpeDesk : vieDesk),
+    status: f.line + '（當地時間）。請按電子機票核對，官網受限時用長榮 App。桃園櫃檯、登機門及轉盤看當日航廈看板。以下服務時段按原表定時間推算。' + (out ? tpeDesk : vieDesk),
     dates: [
       ['2026-12-27', f.line + '。核對電子機票。' + (out ? '確認報到與託運方式。' : '行前向長榮確認人工交運需求。')],
       [out ? '2027-04-24' : '2027-05-14', '查改班通知，出門前再看長榮動態。維也納看板顯示未來 26 小時。' + (out
@@ -101,7 +105,7 @@ function flight(out) {
       out ? ['桃園人工託運', s.evaTpe] : ['維也納人工服務', s.evaVie],
       out ? ['桃園起飛', s.tpeDepart] : ['維也納起飛', s.departures],
       out ? ['維也納抵達', s.arrivals] : ['桃園抵達', s.tpeArrive],
-      ['長榮 iPhone', s.evaIos], ['長榮 Android', s.evaAndroid],
+      ['維也納機場航空公司與航廈', s.vieAirlines], ['長榮 iPhone', s.evaIos], ['長榮 Android', s.evaAndroid],
     ],
   };
 }
@@ -132,7 +136,7 @@ const excursion = {
     ['2027-04-24', '若考慮溫泉鎮，試查 5/7 往返 Florenc 的 C 線及電梯。'],
     ['2027-05-06', '選去才核對票面、車站和地鐵 C，備妥隔天兩餐及 5/8–9 常溫餐。']],
   backup: '無合適雙程票就留布拉格，保留 PHO 100、火藥塔和 Café Imperial。已到溫泉鎮就先查回程餘位，辦妥改票再換班。',
-  links: [['RegioJet 查雙程', s.regio], ['Florenc 時刻表', s.regioSchedule], ['捷克調表日 PDF（可能需驗證）', s.busChange], ['查地鐵 C', cityFeeds.PID.planner], ['查電梯', s.lifts]],
+  links: [['RegioJet 查雙程', s.regio], ['Florenc 時刻表', s.regioSchedule], ['捷克調表日 PDF', s.busChange], ['查地鐵 C', cityFeeds.PID.planner], ['查電梯', s.lifts]],
 };
 
 const koenigssee = {
@@ -236,7 +240,7 @@ export function reviewsForDay(day) {
         publication: '客運、火車均已列班，分開核票與月台。',
         status: '11:45 客運接 15:26 火車，餘位與月台待確認。若客運停駛，改鐵路 16:24 到林茲就查 17:56 WB922，別追 16:26。',
         backup: '林茲準點可於 13:50–14:15 在 Bahnhofplatz 3–6 的 SPAR 先買今晚備餐與接下來三天的常溫餐，未買齊在薩爾茲堡 Südtiroler Platz 1 的 SPAR 補買。17:15 還在採買或 18:00 未安頓就用備餐，取消啤酒館。',
-        links: [['FlixBus', 'https://www.flixbus.com/'], ['WESTbahn', 'https://westbahn.at/en/'], ['客運行李', s.flixBags], ['查轉乘', s.rail], ['林茲 SPAR', s.linzShop], ['薩爾茲堡 SPAR', s.salzburgShop]],
+        links: [['FlixBus', 'https://www.flixbus.com/'], ['WESTbahn', 'https://westbahn.at/en/'], ['客運行李', s.flixBags], ['查轉乘', s.rail], ['林茲 SPAR', s.linzShop], ['薩爾茲堡 SPAR', s.salzburgShop], ['ÖBB 薩爾茲堡站商店', shops.sbShop.url]],
       });
       break;
     case 15: reviews.push(koenigssee); break;
@@ -254,10 +258,11 @@ export function reviewsForDay(day) {
     case 18:
       reviews.push({
         key: 'salzburg', title: '薩爾茲堡老城與中央站寄物',
-        dates: [[before(day.id), '確認 08:00 寄物、老城工程與 14:07 列車。備好午餐。']],
-        status: 'Makartplatz 周邊施工，花園到橋留 15 分。車站寄箱且自備餐 11:35 回程，否則 11:15 走，12:15 開始吃，12:50 前取回行李，搭 14:07 直達車。',
-        backup: '若需回飯店取箱就 11:15 出發。13:00 才取到大箱就取消站內採買，在 Wien Hbf 補買並略過公園。',
-        links: [['預約寄物', s.lockers], ['廣場工程（連線不穩，現場看改道牌）', s.makartWorks], ['莫札特廣場施工（連線不穩，現場看改道牌）', s.mozartWorks], ['站內 SPAR', s.salzburgShop], ['查 RJX', s.rail]],
+        publication: '兩處工程已公告分期，5/13 實際行人通道待確認。',
+        dates: [[before(day.id), '下載市圖，查花園南側與 Mozartsteg 通道。確認 08:00 寄物、14:07 列車，備好午餐。']],
+        status: squareWorks + mozartWorks + '花園到橋留 15 分。車站寄箱且自備餐 11:35 回程，否則 11:15 走，12:15 開始吃，12:50 前取回行李，搭 14:07 直達車。',
+        backup: gardenBypass + stationBypass + walkHelp + '若需回飯店取箱或買餐就 11:15 出發。13:00 才取到大箱就取消站內採買，在 Wien Hbf 補買並略過公園。',
+        links: [...salzburgSources, ['預約寄物', s.lockers], ['站內 SPAR', s.salzburgShop], ['ÖBB 車站商店', shops.sbShop.url], ['查 RJX', s.rail]],
       });
       break;
     case 19:

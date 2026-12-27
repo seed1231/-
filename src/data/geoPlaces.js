@@ -1,3 +1,4 @@
+import { bridgeName, gardenWalk, returnWalk, stationWalk } from './salzburgWalk.js';
 import { westbahnhof, parliament, bridgeReturn, imperialReturn, lakeReturn, lakeLunch } from './transitPlans.js';
 import { BR65, BR66, tpeBag, vieService } from './flights.js';
 import { shops } from './roomMeals.js';
@@ -2132,7 +2133,7 @@ for (const [id, name, query, lat, lng, city, category = 'transport'] of [
   ['legenda-dock7','Legenda 7 號碼頭（依票面）','Legenda City Cruises, Jane Haining rakpart Dock 7, Budapest',47.494144,19.048890,'布達佩斯'],
   ['matthias-ext','馬提亞斯教堂外觀','Matthias Church Budapest',47.50197,19.03405,'布達佩斯','attraction'],
   ['old-palace','舊皇宮','Old Royal Palace Prague Castle',50.0905,14.4019,'布拉格','attraction'],
-  ['makart','馬卡特橋','Makartsteg Salzburg',47.80255,13.0418,'薩爾茲堡','attraction'],
+  ['makart',bridgeName,'Marko-Feingold-Steg, Salzburg, Austria',47.80255,13.0418,'薩爾茲堡','attraction'],
   ['kapitelplatz','金球與要塞全景','Kapitelplatz Salzburg',47.7971,13.0462,'薩爾茲堡','attraction'],
   ['residenzplatz','主教宮廣場','Residenzplatz Salzburg',47.7985,13.0468,'薩爾茲堡','attraction'],
   ['mozartplatz','莫札特廣場','Mozartplatz Salzburg',47.799,13.0479,'薩爾茲堡','attraction'],
@@ -2239,6 +2240,7 @@ export function buildGoogleEmbedUrl(place, mapType = 'm') {
 }
 
 export function buildGoogleDirectionsUrl(destination, origin) {
+ if (origin?.id === 'mozartplatz' && destination.id === 'salz-pickup') return returnWalk;
  const params = new URLSearchParams({
  api: '1',
  destination: destination.query || `${destination.lat},${destination.lng}`,
@@ -2278,7 +2280,7 @@ export function buildFirstLegUrl(places) {
 }
 
 export const LEG_TRANSIT_LABELS = {
-  "mozartplatz->salz-pickup": "11:35 動身，經 Mozartsteg 步行回站 35–40 分，12:15 吃自備餐，12:35 回原櫃取箱",
+  "mozartplatz->salz-pickup": "11:35 動身。" + stationWalk + "12:15 吃自備餐，12:35 回原櫃取箱",
   "meal-p4->old-town-sq": "14:15 仍在用餐或遇工程繞路，步行直往老城廣場，保留 16:00 報時",
   "stay-b1->chain-bridge": "大箱寄妥後查 BudapestGO 當日大眾運輸，略過市場直往鏈橋",
   "meal-v3->library": "13:25 從 Salm Bräu 步行經 Schwarzenbergplatz 至 Josefsplatz，含找入口留 30–35 分",
@@ -2434,11 +2436,11 @@ export const LEG_TRANSIT_LABELS = {
   "strobl-back->s-back": "17:34–17:54 在 B 站吃晚餐。18:01 前就位搭 150 公車主班 18:11–19:14",
   "stay-s1->salz-lockers": "07:45 拖箱步行約 15 分，進站往 Gleis 6／7 右側 WC 旁寄物",
   "salz-lockers->mirabell": "08:20 沿 Rainerstraße 步行約 20 分",
-  "mirabell->makart": "09:15 從花園南側步行 10–15 分，09:25–09:30 到橋，Makartplatz 施工跟隨指標",
+  "mirabell->makart": gardenWalk,
   "makart->getreidegasse": "步行過橋至老城，沿途拍照",
   "salzburg-dom->kapitelplatz": "步行到南側廣場",
   "kapitelplatz->residenzplatz": "步行繞回主教宮廣場",
-  "residenzplatz->mozartplatz": "步行至莫札特雕像",
+  "residenzplatz->mozartplatz": "步行依 Mozartplatz 工區指標往雕像，先確認通往 Mozartsteg 的出口",
   "mozartplatz->nordsee-salz": "11:15 想外帶才折回 Getreidegasse 11，步行 10 分。自備餐走 Mozartsteg 回站留 35–40 分",
   "salz-pickup->sbShop": "12:50 前取好箱，站內 SPAR 採買 25 分",
   "sbShop->salzburg-hbf": "步行找月台及車廂留 12 分。13:15 買完可 13:27 就位",

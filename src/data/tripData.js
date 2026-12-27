@@ -1,3 +1,4 @@
+import { bridgeName, gardenWalk, squareWorks, mozartWorks, gardenBypass, stationWalk, stationBypass, walkHelp, walkLinks } from './salzburgWalk.js';
 import { westbahnhof, parliament, bridgeReturn, imperialReturn, lakeReturn, lakeLunch } from './transitPlans.js';
 import { BR65, BR66, tpeDesk, vieDesk, returnPlan } from './flights.js';
 import { cutoffs } from './cutoffs.js';
@@ -565,15 +566,15 @@ export const DAYS = [
     "stay": "V2",
     "blocks": [
       {
-        "text": "先寄物，花園留足 35 分，輕裝逛老城。車站寄物且自備餐就 11:35 回站，飯店寄物或要買餐則 11:15 走。12:15 開始午餐，12:50 前取好箱。站內買今晚及明日兩餐。缺餐就到 Wien Hbf 補齊餐食，取消公園。",
-        "sources": [{"name": "自備餐・經莫札特橋步行回總站", "url": "https://www.google.com/maps/dir/?api=1&origin=Mozartplatz%2C+Salzburg&destination=Salzburg+Hauptbahnhof%2C+Austria&travelmode=walking&waypoints=Mozartsteg%2C+Salzburg%7CMirabellplatz%2C+Salzburg"}, {"name":"廣場施工備案・從主教宮廣場經 Staatsbrücke 回車站","url":"https://www.google.com/maps/dir/?api=1&origin=Residenzplatz%2C+Salzburg&destination=Salzburg+Hauptbahnhof%2C+Austria&travelmode=walking&waypoints=Staatsbr%C3%BCcke%2C+Salzburg%7CMirabellplatz%2C+Salzburg"}]
+        "text": "先寄物，花園留足 35 分，經 Marko-Feingold-Steg 入老城。兩個廣場分區施工，前晚查看市圖及改道公告。車站寄物且自備餐就 11:35 回站，飯店寄物或要買餐則 11:15 走。12:15 開始午餐，12:50 前取好箱。站內買今晚及明日兩餐。缺餐就到 Wien Hbf 補齊餐食，取消公園。",
+        "sources": walkLinks
       }
     ],
     "summary": [
       "14:07",
       "Salzburg Hbf 寄物 → 老城 → Salzburg Hbf 取箱與採買 → Wien Hbf → B&B → 公園選去 → B&B",
       "07:30 退房，07:45 離店，08:40 花園，11:35 離開老城，12:15 站內午餐，12:50 前取好箱，RJX 13161 14:07–16:32，17:05 入住，18:30 房內泡麵。",
-      "指定日已列班・票價及座位待確認"
+      "指定日已列班・票價及座位待確認・老城兩處施工，當日通道待確認"
     ],
     "source": null,
     "meals": [
@@ -3120,13 +3121,14 @@ export const HOURLY = {
       "time": "08:40",
       "placeId": "mirabell",
       "title": "米拉貝爾花園",
-      "detail": "08:40–09:15 留 35 分逛花園中軸、拍要塞。橘園整修範圍依當日公告。09:15 從南側離開，步行約 10 分到橋，若遇 Makartplatz 工程繞行再留 5 分。",
+      "detail": "08:40–09:15 留 35 分逛花園中軸、拍要塞。橘園花園整修預計至 2027 年春，開放範圍看入口公告。" + gardenWalk,
+      "note": squareWorks + gardenBypass,
       "meals": []
     },
     {
       "time": "09:25",
       "placeId": "makart",
-      "title": "馬卡特橋 Makartsteg",
+      "title": bridgeName,
       "detail": "09:25–09:30 抵橋，留 15–20 分拍河岸與老城天際線，含走到購物街。",
       "meals": []
     },
@@ -3162,14 +3164,15 @@ export const HOURLY = {
       "time": "11:00",
       "placeId": "residenzplatz",
       "title": "主教宮廣場與莫札特廣場",
-      "detail": "從 Residenzplatz 往莫札特雕像，留 15 分。廣場分區施工預計至 2028 年夏，若圍封就留在主教宮廣場看噴泉，依現場改道標誌過河，不繞工區。車站寄箱且自備午餐可留到 11:35。需回飯店取箱或買餐就 11:15 走。",
+      "detail": "從 Residenzplatz 依行人指標往 Mozartplatz 莫札特雕像，留 15 分。車站寄箱且自備午餐可留到 11:35。" + mozartWorks,
+      "note": stationBypass + "飯店寄箱或要買餐仍以 11:15 為準。" + walkHelp,
       "meals": []
     },
     {
       "time": "11:15",
       "title": "老城多逛 20 分｜買餐或飯店取箱先走",
-      "detail": "車站寄箱且自備餐，沿廣場慢逛至 11:35。從莫札特廣場走 Mozartsteg 過河，沿右岸往下游，經 Mirabellplatz、Rainerstraße 回 Salzburg Hbf，估 35–40 分。遇工程依標誌改走 Staatsbrücke。只有想外帶才留在老城，折回 Getreidegasse 11，11:25 前能點餐才買，點餐至結帳留 15 分。",
-      "note": "若預期繞路多花 10 分，就 11:25 先走，12:15 前開餐。",
+      "detail": "車站寄箱且自備餐，沿廣場慢逛至 11:35。" + stationWalk + "想外帶才折回 Getreidegasse 11，11:25 前能點餐才買，點餐至結帳留 15 分。",
+      "note": "若預期繞路，11:25 從 Residenzplatz 經 Staatsbrücke 回站。飯店寄箱者現在就回去取箱。",
       "meals": [
         "EX-V2"
       ]
@@ -3178,7 +3181,7 @@ export const HOURLY = {
       "time": "11:35",
       "placeId": "mozartplatz",
       "title": "離開莫札特廣場，步行回中央車站",
-      "detail": "不買餐最晚現在離開，估 12:15 抵站。",
+      "detail": "車站寄箱且自備午餐，最晚現在走 Mozartsteg 回站，估 12:15 抵達。",
       "note": "若已點餐，最晚 11:40 取餐離店，再走 30 分回站。行李寄在飯店則 11:15 直接先去取箱。",
       "meals": []
     },
@@ -3490,7 +3493,7 @@ const directReturnAfternoon = [
     {
       "time": "12:30",
       "title": "聖吉爾根湖岸與老街",
-      "detail": "湖濱到莫札特廣場約可逛 90 分。晚出門版 13:00 開始，仍有 60 分。天氣差就近室內休息。",
+      "detail": "湖濱到聖吉爾根的 Mozartplatz 約可逛 90 分。晚出門版 13:00 開始，仍有 60 分。天氣差就近室內休息。",
       "meals": []
     },
     {
@@ -3531,7 +3534,8 @@ export const HOURLY_ALTERNATE = [
   {
     "time": "09:30",
     "title": "米拉貝爾花園",
-    "detail": "花園走約 30 分，10:00 前往自然博物館，步行 20 分、入場排隊 10 分。大雨跳過花園。",
+    "detail": "花園走約 30 分，10:00 前往自然博物館，步行 20 分、入場排隊 10 分。",
+    "note": "大雨跳過花園。Makartplatz 通行不便時，從花園西側走 Müllner Steg 過河，沿老城側河岸往自然博物館。",
     "meals": []
   },
   {

@@ -1,3 +1,4 @@
+import { gardenBypass, stationBypass, walkHelp, walkLinks } from '../data/salzburgWalk.js';
 import { useMapRoutes, ShoppingMapOption } from './ShoppingMap';
 import { DiningPlan } from './DiningPlan';
 import { PLACES } from '../data/media';
@@ -851,6 +852,17 @@ export function GoogleMapExplorer({
           )}
         </aside>
       </div>
+      {scope === 'day' && effectiveDay.plan === 18 && (
+        <details className="slot-notes" key={effectiveDay.id}>
+          <summary>備註 · 薩爾茲堡兩處施工與步行繞道</summary>
+          <p>{gardenBypass}</p>
+          <p>{stationBypass}飯店寄箱或買餐仍於 11:15 離開。</p>
+          <p>{walkHelp}</p>
+          <div className="trip-tickets"><div className="ticket-links">
+            {walkLinks.map(({ name, url }) => <a key={url} href={url} target="_blank" rel="noreferrer">{name} ↗</a>)}
+          </div></div>
+        </details>
+      )}
       {scope === 'day' && effectiveDay.schedule.map(slot => <DiningPlan key={slot.time} code={slot.meals[0]} />)}
     </div>
   );

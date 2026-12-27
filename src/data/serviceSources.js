@@ -18,6 +18,12 @@ export const sources = {
   saltTrail: 'https://www.salzbergwerk.de/de/blog/der-salzerlebnispfad',
   trinkhalle: 'https://badischl.salzkammergut.at/oesterreich-location/detail/430001286/trinkhalle.html',
   wolfChurch: 'https://wolfgangsee.salzkammergut.at/oesterreich-poi/detail/430010229/wallfahrtskirche-st-wolfgang.html',
+  salzburgMap: 'https://www.salzburg.info/PDF/06_reiseinfos/plaene/salzburg-citymap.pdf',
+  salzburgTraffic: 'https://salzburg-verkehr.at/aktuelles/verkehr/',
+  salzburgInfo: 'https://www.salzburg.info/en/travel-info/tourist-information/tourist-info-mozartplatz',
+  vieAirlines: 'https://viennaairport.com/en/passengers/airport/airlines',
+  makartProject: 'https://stadt-salzburg.at/bauen-und-verkehr/aktuelle-baustellen/baustelle-makartplatz',
+  mozartPhase: 'https://www.stadt-salzburg.at/presseaussendungen-2026/mozartplatz-bauarbeiten-gehen-nach-sommerpause-in-zweiten-abschnitt',
   mozartWorks: 'https://www.stadt-salzburg.at/neugestaltung-waagplatz-und-mozartplatz/',
   kremsGate: 'https://www.donau.com/en/excursions/steinertor-krems',
   abbey: 'https://www.stiftmelk.at/besuchen-erleben/individualgaeste/',
@@ -69,3 +75,17 @@ export const sources = {
 
 export const boatFareEUR = 12.30;
 export const boatFareTWD = boatFareEUR * 35;
+
+const accessNotes = new Map([
+  ...[sources.eva, sources.status, sources.evaTpe, sources.evaVie, sources.tescoAstoria]
+    .map(url => [url, '直接查詢可能受限']),
+  ...[sources.bkkAccess, sources.bkkPrices, sources.tpeDepart, sources.tpeArrive, sources.salzburgShop, sources.busChange]
+    .map(url => [url, '可能需驗證']),
+  ...[sources.makartWorks, sources.mozartWorks, sources.makartProject, sources.mozartPhase]
+    .map(url => [url, '市府連線不穩']),
+]);
+
+export function linkLabel(name, url) {
+  const note = accessNotes.get(url);
+  return note ? name + '（' + note + '）' : name;
+}

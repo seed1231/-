@@ -1,3 +1,4 @@
+import { salzburgSources, walkLinks } from './salzburgWalk.js';
 import { sources } from './serviceSources.js';
 import { roomMeals, hotWater, shops } from './roomMeals.js';
 import { restaurantPlans } from './restaurantPlans.js';
@@ -15,6 +16,7 @@ const albert = ['查營業', 'Palladium 地下二樓 Albert', 'https://www.palla
 const lockers = ['查寄物', 'Wien Hbf 地下層數位櫃', 'https://hauptbahnhofcity.oebb.at/de/services/schliessfaecher'];
 
 const flights = [
+  ['查航廈', '維也納機場航空公司與航廈', sources.vieAirlines],
   ['查班次', '長榮 BR65／BR66 指定日班表', sources.eva],
   ['查動態', '長榮到離動態', sources.status],
 ];
@@ -64,6 +66,7 @@ export const TICKETS = {
     ['訂票', '國家圖書館 Prunksaal・14:00 到場', 'https://ticket.onb.ac.at/eintritt_prunksaal'],
   ],
   4: [
+    ['查車型', 'BKK 低地板公車', sources.bkkAccess],
     ['查班次','4/29 RJX1269・09:40 直達','https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+Hbf&Z=Budapest-Keleti&date=29.04.2027&time=09:35&start=1'],
     ['備案','4/29 直達備班・11:40 或 12:42','https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+Hbf&Z=Budapest-Keleti&date=29.04.2027&time=11:35&start=1'],
     ['查開放','中央市場','https://piaconline.hu/en/central-market-hall/'],
@@ -78,7 +81,7 @@ export const TICKETS = {
   6: [['查班次', 'BudapestGO・16 號過河，5/1 假日班次待確認', bkk[2]], ['查碼頭','Legenda 7 號碼頭',sources.legendaPier], ['備案','夜船改班須至碼頭詢位','https://legenda.hu/en/faq'],
     ['菜單', 'Cabrio・季節示例', 'https://cabriobudapest.hu/menu/'],
     ['備案', 'Marumba・查位', 'https://marumba.hu/en/contact/'], ['選購', 'Legenda・Danube Legend 20:00', sources.legenda]],
-  7: [bkk, ['訂位','Hungarikum 線上預約','https://hungarikumbisztro.hu/'], ['查營業','Szimpla 週日市集待確認','https://szimpla.hu/'],
+  7: [bkk, ['查票價', 'BKK 市區票價', sources.bkkPrices], ['訂位','Hungarikum 線上預約','https://hungarikumbisztro.hu/'], ['查營業','Szimpla 週日市集待確認','https://szimpla.hu/'],
     ['查開放','聖史蒂芬聖殿與彌撒','https://bazilikabudapest.hu/en/nyitvatartas/'],
     ['票務', '聖史蒂芬聖殿中殿', 'https://bazilikabudapest.hu/en/jegyarak/'],
     ['查營業', '10:25 Tesco Astoria・Rákóczi út 1–3', sources.tescoAstoria],
@@ -170,7 +173,11 @@ export const TICKETS = {
     ['景點', '早船選去・聖沃夫岡朝聖教堂', sources.wolfChurch],
     ['查班次', '546 回程・平日表', 'https://www.ooevv.at/fileadmin/OOEVV/Downloads/Fahrplaene/546.pdf'],
     ['查規定', '住宿交通票涵蓋 150 與 546', 'https://salzburg-verkehr.at/en/mccom_faq/is-the-trip-to-st-wolfgang-im-salzkammergut-included-in-the-guest-mobility-ticket/'], local],
-  18: [['查施工','莫札特廣場工區・市府網站連線不穩',sources.mozartWorks], ['查營業','缺餐才補買・Wien Hbf 地面層 EG134',shops.pronto.url], ['查開放','米拉貝爾花園及橘園','https://www.salzburg.info/en/sights/top10/mirabell-palace-gardens'],['寄物','Salzburg Hbf・Tamburi 預約',sources.lockers],['寄物','寄物櫃實景及位置','https://www.seat61.com/stations/salzburg.htm'],rail, ['時刻','5/13 Salzburg Hbf → Wien Hbf','https://fahrplan.oebb.at/bin/query.exe/en?S=Salzburg+Hbf&Z=Wien+Hbf&date=13.05.2027&time=14:00&start=1'], ['景點','Helmut-Zilk-Park','https://www.wien.gv.at/freizeit/helmut-zilk-park']],
+  18: [
+    ...salzburgSources.map(([name, url]) => ['查動線', name, url]),
+    ...walkLinks.map(({name, url}, i) => [i ? '備案' : '步行', name, url]),
+    ['查營業', 'SPAR・Salzburg Hbf 1 號店', sources.salzburgShop],
+    ['查營業','缺餐才補買・Wien Hbf 地面層 EG134',shops.pronto.url], ['查開放','米拉貝爾花園及橘園','https://www.salzburg.info/en/sights/top10/mirabell-palace-gardens'],['寄物','Salzburg Hbf・Tamburi 預約',sources.lockers],['寄物','寄物櫃實景及位置','https://www.seat61.com/stations/salzburg.htm'],rail, ['時刻','5/13 Salzburg Hbf → Wien Hbf','https://fahrplan.oebb.at/bin/query.exe/en?S=Salzburg+Hbf&Z=Wien+Hbf&date=13.05.2027&time=14:00&start=1'], ['景點','Helmut-Zilk-Park','https://www.wien.gv.at/freizeit/helmut-zilk-park']],
   19: [
     ['查班次','5/14 電車 18・先到先搭，07:28 優先往西站','https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Wien%20Westbahnhof&date=14.05.2027&time=07:24'],
     ['備案','5/14 電車 18・07:34／07:40 備班','https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Wien%20Westbahnhof&date=14.05.2027&time=07:33'],
@@ -195,12 +202,12 @@ export const TICKETS = {
     ['查班次', '5/15 直達機場・08:23', 'https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Flughafen%20Wien&date=15.05.2027&time=08:16'],
     ['備案', '5/15 直達機場・08:42', 'https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Flughafen%20Wien&date=15.05.2027&time=08:38'],
     ['備案', '5/15 備班・08:53 起', 'https://fahrplan.oebb.at/bin/query.exe/en?start=1&S=Wien%20Hbf&Z=Flughafen%20Wien&date=15.05.2027&time=08:49'], ['備案', 'T3 付費快速安檢', 'https://viennaairport.com/en/fasttrack'],
-    ['查規定', '維也納機場航廈與報到櫃檯', 'https://viennaairport.com/en/passengers/airport/airlines'], ['查班次', '機場巴士 VAB1', 'https://viennaairport.com/en/passengers/arrival__parking/bus_connections'],
+    ['查班次', '機場巴士 VAB1', 'https://viennaairport.com/en/passengers/arrival__parking/bus_connections'],
     ['查規定','DEV 自助機・護照與登機證 PDF', sources.dev],
     ['查規定', '機場退稅 DEV', 'https://viennaairport.com/en/passengers/airport/vat_refund']],
   21: [['查規定','回台檢疫・動物產品',sources.food], ['查規定','回台檢疫・蔬果',sources.fruit], ['查動態', '桃園 5/16 抵達・BR66 行李轉盤', sources.tpeArrive], ...flights, ['查班次', '機捷返家・5/13 查 5/16', sources.tymetro], airportMrt, ['備案', '1819 回台北', sources.bus1819], ['備案','5089 往高鐵桃園站・站址 PDF', sources.bus5089]],
-  22: [regio, ['查寄物','Faber・先確認寄箱及取匙',sources.faber], ['查班次','RegioJet 當期路線與效期', sources.regioSchedule], pid, ['查開放', '熱泉迴廊', 'https://www.karlovyvary.cz/en/vridelni-kolonada'], ['查營業', 'Café Pupp', 'https://www.pupp.cz/cafe-pupp']],
-  23: [['訂位', '雨備 Bärenwirt・Müllner Hauptstraße 8', 'https://felleis-knittelfelder.at/baerenwirt/'], ['票務', '自然博物館', 'https://www.hausdernatur.at/en/hours-and-prices.html'],
+  22: [regio, ['查調表', '捷克調表日 PDF', sources.busChange], ['查寄物','Faber・先確認寄箱及取匙',sources.faber], ['查班次','RegioJet 當期路線與效期', sources.regioSchedule], pid, ['查開放', '熱泉迴廊', 'https://www.karlovyvary.cz/en/vridelni-kolonada'], ['查營業', 'Café Pupp', 'https://www.pupp.cz/cafe-pupp']],
+  23: [['市圖', '薩爾茲堡步行市圖 PDF', sources.salzburgMap], ['訂位', '雨備 Bärenwirt・Müllner Hauptstraße 8', 'https://felleis-knittelfelder.at/baerenwirt/'], ['票務', '自然博物館', 'https://www.hausdernatur.at/en/hours-and-prices.html'],
     ['票務', '莫札特出生地', 'https://mozarteum.at/en/mozart-museums/mozarts-birthplace']],
 };
 

@@ -1,3 +1,4 @@
+import { linkLabel } from '../data/serviceSources.js';
 import { flightLookup } from '../data/flights.js';
 import { ticketGroups } from '../data/tickets';
 
@@ -31,7 +32,7 @@ function LinkList({ links }) {
       <div className="ticket-links">
         {links.map(([kind, title, url]) => (
           <a href={url} target="_blank" rel="noopener noreferrer" key={url}>
-            <b>{kind}</b> {title} ↗
+            <b>{kind}</b> {linkLabel(title, url)} ↗
           </a>
         ))}
       </div>

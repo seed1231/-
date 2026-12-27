@@ -1,3 +1,4 @@
+import { linkLabel } from '../data/serviceSources.js';
 import { useState } from 'react';
 import { Check } from '@phosphor-icons/react';
 import { reviewsForDay } from '../data/serviceReviews';
@@ -15,7 +16,7 @@ function ReviewInfo({ review, inCalendar = false }) {
     <p>{review.status}</p>
     <p><b>現場備案</b>　{review.backup}</p>
     <nav aria-label={review.title + '官方查詢'}>
-      {review.links.slice(inCalendar ? 1 : 0).map(([name, url]) => <a key={url} href={url} target="_blank" rel="noreferrer">{name} ↗</a>)}
+      {review.links.slice(inCalendar ? 1 : 0).map(([name, url]) => <a key={url} href={url} target="_blank" rel="noreferrer">{linkLabel(name, url)} ↗</a>)}
     </nav>
     {review.samples?.length > 0 && (inCalendar || review.key === 'kv') && <details className="review-samples">
       <summary>{review.key === 'kv' && '選去溫泉鎮 · '}1 月同星期參考班次（{review.samples.length} 組）</summary>
@@ -89,7 +90,7 @@ export function ServiceCalendar({ rows, checkedMap, onToggleItem }) {
                   {row.publication && <small className="review-publication">公布進度 · {row.publication}</small>}
                 </span>
               </button>
-              <a className="review-official" href={url} target="_blank" rel="noreferrer">{name} ↗</a>
+              <a className="review-official" href={url} target="_blank" rel="noreferrer">{linkLabel(name, url)} ↗</a>
               <details className="review-more">
                 <summary>備註 · {row.samples?.length ? '參考班次、' : ''}備案與其他連結</summary>
                 <ReviewInfo review={row} inCalendar />
