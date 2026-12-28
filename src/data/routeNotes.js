@@ -5,8 +5,8 @@ import { BR65, BR66 } from './flights.js';
 export const routeNotes = [
   `依出發地搭機捷到 A13。交通穩定且已線上報到，19:45 到 T2，否則 19:15。BR65 指定日待確認，表定 ${BR65.depart} 起飛`,
   "維也納 T3 入境後搭 09:46 REX7 至 Wien Hbf，備 10:02 RJ752 或搭 VAB1，寄物後 U1 到 Stephansplatz，11:40 Trzesniewski 午餐，12:20 沿 Graben 步行，12:35 教堂外拍，13:15 購票，13:25–14:25 逛中殿，14:25–15:45 Graben 與 Kohlmarkt，15:45 霍夫堡，16:20 走往 Herrengasse 搭 U3 轉 U1，16:55 中央站分工取箱及採買，17:20 步行回房，17:40 安頓，18:00 晚餐",
-  "08:30 離店，Wien Hbf 搭 08:49 U1 往 Leopoldau，08:53 在 Karlsplatz 下車，轉 08:58 U4 往 Hütteldorf，09:08 到 Schönbrunn。備班 08:55–09:11、08:58–09:14。09:24 正門，小型隨身包免寄物。坡頂來回步行，" + westbahnhof + "沿 Mariahilfer Straße 走逛 75 分，延誤留 60 分。Neubaugasse 搭 U3 到 Stephansplatz 步行赴晚餐，市政廳 U2 轉 U1，若缺 4/29 車餐回中央站補買",
-  "07:35 出發，U1 轉 U4 至 Kettenbrückengasse，08:15 納許市場，09:18 Oper 搭 D 路至美景宮。午餐後 14:00 國家圖書館，主線 15:40 歌劇院、16:15 Albertina 露台。若繞 STEFFL，16:00 離店，16:10 歌劇院、16:35 露台，17:00 樓下吃晚餐，準時才經卡爾教堂，19:00 到金色大廳，禁止攜帶外食飲料，散場後 Karlsplatz 優先搭 22:32 或 22:40 U1 回總站",
+  "08:30 離店，Wien Hbf 搭 08:49 U1 往 Leopoldau，08:53 在 Karlsplatz 下車，轉 08:58 U4 往 Hütteldorf，09:08 到 Schönbrunn。備班 08:55–09:11、08:58–09:14。09:24 正門，小型隨身包免寄物。坡頂來回步行，" + westbahnhof + "15:05–16:20 沿 Mariahilfer Straße 走逛 75 分，16:37 Neubaugasse 搭 U3 到 Stephansplatz。17:00 晚餐，18:55 步行 25 分到金色大廳，20:00 Camerata Classica，22:32 Karlsplatz 搭 U1 回站",
+  "07:35 出發，U1 轉 U4 至 Kettenbrückengasse，08:15 納許市場，09:18 Oper 搭 D 路至美景宮。午餐後 14:00 國家圖書館，主線 15:40 歌劇院、16:15 Albertina 露台。若繞 STEFFL，16:00 離店，16:10 歌劇院、16:35 露台，17:00 樓下吃晚餐，18:10 卡爾教堂，19:21 Karlsplatz 搭 U2 到 Rathaus，19:45 市政廳廣場，20:36 U2 轉 U1 回總站，缺 4/29 車餐就補買",
   "Wien Hbf 至 Budapest Keleti，大箱優先從 F01314 搭 8E 或 7 到 Blaha Lujza tér M（F01166），M2 一站備案，先到飯店寄物，往市場從 Blaha 搭 4 或 6 至 Rákóczi tér 轉 M4 到 Fővám tér，15:40 離開市場，再搭 2 號電車去鏈橋，16:35 離開鏈橋，累了從 Deák 搭 M2 回 Blaha，17:25 SPAR 採買，17:55 領箱入住，選去河岸散步可搭 M2 往返 Deák",
   "Blaha Lujza tér 搭 M2 到 Deák 轉 M1 至 Széchenyi fürdő，10:35 離池，順暢最晚 10:40，出浴後直走午餐，下午公園步行，15:50 離開英雄廣場，到 Hősök tere 搭 M1 至 Opera，晚餐後步行回房",
   "M2 到 Széll Kálmán tér，查 16/16A 上城堡區，直達正常 11:00 離堡，否則 10:40 走，Dísz tér 搭 16 過河至 Deák，步行到 Cabrio，餐後回房休息，16:15 出門搭 M2 回 Deák，晚離席就留在市中心，17:05 走往 Jane Haining rakpart 7 號碼頭，18:05–18:25 在岸邊吃自備晚餐，依票面核對，下船後走到 Deák 搭 M2",

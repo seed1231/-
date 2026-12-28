@@ -39,7 +39,7 @@ test('main budget prices the nave, full airport fares and long locker rental onc
     assert.deepEqual(amount(/Wien Hbf 車站數位寄物櫃/), [8*35]);
     assert.deepEqual(amount(/72h 交通卡/),[8500*0.092]);
     assert.match(lines.find(r=>r.tag==='5/1 布達佩斯').name,/18:05/);
-    assert.equal(total*2,228833+2*(280+65+105+17)-(cruise?0:861));
+    assert.equal(total*2,228833+2*(280+65+105+17-350)-(cruise?0:861));
   }
 });
 
@@ -87,4 +87,25 @@ test('the first leg controls navigation when backup routes change vehicles', () 
   assert.match(arrival.detail,/Wien Hbf.*INTERSPAR-pronto.*EG134/);
   assert.doesNotMatch(arrival.detail,/Südtiroler Platz/);
   assert.match(d19.schedule.find(s=>s.time==='12:50').detail,/Südtiroler Platz 1/);
+});
+
+test('D3 concert, seats and dinner match tickets, map, checklist and D4 Rathaus', async () => {
+  const { DAY_PLACE_IDS, GEO_PLACES, buildGoogleDirectionsUrl } = await import('../src/data/geoPlaces.js');
+  const d3 = resolveDay(2), d4 = resolveDay(3);
+  const concert = d3.timeline.find(row => row.time === '20:00');
+  assert.match(concert.title, /Camerata Classica/);
+  assert.match(concert.detail, /€59.*Balkon-Mitte Links.*5 排 10、11/);
+  assert.equal(d3.schedule.find(row => row.time === '17:00').mealMinutes,115);
+  assert.ok(ticketsForDay(d3).some(t => t[2].endsWith('book-tickets?id=338')));
+  assert.deepEqual(DAY_PLACE_IDS[2].slice(-3),['meal-v2','musikverein','stay-v1-end']);
+  assert.deepEqual(DAY_PLACE_IDS[3].slice(-3),['karlskirche','vienna-rathaus','stay-v1-end']);
+  for (const [from,to,mode] of [['meal-v2','musikverein','walking'],['karlskirche','vienna-rathaus','transit']]) {
+    assert.equal(new URL(buildGoogleDirectionsUrl(GEO_PLACES[to],GEO_PLACES[from])).searchParams.get('travelmode'),mode);
+  }
+  assert.ok(d4.timeline.some(row => row.time === '19:45' && row.placeId === 'vienna-rathaus'));
+  assert.doesNotMatch(JSON.stringify([d4,ticketsForDay(d4),reviewsForDay(d4)]),/musikverein|金色大廳|音樂會/i);
+  assert.equal(calendarItems(resolveDay).find(row => row.key === 'concert').travel,d3.id);
+  const prices = budgetForRoute(true).categories.flatMap(c=>c.items).filter(v=>v.name.includes('金色大廳'));
+  assert.equal(prices.length,1);
+  assert.equal(prices[0].single,59*35);
 });

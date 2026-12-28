@@ -79,7 +79,7 @@ test('D21 keeps airport reminders and the fallback train', () => {
 
 test('Vienna includes one allowance per window before dinner', () => {
   assert.deepEqual(simulateDay(2,'all',10).map(r=>[r.extra,r.finish,r.spare-r.extra-r.carry]),[
-    [10,'09:39',21],[10,'17:10',35],
+    [10,'09:39',21],[10,'17:00',0],[10,'20:00',0],
   ]);
 });
 

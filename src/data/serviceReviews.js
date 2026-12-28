@@ -1,3 +1,4 @@
+import { seatAdvice, dinnerContact, concertLinks } from './viennaConcert.js';
 import { squareWorks, mozartWorks, gardenBypass, stationBypass, walkHelp, salzburgSources } from './salzburgWalk.js';
 import { shops } from './roomMeals.js';
 import { parliament, bridgeReturn, imperialReturn, lakeReturn } from './transitPlans.js';
@@ -199,14 +200,24 @@ export function reviewsForDay(day) {
         links: [['機場車資', s.airportFare], ['預約寄物', s.lockers], ['寄物費率', s.lockerFees], ['中殿開放與票價', s.cathedral]],
       });
       break;
+    case 2:
+      reviews.push({
+        key: 'concert', title: '金色大廳 Camerata Classica 與晚餐',
+        dates: [[before(day.id), '確認電子票、入口與晚餐訂位。4/29 常溫車餐先在中央站買好留房內。']],
+        publication: '4/27 20:00 已公布，請即查連座，前晚核票。',
+        status: dinnerContact + '18:55 離店，19:20 報到，禁止攜入外食飲料。' + seatAdvice,
+        backup: '17:20 無位就改外帶，場外吃完。19:35 還在排隊請找服務人員。散場後搭 U1，22:32 沒搭到就等 22:40。',
+        links: [...concertLinks, ['寄衣與飲食規定', s.concertRules], ['回程 U1', s.rail]],
+      });
+      break;
     case 3:
       reviews.push({
-        key: 'concert', title: '金色大廳入場與隔日車餐',
-        dates: [['2027-04-26', '在中央站先買 4/29 常溫車餐留在房內，未買到就 4/27 補。'],
-          [before(day.id), '核對 07:55 U1 轉 U4 往納許市場、09:18 D 路往美景宮及 STEFFL 庫存。核對票面入口、領票與開門時間。確認車餐已放房間。']],
-        status: '07:35 出門，08:15 納許市場。14:00 到圖書館，15:30 未入場才改看外觀。15:25 出館才建議去 STEFFL，16:00 離店。音樂廳禁止帶入外食及飲料。17:00 買晚餐，進場前吃完，19:00 到入口，20:15 開演。',
-        backup: '17:40 仍未點餐，先吃當日備餐。18:00 未吃完就略過卡爾教堂。19:35 還在排隊就請工作人員指引，先入座。散場後查 Karlsplatz 的 U1，不追車。',
-        links: [['寄衣與飲食規定', s.concertRules], ['回程 U1', s.rail]],
+        key: 'rathaus', title: '納許市場、美景宮與市政廳廣場',
+        dates: [[before(day.id), '核對 07:55 U1 轉 U4、09:18 D 路、STEFFL 庫存和晚間 U2。']],
+        publication: '4/28 晚間 U2、U1 已列班，前晚查改道。',
+        status: '07:35 出門，08:15 納許市場。14:00 到圖書館，15:25 出館才建議去 STEFFL。17:00 外帶，18:10 卡爾教堂，19:21 U2 到 Rathaus，19:45 市政廳廣場，20:36 回程。',
+        backup: '去程備 19:26，回程備 20:41 或 20:46。若缺 4/29 車餐，回中央站 EG134 補買。',
+        links: [['查 U2 與 U1', s.rail], ['中央站 EG134', shops.pronto.url]],
       });
       break;
     case 6:
@@ -287,7 +298,7 @@ function priorityFor(review, day, date) {
   if (review.key === 'king') return date >= '2027-05-09' ? 1 : 2;
   if (review.key === 'bkk') return date === '2027-04-22' || [6, 8].includes(day.plan) ? 1 : 2;
   if (review.key === 'pid') return date === before(day.id, 13) || [13, 22].includes(day.plan) ? 1 : 2;
-  return ['br65','br66','mrt-out','legenda','gilgen','horn','ship','hallstatt'].includes(review.key) ? 1 : 2;
+  return ['concert','br65','br66','mrt-out','legenda','gilgen','horn','ship','hallstatt'].includes(review.key) ? 1 : 2;
 }
 
 export function calendarItems(getCurrentDay) {

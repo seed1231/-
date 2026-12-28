@@ -1,3 +1,4 @@
+import { seatAdvice } from '../data/viennaConcert.js';
 import { linkLabel } from '../data/serviceSources.js';
 import { flightLookup } from '../data/flights.js';
 import { ticketGroups } from '../data/tickets';
@@ -9,6 +10,7 @@ export function TicketLinks({ day }) {
   return (
     <div className="trip-tickets">
       <strong>{day.day} 票務、訂位與查詢</strong>
+      {day.plan === 2 && <small>金色大廳 · {seatAdvice}</small>}
       <LinkList links={primary} />
       {notes.length > 0 && (
         <details className="slot-notes" key={day.id + day.plan}>

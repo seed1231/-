@@ -1,3 +1,4 @@
+import { concertLinks } from './viennaConcert.js';
 import { salzburgSources, walkLinks } from './salzburgWalk.js';
 import { sources } from './serviceSources.js';
 import { roomMeals, hotWater, shops } from './roomMeals.js';
@@ -45,22 +46,23 @@ export const TICKETS = {
     ['查票種', '美泉宮短版・約 40 分', 'https://www.schoenbrunn.at/en/all-tickets/state-apartments'],
     ['查菜單', 'Café Gloriette 坡頂輕食', 'https://www.gloriette-cafe.at/kulinarik/'],
     ['查營業', '咖啡廳・限 Sisi Buffet 可訂位', 'https://www.gloriette-cafe.at/'],
-    ['查營業', '4/29 車餐補買・中央車站 EG134', shops.pronto.url],
     ['施工', '美泉宮典禮廳修復與通行', 'https://www.schoenbrunn.at/en/about-schoenbrunn/science-research/hall-of-ceremonies'],
     ['查班次','4/27 08:49 U1 轉 U4 往美泉宮','https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+Hbf&Z=Wien+Sch%F6nbrunn+%28U%29&date=27.04.2027&time=08:49&start=1'],
     ['查班次','4/27 U4・14:35 美泉宮 → Längenfeldgasse','https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+Sch%F6nbrunn+%28U%29&Z=Wien+L%E4ngenfeldgasse+%28U%29&date=27.04.2027&time=14:35&start=1'],
     ['查班次','4/27 U6・14:49 Längenfeldgasse → 西站','https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+L%E4ngenfeldgasse+%28U%29&Z=Wien+Westbahnhof&date=27.04.2027&time=14:49&start=1'],
     ['查班次','4/27 Neubaugasse U3 往晚餐','https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+Neubaugasse+%28U%29&Z=Wien+Stephansplatz&date=27.04.2027&time=16:35&start=1'],
-    ['查班次','4/27 Rathaus 返程','https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+Rathaus+%28U%29&Z=Wien+Hbf&date=27.04.2027&time=20:35&start=1'],
+    ...concertLinks.map(([title, url], i) => [i ? '查詢' : '選位', title, url]),
+    ['查規定', '金色大廳入場及禁止攜帶物品', sources.concertRules],
+    ['查班次', '4/27 音樂會後 Karlsplatz U1', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+Karlsplatz&Z=Wien+Hbf&date=27.04.2027&time=22:20&start=1'],
     ['查班次', 'WienMobil・U4 當日路線', 'https://www.wienmobil.at/']],
   3: [
     ['查班次','4/28 U1 轉 U4 往納許市場','https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+Hbf&Z=Wien+Kettenbr%FCckengasse+%28U%29&date=28.04.2027&time=07:55&start=1'],
     ['查班次','4/28 Oper 搭 D 路往美景宮','https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+Oper&Z=Wien+Schloss+Belvedere&date=28.04.2027&time=09:15&start=1'],
     ['查營業','4/28 納許市場','https://www.wien.gv.at/freizeit/naschmarkt'],
     ['查營業','4/28 STEFFL・Jellycat 備案','https://www.steffl-vienna.at/de/brands/jellycat'],
-    ['訂票', '4/28 金色大廳 20:15', 'https://musikverein.at/en/konzert/wiener-mozart-orchester-000670e0'],
-    ['查規定', '金色大廳入場及禁止攜帶物品', sources.concertRules],
-    ['查班次', '4/28 音樂會後 Karlsplatz U1', 'https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+Karlsplatz&Z=Wien+Hbf&date=28.04.2027&time=22:18&start=1'],
+    ['查營業', '4/29 車餐補買・中央車站 EG134', shops.pronto.url],
+    ['查班次','4/28 Karlsplatz 往市政廳','https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+Karlsplatz&Z=Wien+Rathaus+%28U%29&date=28.04.2027&time=19:15&start=1'],
+    ['查班次','4/28 Rathaus 返程','https://fahrplan.oebb.at/bin/query.exe/en?S=Wien+Rathaus+%28U%29&Z=Wien+Hbf&date=28.04.2027&time=20:35&start=1'],
     ['看機位', 'Albertina 入口露台與歌劇院', 'https://www.wien.info/en/see-do/discover-vienna/instagrammable-vienna-907070'],
     ['查開放', '國家圖書館臨時公告', 'https://www.onb.ac.at/en/museums/state-hall'],
     ['訂票', '國家圖書館 Prunksaal・14:00 到場', 'https://ticket.onb.ac.at/eintritt_prunksaal'],

@@ -298,7 +298,7 @@ export const LANDMARKS = {
     country: '奧地利',
     en: 'Upper Belvedere',
     coords: '48.1915° N, 16.3809° E',
-    note: "4/28 從 smartments 走約 15 分至上美景宮。",
+    note: "4/28 納許市場後，09:18 從 Oper 搭 D 路電車到上美景宮。",
   },
   桃園啟程: {
     photoIndex: 11,

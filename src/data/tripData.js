@@ -1,3 +1,4 @@
+import { seatAdvice, dinnerContact } from './viennaConcert.js';
 import { bridgeName, gardenWalk, squareWorks, mozartWorks, gardenBypass, stationWalk, stationBypass, walkHelp, walkLinks } from './salzburgWalk.js';
 import { westbahnhof, parliament, bridgeReturn, imperialReturn, lakeReturn, lakeLunch } from './transitPlans.js';
 import { BR65, BR66, tpeDesk, vieDesk, returnPlan } from './flights.js';
@@ -75,12 +76,12 @@ export const DAYS = [
     "id": "2027-04-27",
     "day": "4/27",
     "weekday": "二",
-    "title": "美泉宮短版、凱旋門坡頂與 Café Gloriette",
+    "title": "美泉宮短版、凱旋門坡頂與金色大廳",
     "city": "維也納",
     "stay": "V1",
     "blocks": [
       {
-        "text": "背包留飯店，僅帶小型隨身包。10:00 入宮時段待確認，選 State Apartments。前晚備三明治。雨天或路滑就留在平地，改吃備餐。坡頂輕食不接受訂位，候位 20 分仍未入座就改吃備餐。西站起沿 Mariahilfer Straße 逛 75 分，延誤以 60 分為目標，16:55 前到 Neubaugasse 入口。",
+        "text": "背包留飯店，僅帶小型隨身包。10:00 入宮時段待確認，選 State Apartments。前晚備三明治。雨天或路滑就留在平地，改吃備餐。坡頂輕食不接受訂位，候位 20 分仍未入座就改吃備餐。西站起沿 Mariahilfer Straße 逛 75 分，16:30 到 Neubaugasse 入口。17:00 晚餐，19:20 憑票報到，20:00 Camerata Classica。",
         "sources": [
           {
             "name": "美泉宮",
@@ -99,9 +100,9 @@ export const DAYS = [
     ],
     "summary": [
       "08:30",
-      "美泉宮短版 → 凱旋門坡頂 → U4 轉 U6 → Mariahilfer Straße → 市政廳",
-      "08:30 離店，08:49 U1 轉 U4，09:24 正門，10:00 入宮（待確認），12:00 Café Gloriette 輕食，14:35 U4、14:49 轉 U6，14:53 到西站，15:05 購物街逛 75 分，17:45 晚餐。",
-      "U4、U6 已列班・入場時段待確認・午餐現場候位"
+      "美泉宮短版 → 凱旋門坡頂 → U4 轉 U6 → Mariahilfer Straße → Reinthaler’s Beisl → 金色大廳",
+      "08:30 離店，08:49 U1 轉 U4，09:24 正門，10:00 入宮（待確認），12:00 Café Gloriette 輕食，14:35 U4、14:49 轉 U6，14:53 到西站，15:05 購物街逛 75 分，17:00 晚餐，19:20 報到，20:00–22:00 音樂會，22:32 U1 回站。",
+      "U4、U6 已列班・入場時段待確認・午餐現場候位・音樂會已公布，票況待確認"
     ],
     "source": null,
     "meals": [
@@ -113,20 +114,20 @@ export const DAYS = [
     "id": "2027-04-28",
     "day": "4/28",
     "weekday": "三",
-    "title": "美景宮、國家圖書館與金色大廳",
+    "title": "美景宮、國家圖書館與市政廳廣場",
     "city": "維也納",
     "stay": "V1",
     "blocks": [
       {
-        "text": "早逛納許市場，搭 D 路去美景宮。午餐後直走 Josefsplatz 的圖書館，15:30 仍未入場才改看外觀。歌劇院和 Albertina 入口露台一起看，吃完晚餐再經卡爾教堂去音樂廳。音樂廳禁止外食和飲品，隔日火車餐須留房內。",
+        "text": "早逛納許市場，搭 D 路去美景宮。午餐後直走 Josefsplatz 的圖書館，15:30 仍未入場才改看外觀。歌劇院和 Albertina 入口露台一起看，晚餐後看卡爾教堂，搭 U2 到市政廳廣場。回站確認隔日車餐。",
         "sources": []
       }
     ],
     "summary": [
       "07:35",
-      "納許市場 → 上美景宮 → 國家圖書館 → Musikverein",
-      "07:35 離店，08:15 納許市場，09:18 D 路，14:00 圖書館，15:25 決定是否繞 STEFFL，主線 15:40 歌劇院，16:15 Albertina 露台，17:00 外帶，18:10 卡爾教堂，19:00 報到，20:15 音樂會。",
-      "場次已公布・票況待確認"
+      "納許市場 → 上美景宮 → 國家圖書館 → 歌劇院 → 卡爾教堂 → 市政廳廣場",
+      "07:35 離店，08:15 納許市場，09:18 D 路，14:00 圖書館，15:25 決定是否繞 STEFFL，主線 15:40 歌劇院，16:15 Albertina 露台，17:00 外帶，18:10 卡爾教堂，19:21 U2，19:45 市政廳廣場，20:36 回程。",
+      "U2、U1 已列班・圖書館開放待確認"
     ],
     "source": null,
     "meals": [
@@ -143,7 +144,7 @@ export const DAYS = [
     "stay": "B1",
     "blocks": [
       {
-        "text": "帶上 D2 或 D3 買好的車上餐。大箱優先搭街面 8E 或 7。市內交通依 BKK 一月同星期樣本估計，出發日查 BudapestGO。14:35 還沒寄好就跳過市場。記下 BKK 72 小時票起算分鐘，5/2 同時到期。",
+        "text": "帶上 D2 或 D4 買好的車上餐。大箱優先搭街面 8E 或 7。市內交通依 BKK 一月同星期樣本估計，出發日查 BudapestGO。14:35 還沒寄好就跳過市場。記下 BKK 72 小時票起算分鐘，5/2 同時到期。",
         "sources": [
           {
             "name": "MÁV 第 4 頁",
@@ -882,8 +883,8 @@ export const MEALS = {
     "dishPhoto": "./images/food/schnitzel.jpg",
     "venuePhoto": "./images/venues/reinthalers.jpg",
     "url": "https://www.reinthalersbeisl.com/kontakt",
-    "when": "4/27 17:45 · 約 NT$550–750",
-    "info": "Dorotheergasse 2–4 每天 11–23，熱食到 22:30。可於當地 09:00–12:00 致電詢位。17:45 用餐，約 19:40 結束。",
+    "when": "4/27 17:00 · 約 NT$550–750",
+    "info": "Dorotheergasse 2–4 每天 11–23，熱食到 22:30。" + dinnerContact + "18:55 離店，步行去金色大廳。",
     "dishes": [
       {
         "name": "Wiener Schnitzel（經典薄脆維也納炸排）",
@@ -1371,7 +1372,7 @@ export const HOURLY = {
       "time": "16:55",
       "placeId": "pronto",
       "title": "中央車站分工取箱與採買",
-      "detail": "一人循 Gleis 1/2 標誌到地下層 UG 原櫃，用 QR 或取件碼取箱、清點，留 15 分。另一人到地面層 EG134 的 INTERSPAR-pronto，選購和結帳留 20 分。買今晚配菜、水、明早早餐、坡頂備餐及 4/29 車餐，選效期足夠的常溫食品。17:15 在超市門口會合，留 5 分整理。若無法分工，先一起取箱，只買今晚和明早必需品，車餐改 4/27 晚上補買。",
+      "detail": "一人循 Gleis 1/2 標誌到地下層 UG 原櫃，用 QR 或取件碼取箱、清點，留 15 分。另一人到地面層 EG134 的 INTERSPAR-pronto，選購和結帳留 20 分。買今晚配菜、水、明早早餐、坡頂備餐及 4/29 車餐，選效期足夠的常溫食品。17:15 在超市門口會合，留 5 分整理。若無法分工，先一起取箱，只買今晚和明早必需品，車餐改 4/28 晚上補買。",
       "meals": []
     },
     {
@@ -1476,38 +1477,57 @@ export const HOURLY = {
       "title": "Mariahilfer Straße 購物街｜目標 75 分",
       "placeId": "wien-west",
       "detail": "西站循 Mariahilfer Straße 指標，往市中心沿內側購物街經 Zieglergasse 逛到 Neubaugasse。15:05–16:20 逛 75 分，含街上步行，不含結帳。",
-      "note": "15:30 前到可逛 75 分，15:45 前到至少 60 分。再晚就縮短，不趕晚餐。",
+      "note": "晚到 15 分仍可逛 60 分，沿街單向走，不折返。16:20 收尾，遇長隊放棄結帳。",
       "meals": []
     },
     {
       "time": "16:20",
       "title": "結帳並走往 Neubaugasse",
       "placeId": "maria",
-      "detail": "在 Mariahilfer Straße 70 附近收尾，預留 10 分結帳及走到地鐵入口。最晚 16:45 停止挑選，16:55 到入口。若結帳需 20 分就於 16:35 停手，隊太長放棄排隊。",
+      "detail": "在 Mariahilfer Straße 70 附近收尾，預留 10 分結帳及走到地鐵入口。16:30 到入口。",
       "meals": []
     },
     {
       "time": "16:30",
       "title": "搭 U3 赴 Reinthaler’s Beisl",
       "placeId": "neubau-u3",
-      "detail": "從 Neubaugasse 搭 U3 往 Simmering，Stephansplatz 下車，沿 Graben 往 Dorotheergasse 2–4。例 16:37–16:42。含候車及找店抓 30 分，早到附近休息，17:45 用餐。",
-      "note": "備班 16:40–16:44。晚班 16:58–17:03、17:01–17:06。",
+      "detail": "從 Neubaugasse 搭 U3 往 Simmering，Stephansplatz 下車，沿 Graben 往 Dorotheergasse 2–4。例 16:37–16:42。含候車及找店抓 30 分，17:00 到店。",
+      "note": "備班 16:40–16:44。若搭 16:42–16:47，出站直接到店。",
       "meals": []
     },
     {
-      "time": "17:45",
+      "time": "17:00",
       "title": "Reinthaler’s Beisl",
-      "detail": "Dorotheergasse 2–4，可事先電話詢位或現場排隊。約 19:40 結束。",
-      "note": "候位超過 20 分可延後或取消夜拍，保留完整用餐。19:50 尚未結帳就省去市政廳，回房休息。",
-      "meals": [
-        "V-R2"
-      ]
+      "detail": "Dorotheergasse 2–4。" + dinnerContact + "預留 115 分，含 60 分用餐。18:45 請店員結帳，18:55 離店。",
+      "note": "若預計 17:20 仍無座位，改附近外帶，在場外吃完。18:55 出發，勿帶食物飲品入場。",
+      "meals": ["V-R2"]
+    },
+    {
+      "time": "18:55",
+      "title": "步行前往金色大廳",
+      "detail": "沿 Graben 往 Kärntner Straße，經國家歌劇院、穿過環城大道，沿 Kärntner Ring 往 Canovagasse，走到 Musikvereinsplatz 1。含找入口留 25 分。",
+      "meals": []
+    },
+    {
+      "time": "19:20",
+      "placeId": "musikverein",
+      "title": "金色大廳報到",
+      "detail": "預留 40 分。出示有效電子票，確認 Großer Saal 入口與樓層，依規定寄衣、驗票，聽鈴入座。禁止攜帶食物及飲品。",
+      "note": "只有訂單就預先確認換票方式。19:35 還在排隊請找服務人員，拍照留到散場。",
+      "meals": []
     },
     {
       "time": "20:00",
-      "title": "市政廳廣場｜選去",
-      "detail": "從餐廳步行約 19 分，20:00 僅為拍照目標。約 20:02 日落，民用暮光至約 20:36。拍完晚霞就走，不等亮燈。Rathaus 搭 U2 轉 U1，例 20:36–20:47 回 Wien Hbf。 若 4/29 車上餐還沒買，回 Wien Hbf 時在地面層 EG134 的 INTERSPAR-pronto 補買，留 20 分結帳。選常溫食品留房內。",
-      "note": "備班 20:41–20:52。累了直接從 Stephansplatz 搭 U1，例 19:52、19:57。",
+      "placeId": "musikverein",
+      "title": "Camerata Classica｜金色大廳",
+      "detail": "海頓第 44 號交響曲、莫札特第 5 號小提琴協奏曲、貝多芬《命運》。約 22:00 散場。主辦方選位頁點選「Select your seats by yourself」。" + seatAdvice,
+      "meals": []
+    },
+    {
+      "time": "22:32",
+      "title": "Karlsplatz 搭 U1 回中央站",
+      "detail": "22:00 散場後取衣，步行至 Karlsplatz。搭 U1 往 Oberlaa，22:32–22:36 到 Wien Hbf，步行回房。",
+      "note": "備班 22:40–22:43，不追 22:25。隔日 07:35 出門。",
       "meals": []
     }
   ],
@@ -1516,7 +1536,7 @@ export const HOURLY = {
       "time": "07:35",
       "title": "離店往 Wien Hbf",
       "placeId": "wien-hbf",
-      "detail": "步行及找 U1 月台留 20 分。音樂會票隨身，隔日車餐留房內。",
+      "detail": "步行及找 U1 月台留 20 分。確認明日車餐是否需要補買。",
       "meals": []
     },
     {
@@ -1605,7 +1625,7 @@ export const HOURLY = {
     {
       "time": "17:00",
       "title": "Bitzinger Albertina",
-      "detail": "認 Albertinaplatz 的香腸攤，約 17:50 吃完。18:00 仍未吃完就略過卡爾教堂，最晚 18:25 直接走到音樂廳，含找入口留 15–20 分。入場前吃完喝完。",
+      "detail": "認 Albertinaplatz 的香腸攤，約 17:50 吃完。吃完步行去卡爾教堂。",
       "note": "17:40 仍未點到就吃備餐。",
       "meals": [
         "EX-V1"
@@ -1614,23 +1634,31 @@ export const HOURLY = {
     {
       "time": "18:10",
       "placeId": "karlskirche",
-      "title": "卡爾教堂外觀｜準時才去",
-      "detail": "從餐車步行至 Karlsplatz 留 20 分，水池旁看教堂圓頂與倒影約 20 分。18:35 前動身到 Musikverein，含找入口抓 15 分。用餐晚或下雨就從餐車直接到音樂廳。",
+      "title": "卡爾教堂外觀",
+      "detail": "從餐車經 Karlsplatz 步行 20 分，拍水池倒影與教堂圓頂至 18:35，再沿 Resselpark 散步，19:00 往 Karlsplatz 找 U2 月台。",
+      "note": "用餐晚就縮短公園散步，保留教堂外拍。",
       "meals": []
     },
     {
-      "time": "19:00",
-      "placeId": "musikverein",
-      "title": "金色大廳報到",
-      "detail": "19:00 先在門口確認票上入口與樓層、備妥有效入場券。若只有訂單，開館先換票。場館禁止攜入食物和飲品，外套、背包依規定付費寄放。通常 19:15 開館，19:45 左右聽鈴入 Großer Saal，實際換票、寄衣及驗票依票面與現場。排隊拖到 19:35 就請服務人員指引，先入座，拍照留到散場。",
+      "time": "19:21",
+      "title": "Karlsplatz 搭 U2 往市政廳",
+      "detail": "搭 U2 往 Seestadt，19:21–19:26 到 Rathaus，往環城大道方向走，沿途看國會大廈外觀，再到 Rathausplatz。",
+      "note": "備班 19:26–19:31。若下大雨，從 Karlsplatz 搭 U1 直接回 Wien Hbf。",
       "meals": []
     },
     {
-      "time": "20:15",
-      "placeId": "musikverein",
-      "title": "Wiener Mozart Orchester",
-      "detail": "已列 4/28 Großer Saal，票況待確認。約 22:05 散場，取衣後走到 Karlsplatz 搭 U1 回 Wien Hbf。優先 22:32–22:36。下車再步行回房。",
-      "note": "備 22:40–22:43，不追 22:25。",
+      "time": "19:45",
+      "placeId": "vienna-rathaus",
+      "title": "市政廳廣場與環城大道夕景",
+      "detail": "拍市政廳立面與晚霞，20:20 動身往 Rathaus 站，留 16 分找月台。亮燈時間依現場。",
+      "note": "廣場若有活動，改從 Burgtheater 一側拍市政廳。",
+      "meals": []
+    },
+    {
+      "time": "20:36",
+      "title": "Rathaus 搭 U2 轉 U1 回中央站",
+      "detail": "U2 往 Karlsplatz，終點轉 U1 往 Oberlaa，20:36–20:47 到 Wien Hbf，步行回房。",
+      "note": "備班 20:41–20:52、20:46–20:57。若缺 4/29 車上餐，在 Wien Hbf 地面層 EG134 的 INTERSPAR-pronto 補買常溫食品，含結帳留 20 分。",
       "meals": []
     }
   ],
@@ -1638,7 +1666,7 @@ export const HOURLY = {
     {
       "time": "08:15",
       "title": "整理行李並退房",
-      "detail": "08:30 離店。前晚打包，帶好 D2 或 D3 預買的常溫午餐。退房留 15 分，直接拖箱去車站。",
+      "detail": "08:30 離店。前晚打包，帶好 D2 或 D4 預買的常溫午餐。退房留 15 分，直接拖箱去車站。",
       "meals": []
     },
     {
@@ -2274,7 +2302,7 @@ export const HOURLY = {
     {
       "time": "16:25",
       "title": "天文鐘直赴 Karlín",
-      "detail": "散場擁擠可 16:05 先走。往 Náměstí Republiky，查 PID 搭 B 線往 Černý Most 至 Křižíkova，再走到 Sugo。進站前確認車票生效，17:45 晚餐。",
+      "detail": "散場擁擠可 16:05 先走。往 Náměstí Republiky，查 PID 搭 B 線往 Černý Most 至 Křižíkova，再走到 Sugo。進站前確認車票生效，17:00 晚餐，19:20 報到，20:00–22:00 音樂會，22:32 U1 回站。",
       "meals": []
     },
     {

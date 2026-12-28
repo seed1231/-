@@ -28,14 +28,6 @@ export function simulateDay(plan, scenario = 'all', minutes = DELAY_MINUTES) {
     windows[1] = retime(windows[1], '08:42','09:30','RJ 655 至 T3',{列車:15,步行:15});
     return simulateWindows(windows,scenario,minutes);
   }
-  if (plan === 2) {
-    const trip = windows[1];
-    // Reserve ten minutes at dinner. If the checkout queue grows, skip the purchase.
-    const available = trip.parts.購物街 + trip.spare - rows[1].extra - rows[1].carry - 10;
-    const shopping = Math.max(0, Math.min(75, available));
-    windows[1] = retime(trip, trip.from, trip.to, trip.label, {...trip.parts, 購物街:shopping});
-    return simulateWindows(windows, scenario, minutes);
-  }
   // D16: reaching the pier is different from having a usable ticket.
   // After the 09:10 cut-off the fallback stays on shore, with lunch before bus 840.
   if (plan === 15 && rows[1].finish > '09:10') {
@@ -145,8 +137,8 @@ export function simulateWindows(rows, scenario = 'all', minutes = DELAY_MINUTES)
 export const decisions = [
   '交通可靠且已線上報到，19:45 到 T2，否則 19:15。報到與安檢都塞車就取消購物，直接找登機門，依登機證時間為準。',
   '11:40 Trzesniewski 午餐，12:20 步行，12:35 教堂外拍。晚到就縮短外拍，13:05 前到入口，13:15 購票。13:25–14:25 中殿，14:25–15:45 精品街，15:45–16:20 霍夫堡。回站分工取箱及採買，17:40 安頓，彈性至 17:50。',
-  '08:30 離店，只帶小型隨身包。08:49 主班，備 08:55、08:58。10:00 入宮待確認。雨天不上坡，咖啡廳候位滿 20 分改吃預備餐。西站起逛 75 分，延誤留 60 分。16:45 前結束挑選，16:55 到 Neubaugasse 入口。',
-  "07:35 出發，09:00 前離開納許市場。15:30 未入場改看圖書館外觀。15:35 後出館不繞 STEFFL。17:40 未點到餐就吃備餐，18:00 還沒吃完略過卡爾教堂，19:00 到音樂廳入口。",
+  '08:30 離店，只帶小型隨身包。08:49 主班，備 08:55、08:58。10:00 入宮待確認。雨天不上坡，咖啡廳候位滿 20 分改吃預備餐。西站起逛 75 分，16:20 結帳，16:30 到 Neubaugasse 入口。17:20 無位改外帶，19:20 報到，20:00 開演。',
+  "07:35 出發，09:00 前離開納許市場。15:30 未入場改看圖書館外觀。15:35 後出館不繞 STEFFL。17:40 未點到餐就吃備餐，19:21 搭 U2，19:45 逛市政廳廣場，20:20 往車站。",
   '車上吃午餐。大箱先搭 8E 或 7，14:35 未寄好行李就跳過市場。逛 50 分，最晚 15:40 離市場，16:35 離橋，晚到略過煙囪捲，17:25 採買，17:55 領箱，18:45 準備泡麵。',
   "10:05 檢查人潮，10:35 離池，順暢最晚 10:40。11:20 未離場就聯絡 Paprika。下午只看外觀，累了略過音樂之家和歌劇院。",
   "06:40 離店。10:40 查改道，正常 11:00 離堡，11:15 到站等 16 號公車，12:30 Cabrio，無位先查 Marumba。15:15 未離席就留在市中心，回房者 16:15 再出發搭 M2。17:05 從 Deák 出發，先找 7 號碼頭，18:05–18:25 在岸邊吃自備晚餐，依票面提早報到。",
@@ -173,9 +165,9 @@ export const decisions = [
 // These are recovery instructions, never replacements for the booked itinerary.
 export const emergencyActions = [
   '先收好證件，在家吃備餐。依住家車程提前出門，機場跳過購物。',
-  '先寄箱，11:40 買三明治吃完再去教堂，16:20 離開霍夫堡，晚 10 分可搭 16:46 的 U3 轉 U1，回站分工取箱及採買。車餐可隔晚補買。',
+  '先寄箱，11:40 買三明治吃完再去教堂，16:20 離開霍夫堡，晚 10 分可搭 16:46 的 U3 轉 U1，回站分工取箱及採買。車餐可 4/28 補買。',
   '保留宮殿與凱旋門。候位滿 20 分就吃備餐，縮短購物，搭 U3 赴晚餐。',
-  '15:30 還沒入館就離開，略過露台與卡爾教堂。17:00 未到香腸攤就直接吃自備晚餐，先找音樂廳入口，勿等到 17:40。',
+  '15:30 還沒入館就離開，略過露台與卡爾教堂。17:00 未到香腸攤就直接吃自備晚餐，用餐後往 Karlsplatz 搭 U2，廣場拍照到 20:20。',
   '提早 10 分退房，先找車廂。列車上吃午餐，抵達太晚就略過市場。',
   '發現長隊就提早更衣，午餐後略過音樂之家和歌劇院外觀，直接赴晚餐。',
   '過河晚先聯絡 Cabrio。13:00 還沒入座改吃備餐。17:05 直接往 7 號碼頭，確認船票後在岸邊吃 20 分自備晚餐。',

@@ -1,3 +1,4 @@
+import { seatAdvice } from './viennaConcert.js';
 import { BR65, BR66 } from './flights.js';
 import { boatFareEUR, boatFareTWD } from './serviceSources.js';
 import { roomMeals } from './roomMeals.js';
@@ -109,14 +110,14 @@ const RAW_BUDGET_CATEGORIES = [
         name: "午 Café Gloriette 輕食 ＋ 晚 Reinthaler's Beisl 經典炸排",
         fx: '午估 €23 + 晚估 €21.5',
         single: 44.5 * 35,
-        note: "坡頂午餐每人估 €19–27，取中間值。晚餐可電話詢位或現場候位。",
+        note: "坡頂午餐每人估 €19–27，取中間值。晚餐 17:00 電話訂位待確認，18:55 離店。",
       },
       {
         tag: '4/28 維也納',
         name: '午 Salm Bräu 修道院豬肋排 ＋ 晚 Bitzinger 百年起司香腸堡',
         fx: '€22 + €10',
         single: 1120,
-        note: '11:45 午餐，17:00 買外帶。入場前吃完，金色大廳禁帶外食與飲品。',
+        note: '11:45 午餐，17:00 買外帶。18:10 卡爾教堂，19:45 市政廳廣場。',
       },
       {
         tag: '4/29 布達佩斯',
@@ -372,18 +373,18 @@ const RAW_BUDGET_CATEGORIES = [
         note: '13:15 購票，13:25–14:25 入內，14:25–15:45 精品街，15:45 抵霍夫堡。遇禮拜只看外觀即可省下這筆，不含登塔。',
       },
       {
+        tag: "4/27 維也納",
+        name: "金色大廳 Camerata Classica",
+        fx: "中央樓座第 3 類 €59",
+        single: 59 * 35,
+        note: "19:20 報到，20:00 開演。" + seatAdvice,
+      },
+      {
         tag: "4/28 維也納",
         name: "奧地利國家圖書館 Prunksaal",
         fx: "暫估 €12",
         single: 420,
         note: "14:00 到場，驗票寄物留 15 分，預計 14:15 入場。15:30 仍在排隊就改看外觀，當日開放待確認。",
-      },
-      {
-        tag: "4/28 維也納",
-        name: "金色大廳 Wiener Mozart Orchester",
-        fx: "C 區暫估 €69",
-        single: 2415,
-        note: "20:15 開演，19:00 到入口，依剩餘座位重算。",
       },
       {
         tag: "4/30 布達佩斯",

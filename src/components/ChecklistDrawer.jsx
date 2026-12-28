@@ -1,3 +1,4 @@
+import { seatAdvice, dinnerContact } from '../data/viennaConcert.js';
 import { gardenBypass, stationBypass } from '../data/salzburgWalk.js';
 import { Climate } from './Climate';
 import { lakeLunch, westbahnhof } from '../data/transitPlans.js';
@@ -44,7 +45,7 @@ export const CHECKLIST_GROUPS = [
       { id: 'train-bud-szg', label: 'ČD / MÁV 早鳥：5/3 布達佩斯西站 → 布拉格（09:30–16:23）', hint: 'EC 278 免轉車，約 €20–32／人' },
       { id: 'salzburg-locker', label: '5/12 晚上確認 Salzburg Hbf 寄物櫃', hint: '5/13 08:00 走正門進站，沿月台下通道到 Gleis 6/7 與 WC 附近找 Tamburi。兩個 XXL 估 €16。滿櫃先問 Modus。前晚查兩處工區，存好官方市圖。12:15 站內午餐，12:50 前取箱，13:35 前離開超市。', transitNote: gardenBypass + stationBypass + '飯店寄箱或外帶仍 11:15 走。' },
       { id: 'train-salz-vie-1407', label: 'ÖBB RJX 13161 早鳥：5/13 薩爾茲堡 → 維也納（14:07–16:32）', hint: '劃位、核票，票價暫估 €19–29／人。', transitNote: '備 15:07 RJX 11867，先確認票種。' },
-      { id: 'ticket-musikverein', label: '4/28 金色大廳 20:15 場次與入場規定', hint: '先查票況與是否必須換票。19:00 到門口先認入口及樓層。外食與飲品不得帶入會場，4/29 車上餐在 4/26 或 4/27 先買好留房。4/28 晚餐在進場前吃完。' },
+      { id: 'ticket-camerata-0427', label: '4/27 金色大廳 20:00 Camerata Classica', hint: seatAdvice + dinnerContact + '18:55 離店，19:20 憑票報到。外食飲料勿帶入。4/29 車上餐先在 4/26 買好留房，缺餐 4/28 回站補買。' },
     ],
   },
   {
@@ -53,11 +54,11 @@ export const CHECKLIST_GROUPS = [
       { id: 'bath-paprika', label: '4/30 塞切尼溫泉及 Paprika 午餐', hint: '確認開放池區，建議一般票。08:45 到 Bath 入口，兩人共加一間更衣間。10:05 檢查更衣區和步行路線。10:35 離池，順暢最晚 10:40。12:00 Paprika。' },
       { id: 'legenda-ship', label: '5/1 Legenda 多瑙河夜航', hint: '4/30 確認 5/1 勞動節營業、船票及報到時間。午餐後若回房，16:15 離開 The Honest，搭 M2 回 Deák。17:05 從 Deák 往 Jane Haining rakpart 7 號碼頭，18:05–18:25 岸邊吃預買備餐。20:00 Danube Legend 已列班，確認船位。' },
       { id: 'lake-return', label: '5/10 國王湖方案 06:30 離店，07:10 搭 840，帶護照、簡餐，10:35 排回船', hint: '前晚先認 J 站。08:40 是建議到棧橋時間，09:00 首船。回船依現場排隊，目標 11:45 前登船。' + lakeLunch + '13:26 搭 840。14:30 前已用餐且步道開放、天氣好才走鹽礦步道，15:30 回遊客中心。19:07 前到 B305 搭 19:22 最晚直達。', transitNote: '09:30 備船為推估，09:10 未就位就留岸邊。13:03 才回站就先搭 13:26 到礦區吃，或吃完搭 13:56。18:07 未到站不追 18:22。' },
-      { id: 'palace-short', label: '美泉宮短版 State Apartments', hint: '4/27 10:00 待確認。先訂時段，只帶小型隨身包。08:30 出發，08:49 U1 轉 U4。' + westbahnhof + '15:05 起沿 Mariahilfer Straße 逛 75 分。', transitNote: '備 08:55、08:58。延誤時購物街留 60 分。' },
+      { id: 'palace-short', label: '美泉宮短版 State Apartments', hint: '4/27 10:00 待確認。先訂時段，只帶小型隨身包。08:30 出發，08:49 U1 轉 U4。' + westbahnhof + '15:05 起沿 Mariahilfer Straße 逛 75 分。', transitNote: '備 08:55、08:58。16:20 結帳，16:30 到 U3 入口。' },
       { id: 'lake-cash', label: '哈修塔特備歐元現金，聖沃夫岡確認住宿交通票', hint: '哈修塔特日認好 F 站可 06:30 出門。11:00 渡船。施工期間 16:10 最晚起走，16:45 前到 Lahn，17:03 搭 544 續駛 541。17:50 在 Bad Ischl 吃預買晚餐。18:24 搭 150。聖吉爾根日 08:35 出門，150 公車按 09:15–10:08。五月纜車待確認。', transitNote: '不熟 F 站可 06:20 出門。渡船備 12:00，回程 150 備 18:54／19:24。聖吉爾根日備 09:45–10:38。' },
       { id: 'strobl-150', label: '聖沃夫岡湖日核對船班與 Strobl 回程', hint: '13:30 搭船。17:15 搭 546。Strobl 從 D 到 B，約 17:34–17:54 吃飯。18:01 前吃完就位搭主班 18:11。', transitNote: '船備 15:00，546 備 17:32。18:31 前就位搭 18:41，19:01 前搭 19:11，再備 19:40。' },
       { id: 'gilgen-direct', label: '聖吉爾根不搭船，查 150 直返', hint: '從 St. Gilgen Busbahnhof 搭 15:04，無須前往 Strobl。', transitNote: '備 15:34／16:04。' },
-      { id: 'library-hall', label: '4/28 國家圖書館 Prunksaal', hint: '07:35 出門，08:15 納許市場。14:00 左右到館，14:15 起看大廳。15:25 出館可選去 STEFFL 買 Jellycat，16:00 離店。', transitNote: '延誤保留 30 分，15:30 還未入場就改看外觀。' },
+      { id: 'library-hall', label: '4/28 國家圖書館 Prunksaal', hint: '07:35 出門，08:15 納許市場。14:00 左右到館，14:15 起看大廳。15:25 出館可選去 STEFFL 買 Jellycat，16:00 離店。19:21 U2 往 Rathaus，19:45 市政廳廣場。', transitNote: '延誤保留 30 分，15:30 還未入場就改看外觀。' },
       { id: 'ticket-saltmine', label: '5/10 國王湖方案鹽礦 16:30 門票', hint: '已開賣，尚未訂位。先確認兩位成人、日期與場次，每人 €27.50，16:15 前到坑口。個人網購票不可退換，切換雨備不會取消原票。' },
       { id: 'bus-ck-prg', label: '5/8 國定假日布拉格 → CK 火車 IC 533（09:20–11:49）', hint: '先確認 15:50 能取回大箱和入住。07:40 退房，07:55 離店，核對 C 線假日時刻、行李票及電梯，08:30 到 Praha hl.n. 查月台。', transitNote: '誤車先核票，優先查 10:45 班，在 České Budějovice 留 33 分轉車。' },
       { id: 'bus-ck-shuttle', label: '5/9 庫倫洛夫 → Linz FlixBus（11:45–13:00）＆ 轉火車赴薩爾茲堡', hint: '09:40 搬箱退房，10:00 前交匙，10:25 走往 AN（Nemocniční 586）。確認上車站及每人 20 kg 大箱、7 kg 隨身額度。Wissensturm 步行到 Linz Hbf，另訂 15:26 WB732。若準時抵達，午餐後 13:50–14:15 可先在 Linz Hbf 的 SPAR 採買，', transitNote: '晚到優先轉車。若停駛改鐵路 16:24 才到林茲，優先查 17:56。' },

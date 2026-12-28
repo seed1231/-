@@ -18,7 +18,7 @@ test('95 point route protects rest and keeps the six bookings',()=>{
 });
 test('direct return preserves fallback notes for all short margins',()=>{
  const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i,{lakeCruise:false}).plan,'all',20)).flat();
- assert.equal(rows.length,81);
+ assert.equal(rows.length,82);
  assert.ok(rows.every(r=>r.extra+r.carry<=10));
  for (const r of rows.filter(r=>r.spare-r.carry-r.extra<15)) assert.ok(r.fallback,r.label);
  assert.equal(rows.filter(r=>r.protection).length,22);
@@ -109,7 +109,7 @@ test('default cruise and emergency replay cover the full itinerary', () => {
   assert.equal(resolveDay(17).plan,17);
   assert.ok(resolveDay(17).schedule.some(s=>s.time==='18:41'));
   assert.equal(resolveDay(17,{lakeCruise:false}).plan,24);
-  for(const [minutes,count,late,low,min] of [[10,83,0,8,0],[20,83,0,8,0],[30,83,0,8,0]]) {
+  for(const [minutes,count,late,low,min] of [[10,84,0,10,0],[20,84,0,10,0],[30,84,0,10,0]]) {
     const rows=Array.from({length:22},(_,i)=>simulateDay(resolveDay(i).plan,'all',minutes)).flat();
     const margins=rows.map(r=>r.spare-r.carry-r.extra);
     assert.deepEqual([rows.length,rows.filter(r=>r.late).length,margins.filter(n=>n<10).length,Math.min(...margins)],[count,late,low,min]);

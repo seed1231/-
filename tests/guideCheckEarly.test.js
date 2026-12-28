@@ -28,10 +28,10 @@ test('D2 the ticket queue is separate from a full 60-minute nave visit, 80 minut
 test('D3–5 food is ready before the concert day and stays out of Musikverein', () => {
   assert.match(at(2,'16:55').detail, /4\/29.*常溫/);
   assert.match(at(3,'12:00').detail, /Sisi Buffet.*20 分/);
-  assert.match(at(3,'20:00').detail, /4\/29.*補買/);
+  assert.match(at(4,'20:36').detail, /4\/29.*補買/);
   assert.equal(simulateDay(3, 'all', 0)[1].parts.參觀, 60);
-  assert.match(at(4,'19:00').detail, /禁止.*食物.*飲/);
-  assert.ok(TICKETS[3].some(t => t[2].includes('musikverein.at/en/allgemeines/')));
+  assert.match(at(3,'19:20').detail, /禁止.*食物.*飲/);
+  assert.ok(TICKETS[2].some(t => t[2].includes('musikverein.at/en/allgemeines/')));
   assert.doesNotMatch(JSON.stringify([resolveDay(4), resolveDay(3)]), /前一天先買隔日車上餐|先備好隔天火車午餐/);
 });
 

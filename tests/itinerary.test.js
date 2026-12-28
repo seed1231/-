@@ -21,7 +21,7 @@ test('22 days, chronological timelines and valid linked stops and meals', () => 
   }
 });
 test('changes to bookings and transport are visible in both timeline and summary', () => {
-  for (const [i,time] of [[3,'20:15'],[4,'12:29'],[7,'14:25'],[15,'07:10'],[16,'17:03'],[17,'09:15'],[19,'15:30'],[20,'07:30']]) {
+  for (const [i,time] of [[2,'20:00'],[4,'12:29'],[7,'14:25'],[15,'07:10'],[16,'17:03'],[17,'09:15'],[19,'15:30'],[20,'07:30']]) {
     assert.ok(HOURLY[DAYS[i].id].some(s => s.time === time), time);
     assert.ok(DAYS[i].summary.join(' ').includes(time), time);
   }

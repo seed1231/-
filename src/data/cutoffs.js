@@ -42,12 +42,15 @@ export const cutoffs = {
 
 // Walking and shopping checkpoints do not represent missed departures in the delay simulation.
 const localStops = {
-  2: [['16:45', '購物街結帳', '排隊需 20 分就於 16:35 停止挑選，否則最晚 16:45 停手。16:55 前到 U3 入口，來不及就放棄排隊。', 'maria', 'neubau-u3']],
+  2: [
+    ['16:20', '購物街結帳', '預留 10 分，16:30 到 U3 入口。長隊就放棄排隊。', 'maria', 'neubau-u3'],
+    ['17:20', '晚餐候位', '未入座改附近外帶，在場外吃完。18:55 出發，19:20 到金色大廳。', 'meal-v2', 'musikverein'],
+  ],
   3: [
     ['09:00', '納許市場', '最晚現在離開東端，步行往 Oper 搭 D 路。', 'naschmarkt', 'oper-tram'],
     ['15:30', '圖書館入場', '仍未入場就改看外觀，從 Josefsplatz 步行去歌劇院。', 'library', 'staatsoper'],
     ['15:35', 'STEFFL 備案', '出館晚於此時就直接去歌劇院。準時才繞店，16:00 前離店。', 'library', 'staatsoper'],
-    ['18:00', '卡爾教堂外拍', '還在吃晚餐就略過卡爾教堂，18:25 前從餐車步行往音樂廳。', 'bitz', 'musikverein'],
+    ['20:20', '廣場拍照結束', '前往 Rathaus 站，20:36 搭 U2 到 Karlsplatz 轉 U1 回中央站。', 'vienna-rathaus', 'stay-v1-end'],
   ],
   6: [['15:15', '回飯店休息', '尚未離席、換店或 M2 停駛就留在市中心，17:05 從 Deák 往碼頭。', 'mich-cabrio', 'deak']],
   4: [['14:35', '中央市場', '還沒寄妥大箱就略過市場，先查往鏈橋的路線。16:35 離橋，晚到就省 Pichler。', 'stay-b1', 'chain-bridge']],

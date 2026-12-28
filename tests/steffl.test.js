@@ -26,7 +26,7 @@ test('Vienna optional shopping leaves core routes and meals unchanged',()=>{
     assert.equal(u.searchParams.get('travelmode'),'walking');
    }
  }
- assert.equal(SINGLE_TOTAL*2,229767);
+ assert.equal(SINGLE_TOTAL*2,229067);
  assert.match(SOUVENIRS.find(x=>x.id==='at-jellycat').dayHint,/4\/28/);
  assert.match(JSON.stringify(LUXURY_BAG_NOTES),/4\/26.*4\/27.*4\/28/);
 });
@@ -37,10 +37,10 @@ test('Vienna directions distinguish walking and public transport',()=>{
  }
 });
 
-test('one total delay preserves 75 minutes on Mariahilfer Straße',async()=>{
+test('75 minutes on Mariahilfer Straße with a shorter contingency only when late',async()=>{
  const {simulateDay}=await import('../src/data/delays.js');
- for(const [delay,shopping,finish] of [[0,75,'17:00'],[10,75,'17:10']]){
-   const row=simulateDay(2,'all',delay).find(r=>r.to==='17:45');
+ for(const [delay,shopping,finish] of [[0,75,'17:00'],[10,65,'17:00']]){
+   const row=simulateDay(2,'all',delay).find(r=>r.to==='17:00');
    assert.equal(row.parts.購物街,shopping);
    assert.equal(row.parts.結帳至地鐵,10);
    assert.equal(row.extra,delay);

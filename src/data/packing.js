@@ -140,7 +140,7 @@ export const PACKING_GROUPS = [
   {
     id: 'special',
     title: '溫泉・泡麵・本行程專屬裝備',
-    subtitle: '針對 4/30 溫泉、4/28 音樂會與 5 晚固定＋1 晚備用泡麵',
+    subtitle: '針對 4/30 溫泉、4/27 音樂會與 5 晚固定＋1 晚備用泡麵',
     items: [
       {
         id: 'pack-swimwear',
@@ -201,10 +201,10 @@ export const PACKING_GROUPS = [
       },
       {
         id: 'pack-concert',
-        name: '4/28 維也納金色大廳半正式服裝（Smart Casual）',
+        name: '4/27 維也納金色大廳半正式服裝（Smart Casual）',
         carry: '託運',
         priority: '行程專屬',
-        note: '外食與飲品不可帶進會場。4/29 車上餐在 4/26–27 買好放房內，當日晚餐入場前吃完。',
+        note: '外食與飲品不可帶進會場。4/27 入場前吃完晚餐。4/29 車上餐在 4/26 買好放房內，缺餐 4/28 補買。',
       },
       {
         id: 'pack-photoshoot',

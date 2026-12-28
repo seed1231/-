@@ -6,7 +6,7 @@ export const EXTRA_MEALS = {
     "venuePhoto": "./images/venues/bitzinger_vienna.jpg",
     "url": "https://bitzinger.wien/de/wuerstelstand",
     "when": "4/28 17:00 · 約 €8–12（NT$280–420）",
-    "info": "認 Albertina 店，官網列每日營業至凌晨。17:00 到攤，17:40 未點到改備餐。18:00 未吃完就略過卡爾教堂，18:25 前離開，入館前吃完，音樂廳禁止外帶食物及飲料。",
+    "info": "認 Albertina 店，官網列每日營業至凌晨。17:00 到攤，17:40 未點到改備餐。約 17:50 吃完，步行到卡爾教堂。",
     "dishes": [
       {
         "name": "Käsekrainer（維也納爆汁起司烤香腸）",

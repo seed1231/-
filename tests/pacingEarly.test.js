@@ -17,13 +17,13 @@ test('D1–3 flexible food, lunch before cathedral and distinct shopping options
   assert.match(slot(2,'13:15').detail,/13:25–14:25/);
   assert.match(slot(3,'15:05').detail,/75 分.*60 分/);
 });
-test('D4 library first, opera viewpoint then snack and Karlskirche en route to the concert',()=>{
-  assert.deepEqual(DAY_PLACE_IDS[3].slice(8,-1),['meal-v3','library','staatsoper','albertina-view','bitz','karlskirche','musikverein']);
+test('D4 library first, opera viewpoint then snack and Karlskirche en route to Rathaus',()=>{
+  assert.deepEqual(DAY_PLACE_IDS[3].slice(8,-1),['meal-v3','library','staatsoper','albertina-view','bitz','karlskirche','vienna-rathaus']);
   assert.match(slot(4,'14:00').detail,/15:30/);
   assert.match(slot(4,'16:15').detail,/Albertina/);
   assert.equal(slot(4,'17:00').mealMinutes,50);
   assert.match(slot(4,'18:10').detail,/18:35/);
-  assert.match(LEG_TRANSIT_LABELS['bitz->musikverein'],/18:25/);
+  assert.match(LEG_TRANSIT_LABELS['karlskirche->vienna-rathaus'],/19:21.*19:26/);
   assert.ok(simulateDay(3).every(s=>!s.missed));
 });
 test('D5 easy return, D6 exit choice protects lunch, D7 real break and pier access',()=>{
@@ -56,6 +56,6 @@ test('arrival day preserves the nave, courtyard and dinner under a single allowa
   assert.equal(simulateDay(1,'all',0)[2].parts.外拍,25);
 });
 test('Musikverein accounts for building and hall opening, with ticket in hand',()=>{
-  assert.equal(simulateDay(3,'all',0).at(-1).finish,'19:55');
-  assert.equal(simulateDay(3).at(-1).finish,'19:55');
+  assert.equal(simulateDay(2,'all',0).at(-1).finish,'19:50');
+  assert.equal(simulateDay(2).at(-1).finish,'20:00');
 });

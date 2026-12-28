@@ -18,7 +18,7 @@ test('D1–D2 airport, flexible bag drop, earlier Vienna lunch and shopping befo
 test('D3–D4 Vienna U4, opera photo window and return train', () => {
   assert.match(at(3,'14:35').detail,/14:39/);
   assert.match(at(4,'15:40').title,/歌劇院/);
-  assert.match(at(4,'20:15').detail,/22:32.*22:40.*不追 22:25/);
+  assert.match(at(3,'22:32').detail,/22:32.*22:40.*不追 22:25/);
 });
 test('D5–D6 arrival before bag drop, hotel dinner and longer park stops', () => {
   assert.match(at(5,'13:20').title,/寄行李/);
